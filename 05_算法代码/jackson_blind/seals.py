@@ -69,6 +69,8 @@ def sources():
     pins = json.loads((pair/"sources.json").read_bytes())["sha256_lf"]
     files = {pair/"__init__.py", pair/"target.py", orbit/"runtime.py", orbit/"plan.json",
              orbit/"support.py", orbit/"station_windows.csv",
+             orbit/"lock.json", orbit/"inputs.csv", orbit/"index.csv",
+             DATA/"reiner_orbit/runtime.py", DATA/"orbit/pushbroom.py",
              *(REGION/f for f in ("centers.csv", "spots.csv", "edges.csv")),
              *(HERE/f for f in ("predict.py", "seals.py", "gate.py", "score.py", "nominal.py"))}
     for folder in (pair, orbit, DATA/"beam_group", DATA/"laser_support"):
@@ -163,6 +165,7 @@ def scalar(a):
 def binding_valid(meta, split, key, seen):
     require(meta["split"] == split and meta["key"] == key and
             meta["pids"] == list(PIDS) and meta["step_m"] == GSD and
+            0 <= meta["lon_E"] < 360 and -90 < meta["lat_N"] < 90 and
             len(meta["line0"]) == 2 and all(type(x) is int and 0 <= x <= 51824
                                          for x in meta["line0"]), "case binding mismatch")
     views = tuple(meta["strip_ids"])
@@ -226,6 +229,8 @@ def check_maps(arrays, result):
         finite = np.isfinite(arrays[k])
         require(not np.isinf(arrays[k]).any() and not (finite & ~stereo).any(),
                 "extra height outside initial support")
+        require(not np.any(abs(arrays[k][finite]-arrays["stereo"][finite]) > 2.501),
+                "extra height outside solver trust region")
         common &= finite & arrays[k+"_inside"]
     fixed = stereo & valid
     for name, expected in (("fixed", fixed), ("common6", six), ("common", common)):
