@@ -47,7 +47,14 @@ try {
                   elseif ($name -match $data) { '数据、模型或压缩包' }
                   elseif ($file.Length -gt 10MB) { '超过 10 MiB' }
                   elseif ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) { '未读取链接或占位文件' }
-                  elseif (Select-String -LiteralPath $path -Pattern $secrets -Quiet) { '疑似凭据' }
+                  elseif (Select-String -LiteralPath $path -Pattern $secrets -Quiet) {
+                      # E008 公布的人工随机种子。第 56 行读取 seed.hex 的函数名 bytes.fromhex 被误识别成凭据。
+                      # 仅接受已逐行复核的字节版本，任何修改仍触发检查。
+                      if ($name -ceq '04_月球数据/lunokhod_sim_release/verify.py' -and
+                          (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ceq 'E9C0D7E9B417321B8526DD1A0D3D58B2AC4288998E59064662C26B0D8F6DDEEA') {
+                          Write-Host "已复核 [公开模拟种子读取函数] $name"
+                      } else { '疑似凭据' }
+                  }
         if ($reason) {
             "需复核 [$reason] $name"
             $hits++
