@@ -1,10 +1,12 @@
 # 月球遥感数据与处理｜首份测区审查表
 
-**Apollo 11 暂列候选，主测区未定。** 选区要回答两个问题。不同轨道的影像能否从足够不同的角度看清同一片月面？重建后，有哪些未参与建模的高程观测可供检查？
+**Apollo 11 已完成三份地形成果的对照，主测区未定。** 详见[实测报告与样区坐标](apollo11/README.md)、[数据清单](apollo11/manifest.json)和[下载复算说明](apollo11/复算说明.md)。
+
+选区要回答两个问题。不同轨道的影像能否从足够不同的角度看清同一片月面？重建后，有哪些未参与建模的高程观测可供检查？
 
 | 测区与状态 | 现有证据 | 待核查与处置 |
 | --- | --- | --- |
-| Apollo 11 · 待筛 | `M150361817`、`M150368601` 仅为历史检索线索。尚无逐景标签证明两次观测覆盖目标区。NAC 的 L/R 表示左右两台相机，仅凭同轨 L/R 不能认定立体像对。 | 先划定范围，核对完整产品号、轨次、时间、像元尺度和推扫相机模型。叠加影像足迹，检查交会角、光照差异与阴影外的有效重叠。对应地形产品及独立测高轨迹均待查。 |
+| Apollo 11 · 可作产品对照 | 两份产品共用 `M150361817`、`M150368601`，第三份来自 2013 年另一对轨道。4 m 比较网内三者共同通过质量筛选约 96.40 km²。 | 初选着陆点附近 1,024 m 方窗检查几何。异轨差异对配准控制区很敏感。后续核对原始影像可见范围、相机模型、交会角和独立测高轨迹。 |
 | NEWCRATER4 · 质量风险示例 | 源影像为 `M1219519606`、`M1219526641`，均含 L/R。数字地形模型（DTM）格网间距 3.0 m。产品说明明确记载，去除水平抖动后留下多条大面积无效带。 | 暂不选作主区。用置信度图排除无数据、阴影、饱和、可疑及插值或外推像元（码 0–4），另查人工编辑区（码 15）。可用面积尚未统计。 |
 
 NEWCRATER4 用 11 条 LOLA 激光测高轨迹作控制。DTM 与控制点的高差均方根为 2.58 m，包含两方误差，不能据此推断独立高程精度，也不能把该值用于 Apollo 11。
@@ -15,8 +17,8 @@ NEWCRATER4 用 11 条 LOLA 激光测高轨迹作控制。DTM 与控制点的高�
 - **参考**用 DTM 对比地形。LOLA 的 `LDEM_64`（V3.1）是派生格网，标称间距 473.802 m/像元，仅作区域背景。按标签，相对高程为 DN × 0.5 m，再加 1,737,400 m 得月心半径。
 - **检查**先统一坐标框架、高程基准和有效掩膜。按轨留出 LOLA 实测点，追溯先验格网和控制资料的来源，保证留出点未直接或间接参与训练、配准和调参。若 DTM 与输入共用影像，或测点独立性不明，只报告一致性。
 
-## 复核依据
+## 首轮资料审查依据
 
-仅核对资料包 `03_官方资料` 中的《官方资料导读与数据属性卡.md》、[NAC_DTM_NEWCRATER4_README.TXT](https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/NEWCRATER4/NAC_DTM_NEWCRATER4_README.TXT) 和 [LOLA_ldem_64.lbl](https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_64.lbl)。官方链接取自《资料索引.md》，本次未联网，未读取影像或高程栅格，未做重建或精度检验。
+首轮仅核对资料包 `03_官方资料` 中的《官方资料导读与数据属性卡.md》、[NAC_DTM_NEWCRATER4_README.TXT](https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/DATA/SDP/NAC_DTM/NEWCRATER4/NAC_DTM_NEWCRATER4_README.TXT) 和 [LOLA_ldem_64.lbl](https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/img/ldem_64.lbl)。官方链接取自《资料索引.md》，该轮未读取栅格。后续 Apollo 11 实测依据另列于[审计报告](apollo11/README.md)。
 
 [项目首页](../README.md) · [研究进度](../00_项目管理/当前研究进度.md)
