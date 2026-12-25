@@ -1,0 +1,126 @@
+{
+  "trial": "E012 S1 single visible solid, synthetic development only",
+  "before": "register before any solver code or numerical runs; CPU single thread, float64",
+  "prior": "Public E012 ordered_splats/ordered.py @46daf5a only as frozen comparison, same optical coordinates and 0.18/0.05 opacity/background. No other data.",
+  "target": "Mean radiance over a fixed-width, zero cross-angle ideal slit pixel and its directional height derivative. World-fixed view-independent materials. No fold, motion, secondary visibility or angular aperture.",
+  "model": "Regular planar knots and samples. 4x4 Gaussian weights (sigma=.7 pitch) corrected to reproduce affine fields on tilted transects; shared linear hats on line knots for height and material. Integrate their projective image over pixel bounds by closed-form first moment and prefix sums. AD of height at fixed material. No truth, amplitude velocity, oracle visibility or terrain prior in the forward model.",
+  "bound": "Prove fixed-pixel derivative O(pitch^2) under positive projection slope margin and bounded field Hessians via weak transfer and integration by parts. Bound image and directional derivative errors. No claim for arbitrary aliasing or moving visibility boundaries.",
+  "geometry": {
+    "H": 30,
+    "shear_focal": "f=H*(1+s^2)",
+    "xworld": "[-10,10]^2",
+    "along_u": [
+      -8,
+      8
+    ],
+    "pixels": [
+      -4,
+      -3,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "pixel_width": 1,
+    "view_fields": [
+      "s",
+      "azimuth_degrees",
+      "normal_offset"
+    ],
+    "views": [
+      [
+        0.75,
+        0,
+        0
+      ],
+      [
+        -0.62,
+        37,
+        0.3
+      ],
+      [
+        0.38,
+        90,
+        -0.4
+      ],
+      [
+        -0.4,
+        -31,
+        0.17
+      ]
+    ],
+    "pitches": [
+      1,
+      0.5,
+      0.25,
+      0.125,
+      0.0625
+    ]
+  },
+  "fields": "constant plus xy plane plus sum of (a,kx,ky,phase) as a*sin(kx*x+ky*y+phase). g is a test direction only.",
+  "h": [
+    0.12,
+    0.026,
+    -0.014,
+    [
+      0.33,
+      0.68,
+      -0.2,
+      0.35
+    ],
+    [
+      0.13,
+      -0.16,
+      0.82,
+      -0.8
+    ]
+  ],
+  "c": [
+    0.49,
+    0,
+    0,
+    [
+      0.15,
+      1.15,
+      0.43,
+      -0.2
+    ],
+    [
+      0.095,
+      -0.55,
+      1.4,
+      0.65
+    ]
+  ],
+  "g": [
+    0.54,
+    0,
+    0,
+    [
+      0.28,
+      0.36,
+      0.64,
+      0.4
+    ],
+    [
+      0.08,
+      -0.85,
+      0.16,
+      -0.5
+    ]
+  ],
+  "oracle": "Independent detector-domain Gauss-Legendre integration (32 and 64) of exact continuous material after bisection along the physical ray; implicit directional derivative and independent centered finite difference. Compare all cases, do not select best.",
+  "old_comparison": "41 x positions 0.5*j+.17, j=-20..20, y= +/-0.5. s=+/-0.75,+/-0.35. b(y)=smoothstep(y+.5). z=.37*b+.18*sin(.9*x+.2)+.008*x, g=b*(1+.15*sin(.5*x)), c=.2+.7*b (null) or same plus .08*sin(1.4*x+.3). Midline by equal interpolation. Same 9 pixels. Aggregate RMSE dI, sign, per-pixel failures retained. Compare same arrays with fixed E012 ordered and exact projected line cells. No tuning.",
+  "negative_controls": [
+    "Distinct continuous c=.5+/-.1*sin(pi*x), identical unit-grid samples, s=.75, flat height, uniform g, centre aperture width .8. Nonzero opposite physical derivatives force ambiguity.",
+    "Reject decreasing projection with h=-1.7*x; undetected inter-knot folds without a shape bound. Do not conflate disconnected layers with neighbouring samples."
+  ],
+  "fail": [
+    "Numerical checks: reference 32/64 absolute mismatch >1e-9, centered differences vs AD or physical derivative >1e-7, scalar material null gradient >1e-10, failure to reject explicit folded geometry.",
+    "Theory fails if any tested smooth error exceeds its a priori bound by >1e-9. Report fine-vs-coarse convergence factor and order (finest 3). Target order >=1.7 for pooled max derivative and image errors, no post hoc exclusions.",
+    "On nonconstant smooth controls: fail correction objective if finest 2D directional error exceeds 5% relative L2, or paired 2-row aggregate correction dI RMSE fails to improve the fixed ordered renderer. Keep sign mistakes, weak pixel errors and adverse cases."
+  ]
+}
