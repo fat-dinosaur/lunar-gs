@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 import platform
+import re
 import subprocess
 
 import numpy as np
@@ -64,6 +65,8 @@ def check_roles(roles):
             if not isinstance(key, str) or key.strip() != key or not key:
                 raise ValueError("invalid identifier")
             k = key.casefold()
+            if k.startswith("texture") and not re.fullmatch(r"texture-(?:0|[1-9][0-9]*)",key):
+                raise ValueError(f"noncanonical synthetic seed {key!r}")
             if k in seen:
                 raise ValueError(f"repeated source {key}: {seen[k]} / {role}")
             seen[k] = role
@@ -81,6 +84,15 @@ def config(experiment):
     if cfg.get("id") != experiment or cfg.get("kind") not in ("simulation", "observation"):
         raise ValueError("protocol ID or kind mismatch")
     check_roles(cfg["roles"])
+    if cfg["kind"] == "simulation":
+        for ids in cfg["roles"].values():
+            if any(not re.fullmatch(r"texture-(?:0|[1-9][0-9]*)",s) for s in ids):
+                raise ValueError("synthetic textures require canonical IDs")
+        for key, scale in (("diameter_m",100), ("half_angles_deg",1000)):
+            if key in cfg:
+                values = cfg[key]
+                if not values or len({int(round(x*scale)) for x in values}) != len(values):
+                    raise ValueError("duplicate random stream keys: "+key)
     return cfg
 
 
@@ -135,7 +147,27 @@ def close_tree(a, b, atol=1.e-9, rtol=1.e-7, ref="root"):
         for idx, (v, w) in enumerate(zip(a, b)):
             close_tree(v, w, atol, rtol, f"{ref}/{idx}")
     elif isinstance(a, (int, float)) and isinstance(b, (int, float)):
-        if not math.isclose(a, b, rel_tol=rtol, abs_tol=atol):
+        tail = ref.endswith(("/median_error","/median_lower_bound_m","/optimal_error","/mae_floor_m"))
+        if not math.isclose(a, b, rel_tol=rtol, abs_tol=0 if tail else atol):
             raise ValueError(f"{ref}: {a!r} != {b!r}")
     elif a != b:
         raise ValueError(f"{ref}: mismatch")
+
+
+def compare_trials(ref, new, *, atol=1.e-9, rtol=1.e-7):
+    """Strict row keys and order, never give a zero probability a free pass."""
+    with Path(ref).open(encoding="utf8",newline="") as src, Path(new).open(encoding="utf8",newline="") as dst:
+        original=list(csv.DictReader(src))
+        observed=list(csv.DictReader(dst))
+    if not original or len(original)!=len(observed):
+        raise ValueError("trial count")
+    ids={"seed","diameter_m","half_angle_deg","texture","views","method","kind","init","case","id"}
+    for i,(a,b) in enumerate(zip(original,observed)):
+        if set(a)!=set(b) or None in a:
+            raise ValueError("trial schema")
+        for k,s in a.items():
+            if s==b[k]:
+                continue
+            if k in ids or not s or not b[k]:
+                raise ValueError(f"row {i}: {k}")
+            close_tree(float(s),float(b[k]),atol,rtol,f"trial/{i}/{k}")

@@ -1,0 +1,96 @@
+{
+  "id": "C001",
+  "kind": "simulation",
+  "statement": "在 E000 的对称 4° 交会条件下，直径 4、8、16 m 的理想判错率中位数依次为 38.69%、23.84%、2.78%。",
+  "limitations": "仅适用于指定的已知成对模板、等先验与独立高斯噪声，未训练模型，无法作为真实月表精度。",
+  "checks": [
+    {
+      "run": "E000",
+      "path": [
+        "n"
+      ],
+      "value": 192
+    },
+    {
+      "run": "E000",
+      "path": [
+        "curve",
+        4,
+        "diameter_m"
+      ],
+      "value": 4
+    },
+    {
+      "run": "E000",
+      "path": [
+        "curve",
+        4,
+        "half_angle_deg"
+      ],
+      "value": 2
+    },
+    {
+      "run": "E000",
+      "path": [
+        "curve",
+        4,
+        "median_error"
+      ],
+      "value": 0.38693608103220334
+    },
+    {
+      "run": "E000",
+      "path": [
+        "curve",
+        12,
+        "diameter_m"
+      ],
+      "value": 8
+    },
+    {
+      "run": "E000",
+      "path": [
+        "curve",
+        12,
+        "half_angle_deg"
+      ],
+      "value": 2
+    },
+    {
+      "run": "E000",
+      "path": [
+        "curve",
+        12,
+        "median_error"
+      ],
+      "value": 0.23841582984708723
+    },
+    {
+      "run": "E000",
+      "path": [
+        "curve",
+        20,
+        "diameter_m"
+      ],
+      "value": 16
+    },
+    {
+      "run": "E000",
+      "path": [
+        "curve",
+        20,
+        "half_angle_deg"
+      ],
+      "value": 2
+    },
+    {
+      "run": "E000",
+      "path": [
+        "curve",
+        20,
+        "median_error"
+      ],
+      "value": 0.027820765332788155
+    }
+  ]
+}

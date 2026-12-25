@@ -64,6 +64,10 @@ def test_split_and_evidence_checks():
         check_roles({"evaluation":[]})
     with pytest.raises(ValueError):
         close_tree({"depth": 2.5}, {"depth": 2.6})
+    with pytest.raises(ValueError):
+        check_roles({"development":["texture-17"],"evaluation":["texture-017"]})
+    with pytest.raises(ValueError):
+        close_tree({"median_error":1.12e-61},{"median_error":0.0})
 
 
 def test_sparse_support(patch):

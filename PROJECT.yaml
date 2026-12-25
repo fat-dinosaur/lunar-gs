@@ -11,15 +11,17 @@ milestones:
   - {id: v0.6, goal: 异地复核与盲测}
   - {id: v1.0, goal: 经核验的论文和公开研究归档}
 tasks:
-  - {id: T07, owner: '00', state: active, scope: tools, depends: [], check: check}
-  - {id: T08, owner: '01', state: active, scope: 01_基础知识, depends: [], check: review}
-  - {id: T09, owner: '02', state: active, scope: 02_高斯泼溅学习, depends: [], check: review}
-  - {id: T10, owner: '03', state: active, scope: 03_参考文献, depends: [], check: review}
-  - {id: T11, owner: '04', state: active, scope: 04_月球数据, depends: [], check: review}
-  - {id: T12, owner: '05', state: active, scope: 05_算法代码, depends: [], check: check}
-  - {id: T13, owner: '06', state: active, scope: 06_实验与结果, depends: [], check: check}
+  - {id: T07, owner: '00', state: verified, scope: tools, depends: [], check: check, evidence: tools/lunar.py}
+  - {id: T08, owner: '01', state: verified, scope: 01_基础知识, depends: [], check: review, evidence: 01_基础知识/从推扫像素到月面高程.md}
+  - {id: T09, owner: '02', state: verified, scope: 02_高斯泼溅学习, depends: [], check: review, evidence: 02_高斯泼溅学习/pilot/README.md}
+  - {id: T10, owner: '03', state: verified, scope: 03_参考文献, depends: [], check: review, evidence: 03_参考文献/重点综述与技术路线矩阵.md}
+  - {id: T11, owner: '04', state: verified, scope: 04_月球数据, depends: [], check: review, evidence: 04_月球数据/orbit/README.md}
+  - {id: T12, owner: '05', state: verified, scope: 05_算法代码, depends: [], check: check, evidence: 05_算法代码/splat_demo/measurements.json}
+  - {id: T13, owner: '06', state: verified, scope: 06_实验与结果, depends: [], check: check, evidence: 06_实验与结果/protocols/评价接口.md}
   - {id: T14, owner: '07', state: active, scope: 07_毕业论文, depends: [], check: private}
   - {id: T15, owner: '08', state: active, scope: 08_汇报与答辩, depends: [], check: private}
-  - {id: E000, owner: '00', state: active, scope: 06_实验与结果, depends: [], check: reproduce}
-  - {id: E001, owner: '00', state: planned, scope: 06_实验与结果, depends: [T12, T13, E000], check: reproduce}
-  - {id: E002, owner: '00', state: planned, scope: 06_实验与结果, depends: [T11], check: review}
+  - {id: T16, owner: '09', state: active, scope: 06_实验与结果, depends: [], check: review}
+  - {id: T17, owner: '10', state: active, scope: 02_高斯泼溅学习, depends: [], check: review}
+  - {id: E000, owner: '00', state: verified, scope: 06_实验与结果, depends: [], check: reproduce, evidence: 06_实验与结果/records/E000/manifest.json}
+  - {id: E001, owner: '00', state: active, scope: 06_实验与结果, depends: [T12, T13, E000], check: reproduce}
+  - {id: E002, owner: '00', state: active, scope: 06_实验与结果, depends: [T11], check: review}

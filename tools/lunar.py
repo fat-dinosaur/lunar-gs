@@ -14,7 +14,7 @@ sys.path.insert(0, str(SRC))
 for var in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
     os.environ.setdefault(var, "2")
 
-from lunargs.records import (RECORDS, EX, close_tree, config, read_json,
+from lunargs.records import (RECORDS, EX, close_tree, compare_trials, config, read_json,
                              verify_record, write_result)
 
 
@@ -51,7 +51,7 @@ def validate_tasks(project):
         title = t["id"]
         if not re.fullmatch(r"(?:T[0-9]{2,}|E[0-9]{3})", title):
             raise ValueError(f"{title}: unexpected id")
-        if t["owner"] not in {f"{i:02}" for i in range(9)}:
+        if t["owner"] not in {f"{i:02}" for i in range(11)}:
             raise ValueError(f"{title}: unknown owner")
         folder = (ROOT/t["scope"]).resolve()
         if not folder.is_relative_to(ROOT) or not folder.is_dir():
@@ -109,20 +109,27 @@ def check(light=False):
 def experiment(args):
     cfg = config(args.id)
     target = ((ROOT / args.out) if args.out else (ROOT / "local/04_训练输出"/args.id)).resolve()
-    if target == ROOT or target.is_relative_to(RECORDS.resolve()):
+    if not target.is_relative_to((ROOT / "local").resolve()) or target in [
+            (ROOT/"local").resolve(), (ROOT/"local/thesis").resolve()] or target.is_relative_to(
+            (ROOT/"local/worktrees").resolve()) or target.is_relative_to((ROOT/"local/thesis").resolve()):
         raise ValueError("run to local/ first, then review evidence before publication")
     if args.id == "E000":
         from lunargs.oracle import run
         rows, stats = run(cfg)
         write_result(cfg, rows, stats, target, ["oracle.py","scene.py"])
+    elif args.id == "E001":
+        from lunargs.evaluate import run
+        rows, stats = run(cfg, target)
     else:
         raise ValueError(f"no runner for {args.id}")
     print(args.id, len(rows), "records", target)
     if args.command == "reproduce":
         source = RECORDS / args.id
         verify_record(source)
-        close_tree(read_json(source/"summary.json"), stats)
-        print("summary verified")
+        tol = dict(atol=1.e-9,rtol=1.e-7) if args.id=="E000" else dict(atol=2.e-5,rtol=1.e-5)
+        close_tree(read_json(source/"summary.json"), stats, **tol)
+        compare_trials(source/"trials.csv",target/"trials.csv",**tol)
+        print("summary and rows verified")
     return 0
 
 
