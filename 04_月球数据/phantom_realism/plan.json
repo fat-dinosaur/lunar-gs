@@ -1,0 +1,95 @@
+{
+  "scope": "E007 model audit after unsealing, not benchmark scoring. No stereo reconstructions, predictions, image or altimeter value inputs.",
+  "solver": "cfbae928ea08c47f77ede0a733c8a82020a20d59",
+  "generator": "8b04521cc92f22b83d95535451a450699251de7d",
+  "release": "7103f3cdc9c97673f1087e02076032ce750bb79a",
+  "synthetic_locations": "6 released center heights and 5x5 constant-height patches at camera anchors, independently of any fit or matching",
+  "jacobian_m": 4,
+  "patch_axis_m": [
+    -96,
+    -48,
+    0,
+    48,
+    96
+  ],
+  "second_sample_offset_px": [
+    0.1,
+    0.25,
+    1
+  ],
+  "jitter_peak_px": 0.25,
+  "jitter_hz": [
+    0.5,
+    2,
+    5,
+    20,
+    50
+  ],
+  "line_clock_ppm": [
+    10,
+    100,
+    300
+  ],
+  "nac_noise_e": 101,
+  "nac_gain_e_DN": 90.5,
+  "code0": {
+    "x": [
+      0,
+      32,
+      136,
+      543,
+      2207
+    ],
+    "m": [
+      0.5,
+      0.25,
+      0.125,
+      0.0625,
+      0.03125
+    ],
+    "b": [
+      0,
+      8,
+      25,
+      59,
+      128
+    ]
+  },
+  "raw_DN": [
+    24,
+    80,
+    250,
+    750,
+    2400
+  ],
+  "noise_trials": 131072,
+  "seed": 210723,
+  "artificial_IF": [
+    0.02,
+    0.08,
+    0.14
+  ],
+  "response_cpp": [
+    0.125,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "reference_optical_nyquist": 0.56,
+  "oversampling": [
+    8,
+    32
+  ],
+  "raw_echo_fraction": [
+    0,
+    0.1,
+    0.326
+  ],
+  "ridge_m": 2,
+  "synthetic_incidence_change_deg": [
+    -1.5,
+    1.5,
+    10
+  ],
+  "rationale": "Only NAC table numbers, SCLK, optical design reference and code-0 transfer are documented inputs. Perturbations, frequencies, ridge, DN and continuous PSF model are stress hypotheses. No optimization or application to observed data."
+}
