@@ -1,0 +1,132 @@
+{
+  "seed": 9,
+  "files": {
+    "study.py": "379baeb785bf3c2d2110b139e1eaaa519d5478eecdd1a094a9d414b1725fe95d",
+    "terrain.py": "3faa4e2ba675040dde1aa27c1ca2da22a8f3f894610e53cdfe4dcfc0a00c999c",
+    "matching.py": "9fce49308a9218cb646ed7cafd153e3a6ae56998432fde217e710ad6d2ddd6d7",
+    "test_pyramid_curvature.py": "c7884a24515fc6744c92514d881934dc4b85eac97669dae944d8871d608d2ccc",
+    "pyramid.py": "10417c4bdef20cf0a44861f0ce3fccafd15b64aa68751106e9ea1b7fd7a44e91",
+    "pyramid_batch.py": "97706c89d16eec5c1fea6e18558abbea0b2e5976948048c38bc865b0314ff758",
+    "curvature.py": "4eaa06cfaf052cf39d557baefdce39c2d021c27e212acbfa100af7cba9caa23c"
+  },
+  "fit": {
+    "steps": 100,
+    "seed": 11,
+    "chunk_rows": 32,
+    "detector_sigma_px": 0.65,
+    "noise_sd": 0.015
+  },
+  "stereo": {
+    "min_m": -3.0,
+    "max_m": 3.0,
+    "step_m": 0.1
+  },
+  "methods": {
+    "anchor": {
+      "scan_anchor": true
+    },
+    "uniform": {
+      "adaptive": false
+    },
+    "slope": {
+      "order": 1
+    },
+    "slope_half": {
+      "order": 1,
+      "matched_cutoff": true
+    },
+    "unbalanced": {
+      "balance": false
+    },
+    "curvature": {}
+  },
+  "python": "3.12.13",
+  "numpy": "1.26.4",
+  "scipy": "1.17.1",
+  "torch": "2.5.1+cu124",
+  "cuda": "12.4",
+  "threads": 3,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "groups": [
+    {
+      "angle": 16,
+      "seconds": {
+        "robust": 1.2861226000095485,
+        "pyramid": 4.773783500000718,
+        "anchor": 2.2138844000000972,
+        "uniform": 2.545392300002277,
+        "slope": 2.6788937999954214,
+        "slope_half": 2.626380899993819,
+        "unbalanced": 2.559576499988907,
+        "curvature": 2.7317257999966387,
+        "repeat": 3.257106000004569
+      },
+      "candidate_sha": {
+        "init_m": "6aba866e0f2ca69c543ca08f34c7eefd90a9f26ed8eceb22832c33f3c1e6f089",
+        "init_mean_m": "eeb170f1f0189032520e32cfc294cd6b4d15e0a67bba93e72bd13b72e12c6823",
+        "init_opacity": "3759b84b2d5af1f2416e273bfce6297a9fd53a02b3f8d9632dc7463e53ae8ff5",
+        "centers_m": "795240a131c8e57b2f118cc245581c82765ea7fa27d8cb7d11b9970dbbc20921",
+        "mean_m": "f36eb01346c4090a2f2d75c5424e83fa04b9852000b6586eeed627d032c4e3da",
+        "opacity": "207e346536dec3b7491088828b9b76b7bafc2e76a82a27d812cab8f3602911d7",
+        "fitted": "a675cebd56e67c7301c074045274e096c13d62b9259aac77f88fcd6599efb0fc",
+        "information": "4c0477a63ad88e8ebf9bdca7cc8d5f1ecf7d8dc09afb6a7359860a837724ee8c",
+        "weight": "f77580fae9a89c62becb1a76e035b89848c65b28ee9c057dd8d637ad4305b063"
+      },
+      "initialization_exact": true,
+      "repeat_max_abs": {
+        "init_m": 0.0,
+        "init_mean_m": 0.0,
+        "init_opacity": 0.0,
+        "centers_m": 0.0,
+        "mean_m": 0.0,
+        "opacity": 0.0,
+        "fitted": 0.0,
+        "information": 0.0,
+        "weight": 0.0
+      }
+    },
+    {
+      "angle": 4,
+      "seconds": {
+        "robust": 1.5593576999963261,
+        "pyramid": 2.5997185000014724,
+        "anchor": 2.521304699999746,
+        "uniform": 2.7857338000030722,
+        "slope": 2.925045299998601,
+        "slope_half": 2.411288000002969,
+        "unbalanced": 2.2044072999997297,
+        "curvature": 2.396466199992574,
+        "repeat": 3.3186989999958314
+      },
+      "candidate_sha": {
+        "init_m": "350e613a1e79e286227a3c37c658bc066039d9e2103c5b41ac81120a50b8f036",
+        "init_mean_m": "e3a30e20e1a78c759744357855d0c489e4a53497a3af26fa75479fc3f892d921",
+        "init_opacity": "7885ac7af6a033d820c656eee3b2ed769957eb639d1d08f5d76d6aeeb3a9359c",
+        "centers_m": "428ca9a0c0bec0ed23424c4202983b28f8a6c198be657fb3970805f9402505d4",
+        "mean_m": "93832359f5c5be7e7337d89b78001567aef051037a89303c490dafc2342e448b",
+        "opacity": "486d3a68ed78b6a8c095db36b783bb4ee67188f153532867d85b978ff8ba7a1a",
+        "fitted": "5b6fda9af9c69dc0d7f0aa7d33a92b49a86abf74ddba9a06e4fb9690809aaddf",
+        "information": "851b32bec3c13244b90cb7cd621a7368922fb822a54dbd85f26bbedb11c46a99",
+        "weight": "484949c1ed640986d2d2a9e70383d804679b666dec10e453180dd2d372d8df5e"
+      },
+      "initialization_exact": true,
+      "repeat_max_abs": {
+        "init_m": 0.0,
+        "init_mean_m": 0.0,
+        "init_opacity": 0.0,
+        "centers_m": 0.0,
+        "mean_m": 0.0,
+        "opacity": 0.0,
+        "fitted": 0.0,
+        "information": 0.0,
+        "weight": 0.0
+      }
+    }
+  ],
+  "peak_allocated_MiB": 80.7568359375,
+  "peak_reserved_MiB": 320.0,
+  "reports": {
+    "worlds9.csv": "2e2526c5a2e2b7a671f7ac71b79b020855dd34489dd269339857e44169735e2a",
+    "pairs9.csv": "77ef3b1de84f493a0d6ccd875e52815dda2d158947093fba14956b82842d8bdf"
+  }
+}
