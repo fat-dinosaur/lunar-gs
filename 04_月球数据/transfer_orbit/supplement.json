@@ -1,0 +1,7 @@
+{
+  "label": "Exploratory development only, defined after seeing the raw 2011 residuals. Keep original SPICE cameras, origin and sealed GB-S unchanged.",
+  "source": "2011 tie_points only",
+  "fit_line1_before": 42240,
+  "check_line1_from": 42496,
+  "correction": "delta = median((pred_l2-obs_l2 - pred_l1+obs_l1)/2) in fit subset. Add (+delta, -delta) to predicted 2011 lines only. Subtract before ray cast. No sample, common mode, orbit, height, target or terrain fit. Use frozen delta for check subset. No application to sealed area."
+}
