@@ -1,0 +1,68 @@
+{
+  "site": "LUNOKHOD2_2",
+  "trial": "E008",
+  "scope": "metadata, synthetic geometry and angles only, 97 km exclusion for any terrain, imagery or altimetry",
+  "reference_frame": "MOON_ME_DE421",
+  "radius_m": 1737400,
+  "products": [
+    "M1113965174RC",
+    "M1113986482RC"
+  ],
+  "orbits": [
+    16406,
+    16409
+  ],
+  "catalogue": [
+    30.737038,
+    25.582527
+  ],
+  "probe": [
+    30.88,
+    25.58
+  ],
+  "probe_half_m": [
+    1024,
+    2048
+  ],
+  "heights_m": [
+    -11000,
+    -8000,
+    -6000,
+    -4000,
+    -2000,
+    0,
+    2000,
+    4000,
+    6000,
+    8000,
+    11000
+  ],
+  "primary": "grail, pds3, bus v02, instrument v09",
+  "comparisons": [
+    "regular, bus v02",
+    "grail, bus v01"
+  ],
+  "timing": "line edge vs SCLK & UTC, also report center offsets",
+  "checks": {
+    "max_sincpt_m": 0.0001,
+    "max_roundtrip_px": 0.002,
+    "max_attitude_diff": 1e-10,
+    "max_synthetic_closure_m": 0.003,
+    "continuous_coverage": true
+  },
+  "sites": {
+    "source": "all locked station centers from lunokhod_sites, future handoff. No reselection or substitution. No observed values.",
+    "height_grid_m": [
+      -11000,
+      11000,
+      250
+    ],
+    "refine_m": 0.1,
+    "windows_px": [
+      0,
+      64
+    ],
+    "corner_half_m": 87,
+    "gradient_step_m": 4
+  }
+}
