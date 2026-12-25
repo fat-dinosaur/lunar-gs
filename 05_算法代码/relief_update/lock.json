@@ -1,0 +1,210 @@
+{
+  "files": {
+    "__init__.py": "3e6875836ecc6bc64cf041368dc5149a7a499c9ddf345ab3d227a38e76174bf6",
+    "relief_update.py": "5dc45bcc6fbae63a81c7f3c417507070b4195fa50b019481b20afeed04e99fc0",
+    "test_relief.py": "2f654daec4f94c5307b6480bcbfc31a83fb9c9608c6454610bdc0957ccc78464",
+    "simulate.py": "6347557f96565dfeb65ba4fafa1bf57060353f05b05f57d10533f599400d0c9d",
+    "plan.md": "cacf3c714ee660d6eca344ad357151865d151d08ad3797e748581aa58ffcb7a3",
+    "study.py": "e4ea5cb8149cba9acda0d581382a6bff24e37df8da40c7bb4cc803f90991abe3"
+  },
+  "steps": 40,
+  "tests": [
+    [
+      211,
+      "nominal",
+      {}
+    ],
+    [
+      211,
+      "affine",
+      {
+        "lighting": "affine"
+      }
+    ],
+    [
+      211,
+      "balanced",
+      {
+        "slopes": [
+          [
+            -0.15,
+            -0.2
+          ],
+          [
+            0.15,
+            0.2
+          ]
+        ]
+      }
+    ],
+    [
+      211,
+      "oblique",
+      {
+        "slopes": [
+          [
+            -0.12,
+            0.23
+          ],
+          [
+            0.31,
+            0.11
+          ]
+        ],
+        "quant_px": 0.5
+      }
+    ],
+    [
+      211,
+      "weak",
+      {
+        "slopes": [
+          [
+            0.13,
+            -0.02
+          ],
+          [
+            0.22,
+            0.04
+          ]
+        ],
+        "quant_px": 0.25
+      }
+    ],
+    [
+      211,
+      "cliff",
+      {
+        "cliff": true
+      }
+    ],
+    [
+      211,
+      "spatial",
+      {
+        "cliff": true,
+        "lighting": "spatial"
+      }
+    ],
+    [
+      211,
+      "precise",
+      {
+        "quant_px": 0.0625,
+        "initial_sd": 0.05
+      }
+    ],
+    [
+      347,
+      "nominal",
+      {}
+    ],
+    [
+      347,
+      "affine",
+      {
+        "lighting": "affine"
+      }
+    ],
+    [
+      347,
+      "balanced",
+      {
+        "slopes": [
+          [
+            -0.15,
+            -0.2
+          ],
+          [
+            0.15,
+            0.2
+          ]
+        ]
+      }
+    ],
+    [
+      347,
+      "oblique",
+      {
+        "slopes": [
+          [
+            -0.12,
+            0.23
+          ],
+          [
+            0.31,
+            0.11
+          ]
+        ],
+        "quant_px": 0.5
+      }
+    ],
+    [
+      347,
+      "weak",
+      {
+        "slopes": [
+          [
+            0.13,
+            -0.02
+          ],
+          [
+            0.22,
+            0.04
+          ]
+        ],
+        "quant_px": 0.25
+      }
+    ],
+    [
+      347,
+      "cliff",
+      {
+        "cliff": true
+      }
+    ],
+    [
+      347,
+      "spatial",
+      {
+        "cliff": true,
+        "lighting": "spatial"
+      }
+    ],
+    [
+      347,
+      "precise",
+      {
+        "quant_px": 0.0625,
+        "initial_sd": 0.05
+      }
+    ],
+    [
+      521,
+      "large",
+      {
+        "n": 128,
+        "datum": 28.0,
+        "lighting": "affine"
+      }
+    ]
+  ],
+  "methods": {
+    "initial": {
+      "steps": 0
+    },
+    "gs": {},
+    "prior_only": {
+      "photo": false
+    },
+    "no_anchor": {
+      "anchor": 0.0
+    },
+    "no_bend": {
+      "curvature": 0.0
+    },
+    "no_affine": {
+      "affine": false
+    }
+  }
+}
