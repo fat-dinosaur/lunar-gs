@@ -43,3 +43,18 @@ def test_geometry_policy_no_lost_orbits(tmp_path):
 
 def test_policy_digests_pinned():
     assert len(p.checked_sources(config("E005")))>15
+
+
+def test_both_projections_retained_after_primary_rejection():
+    from types import SimpleNamespace
+    cfg = config("E005")
+    split = read_json(p.SPLIT/"split.json")
+    t = p.Target(p.WEST,20080307,1,0,"LC",23.381,.5,False)
+    ignore = lambda *args: None
+    api = SimpleNamespace(P={"scene_prefix":["a","b"]},R=1737400,
+                          pb=SimpleNamespace(geocentric=ignore),build=SimpleNamespace(basis=ignore),
+                          contain=ignore,planning_points=ignore,LINE_BIAS={"a":0,"b":12},
+                          plan_view=lambda *args:{"box":[23.374,23.38,.49,.5]})
+    row = p.check_one(api,{k+"LC":SimpleNamespace(pid=k) for k in "ab"},cfg,split,t)
+    assert row["status"]=="prior_footprint" and row["geometry"]=="ok"
+    assert 181 < row["width_m0"]==row["width_m1"] < 182

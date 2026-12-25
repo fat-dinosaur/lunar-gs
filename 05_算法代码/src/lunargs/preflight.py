@@ -146,7 +146,7 @@ def check_one(api, cams, cfg, split, t):
                 for name,value in zip(("west","east","south","north"),box,strict=True):
                     row[name+str(i)] = float(value)
                 row["width_m"+str(i)] = float(np.deg2rad(box[1]-box[0])*
-                    (api.R+api.START)*np.cos(np.deg2rad(t.lat)))
+                    (api.R+split["planning_height_m"])*np.cos(np.deg2rad(t.lat)))
             if code!="ok" and row["geometry"]=="ok":
                 row["geometry"] = f"view{i}_"+code
     except api.Reject as e:
