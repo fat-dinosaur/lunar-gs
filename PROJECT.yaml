@@ -31,7 +31,8 @@ tasks:
   - {id: E003, owner: '00', state: verified, scope: 06_实验与结果, depends: [E001, T16], check: reproduce, evidence: 06_实验与结果/records/E003/manifest.json}
   - {id: E004, owner: '00', state: verified, scope: 06_实验与结果, depends: [E002, T19], check: reproduce, evidence: 06_实验与结果/records/E004/manifest.json}
   - {id: E005, owner: '00', state: verified, scope: 06_实验与结果, depends: [E004], check: reproduce, evidence: 06_实验与结果/records/E005/manifest.json}
-  - {id: E006, owner: '00', state: active, scope: 06_实验与结果, depends: [E003], check: reproduce, next: 封存计分复算已通过，独立重训并审查边界失败与误差分解}
-  - {id: E007, owner: '00', state: active, scope: 06_实验与结果, depends: [E005], check: review, next: 两版人工复核通过，预注册三日 154 个候选的影像预报及激光比较}
-  - {id: E008, owner: '00', state: active, scope: 04_月球数据, depends: [E005], check: review, next: 复核月球车二区 219 处的双右几何与同帧 696 对高差支持}
+  - {id: E006, owner: '00', state: verified, scope: 06_实验与结果, depends: [E003], check: reproduce, evidence: 06_实验与结果/records/E006/manifest.json}
+  - {id: E007, owner: '00', state: active, scope: 06_实验与结果, depends: [E005], check: review, next: 完成 154 处首次激光比较及公开复算，待独立核算和全分母判读}
+  - {id: E008, owner: '00', state: active, scope: 04_月球数据, depends: [E005], check: review, next: 双右影像隔离计算 219 个测站，预测封存和独立签收后才可交付测高}
   - {id: E009, owner: '02', state: active, scope: 02_高斯泼溅学习, depends: [E003], check: review, next: 完成 960 项匿名输入的预测并独立验签，验收根摘要后才可评分}
+  - {id: E010, owner: '00', state: active, scope: 06_实验与结果, depends: [E006], check: review, next: 以 96 个新相位分别检验等亮伪起伏、层坐标敏感性及真坑响应}
