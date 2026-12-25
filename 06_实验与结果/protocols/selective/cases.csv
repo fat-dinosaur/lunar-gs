@@ -1,0 +1,16 @@
+construction,E003_rule,U,W,H,R,qualified,delivered_of_6,correct_delivered_of_6,fault_types
+keep,0,0,0,0,0,1,6,6,-
+fix_PM,1,4,1,0,0,1,6,6,-
+correct_common_mode,0,2,0.5,0,0,1,6,6,-
+cancel,1,0,0,1,0,0,6,6,pair+single
+shift_bias,1,0,0,1,0,0,6,6,regression+single
+label_only,0,4,1,0,0,1,6,6,-
+depth_only,1,0,0,0,0,1,6,6,-
+false_M,1,0,0,1,0,0,6,4,single
+lost_F,0,0,0,1,1,0,4,4,lost_correct
+avoid_wrong_M,0,0,0,0,1,0,4,4,-
+partial_damage,0,0,0,1,1,0,4,4,pair+pair_regression+regression+single
+refuse_everything,0,0,0,1,1,0,0,0,lost_correct
+failed_run,0,0,0,1,1,0,4,4,technical
+rare_offset,0,0,0,1,0,0,6,6,regression+single
+within_cap,0,0,0,0,0,1,6,6,-
