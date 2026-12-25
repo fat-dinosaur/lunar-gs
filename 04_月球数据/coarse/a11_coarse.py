@@ -9,7 +9,7 @@ import time
 import numpy as np
 
 from coarse_match import P, R, Reject, Projector, match
-from coarse_io import (build, bundle_sha256, cameras, contain, direction,
+from coarse_io import (LINE_BIAS, build, bundle_sha256, cameras, contain, direction,
                        load_view, pb, plan_view, planning_points, policy, rectify)
 
 
@@ -44,12 +44,18 @@ def local_inputs(views, axes, h):
         if not all(cam.inside(*uv) for uv in exact[:, i]):
             raise Reject("local_frame")
         center, rot = cam.pose(b[i, 1])
+        bias = view["line_bias"]
         poses.append(dict(pid=cam.pid, center_m=center.tolist(), camera_to_me=rot.tolist(),
-                          line=float(b[i, 1]), et_s=cam.et(b[i, 1])))
+                          sensor_line=float(b[i, 1]), line_offset_px=bias,
+                          line=float(b[i, 1]+bias), et_s=cam.et(b[i, 1])))
         left, top = view["rect"][:2]
-        shifted = replace(pair, b=pair.b-[left, top])
+        shifted = replace(pair, b=pair.b-[left, top-bias])
         patch = shifted.ortho_patch(view["iof"], 0, i, n, grid)
         images.append(rectify.radiometry(patch, [2, 98], [.1, .9])[0])
+    # Return b in the raw CDR frame. Pose time and A were evaluated using
+    # the sensor line. Cropped data and b shift together, leaving local uv unchanged.
+    offsets = np.array([[0, v["line_bias"]] for v in views])
+    pair = replace(pair, b=pair.b+offsets)
     model = dict(frame=pb.FRAME, radius_m=R+h, reference_radius_m=R,
                  origin_m=origin.tolist(), axes=axes.tolist(), poses=poses,
                  pids=[c.pid for c in cams], solution="grail")
@@ -112,7 +118,7 @@ class _Batch:
                                                 status="not_read"))
             for prefix in P["scene_prefix"]:
                 cam = self.cams[prefix+camera]
-                view = plan_view(cam, planning, self.bounds, guard)
+                view = plan_view(cam, planning, self.bounds, guard, LINE_BIAS[cam.pid])
                 views.append(view)
                 result["windows"].append(dict(pid=cam.pid, rect=view["rect"], box=view["box"]))
             # Never even open the first CDR until BOTH entire envelopes have passed.

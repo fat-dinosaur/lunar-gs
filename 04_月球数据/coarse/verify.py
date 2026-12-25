@@ -13,7 +13,7 @@ import scipy
 import spiceypy
 
 from a11_coarse import P, open_coarse, bundle_sha256
-from coarse_io import HERE, sha, sources
+from coarse_io import CORRECTION, HERE, sha, sources
 
 
 def encode(rows):
@@ -27,6 +27,10 @@ def encode(rows):
 
 
 def run(local, policy_root):
+    if (sha((HERE/"plan.json").read_bytes()) !=
+            "401ea84b507be481e5b17d8d6c3cd0cd41fe9c421e3008decbd5e3a40e8d8922"
+            or sha((HERE/"line_diagnostic.csv").read_bytes()) != CORRECTION["line_diagnostic_sha256"]):
+        raise RuntimeError("development plan or diagnostic changed")
     start = time.perf_counter()
     blocks, cells, times, windows = [], [], [], []
     with open_coarse(local, policy_root=policy_root) as reader:
@@ -59,12 +63,18 @@ def run(local, policy_root):
                         raise AssertionError("invalid local inputs")
                     np.testing.assert_allclose(np.linalg.norm(c["model"]["origin_m"]),
                                                1737400+c["height_m"], atol=1.e-8, rtol=0)
+                    poses = c["model"]["poses"]
+                    np.testing.assert_allclose(c["pair"].b[:, 1], [p["line"] for p in poses],
+                                               atol=1.e-8, rtol=0)
+                    for p in poses:
+                        if p["line"]-p["sensor_line"] != p["line_offset_px"]:
+                            raise AssertionError("raw line mismatch")
                     row["image_sha256"] = sha(images.tobytes())
                 elif "height_m" in c or "images" in c:
                     raise AssertionError("rejected cell retained a prediction")
                 cells.append(dict(id=key, **row))
     tables = {"blocks.csv": encode(blocks), "cells.csv": encode(cells), "windows.csv": encode(windows)}
-    summary = dict(id=P["id"], role="fit", bundle_sha256=bundle_sha256(), sources=sources(),
+    summary = dict(id=CORRECTION["id"], role="fit", bundle_sha256=bundle_sha256(), sources=sources(),
                    results={k: sha(v.encode()) for k, v in tables.items()},
                    packages=dict(python=platform.python_version(), scipy=scipy.__version__,
                                  numpy=np.__version__, spiceypy=spiceypy.__version__,

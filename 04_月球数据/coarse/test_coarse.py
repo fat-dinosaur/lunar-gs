@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 import numpy as np
 
 import a11_coarse as api
-from coarse_io import contain, policy
+from coarse_io import contain, policy, plan_view
 from coarse_match import LOW, HIGH, START, Reject, match, quality
 
 
@@ -82,6 +82,24 @@ class Controls(unittest.TestCase):
             self.assertEqual(result["status"], "window_split")
             self.assertEqual(result["n_ok"], 0)
             read.assert_not_called()
+
+    def test_sensor_lines_and_observed_lines(self):
+        cam = Mock(pid="synthetic", span=(0, 500), nl=500, pitch=.007, bore=1., k=0., f=700.)
+        cam.project.return_value = (100., 100.)
+        cam.pose.side_effect = lambda line: (np.array([1787400., 0., line-100.]),
+                                             np.array([[0., 0., -1.], [0., 1., 0.], [1., 0., 0.]]))
+        args = (cam, [np.zeros(3)], [0., 1., -1., 1.], 0.)
+        nominal = plan_view(*args)
+        shifted = plan_view(*args, line_bias=12)
+        np.testing.assert_array_equal(np.subtract(shifted["rect"], nominal["rect"]), [0, 12, 0, 12])
+        np.testing.assert_array_equal(shifted["poses"][0], nominal["poses"][0])
+        self.assertGreater(shifted["box"][3], nominal["box"][3])
+        cam.nl = 110
+        with self.assertRaisesRegex(Reject, "science_frame"):
+            plan_view(*args, line_bias=12)
+
+    def test_unresolved_peak_does_not_become_confident(self):
+        self.assertEqual(quality(START, .99, .1, 0., False), "ambiguous")
 
     def test_frozen_order(self):
         cfg = ([0., 1., 0., 1.], 10, [("RC", 23.475, .655, 80., 0.)])

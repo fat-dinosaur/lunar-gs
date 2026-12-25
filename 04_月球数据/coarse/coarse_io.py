@@ -13,6 +13,8 @@ from coarse_match import P, R, START, LOW, HIGH, Reject
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+CORRECTION = json.loads((HERE/"correction.json").read_text(encoding="utf-8"))
+LINE_BIAS = CORRECTION["observed_minus_predicted_line_px"]
 DIRS = [HERE.parent/"orbit", HERE.parent/"imagery", ROOT/"01_基础知识", ROOT/"05_算法代码/src"]
 sys.path[:0] = list(map(str, DIRS))
 try:
@@ -34,7 +36,7 @@ def sha(data):
 
 
 def sources():
-    files = [HERE/f for f in ("a11_coarse.py", "coarse_match.py", "coarse_io.py", "plan.json")]
+    files = [HERE/f for f in ("a11_coarse.py", "coarse_match.py", "coarse_io.py", "plan.json", "correction.json")]
     files += [DIRS[0]/f for f in ("pushbroom.py", "scenes.csv", "kernels.csv")]
     files += [DIRS[1]/"nac.py", DIRS[1]/"fetch_nac.py",
               DIRS[2]/"affine_a11/build.py", DIRS[3]/"lunargs/rectify.py"]
@@ -104,16 +106,21 @@ def planning_points(axes, side, bounds, guard):
     return np.vstack([(R+z)*rays for z in (START, LOW, HIGH)])
 
 
-def plan_view(cam, points, bounds, guard):
+def plan_view(cam, points, bounds, guard, line_bias=0):
     # Reject the entire pair if either view cannot enclose the altitude sweep.
     uv = np.array([cam.project(p) for p in points])
     margin = P["native_halo_px"]
     left, top = (np.floor(uv.min(axis=0)).astype(int)-margin).tolist()
     right, bottom = (np.ceil(uv.max(axis=0)).astype(int)+margin+1).tolist()
-    rect = [left, top, right, bottom]
-    if left < cam.span[0] or top < 0 or right > cam.span[1] or bottom > cam.nl:
+    if type(line_bias) is not int:
+        raise RuntimeError("only integral row shifts are supported")
+    # The raw rectangle is indexed in observed CDR coordinates. Require
+    # support under both the nominal and the corrected interpretation.
+    rect = [left, top+line_bias, right, bottom+line_bias]
+    start, end = min(top, rect[1]), max(bottom, rect[3])
+    if left < cam.span[0] or start < 0 or right > cam.span[1] or end > cam.nl:
         raise Reject("science_frame", pid=cam.pid, rect=rect)
-    lines = np.arange(top-.5, bottom, .5)
+    lines = np.arange(start-.5, end, .5)
     lines[-1] = np.nextafter(lines[-1], -np.inf)
     pos, rot = (np.stack(x) for x in zip(*(cam.pose(line) for line in lines)))
     # Every native row and row edge, five detector positions. Rays follow
@@ -132,7 +139,10 @@ def plan_view(cam, points, bounds, guard):
         endpoints.append(c+(-b-np.sqrt(disc))[..., None]*d)
     # Extra metre beyond the policy guard for sub-row and cross-track sampling.
     box = contain(bounds, endpoints, guard+1., "window_split")
-    return dict(cam=cam, rect=rect, box=box, poses=(pos[1::2], rot[1::2]), dn_width=right-left)
+    # Nominal row l gives the pose for observed row l + line_bias.
+    rows = slice(1+2*(top-start), 1+2*(bottom-start), 2)
+    return dict(cam=cam, rect=rect, box=box, line_bias=line_bias,
+                poses=(pos[rows], rot[rows]), dn_width=right-left)
 
 
 def load_view(folder, view):

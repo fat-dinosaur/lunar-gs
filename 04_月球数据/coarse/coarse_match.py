@@ -28,7 +28,8 @@ class Projector:
     def __init__(self, view, axes):
         self.view, self.axes = view, axes
         self.cam = view["cam"]
-        self.left, self.top = view["rect"][:2]
+        self.left, raw_top = view["rect"][:2]
+        self.top = raw_top-view["line_bias"]
         self.p0 = axes[:, 2]*(R+START)
         centers, rot = view["poses"]
         base = np.einsum("ni,nij->nj", self.p0-centers, rot)
