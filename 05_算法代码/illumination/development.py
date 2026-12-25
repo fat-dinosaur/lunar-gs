@@ -117,7 +117,7 @@ def main():
         parser.error("saved development record exists, use --verify")
     if args.stage == "check":
         selected = json.loads((ROOT / "select.json").read_text(encoding="utf-8"))
-        if illumination._STRENGTH != selected["decision"]:
+        if illumination._STRENGTH != selected["result"]["decision"]:
             parser.error("default does not match selected strength")
     paths = [__file__, ROOT / "PROTOCOL.md", terrain.__file__, matching.__file__,
              illumination.__file__]
@@ -129,11 +129,16 @@ def main():
     if args.verify:
         saved = json.loads(path.read_text(encoding="utf-8"))
         compare(report, saved["result"])
-        # Changing the public default after selection cannot change the
-        # explicit candidate grid. Retain its original source hash for audit.
-        for name, value in hashes.items():
-            if name != "illumination.py" or args.stage == "check":
-                assert saved["sha256_lf"][name] == value, name
+        # The public default and check-stage selection reader changed after
+        # selection. Compare the current sources with the frozen check record
+        # as well as the unchanged protocol, generator and stereo baseline.
+        if args.stage == "select":
+            frozen = json.loads((ROOT / "check.json").read_text(encoding="utf-8"))
+            for name in ("PROTOCOL.md", "terrain.py", "matching.py"):
+                assert saved["sha256_lf"][name] == hashes[name], name
+        else:
+            frozen = saved
+        compare(hashes, frozen["sha256_lf"])
         print("verified")
     else:
         with path.open("x", encoding="utf-8", newline="\n") as output:
