@@ -17,7 +17,7 @@ PATH = re.compile(
 SENSITIVE = re.compile(
     rb"-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----|(?:github_pat_|gh[pousr]_)[A-Za-z0-9_]{24,}"
     rb"|sk-(?:proj-)?[A-Za-z0-9_-]{30,}|wxid_[a-z0-9]{8,}"
-    rb"|(?i:[A-Z]:[\\/]Users[\\/]|/Users/[^/ ]+/|@(?:mail2[.]sysu[.]edu[.]cn|qq[.]com))"
+    rb"|(?i:[A-Z]:[\\/]Users[\\/]|/Users/[^/ \[\]\\\n]+/|@(?:mail2[.]sysu[.]edu[.]cn|qq[.]com))"
     rb"|01a[0-9a-f]{5}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}")
 EXCEPTIONS = {".env.example"}
 
@@ -28,6 +28,15 @@ def git(*args):
 
 
 def scan(start, end, *, noreply=False):
+    with subprocess.Popen(["git","-C",str(BASE),"cat-file","--batch"],
+                          stdin=subprocess.PIPE, stdout=subprocess.PIPE) as blobs:
+        try:
+            return inspect_range(start,end,noreply,blobs)
+        finally:
+            blobs.stdin.close()
+
+
+def inspect_range(start,end,noreply,blobs):
     # rev-parse --verify turns arbitrary revision text into fixed hexadecimal IDs.
     def resolve(r):
         return git("rev-parse","--verify","--end-of-options",r+"^{commit}").strip().decode()
@@ -57,7 +66,14 @@ def scan(start, end, *, noreply=False):
             if key in seen:
                 continue
             seen.add(key)
-            body = git("cat-file","blob",oid.decode())
+            blobs.stdin.write(oid+b"\n")
+            blobs.stdin.flush()
+            got,kind,n = blobs.stdout.readline().split()
+            if got!=oid or kind!=b"blob" or n!=size:
+                raise ValueError("unexpected git output")
+            body = blobs.stdout.read(int(n))
+            if len(body)!=int(n) or blobs.stdout.read(1)!=b"\n":
+                raise EOFError("short blob")
             if SENSITIVE.search(body):
                 warnings.add((rev[:9],path+" [review content]"))
             if b"\0" in body and key[1] not in {".png",".jpg",".jpeg"}:
