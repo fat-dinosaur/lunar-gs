@@ -45,6 +45,12 @@ class Tests(unittest.TestCase):
             self.assertRaises(ValueError, s.cache, bad+".IMG")
         self.assertRaises(ValueError, s.archive, s.PIDS[1], ".JPG")
 
+    def test_xml_decimal_precision(self):
+        self.assertTrue(a.exposure_matches("0.9008000000000002", "0.9008"))
+        self.assertTrue(a.exposure_matches("0.900800", "0.9008"))
+        self.assertFalse(a.exposure_matches("0.9008000000000003", "0.9008"))
+        self.assertFalse(a.exposure_matches("0.900801", "0.9008"))
+
     def test_budget(self):
         cost = a.RESERVE+a.BLOCK
         self.assertEqual(a.plan_charge(a.LIMIT-cost, a.BLOCK), cost)

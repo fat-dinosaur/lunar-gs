@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 import io
 import json
+import math
 import os
 import sys
 import time
@@ -139,13 +140,20 @@ def new_file(path, raw):
         check(f.write(raw) == len(raw), "incomplete file")
 
 
+def exposure_matches(xml_ms, camera_ms):
+    # The XML is a decimal serialization of binary arithmetic in ms.
+    # Keep the native six-place value exact and tolerate at most 2 binary64 ULPs in the XML.
+    return (Decimal(xml_ms).quantize(Decimal("0.000001")) == Decimal(camera_ms)
+            and abs(Decimal(xml_ms)-Decimal(camera_ms)) <= 2*Decimal.from_float(math.ulp(float(camera_ms))))
+
+
 def agree(info, row):
     t = info["timing"]
     check(info["version"] == row["version"] and info["frame"] == row["frame"]
           and info["url"] == row["cdr"] and info["orbit"] == int(row["orbit"])
           and info["samples"] == int(row["width"]) and info["lines"] == int(row["lines"])
           and t["spacecraft_clock_preroll_count"] == row["sclk"]
-          and Decimal(t["line_exposure_duration"]) == Decimal(row["label_ms"]), "camera mismatch")
+          and exposure_matches(t["line_exposure_duration"], row["label_ms"]), "camera mismatch")
     for key in ("start", "stop"):
         check(datetime.fromisoformat(t[key+"_date_time"]) == datetime.fromisoformat(row[key]).replace(tzinfo=timezone.utc),
               "camera "+key+" time")
