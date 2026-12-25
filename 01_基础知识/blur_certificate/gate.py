@@ -195,7 +195,10 @@ class Gate:
         removed = set()
         for record in ruled:
             k = record["cell"]
-            item = valid.get(tuple(record["test"]))
+            token = tuple(record["test"])
+            if tuple(map(type, token)) != (int, int, int, str, int):
+                raise ValueError("invalid contrast token types")
+            item = valid.get(token)
             if item is None or k in removed or self.test(k, item) != record:
                 raise ValueError("invalid contrast certificate")
             removed.add(k)

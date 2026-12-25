@@ -52,10 +52,11 @@ def decide(report, initial, updated):
 
 def headroom(spec, data, exclusions, witnesses, initial, updated):
     """Sufficient open margins for the saved contrasts only, one new error source at a time."""
-    report = verify(spec, data, exclusions, witnesses)
-    if decide(report, initial, updated)["status"] != "improves":
-        return None
     a, b = num(initial), num(updated)
+    exclusions = tuple(exclusions)
+    report = verify(spec, data, exclusions, witnesses)
+    if decide(report, a, b)["status"] != "improves":
+        return None
     gate = Gate(spec, data)
     budget = []
     for r in exclusions:

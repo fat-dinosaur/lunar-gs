@@ -5,7 +5,13 @@ from fractions import Fraction as Q
 
 
 def num(x):
-    if type(x) not in (int, str, Q):
+    """Never let fixed-width payloads in Fraction enter the proof arithmetic."""
+    if type(x) is Q:
+        a, b = x.numerator, x.denominator
+        if type(a) is not int or type(b) is not int or b <= 0:
+            raise ValueError("expected Fraction with builtin int numerator and denominator")
+        return Q(a, b)
+    if type(x) not in (int, str):
         raise ValueError("use integer or rational string")
     return Q(x)
 
