@@ -1,0 +1,165 @@
+"""Single CLI for the versioned experiment contracts."""
+import argparse
+import importlib.util
+import os
+from pathlib import Path
+import platform
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "05_算法代码/src"
+sys.path.insert(0, str(SRC))
+for var in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
+    os.environ.setdefault(var, "2")
+
+from lunargs.records import (RECORDS, EX, close_tree, config, read_json,
+                             verify_record, write_result)
+
+
+def read_plan():
+    import yaml
+    return yaml.safe_load((ROOT / "PROJECT.yaml").read_text(encoding="utf8"))
+
+
+def doctor():
+    from importlib.metadata import version
+    print(platform.system(), platform.machine(), platform.python_version())
+    for name in ["numpy", "scipy", "PyYAML", "pytest", "torch", "rasterio", "spiceypy"]:
+        try:
+            val = version(name)
+        except importlib.metadata.PackageNotFoundError:
+            val = "unavailable"
+        print(f"{name:14s} {val}")
+    if importlib.util.find_spec("torch"):
+        import torch
+        print("CUDA", torch.version.cuda, "ready", torch.cuda.is_available())
+        if torch.cuda.is_available():
+            print(torch.cuda.get_device_name(0), "free MiB", torch.cuda.mem_get_info()[0]//2**20)
+    return 0
+
+
+def validate_tasks(project):
+    tasks = project["tasks"]
+    ids = {x["id"] for x in tasks}
+    if not tasks or len(ids) != len(tasks):
+        raise ValueError("task IDs must be unique and nonempty")
+    done = {x["id"] for x in tasks if x["state"] == "verified"}
+    graph = {}
+    for t in tasks:
+        title = t["id"]
+        if not re.fullmatch(r"(?:T[0-9]{2,}|E[0-9]{3})", title):
+            raise ValueError(f"{title}: unexpected id")
+        if t["owner"] not in {f"{i:02}" for i in range(9)}:
+            raise ValueError(f"{title}: unknown owner")
+        folder = (ROOT/t["scope"]).resolve()
+        if not folder.is_relative_to(ROOT) or not folder.is_dir():
+            raise ValueError(f"{title}: invalid task scope")
+        if t["state"] not in {"planned","active","review","verified","blocked"}:
+            raise ValueError(f"{title}: unknown state")
+        if not set(t["depends"]) <= ids:
+            raise ValueError(f"{title}: unknown dependency")
+        if title in done:
+            if not set(t["depends"]) <= done:
+                raise ValueError(f"{title}: unverified dependencies")
+            if not t.get("evidence") or not (ROOT/t["evidence"]).is_file():
+                raise ValueError(f"{title}: missing evidence")
+            if t["check"] == "reproduce":
+                verify_record(RECORDS/title)
+        graph[title] = set(t["depends"])
+    while graph:
+        ready = {k for k,v in graph.items() if not v}
+        if not ready:
+            raise ValueError(f"task dependency cycle: {sorted(graph)}")
+        graph = {k:v-ready for k,v in graph.items() if k not in ready}
+
+
+def check_claims():
+    for p in sorted((EX/"claims").glob("*.json")):
+        c = read_json(p)
+        if p.stem != c["id"] or not c.get("limitations") or not c.get("checks"):
+            raise ValueError(f"incomplete claim {p.stem}")
+        for check in c["checks"]:
+            path = RECORDS/check["run"]
+            rec = verify_record(path)
+            if rec["kind"] != c["kind"]:
+                raise ValueError(f"{p.stem}: scope mismatch")
+            val = read_json(path/"summary.json")
+            for part in check["path"]:
+                val = val[part]
+            close_tree(val, check["value"], atol=check.get("atol", 1e-9), ref=p.stem)
+
+
+def check(light=False):
+    validate_tasks(read_plan())
+    for p in sorted((EX/"protocols").glob("E[0-9][0-9][0-9].json")):
+        config(p.stem)
+    for p in sorted(RECORDS.glob("E[0-9][0-9][0-9]")):
+        verify_record(p)
+    check_claims()
+    env = dict(os.environ)
+    env["PYTHONPATH"] = str(SRC) + os.pathsep + env.get("PYTHONPATH", "")
+    args = [sys.executable, "-m", "pytest", "-q", str(SRC.parent/"tests")]
+    if light:
+        args.append("--ignore-glob=*test_splat*.py")
+    return subprocess.run(args, cwd=ROOT, env=env).returncode
+
+
+def experiment(args):
+    cfg = config(args.id)
+    target = ((ROOT / args.out) if args.out else (ROOT / "local/04_训练输出"/args.id)).resolve()
+    if target == ROOT or target.is_relative_to(RECORDS.resolve()):
+        raise ValueError("run to local/ first, then review evidence before publication")
+    if args.id == "E000":
+        from lunargs.oracle import run
+        rows, stats = run(cfg)
+        write_result(cfg, rows, stats, target, ["oracle.py","scene.py"])
+    else:
+        raise ValueError(f"no runner for {args.id}")
+    print(args.id, len(rows), "records", target)
+    if args.command == "reproduce":
+        source = RECORDS / args.id
+        verify_record(source)
+        close_tree(read_json(source/"summary.json"), stats)
+        print("summary verified")
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for cmd in ["doctor","resume","report"]:
+        commands.add_parser(cmd)
+    commands.add_parser("check").add_argument("--light",action="store_true")
+    for cmd in ["run","reproduce"]:
+        item = commands.add_parser(cmd)
+        item.add_argument("id")
+        item.add_argument("--out", help="separate output directory")
+    args = parser.parse_args()
+    if args.command == "doctor":
+        return doctor()
+    if args.command == "check":
+        return check(args.light)
+    if args.command == "resume":
+        project = read_plan()
+        validate_tasks(project)
+        print(project["question"])
+        for t in project["tasks"]:
+            if t["state"] != "verified":
+                print(t["id"], t["owner"], t["state"], t["scope"], t.get("next",t["check"]))
+        return 0
+    if args.command == "report":
+        check_claims()
+        for p in sorted(RECORDS.glob("E[0-9][0-9][0-9]")):
+            obj = verify_record(p)
+            print(obj["id"], obj["kind"], obj["rows"], obj["revision"][:10])
+        for p in sorted((EX/"claims").glob("*.json")):
+            claim = read_json(p)
+            print(p.stem, claim["statement"], claim["limitations"])
+        return 0
+    return experiment(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
