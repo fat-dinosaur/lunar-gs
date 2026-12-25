@@ -1,0 +1,388 @@
+{
+  "kind": "synthetic only",
+  "seed": 27031,
+  "python": "3.12.13",
+  "numpy": "1.26.4",
+  "scipy": "1.17.1",
+  "source_sha256_lf": {
+    "protocol.md": "b9b2b76828926a5268d6f037672d1150b0eec781ecb47f06f90d3fc0385c418c",
+    "closure.py": "fcacb1059ee08be08806b1fbf678f32717be78676ac05ba12e15c9b43b147226",
+    "bounds.py": "dfd01458e7ade7ff4a44c1f15ff1cf8a90f1dbdb4373dedfca924fa4b83fb245",
+    "certify.py": "90512b4e1a8101d3146cbe905d95aca9f88f1ca0262a08c898e1da2383a60886",
+    "continuous.py": "64dd723f50887135a457cfb4f18eba34a765c7b3194354f15fbb8fcea2618fe8",
+    "examples.py": "ea1cccf2a80f17dc9e6a8fb6fb307ea32e6430c22301311c8a385b439af5fbd3",
+    "verify.py": "e6be49280a3bc0b8b6555d502f81f672337135dc0c5ce051150cbacc418c01b2",
+    "run.py": "550cc98339638a678ea889cd8dd39e0dcc0bbae5249114502f5d23a3cf5a45ea"
+  },
+  "rejected": [
+    "empty_candidate",
+    "invalid_labels",
+    "no_joint_assignment",
+    "missing_mass",
+    "negative_mass",
+    "float_implicit",
+    "wrong_dimension",
+    "wrong_chain",
+    "budget",
+    "unsupported_capacity"
+  ],
+  "simple": {
+    "coherent": {
+      "mean": {
+        "marginal": [
+          "0",
+          "8"
+        ],
+        "bounds": [
+          "0",
+          "0",
+          "8",
+          "8"
+        ],
+        "denominator": 16,
+        "work": {
+          "graphs": 2,
+          "optimizations": 2,
+          "flows": 0,
+          "splits": 0
+        },
+        "attained_costs": [
+          8,
+          8
+        ],
+        "exact": true
+      },
+      "difference": {
+        "marginal": [
+          "-8",
+          "8"
+        ],
+        "bounds": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "denominator": 8,
+        "work": {
+          "graphs": 2,
+          "optimizations": 2,
+          "flows": 2,
+          "splits": 0
+        },
+        "attained_costs": [
+          8,
+          8
+        ],
+        "exact": true
+      },
+      "local_winner_bad_edges": 15,
+      "budget_7": "empty"
+    },
+    "opposite_tilts": {
+      "marginal": [
+        "-25",
+        "25"
+      ],
+      "bounds": [
+        "-15",
+        "-15",
+        "15",
+        "15"
+      ],
+      "denominator": 1,
+      "work": {
+        "graphs": 2,
+        "optimizations": 2,
+        "flows": 2,
+        "splits": 0
+      },
+      "attained_costs": [
+        0,
+        0
+      ],
+      "exact": true
+    },
+    "false_certainty": {
+      "true_max_budget": [
+        "0",
+        "0",
+        "8",
+        "8"
+      ],
+      "unlicensed_sum": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "top1": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "shared": {
+      "marginal": [
+        "0",
+        "1"
+      ],
+      "bounds": [
+        "0",
+        "0",
+        "0",
+        "3/10"
+      ],
+      "denominator": 10,
+      "work": {
+        "graphs": 2,
+        "optimizations": 4,
+        "flows": 0,
+        "splits": 0
+      },
+      "attained_costs": [
+        0,
+        0
+      ],
+      "exact": false
+    },
+    "transition": {
+      "ignore": [
+        "-1",
+        "-1",
+        "1",
+        "1"
+      ],
+      "exact": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "dual_gap": {
+      "root": [
+        "0",
+        "0",
+        "0",
+        "2"
+      ],
+      "one_split": [
+        "0",
+        "0",
+        "1",
+        "1"
+      ],
+      "chain": [
+        "0",
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    "decisions": {
+      "mean_tol_3": "impossible_at_tolerance",
+      "mean_tol_4": "certified_within_model",
+      "mean_at_0_tol_4": "impossible_at_tolerance",
+      "mean_tol_4_radius_1": "undecided",
+      "unknown_support": "reject_missing_coverage",
+      "root_tol_half": "undecided",
+      "split_tol_half": "certified_within_model"
+    }
+  },
+  "random_checks": {
+    "trials": 600,
+    "seed": 27031,
+    "chains": 300,
+    "cycles": 300,
+    "nonnegative": 200,
+    "mixed": 400,
+    "singletons": 237,
+    "empty_geometry": 199,
+    "empty_budget_only": 68,
+    "feasible_budget": 333,
+    "root_gap": 93,
+    "one_split_gap": 28,
+    "pair_chains": 300,
+    "work": {
+      "graphs": 5709,
+      "optimizations": 7926,
+      "flows": 3954,
+      "splits": 488
+    }
+  },
+  "continuous_checks": {
+    "trials": 48,
+    "feasible": 30,
+    "linear_programs": 470,
+    "seed": 27032,
+    "flat_modes_continuous": [
+      "-1/2",
+      "17/2"
+    ],
+    "flat_modes_discrete": [
+      0,
+      8
+    ]
+  },
+  "grid": {
+    "shape": [
+      32,
+      32
+    ],
+    "sites": 1024,
+    "labels_per_site": 4,
+    "edges": 1984,
+    "assignment_count_bits": 2049,
+    "mass": 377,
+    "overlap": 228,
+    "local_winner_bad_edges": 1984,
+    "scenarios": {
+      "mean_None": {
+        "marginal": [
+          "191/377",
+          "3961/377"
+        ],
+        "bounds": [
+          "191/377",
+          "191/377",
+          "3961/377",
+          "3961/377"
+        ],
+        "denominator": 377,
+        "work": {
+          "graphs": 2,
+          "optimizations": 2,
+          "flows": 0,
+          "splits": 0
+        },
+        "attained_costs": [
+          1024,
+          5120
+        ],
+        "exact": true
+      },
+      "mean_1024": {
+        "marginal": [
+          "191/377",
+          "3961/377"
+        ],
+        "bounds": [
+          "191/377",
+          "191/377",
+          "3584/377",
+          "3584/377"
+        ],
+        "denominator": 377,
+        "work": {
+          "graphs": 2,
+          "optimizations": 4,
+          "flows": 2,
+          "splits": 0
+        },
+        "attained_costs": [
+          1024,
+          1024
+        ],
+        "exact": true
+      },
+      "mean_1088": {
+        "marginal": [
+          "191/377",
+          "3961/377"
+        ],
+        "bounds": [
+          "191/377",
+          "191/377",
+          "3584/377",
+          "3605/377"
+        ],
+        "denominator": 377,
+        "work": {
+          "graphs": 2,
+          "optimizations": 8,
+          "flows": 6,
+          "splits": 0
+        },
+        "attained_costs": [
+          1024,
+          1024
+        ],
+        "exact": false
+      },
+      "difference_None": {
+        "marginal": [
+          "-1484/377",
+          "1496/377"
+        ],
+        "bounds": [
+          "-11/29",
+          "-11/29",
+          "155/377",
+          "155/377"
+        ],
+        "denominator": 377,
+        "work": {
+          "graphs": 2,
+          "optimizations": 2,
+          "flows": 2,
+          "splits": 0
+        },
+        "attained_costs": [
+          1343,
+          1337
+        ],
+        "exact": true
+      },
+      "difference_1024": {
+        "marginal": [
+          "-1484/377",
+          "1496/377"
+        ],
+        "bounds": [
+          "6/377",
+          "6/377",
+          "6/377",
+          "6/377"
+        ],
+        "denominator": 377,
+        "work": {
+          "graphs": 2,
+          "optimizations": 10,
+          "flows": 10,
+          "splits": 0
+        },
+        "attained_costs": [
+          1024,
+          1024
+        ],
+        "exact": true
+      },
+      "difference_1088": {
+        "marginal": [
+          "-1484/377",
+          "1496/377"
+        ],
+        "bounds": [
+          "-50/377",
+          "-43/377",
+          "60/377",
+          "5/29"
+        ],
+        "denominator": 377,
+        "work": {
+          "graphs": 2,
+          "optimizations": 10,
+          "flows": 10,
+          "splits": 0
+        },
+        "attained_costs": [
+          1073,
+          1078
+        ],
+        "exact": false
+      }
+    }
+  }
+}
