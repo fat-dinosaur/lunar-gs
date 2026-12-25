@@ -131,6 +131,14 @@ class Synthetic(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "common"):
             s.check_maps(maps, info)
 
+    def test_added_height_trust_region(self):
+        info, arrays = pair()
+        arrays["p_direct"][M, M] = -2.501
+        s.check_maps(arrays, info)
+        arrays["p_inverse"][M, M] = 2.502
+        with self.assertRaisesRegex(ValueError, "solver trust region"):
+            s.check_maps(arrays, info)
+
     def test_reject_replacement_and_duplicates(self):
         info, maps = pair()
         info["chosen"] = dict(info["chosen"], height_m=1.)
@@ -160,13 +168,16 @@ class Synthetic(unittest.TestCase):
             predict.read_image(file, "test", "1", set())
 
     def test_sparse_not_a_vote(self):
-        window = SimpleNamespace(site="1-7-1", lon_e_deg=5., lat_n_deg=0.,
+        window = SimpleNamespace(site="1-7-1", orbit=1, lon_e_deg=5., lat_n_deg=0.,
                                  stable_64=True, windows_64_m=((-4., 6.),))
         args = window, geo.Layout(5., 0.), binding("1")
         bounds = predict.sparse_bounds(*args)
         self.assertEqual(bounds, [[-4., 6.]])
         window.stable_64 = False
         self.assertEqual(predict.sparse_bounds(*args), [])
+        window.orbit = 2
+        with self.assertRaisesRegex(ValueError, "window geometry"):
+            predict.sparse_bounds(*args)
         data = np.zeros((2, 2, 2))
         model = SimpleNamespace(Strip=lambda a, top: (a, top), solve_pair=lambda *a: pair(False))
         model.independent_route = lambda *a, bounds: dict(a[-1], status="ok")
@@ -178,13 +189,24 @@ class Synthetic(unittest.TestCase):
         calls = []
         fake = SimpleNamespace()
         class Cameras(dict):
-            model = SimpleNamespace(sp=SimpleNamespace(ktotal=lambda _: 0))
+            solution, timing, bus, engine = "grail", "pds3", "v02", "direct"
 
         @contextmanager
         def camera_pair():
             calls.append("open")
-            yield Cameras.fromkeys(s.PIDS)
-            calls.append("closed")
+            cams = Cameras.fromkeys(s.PIDS)
+            backend = SimpleNamespace(scan=[1, 2], body={"artificial": True})
+            cams.model = SimpleNamespace(sp=backend)
+            try:
+                yield cams
+            finally:
+                calls.append("closed")
+                backend.scan.clear()
+                if not fake.keep_body:
+                    backend.body.clear()
+                cams.clear()
+
+        fake.keep_body = False
 
         def solve(cams, lon, lat, strips):
             self.assertEqual(tuple(cams), s.PIDS)
@@ -202,8 +224,10 @@ class Synthetic(unittest.TestCase):
         fake.rt = SimpleNamespace(pair=camera_pair)
         fake.Strip = lambda array, top: SimpleNamespace(data=array, top=top)
         fake.solve_pair, fake.independent_route = solve, witness
-        windows = {f"{i}-7-1": SimpleNamespace(site=f"{i}-7-1", lon_e_deg=4.+i, lat_n_deg=0.,
-                   stable_64=True, windows_64_m=((-5., 10.),)) for i in range(1, 6)}
+        windows = {f"{i}-7-1": SimpleNamespace(
+            site=f"{i}-7-1", orbit=i, lon_e_deg=4.+i, lat_n_deg=0., stable_64=True,
+            windows_64_m=((-5., 10.),), interpolated="seed_line_interval_incomplete")
+            for i in range(1, 6)}
         support = SimpleNamespace(read_windows=lambda: windows)
         self.enterContext(patch.dict(sys.modules, {"next_orbit": SimpleNamespace(support=support),
                                                   "next_orbit.support": support}))
@@ -229,9 +253,17 @@ class Synthetic(unittest.TestCase):
         digest = predict.predict("test", images, package)
         self.assertEqual(calls, ["open"]+["dense", "sparse"]*5+["closed"])
         pin.write_text(digest, encoding="ascii")
-        self.assertEqual(s.verify(package, "test", pin)[0], digest)
+        root, records = s.verify(package, "test", pin)
+        self.assertEqual(root, digest)
+        self.assertTrue(all(r["binding"]["sparse_geometry"]["interpolated"] ==
+                            "seed_line_interval_incomplete" for r, _, _ in records))
         with self.assertRaisesRegex(ValueError, "package exists"):
             predict.predict("test", images, package)
+        fake.keep_body = True
+        unclosed = self.root/"unclosed"
+        with self.assertRaisesRegex(ValueError, "not cleared"):
+            predict.predict("test", images, unclosed)
+        self.assertFalse((unclosed/"prediction.json").exists())
 
     def test_five_receipts_and_last_file_damage(self):
         package, pin = self.root/"package", self.root/"seal.txt"

@@ -70,7 +70,8 @@ def bind_model():
 
 
 def sparse_bounds(window, layout, meta):
-    s.require(window.site == layout.window and abs(window.lon_e_deg-meta["lon_E"]) <= 1.e-9
+    s.require(window.site == layout.window and str(window.orbit) == layout.window.split("-")[0]
+              and abs(window.lon_e_deg-meta["lon_E"]) <= 1.e-9
               and abs(window.lat_n_deg-meta["lat_N"]) <= 1.e-9, "wrong window geometry")
     return [list(z) for z in window.windows_64_m] if window.stable_64 else []
 
@@ -88,6 +89,16 @@ def run_case(model, cams, meta, image, bounds):
     return annotated, maps
 
 
+def direct_state(cams):
+    """Keep only references to the two collections cleared by next_orbit.runtime.pair."""
+    s.require(tuple(cams) == s.PIDS and
+              (cams.solution, cams.timing, cams.bus, cams.engine) == ("grail", "pds3", "v02", "direct"),
+              "wrong camera order or non-primary runtime")
+    backend = cams.model.sp
+    s.require(len(backend.scan) == len(s.PIDS) and bool(backend.body), "inactive direct camera")
+    return backend.scan, backend.body
+
+
 def predict(split, images, out):
     base, root = s.regular(images), s.regular(out)
     s.separate(base, root)
@@ -103,15 +114,22 @@ def predict(split, images, out):
         model = bind_model()
         from next_orbit.support import read_windows
         windows = read_windows()
+        checked = []
+        for meta, image, layout in scenes:
+            window = windows[layout.window]
+            bounds = sparse_bounds(window, layout, meta)
+            # The box interpolation flag is diagnostic and cannot change the admission population.
+            meta["sparse_geometry"] = dict(stable_64=window.stable_64, windows_64_m=bounds,
+                                           interpolated=window.interpolated)
+            checked.append((meta, image, layout, bounds))
         cases = []
         root.mkdir(parents=True)
         with model.rt.pair() as cams:
-            s.require(tuple(cams) == s.PIDS, "wrong camera order")
-            for meta, image, layout in scenes:
-                bounds = sparse_bounds(windows[layout.window], layout, meta)
+            scan, body = direct_state(cams)
+            for meta, image, layout, bounds in checked:
                 result, maps = run_case(model, cams, meta, image, bounds)
                 cases.append(s.store_case(root, meta, result, maps, layout))
-        s.require(cams.model.sp.ktotal("ALL") == 0, "kernel pool not cleared")
+        s.require(not cams and not scan and not body, "direct camera state not cleared")
     finally:
         sys.path[:] = old
     s.require(s.sources() == code, "source changed during inference")
