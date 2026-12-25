@@ -30,4 +30,6 @@ tasks:
   - {id: E002, owner: '00', state: verified, scope: 06_实验与结果, depends: [T11], check: reproduce, evidence: 06_实验与结果/records/E002/manifest.json}
   - {id: E003, owner: '00', state: verified, scope: 06_实验与结果, depends: [E001, T16], check: reproduce, evidence: 06_实验与结果/records/E003/manifest.json}
   - {id: E004, owner: '00', state: verified, scope: 06_实验与结果, depends: [E002, T19], check: reproduce, evidence: 06_实验与结果/records/E004/manifest.json}
-  - {id: E005, owner: '00', state: active, scope: 06_实验与结果, depends: [E004], check: review, next: 审核西带与南带在全高度包络下的完整支持范围并封存预测规则}
+  - {id: E005, owner: '00', state: verified, scope: 06_实验与结果, depends: [E004], check: reproduce, evidence: 06_实验与结果/records/E005/manifest.json}
+  - {id: E006, owner: '00', state: active, scope: 06_实验与结果, depends: [E003], check: reproduce, next: 运行 128 个未见模拟地形块并按冻结规则检验四项主张}
+  - {id: E007, owner: '00', state: active, scope: 06_实验与结果, depends: [E005], check: review, next: 首选新区按三日 154 个经纬度核对推扫几何并锁定无测高的影像预测方案}

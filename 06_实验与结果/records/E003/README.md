@@ -46,4 +46,6 @@ conda run -n py312 python tools/lunar.py reproduce E003 --out local/replica-E003
 
 从空目录运行会重做 384 次输入的 8 种输出与 7 类配对，计 3,072 张估计图和 896 条配对记录。固定 CPU 双线程。重新运行可验证并使用该目录缓存。运行时间记录为每次估计耗时之和，并行下不等于墙钟时间。运行成功状态只证明存在有限估计，不能作为优化收敛证明。
 
+已在同一机器的干净克隆 `6fffc374` 做过一次从零训练。用 `python -m lunargs.challenge local/04_训练输出/E003/cache --split evaluation --shards 3 --shard 0` 分别把末位换为 0、1、2，再用同一输出根执行复算。3,968 行记录和汇总与首轮逐字节相同，拟合时间总和从 2,227.003 秒变为 2,360.076 秒。这个检查只支持同平台可重跑。评分公式另由 [R007](../../reviews/R007/README.md) 独立实现。
+
 [记录散列](manifest.json) · [逐次表](trials.csv) · [汇总](summary.json) · [估计器](../../../05_算法代码/src/lunargs/challenge.py) · [计分器](../../../05_算法代码/src/lunargs/score_challenge.py) · [结论 C005](../../claims/C005.json) · [结论 C006](../../claims/C006.json)

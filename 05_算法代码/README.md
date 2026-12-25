@@ -14,6 +14,12 @@ conda run -n py312 python tools/lunar.py resume
 
 核心入口包括[配对模拟](src/lunargs/scene.py)、[理想判别](src/lunargs/oracle.py)、[高斯训练](src/lunargs/splat.py)、[传统平面扫描](src/lunargs/sweep.py)及[评价器](src/lunargs/metrics.py)。
 
+## 大实验复算
+
+- [E003](../06_实验与结果/records/E003/README.md) 可用 CPU 分片复训。[E004](../06_实验与结果/records/E004/README.md) 需要本地测绘数据和轨道内核。
+- [E005](../06_实验与结果/records/E005/README.md) 仅复算几何资格。输出的本地几何任务表包含历史暴露轨，禁止直接用于新试验。
+- [E006](../06_实验与结果/protocols/E006_实施.md) 的正式运行需要带 CUDA 的 PyTorch 2.5.1。运行 `python tools/lunar.py run E006` 进行整批生成和评分。若从零重新训练，选用全新的忽略目录，按 `python tools/lunar.py reproduce E006 --out local/replica-E006` 执行。保留设备、驱动和缓存签名。不同硬件的数值相等性待检验。轻量 CI 不训练该模型。
+
 ## 第一项复现的交付标准
 
 1. 明确方法、上游仓库地址、版本或提交号和许可范围。在引入上游代码前先确认可用方式。
