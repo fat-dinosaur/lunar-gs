@@ -1,6 +1,11 @@
 """Synthetic-only tests. No real image, geometry, kernel or prediction."""
 from dataclasses import dataclass
 import hashlib
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import prediction_stage as stage
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -61,7 +66,8 @@ class TestSensor(unittest.TestCase):
         p.update(sample=23.5)
         self.assertEqual(s.geometry(self.cams, self.model, self.pos)["line0"][0], 51824)
 
-    def test_header(self):
+    @staticmethod
+    def fake_head(pid):
         line = """PRODUCT_ID=M1112885551RC
 PRODUCT_VERSION_ID=v1.9
 PRODUCT_TYPE=CDR
@@ -81,12 +87,61 @@ VALID_MINIMUM=-32752
 SCALING_FACTOR=3.05185094759972e-05
 END
 """
-        head = line.encode().ljust(s.WIDTH)
+        return (line.replace(s.PIDS[0], pid).replace("52224", str(s.HEIGHT))
+                .replace("16254", "16256" if pid == s.PIDS[1] else "16254")).encode().ljust(s.WIDTH)
+
+    def test_header(self):
+        head = self.fake_head(s.PIDS[0])
         def check(x):
             s._header(s.PIDS[0], x, hashlib.sha256(x).hexdigest())
         check(head)
         self.assertRaises(ValueError, check, head.replace(b"16254", b"16256"))
         self.assertRaises(ValueError, check, head.replace(b"e-05", b"e-04"))
+
+    def test_admitted_memmap(self):
+        # Miniature pseudo-images with four rows. No real stage invocation or material.
+        with TemporaryDirectory(dir=s.HERE, prefix="fake_reader_") as tmp, patch.object(s, "HEIGHT", 4):
+            root = Path(tmp).resolve()/stage.JOB
+            catalog = root/"04_月球数据/next_images/products.json"
+            catalog.parent.mkdir(parents=True)
+            rt = SimpleNamespace(PIDS=s.PIDS, __file__=root/"04_月球数据/next_orbit/runtime.py")
+            h = "0"*64
+            rows, assets = [], {}
+            for i, pid in enumerate(s.PIDS):
+                path = root/"local/next_images"/(pid+".IMG")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                header = self.fake_head(pid)
+                array = np.arange(4*s.WIDTH, dtype="<i2").reshape(4, s.WIDTH)+i
+                payload = header+array.tobytes()
+                path.write_bytes(payload)
+                rows.append(dict(id=pid, bytes=len(payload), image_sha256=stage.sha(payload),
+                                 label_sha256="a"*64, header_sha256=stage.sha(header)))
+                assets[f"local/next_images/{pid}.IMG"] = stage.sha(payload)
+                assets[f"local/next_orbit/{pid}.lbl"] = stage.sha(header)
+                assets[f"local/next_orbit/{pid}.xml"] = "a"*64
+            catalog.write_text(json.dumps(rows), encoding="utf-8")
+            with (patch.object(s, "ROOT", root), patch.object(stage, "ROOT", root),
+                  patch.object(stage, "check_stage", return_value={"assets": assets}) as check):
+                pairs = s.images(rt, h)
+                check.assert_called_once_with(h, for_prediction=True)
+                try:
+                    for i, arr in enumerate(pairs):
+                        self.assertFalse(arr.flags.writeable)
+                        self.assertEqual(arr.shape, (4, s.WIDTH))
+                        self.assertEqual(int(arr[2, 27]), 2*s.WIDTH+27+i)
+                finally:
+                    for arr in pairs:
+                        arr._mmap.close()
+                assets[f"local/next_orbit/{s.PIDS[1]}.lbl"] = h
+                with patch.object(s.np, "memmap") as mm:
+                    self.assertRaises(ValueError, s.images, rt, h)
+                    mm.assert_not_called()
+
+    def test_no_root_reader(self):
+        with patch.object(stage, "check_stage") as check, patch.object(s.np, "memmap") as mm:
+            self.assertRaises(ValueError, s.images, None, "0"*64)
+            check.assert_not_called()
+            mm.assert_not_called()
 
 
 if __name__ == "__main__":

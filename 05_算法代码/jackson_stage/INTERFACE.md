@@ -18,4 +18,4 @@
 
 `next_orbit/support.py` 与 `station_windows.csv` 由影像组对接。只允许影像组向独立稀疏旁证显式传入获准的稳定 64 px 区间。`sensor` 不读区间表，不得据此改变零高裁带、密集搜索或拒判。
 
-稳定依赖依据 `ab3f32c` 的 E008 `pins.json`、`f1bbcf1` 的 `jackson_pair/sources.json` 与 `225644b` 的 `next_orbit/inputs.csv`。主解筛 `both/grail/v02`，4 份标签与 12 个内核共用 `local/next_orbit`，2 份 IMG 位于 `local/next_images`，10 份 SpiceyPy 运行文件保留 `local/pkg/Lib/site-packages/spiceypy` 下相对路径。`0ebd215` 只含几何读取契约。交接未齐时不得从别处查找旧站表、输入或未入库源码。
+稳定依赖依据 `ab3f32c` 的 E008 `pins.json`、`f1bbcf1` 的 `jackson_pair/sources.json` 与 `225644b` 的 `next_orbit/inputs.csv`。主解筛 `both/grail/v02`，4 份标签与 12 个内核共用 `local/next_orbit`，2 份 IMG 位于 `local/next_images`，10 份 SpiceyPy 运行文件保留 `local/pkg/Lib/site-packages/spiceypy` 下相对路径。`0ebd215` 的几何读取契约与 `56b2a3b` 的 436 窗稳定区间表按原字节固定。交接未齐时不得从别处查找旧站表、输入或未入库源码。
