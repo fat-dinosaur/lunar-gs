@@ -1,0 +1,74 @@
+{
+  "schema": "E010.synthetic.v1",
+  "stage": "pre-registered before implementation or formal draws",
+  "generator_sha256_lf": "b94f74cfd99a3853526c3bdb33131e2c66a531a08f098fea64bd75c0edd297bc",
+  "modes": {
+    "formal": {
+      "seeds": 32,
+      "count": 1728
+    },
+    "demo": {
+      "seeds": 1,
+      "count": 18
+    }
+  },
+  "demo": "the sole development seed 1701, fixed dummy master = 32 zero bytes, forbidden in formal mode",
+  "formal": "master = 32 bytes supplied externally only after external protocol freeze. No automatic creation or redraw on failure.",
+  "rng": "Take first uint32 big-endian of SHA-256(b'E010.v1/' + domain + b'/' + master + uint64_be(counter)). Each domain starts at counter 0.",
+  "seed_rule": "domain b'seed'. Accept in order, skip 1701 and previously accepted seeds.",
+  "order": "For each accepted seed in order, iterate angles, then kinds, then depths in the orders below.",
+  "shuffle": "Independent domain b'order'. Backward Fisher-Yates. To choose j < m take first draw u < 2**32 - 2**32 % m and use u % m. Repeat from unshuffled order, continuing this stream, iff any same-pair members are adjacent. Assign 4-digit IDs from 0001 to resulting order. Write files in ID order.",
+  "angles": [
+    0,
+    37,
+    90
+  ],
+  "kinds": [
+    "null",
+    "weak",
+    "pit"
+  ],
+  "depth_m": [
+    0,
+    2
+  ],
+  "settings": {
+    "n": 57,
+    "spacing": 1.5,
+    "half_angle_deg": 16,
+    "skew_deg": 0,
+    "row_bias_px": 0,
+    "light": 0,
+    "shadow": false,
+    "samples": 4,
+    "psf_px": 0.55,
+    "derivative": true
+  },
+  "SCENE": [
+    "image",
+    "height_m",
+    "slope",
+    "offset_px",
+    "spacing_m",
+    "max_hit_residual_m",
+    "dimage_drelief",
+    "dheight_drelief"
+  ],
+  "public_arrays": {
+    "image": [
+      2,
+      57,
+      57
+    ],
+    "slopes": [
+      2,
+      2
+    ],
+    "spacing_m": []
+  },
+  "public": "inbox/ID.npz plus input.json only. NPZ is uncompressed ordinary ZIP with a constant timestamp and fields in order image, slopes (=slope), spacing_m. SHA-256 over the raw file and each complete NPY v1.0 member, C order <f8.",
+  "private": "private/ledger.json with master hex, seed order, mappings, parameter values, all SCENE field digests (including scalars), and local height arrays deduplicated by side. Release only after prediction is committed.",
+  "identity": "Canonical JSON = Python json.dumps(ensure_ascii=True, sort_keys=True, separators=(',',':'), allow_nan=False) UTF-8 plus LF. SHA-256 lower-case hex. Normalize CRLF only for source file hashes.",
+  "checks": "Require exact matching generator identity, null twins byte-identical, finite data, distinct true height arrays, all inputs and replayed SCENE hashes equal. Fail on mismatch, never silently retry by changing seeds.",
+  "scope": "Synthetic controls only. Duplicate null partners are observable as equal bytes. Never infer partner labels using IDs or batch-level equality. Seeds are the replication units."
+}
