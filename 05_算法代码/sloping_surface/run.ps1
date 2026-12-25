@@ -1,5 +1,5 @@
 # Use a fresh PowerShell process. All caches and result files stay in the isolated root.
-param([Parameter(Mandatory)][ValidatePattern('^[a-z][a-z0-9_]{0,31}$')][string]$Name,[ValidateSet('calibrate','gpu','cpu','continuum','review')][string]$Mode='calibrate')
+param([Parameter(Mandatory)][ValidatePattern('^[a-z][a-z0-9_]{0,31}$')][string]$Name,[ValidateSet('calibrate','gpu','cpu','continuum','review','cross')][string]$Mode='calibrate')
 $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$true
 $root=(Resolve-Path -LiteralPath "$PSScriptRoot/../../local/official_probe").Path
