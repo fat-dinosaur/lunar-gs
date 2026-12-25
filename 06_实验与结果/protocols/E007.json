@@ -1,0 +1,60 @@
+{
+  "id": "E007",
+  "kind": "observation",
+  "version": 1,
+  "question": "给定三次外部过境公布的发射位置，两景推扫影像预报的径向高程与测高读数有何差异？同一起点的高斯更新是否改善足迹内的预测？",
+  "roles": {
+    "evaluation": [
+      "M1115627847LC",
+      "M1115656261LC",
+      "LALT_LGT_TS_20080312",
+      "LALT_LGT_TS_20080629",
+      "LALT_LGT_TS_20080326",
+      "LALT_RD_20080312",
+      "LALT_RD_20080629",
+      "LALT_RD_20080326"
+    ]
+  },
+  "independent": false,
+  "registered_rows": 154,
+  "order": [
+    [
+      "20080312",
+      47475,
+      53
+    ],
+    [
+      "20080629",
+      70366,
+      53
+    ],
+    [
+      "20080326",
+      16923,
+      48
+    ]
+  ],
+  "camera": "NAC L/L GRAIL ES05 PDS3",
+  "height": "radial_m",
+  "frame": "MOON_ME_DE421",
+  "radius_m": 1737400,
+  "grid": [
+    97,
+    97
+  ],
+  "grid_step_m": 2,
+  "solver": "guarded",
+  "methods": [
+    "plane",
+    "stereo",
+    "prior",
+    "gs",
+    "inverse",
+    "joint"
+  ],
+  "contrast": "MAE(inverse)-MAE(gs)",
+  "aggregation": "equal_pass",
+  "nominal_diameter_m": 40,
+  "guard_m": 50,
+  "confirmatory_population_inference": false
+}

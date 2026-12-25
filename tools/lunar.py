@@ -140,6 +140,10 @@ def experiment(args):
     elif args.id == "E006":
         from lunargs.score_cohort import run
         rows, stats = run(cfg, target)
+    elif args.id == "E007":
+        sys.path.insert(0, str(SRC.parent/"external"))
+        from score_track import replay
+        rows, stats = replay(cfg, target)
     else:
         raise ValueError(f"no runner for {args.id}")
     print(args.id, len(rows), "records", target)
