@@ -5,6 +5,7 @@ import time
 from model import solve_pair, orbit
 from storage import BASE, ROOT, array_hash, encoded, save, sha, store_case
 from strips import artificial
+from witness import independent_route
 
 KEYS = ("1", "2", "3")
 DEV = ROOT / "local/lalt_sim/dev"
@@ -21,6 +22,7 @@ def predict(split, name):
             binding = dict(split=split, key=key, lon=lon, lat=lat, row=[st.top for st in imgs],
                            images=[array_hash(st.data) for st in imgs])
             meta, maps = solve_pair(cams, lon, lat, imgs)
+            meta = independent_route(cams, lon, lat, imgs, meta)
             signature = sha(encoded(binding))
             receipt = store_case(out, key, signature, meta, maps)
             records.append(dict(binding=binding, signature=signature, sha256=sha(encoded(receipt))))
@@ -32,6 +34,6 @@ def predict(split, name):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("split", choices=["dev", "test"])
-    parser.add_argument("--name", choices=["main", "replay"], default="main")
+    parser.add_argument("--name", choices=["paired", "replay"], default="paired")
     opts = parser.parse_args()
     predict(opts.split, opts.name)
