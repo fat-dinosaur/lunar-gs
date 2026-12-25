@@ -1,0 +1,129 @@
+{
+  "python": "3.12.13",
+  "numpy": "1.26.4",
+  "scipy": "1.17.1",
+  "E000": {
+    "rows": 192,
+    "revision": "4c7fdddc809b9471e2473b637ec0bc2da33be773",
+    "manifest_sha256": "86561a9cd540b0c88975690ea30b85862285f5594fe1bafbfb54e329920d32f8",
+    "full_4deg_median": [
+      0.38693608103234883,
+      0.2384158298474382,
+      0.02782076533299415
+    ],
+    "max_relative_probability": 1.942783489639055e-09,
+    "max_abs": {
+      "depth_m": 4.650502205549856e-12,
+      "separation": 8.890932434724164e-10,
+      "probability": 3.029584916269812e-11,
+      "risk_m": 3.209238430557093e-11,
+      "radiance_gap": 3.892608457789493e-12
+    },
+    "full_raster_mc": {
+      "seed": 17,
+      "diameter_m": 4,
+      "half_angle_deg": 4.0,
+      "theory": 0.3134510806392712,
+      "wrong": 1255,
+      "n": 4000
+    },
+    "d4_a16_median_error_k3_k9": [
+      0.010992041134676545,
+      0.010991461862185685
+    ],
+    "zeros_mc_positive_theory": 26,
+    "max_nadir_gap_csv": 1.11022302463e-16
+  },
+  "E001": {
+    "revision": "72d11e4beff003872156d2a5a257a95760595cef",
+    "torch": "2.2.2",
+    "development_case": "t3_wide_d8_P_f11",
+    "planned": 336,
+    "evaluation_probes": {
+      "AB": {
+        "n_common": 2298,
+        "n_floor": 9,
+        "truth_m": 1.0534151889170789,
+        "measured": 1,
+        "delta_m": -0.000744745135307312
+      },
+      "five": {
+        "n_common": 2298,
+        "n_floor": 9,
+        "truth_m": 1.0534151889170789,
+        "measured": 1,
+        "delta_m": -0.000744745135307312
+      },
+      "one_sweep_cell_missing": {
+        "n_common": 2297,
+        "n_floor": 8,
+        "truth_m": null,
+        "measured": 0,
+        "delta_m": null
+      },
+      "only_sweep_floor_removed": {
+        "n_common": 2289,
+        "n_floor": 0,
+        "truth_m": null,
+        "measured": 0,
+        "delta_m": null
+      },
+      "flat_sweep_valid": 0,
+      "empty_summary_serializable": false,
+      "single_case_summary_n_fits": 336,
+      "single_case_summary_n_rows": 5,
+      "duplicate_delta_m": 0.6
+    },
+    "primary": 24,
+    "order": [
+      [
+        "narrow",
+        "wide",
+        "four",
+        "eight"
+      ],
+      [
+        "eight",
+        "four",
+        "narrow",
+        "wide"
+      ]
+    ],
+    "same_signature": true,
+    "cache_accepts_stale_input": true,
+    "changed_pixels": 8192,
+    "input_hashes": [
+      "5e87376f5b52c3c2450bab0b90fc557a765af9407e172061cf4170db1b049882",
+      "5bf5d0503285fe7f6459e4b61ecbb59bdca5244a1c56ea0d480d11599fff952e"
+    ],
+    "image_diff_rms": 0.02115814946591854,
+    "alias_passes": false,
+    "alias_seeds": [
+      3,
+      3
+    ],
+    "max_neighbor_mass": 0.31671722865063545,
+    "max_one_neighbor": 0.08423469867941732,
+    "min_center_mass_at_cutoff": 0.18328277134936455,
+    "valid": 2298,
+    "opacity_min": 0.41707465052604675,
+    "above_twice_bound": 2150,
+    "median_ne_peak": 0,
+    "dev_d4_floor": 2,
+    "dev_d4_patch_depth_m": 0.5475454851384123,
+    "dev_d4_metrics_status": "sparse",
+    "design_d4_floor_counts": [
+      3,
+      3,
+      3,
+      4,
+      3,
+      2,
+      3,
+      2
+    ],
+    "d8_floor": 12,
+    "d8_drop": 3,
+    "d8_perfect_on_support_abs_error_wrong_mask_m": 0.014962000365599248
+  }
+}
