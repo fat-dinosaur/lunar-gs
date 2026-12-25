@@ -13,7 +13,7 @@ from scipy.optimize import minimize
 from . import matching
 
 
-_STRENGTH = 1.0
+_STRENGTH = 0.25
 _NOISE = 0.015
 _SIGMA = 0.72  # Effective footprint in sensor pixels including integration
 
