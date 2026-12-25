@@ -1,0 +1,132 @@
+{
+  "trial": "E014 JACKSONPK01 synthetic software gate only",
+  "development": {
+    "site": "10079-594-3",
+    "seed": 14928261,
+    "base_m": -1825.25,
+    "bias_px": 5.375,
+    "grade": [
+      0.026,
+      -0.023
+    ],
+    "bowl": [
+      -34,
+      14,
+      18,
+      3.3
+    ],
+    "waves": 0.64,
+    "repeat": 0,
+    "low_texture": 0.26,
+    "albedo_scale": 1.05,
+    "sun_deg": [
+      [
+        0,
+        0
+      ],
+      [
+        1.75,
+        -1.25
+      ]
+    ],
+    "gain": [
+      0.97,
+      1.135
+    ],
+    "gamma": [
+      1.015,
+      0.963
+    ],
+    "psf": [
+      [
+        0.535,
+        0.63
+      ],
+      [
+        0.85,
+        0.93
+      ]
+    ],
+    "halo": 0.035,
+    "noise_factor": 1.05
+  },
+  "camera": [
+    "M1112885551RC",
+    "M1112899753RC"
+  ],
+  "source_clock": "next_orbit.runtime.pair default GRAIL, PDS3, bus v02. No orbit files verified here.",
+  "surface": "analytic radial grade, local bowl with smooth rim and independent seeded direction waves. True equirectangular chart at each center.",
+  "roughness": [
+    [
+      0.9,
+      82,
+      23
+    ],
+    [
+      0.55,
+      47,
+      134
+    ],
+    [
+      0.18,
+      29,
+      83
+    ]
+  ],
+  "truth": {
+    "n": 129,
+    "spacing_m": 1.5,
+    "R": 1737400,
+    "orientation": "columns east, rows south"
+  },
+  "images": {
+    "shape": [
+      2,
+      400,
+      5064
+    ],
+    "detector_span": [
+      24,
+      5024
+    ],
+    "bias": "row2_observed = row2_projected + bias_px",
+    "origin": "unbiased raw projected h=0 center rounded minus 200"
+  },
+  "perturbations": "world procedural albedo; per-image synthetic inclination and azimuth offsets from true Sun; Lambert and Lommel-Seeliger mixture; unequal gain, nonlinear response, anisotropic PSF with halo, shot/read/column noise",
+  "checks": {
+    "radial_max_m": 0.00001,
+    "ray_roundtrip_max_px": 0.002,
+    "min_truth_margin_px": 0,
+    "require_all_grid_points": true,
+    "determinism": "development arrays exact same-machine replay",
+    "gradient_max": 0.000001,
+    "chart_max_m": 1e-7,
+    "wide_max_px": 0.01,
+    "bias": "rho_correct greater than both opposite and ignored on development"
+  },
+  "test_policy": "All 436 windows in fixed table. Require one 64 px inner interval strictly covering [-4300,3450] m on both native cameras. Exclude development orbit. Select one per band with mutually distinct source orbits. No redraw or substitution on failure.",
+  "held_count": 5,
+  "seed_sha256": "eb055e19daabf8ba770aa3435e485e25a204bef5a6a819f81cf1366a0cbc9ad8",
+  "frame": "MOON_ME_DE421",
+  "stations": {
+    "sha256": "400ba4d14cbfef6f2fe4341b6734c096329d466b76dba764c335d26c544132d9",
+    "n": 436,
+    "orbits": 16,
+    "latitude_edges_deg": [
+      20.9,
+      21.36,
+      21.82,
+      22.28,
+      22.74,
+      23.2
+    ],
+    "height_interval_m": [
+      -4300,
+      3450
+    ],
+    "inset_px": 64
+  },
+  "output": "raw/{dev,test}/index. Hand off image.npz only to all ten methods.",
+  "release": "CLOSED. No held recipe execution or rendering before separate authorization.",
+  "previous_source": "ab3f32c52097e7a91d23e224dc45a2706c7adc5c"
+}
