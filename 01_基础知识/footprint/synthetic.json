@@ -1,0 +1,188 @@
+{
+  "planes": [
+    {
+      "axes": "ENU",
+      "kind": "up",
+      "max_error_m": 3.303739504190162e-10,
+      "nominal_m": -598.3763999999136,
+      "bounds": [
+        -602.776400001264,
+        -593.9763999985719
+      ]
+    },
+    {
+      "axes": "ENU",
+      "kind": "radial",
+      "max_error_m": 3.581135388230905e-11,
+      "nominal_m": -598.3764000000166,
+      "bounds": [
+        -602.7764000013617,
+        -593.9763999986045
+      ]
+    },
+    {
+      "axes": "ESU",
+      "kind": "up",
+      "max_error_m": 1.9133494788547978e-10,
+      "nominal_m": -598.3763999999115,
+      "bounds": [
+        -602.7764000014126,
+        -593.9763999985239
+      ]
+    },
+    {
+      "axes": "ESU",
+      "kind": "radial",
+      "max_error_m": 2.3874235921539366e-11,
+      "nominal_m": -598.3764000000155,
+      "bounds": [
+        -602.7764000013934,
+        -593.9763999986227
+      ]
+    }
+  ],
+  "quadratics": [
+    {
+      "mode": "moment",
+      "step_m": 1.0,
+      "disc_error_m": 0.0013323365300266232,
+      "gauss_error_m": 0.0013333027487760774,
+      "p1_bound_m": 0.0032761423749153983,
+      "exact_gauss_m": -596.5978777578805,
+      "exact_disc_m": -596.5964623,
+      "gl_only_bound_m": 2.324687369438597e-42
+    },
+    {
+      "mode": "moment",
+      "step_m": 0.5,
+      "disc_error_m": 0.0003332386362444595,
+      "gauss_error_m": 0.0003333338542006459,
+      "p1_bound_m": 0.00081903559372885,
+      "exact_gauss_m": -596.5978777578805,
+      "exact_disc_m": -596.5964623,
+      "gl_only_bound_m": 1.2247118906190325e-51
+    },
+    {
+      "mode": "moment",
+      "step_m": 0.25,
+      "disc_error_m": 8.32761094216039e-05,
+      "gauss_error_m": 8.333149571626564e-05,
+      "p1_bound_m": 0.0002047588984322128,
+      "exact_gauss_m": -596.5978777578805,
+      "exact_disc_m": -596.5964623,
+      "gl_only_bound_m": 5.907728942510766e-61
+    },
+    {
+      "mode": "fwhm",
+      "step_m": 1.0,
+      "disc_error_m": 0.0013323365300266232,
+      "gauss_error_m": 0.0013333367814993835,
+      "p1_bound_m": 0.0032761423749154014,
+      "exact_gauss_m": -596.5477555258399,
+      "exact_disc_m": -596.5964623,
+      "gl_only_bound_m": 3.2733831815925865e-49
+    },
+    {
+      "mode": "fwhm",
+      "step_m": 0.5,
+      "disc_error_m": 0.0003332386362444595,
+      "gauss_error_m": 0.0003333328103281019,
+      "p1_bound_m": 0.0008190355937288513,
+      "exact_gauss_m": -596.5477555258399,
+      "exact_disc_m": -596.5964623,
+      "gl_only_bound_m": 1.620338134653032e-58
+    },
+    {
+      "mode": "fwhm",
+      "step_m": 0.25,
+      "disc_error_m": 8.32761094216039e-05,
+      "gauss_error_m": 8.333247137670696e-05,
+      "p1_bound_m": 0.0002047588984322134,
+      "exact_gauss_m": -596.5477555258399,
+      "exact_disc_m": -596.5964623,
+      "gl_only_bound_m": 7.726220762210376e-68
+    }
+  ],
+  "ridge": {
+    "cases": 12,
+    "max_error_m": 1.1368683772161603e-13,
+    "max_mass_error": 2.220446049250313e-16,
+    "max_gaussian_gl_bound_m": 9.213387931831427e-19
+  },
+  "rough": {
+    "disc": {
+      "value_m": -600.5073950215353,
+      "coarse_error_m": -3.25920461818896e-06,
+      "fine_error_m": -9.053815119841602e-08
+    },
+    "gaussian": {
+      "value_m": -600.5258942389179,
+      "coarse_error_m": -3.725193096215662e-06,
+      "fine_error_m": -3.745460617210483e-07
+    }
+  },
+  "extrema": {
+    "edge_nominal": [
+      -2.14142135623731e-08,
+      4.0000000214142135
+    ],
+    "edge_guard": [
+      -2.1414220667800458e-08,
+      10.000000021414214
+    ],
+    "interior": [
+      -1.54142135623731e-08,
+      7.000000015414214
+    ],
+    "interior_disc_m": 0.13926057520540835
+  },
+  "failure_cases": {
+    "empty": "empty",
+    "exact_tangency": "boundary_or_missing",
+    "outside": "outside_or_multiple",
+    "interior_nan": "boundary_or_missing",
+    "gaussian_only": "boundary_or_missing",
+    "diagonal_hole_in_guard": "boundary_or_missing",
+    "offset_extends_guard": "boundary_or_missing",
+    "fwhm_larger": "boundary_or_missing",
+    "fold": "fold_or_degenerate",
+    "singular": "ValueError",
+    "mask_dtype": "ValueError",
+    "bad_diameter": "ValueError",
+    "bad_guard": "ValueError",
+    "undefined_direction": "ValueError",
+    "invalid_incidence": "ValueError"
+  },
+  "geometry": [
+    {
+      "mode": "moment",
+      "guard_m": 0.0,
+      "support_m": 11.25,
+      "offset_center_minus_origin_m": 0.0
+    },
+    {
+      "mode": "moment",
+      "guard_m": 10.0,
+      "support_m": 21.25,
+      "offset_center_minus_origin_m": 2.8788577765226364e-05
+    },
+    {
+      "mode": "moment",
+      "guard_m": 50.0,
+      "support_m": 61.25,
+      "offset_center_minus_origin_m": 0.0007197144441306591
+    },
+    {
+      "mode": "moment",
+      "guard_m": 100.0,
+      "support_m": 111.25,
+      "offset_center_minus_origin_m": 0.0028788577765226364
+    },
+    {
+      "mode": "fwhm",
+      "guard_m": 50.0,
+      "support_m": 69.10974050648042,
+      "offset_center_minus_origin_m": 0.0007197144441306591
+    }
+  ]
+}
