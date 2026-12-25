@@ -1,0 +1,38 @@
+{
+  "id": "A11-H1-coarse-v1",
+  "role": "fit",
+  "policy_sha256": {
+    "04_月球数据/independence/protocol.md": "38104beea815026c5763e84696a2244e1f0c555cc9334328f0fa4e602d26f2d3",
+    "04_月球数据/independence/split.json": "6536488a380a42539fa5c674975544696bd5789ee37ee7313a6904e9b01e9999",
+    "06_实验与结果/protocols/A11_holdout.json": "8fcd42c9a64593e5cadb9e60367faf368f298ed757692df9c8374a265ad581af"
+  },
+  "sides": ["LC", "RC"],
+  "scene_prefix": ["M150361817", "M150368601"],
+  "ref_m": 1737400,
+  "start_m": -1900,
+  "bounds_m": [-2100, -1700],
+  "fit_guard_m": 10,
+  "padding_m": 32,
+  "native_halo_px": 4,
+  "max_cell_m": 40,
+  "levels": [[200, 2, 1.8], [4, 0.5, 0.8], [0.5, 0.1, 0.35]],
+  "peak_count": 3,
+  "peak_separation_m": 8,
+  "min_texture_cv": 0.025,
+  "min_zncc": 0.62,
+  "min_peak_margin": 0.08,
+  "max_project_px": 0.003,
+  "fine_half_range_m": 12,
+  "blocks": [
+    ["L01", "LC", 23.396, 0.655, 20],
+    ["L02", "LC", 23.402, 0.655, 20],
+    ["L03", "LC", 23.414, 0.655, 80],
+    ["L04", "LC", 23.424, 0.655, 40],
+    ["L05", "LC", 23.414, 0.685, 200],
+    ["R01", "RC", 23.445, 0.655, 20],
+    ["R02", "RC", 23.457, 0.655, 20],
+    ["R03", "RC", 23.475, 0.655, 80],
+    ["R04", "RC", 23.495, 0.655, 40],
+    ["R05", "RC", 23.475, 0.685, 200]
+  ]
+}
