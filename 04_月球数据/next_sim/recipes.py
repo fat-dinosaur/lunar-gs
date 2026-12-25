@@ -1,5 +1,6 @@
 """Frozen artificial station draws. No image- or elevation-dependent choices."""
 import csv
+from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
@@ -122,4 +123,4 @@ def require_release():
 def load_cases(seed_path=None):
     if seed_path is not None:
         require_release()
-    return "dev", [dict(CFG["development"])]
+    return "dev", [deepcopy(CFG["development"])]

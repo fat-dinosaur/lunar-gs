@@ -128,7 +128,7 @@ def render(cams, surface, albedo, j):
     bias = surface.cfg["bias_px"] if j else 0.
     _, center = c.project(base.world(surface.lon, surface.lat, 0))
     line0 = round(center)-NL//2
-    check(0 <= line0-bias and line0+NL-bias <= c.nl, "window extent")
+    check(0 <= line0 <= c.nl-NL and 0 <= line0-bias and line0+NL-bias <= c.nl, "window extent")
     sp = cams.model.sp
     frame_dirs = directions(c)
     pivot = base.world(surface.lon, surface.lat)
@@ -152,11 +152,13 @@ def render(cams, surface, albedo, j):
             ray = c.ray(smp, lines[slot])
             check(math.dist(ray.direction, rays[slot, smp-LO]) <= 2e-15, "ray inconsistency")
             u, v = c.project(points[slot, smp-LO])
+            check(math.isfinite(u) and math.isfinite(v), "ray closure is nonfinite")
             worst_pixel = max(worst_pixel, math.hypot(u-smp, v+bias-line0-rows[slot]))
     check(worst_pixel <= CFG["checks"]["ray_roundtrip_max_px"], "pixel closure failed")
     check(worst_radial <= CFG["checks"]["radial_max_m"], "surface closure failed")
     out = detector(surface.cfg, image, j)
     sci = out[:, LO:HI]
+    check(np.isfinite(sci).all(), "nonfinite signal")
     return out, line0, dict(max_surface_m=worst_radial, max_roundtrip_px=worst_pixel,
                             min_mean_max_IF=[float(f(sci)) for f in (np.min, np.mean, np.max)])
 
@@ -203,9 +205,20 @@ def generate(cams, split, index, case, verify=False):
     check(case == CFG["development"], "development only")
     rt = runtime()
     check(isinstance(cams, rt.Cameras) and hasattr(cams, "coverage"), "native pair required")
+    for pid in PIDS:
+        c = cams[pid]
+        check((c.pid,c.pitch,c.bore,c.f,c.k,c.ns,c.nl,c.span) ==
+              (pid,-.007,2496.,701.57,1.83e-5,5064,52224,(24,5024)), "native right calibration")
     d = CACHE/split/str(index)
     check(d.resolve() == d and (verify or not d.exists()), "existing or redirected output")
+    from next_sim.windows import audit
+    _, coverage = audit(cams)
     image, truth, report = arrays(cams, case)
+    report["support"] = coverage
+    from next_sim.checks import inspect, wide_module
+    surface = Surface(case)
+    views = rt.build(wide_module(), cams, surface.lon, surface.lat)
+    report["development"] = inspect(surface, image, truth, views)
     if not verify:
         d.mkdir(parents=True, exist_ok=False)
     for stem, values in (("image", image), ("truth", truth)):
@@ -240,7 +253,8 @@ def main():
     args = p.parse_args()
     split, cases = load_cases(args.released)
     rt = runtime()
-    with rt.pair(args.shared) as cams:
+    context = rt.pair() if args.shared is None else rt.pair(args.shared)
+    with context as cams:
         for index, case in enumerate(cases, 1):
             print(json.dumps(generate(cams, split, index, case, args.verify), indent=2))
 
