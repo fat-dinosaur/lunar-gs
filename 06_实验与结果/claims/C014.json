@@ -1,0 +1,108 @@
+{
+  "id": "C014",
+  "kind": "observation",
+  "statement": "696 条同帧边只有 489 条共同可评，完整主量失效。按可评权重归一，高斯、反查、立体初值和仅正则化的高差 MAE 分别为 0.863、0.867、0.856、0.835 m。",
+  "limitations": "同一任务不同过境，无绝对精度认证。原权保留 71.97%，空间和方向不均。",
+  "checks": [
+    {
+      "run": "E008",
+      "path": [
+        "edges",
+        "same",
+        "common_disc",
+        "n"
+      ],
+      "value": 696
+    },
+    {
+      "run": "E008",
+      "path": [
+        "edges",
+        "same",
+        "common_disc",
+        "evaluated"
+      ],
+      "value": 489
+    },
+    {
+      "run": "E008",
+      "path": [
+        "edges",
+        "same",
+        "common_disc",
+        "coverage"
+      ],
+      "value": 0.7196557971014492
+    },
+    {
+      "run": "E008",
+      "path": [
+        "end_point"
+      ],
+      "value": "incomplete"
+    },
+    {
+      "run": "E008",
+      "path": [
+        "edges",
+        "same",
+        "common_disc",
+        "conditional",
+        "methods",
+        "gs",
+        "mae_m"
+      ],
+      "value": 0.8625647135551078
+    },
+    {
+      "run": "E008",
+      "path": [
+        "edges",
+        "same",
+        "common_disc",
+        "conditional",
+        "methods",
+        "inverse",
+        "mae_m"
+      ],
+      "value": 0.8667985026689664
+    },
+    {
+      "run": "E008",
+      "path": [
+        "edges",
+        "same",
+        "common_disc",
+        "conditional",
+        "methods",
+        "stereo",
+        "mae_m"
+      ],
+      "value": 0.8564292438688599
+    },
+    {
+      "run": "E008",
+      "path": [
+        "edges",
+        "same",
+        "common_disc",
+        "conditional",
+        "methods",
+        "prior",
+        "mae_m"
+      ],
+      "value": 0.8347733193960701
+    },
+    {
+      "run": "E008",
+      "path": [
+        "edges",
+        "same",
+        "common_disc",
+        "retained_contribution_m",
+        "inverse"
+      ],
+      "value": 0.0030468708794933724
+    }
+  ]
+}

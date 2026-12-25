@@ -1,0 +1,52 @@
+{
+  "id": "C015",
+  "kind": "observation",
+  "statement": "反查减高斯的同帧已计贡献为 +3.05 mm。允许通道各有固定加性偏差时，可翻转这个方向的偏差半径下确界落在 0.3263646 至 0.3264003 m。",
+  "limitations": "确定性压力模型，尚无传感器实际偏差估计。允许的偏差方向未用于校正或模型选择。",
+  "checks": [
+    {
+      "run": "E008",
+      "path": [
+        "edges",
+        "same",
+        "common_disc",
+        "retained_contribution_m",
+        "inverse"
+      ],
+      "value": 0.0030468708794933724
+    },
+    {
+      "run": "E008",
+      "path": [
+        "sensitivity",
+        "channel",
+        "critical_m",
+        "reverse",
+        "lower"
+      ],
+      "value": 0.3263646
+    },
+    {
+      "run": "E008",
+      "path": [
+        "sensitivity",
+        "channel",
+        "critical_m",
+        "reverse",
+        "upper"
+      ],
+      "value": 0.3264003
+    },
+    {
+      "run": "E008",
+      "path": [
+        "sensitivity",
+        "channel",
+        "critical_m",
+        "reverse",
+        "status"
+      ],
+      "value": "bracket"
+    }
+  ]
+}
