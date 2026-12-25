@@ -88,3 +88,16 @@ def test_invalid_geometry_and_inputs():
             il.estimate(data, angles, gsd, sun, increment_m=increment)
     result = il.estimate(data, [2., 2.], gsd, sun)
     assert result["mode"] == "matching_unsupported" and not result["valid"].any()
+
+
+def test_three_views_extended_search_on_rectangular_patch():
+    y, u = np.indices((24, 61))
+    angles, gsd, z = np.array([-15., 0., 12.]), 0.5, -0.3
+    a = np.deg2rad(angles)[:, None, None]
+    x = (u - 30 + np.sin(a)*z/gsd) / np.cos(a)
+    texture = 0.35 + 0.07*np.sin(0.31*x-0.4*y) + 0.05*np.cos(0.62*x+0.1*y)
+    sun = np.array([[0.6, 0., 0.8], [0., -0.6, 0.8], [0., 0.6, 0.8]])
+    data = texture*sun[:, 2, None, None]
+    result = il.estimate(data, angles, gsd, sun, max_abs_m=12., increment_m=0.10)
+    assert result["mode"] == "illumination"
+    assert np.nanmedian(np.abs(result["height_m"]-z)) < 0.06
