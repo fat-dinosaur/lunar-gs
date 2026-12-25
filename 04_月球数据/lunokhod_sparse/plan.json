@@ -1,0 +1,31 @@
+{
+  "id": "E008-RR-sparse-D1",
+  "parent": "7640d19fb4d2fc52b00f2415dbce14969654122b",
+  "scope": "Only public geometry, code and the single artificial dev/1 allowlisted input. No real pixels, altimetry, other scenes or generator inputs. Freeze inference before opening development truth. CPU 1.",
+  "pids": [
+    "M1113965174RC",
+    "M1113986482RC"
+  ],
+  "radius_m": 1737400,
+  "frame": "MOON_ME_DE421",
+  "orbit": [
+    "grail",
+    "pds3",
+    "v02"
+  ],
+  "science_columns": [
+    24,
+    5024
+  ],
+  "input_sha256": "86c0b64174edcb043e47aeae5136f555b0f252d12561a49dcf8687bb3c8270c7",
+  "runtime_sha256": "fb2371ada3cc266987e65b6101f6e55c2fa0bcf9cc4adae77b686b13181fa490",
+  "windows_sha256": "e92e498ae24d9fc5f31fc251d51a13d1c4f1e2b10f3aec2632689cc34809cb7f",
+  "estimator_base_sha256": "2ae3d382dd49a481f640218109f237d3a7f2f403bcc06c8855446b3cf12b1eef",
+  "dev_bounds": "unique position in station_windows.csv within 1e-9 deg, stable_64 == 1, windows_64_m. No inference of bounds from truth.",
+  "bounds": "One or more finite ordered intervals inside [-11000,+11000] m. Gaps forbidden. Do not fit or clip to these bounds. The queried height must be strictly interior by more than 0.1 m (geometry refinement). Do not report estimates on refusal. No detector margin extrapolated from other positions.",
+  "matching": "Use unchanged wide_transfer D1 native and local Jacobian-oriented wide_ties passes, score-ranked 5 px deduplication. Do not align the center with any height, do not use direction-correlation results. Assume registered Strip.data, .top, .left, raw zero-based I/F with NaN invalid. Min 16 matches, >=350 px span in both views, >=3 occupied 160 px bins.",
+  "line": "Anchor view 0. Bias = observed minus nominal second line. Solve using signed ray gap derivative at +/-1 px, two iterations. Forward rays 5..175 deg; |bias|<=32 px, horizontal-half agreement <=2 px, |residual|<=1.5 px, retain >=60% with spatial support.",
+  "local": "Unchanged E007 robust local plane at first supported radius of 80,140,220,340,500 m in the gnomonic EN frame. >=8 points in >=3 quadrants with convex hull and nearest <=160 m. Reject poor fit, layer gap, steepness, inconsistent line or scale using frozen wide_transfer guards. Reproject exact point into both strips and require science and four valid bilinear neighbors. Reject if invalid or invisible.",
+  "score": "Only after prediction lock. Compare radial center height to middle of odd grid, signed row to row_bias_px. Pass only if both finite and abs errors <=20 m and <=1 px. Missing or invalid truth counts as unscored, never substitutes zero or fills from another cell. All refusals remain scheduled. No retuning or second dev run to change model.",
+  "controls": "Bounds incl. gap, safety margin and malformed intervals. Missing/nonfinite truth, double layer, unsupported and invalid strips. Exact injected observations with offsets and both signs using actual cameras."
+}
