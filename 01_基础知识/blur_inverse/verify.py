@@ -8,7 +8,7 @@ from time import perf_counter
 import numpy as np
 
 from boxes import BoxPlan, local_interval, inflated_error, D
-from exact import ExactLine, minimum_error, mix, Q, TAPS, WIDTHS
+from exact import ExactLine, minimum_error, mix, adjoint, Q, TAPS, WIDTHS
 
 STRONG = (1, 2, 1)
 SIGNED = (-1, 10, -1)
@@ -156,8 +156,29 @@ def psf():
     return results
 
 
+def paper_examples():
+    # Check the explicit dual and the two alternating witnesses from THEORY.md.
+    w = [1, -6, 35, -204, 1189, 1189, -204, 35, -6, 1]
+    check(adjoint(w) == [1]+[0]*4+[8119, 8119]+[0]*4+[1])
+    pair = F(16*sum(map(abs, w))+2*Q, 8119)
+    check(pair == F(54112, 8119))
+    y = [2048]*N
+    for taps, amp in ((TAPS, 2), (STRONG, 2048)):
+        for sign in (-1, 1):
+            z = [2048+sign*amp*(-1)**i for i in range(N+2)]
+            check(max(abs(F(h, sum(taps))-2048) for h in mix(z, taps)) <= 1)
+    for k, ref in ((2, pair), (4, F(508384, 47321)), (8, F(30134080, 1607521))):
+        lo, hi = local_interval(y, (N-k)//2, k)
+        check((hi-lo)*Q == ref < 4*k)
+    lo, hi = local_interval(y, 15, 2, 0, taps=STRONG)
+    check((lo, hi) == (F(2, 3)-F(8, 3*Q), F(4, 3)+F(8, 3*Q)))
+    lo, hi = local_interval(y, 15, 2, 4, taps=STRONG)
+    check((hi-lo)*Q == F(8432, 11))
+
+
 def main():
     start = perf_counter()
+    paper_examples()
     z, random_y = generate()
     result = dict(scope="synthetic only", batch=check_batch(z, random_y),
                   width_order=["sum_outer", "sum_exact_singletons", "outer", "optimal"],
