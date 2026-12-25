@@ -1,0 +1,25 @@
+schema: 1
+name: lunar-gs
+question: 高斯泼溅何时能辨认真实月面起伏，何时会将亮度变化误判为地形？
+entry: tools/lunar.py
+milestones:
+  - {id: v0.1, goal: 换机后可以离线重跑几何与模拟验证}
+  - {id: v0.2, goal: 区分真实起伏与相同外观的平地}
+  - {id: v0.3, goal: 可复现的同场高斯提取对照和立体匹配基线}
+  - {id: v0.4, goal: 真实 NAC 推扫与独立测高检查}
+  - {id: v0.5, goal: 训练和测试完全隔离的候选改进与消融}
+  - {id: v0.6, goal: 异地复核与盲测}
+  - {id: v1.0, goal: 经核验的论文和公开研究归档}
+tasks:
+  - {id: T07, owner: '00', state: active, scope: tools, depends: [], check: check}
+  - {id: T08, owner: '01', state: active, scope: 01_基础知识, depends: [], check: review}
+  - {id: T09, owner: '02', state: active, scope: 02_高斯泼溅学习, depends: [], check: review}
+  - {id: T10, owner: '03', state: active, scope: 03_参考文献, depends: [], check: review}
+  - {id: T11, owner: '04', state: active, scope: 04_月球数据, depends: [], check: review}
+  - {id: T12, owner: '05', state: active, scope: 05_算法代码, depends: [], check: check}
+  - {id: T13, owner: '06', state: active, scope: 06_实验与结果, depends: [], check: check}
+  - {id: T14, owner: '07', state: active, scope: 07_毕业论文, depends: [], check: private}
+  - {id: T15, owner: '08', state: active, scope: 08_汇报与答辩, depends: [], check: private}
+  - {id: E000, owner: '00', state: active, scope: 06_实验与结果, depends: [], check: reproduce}
+  - {id: E001, owner: '00', state: planned, scope: 06_实验与结果, depends: [T12, T13, E000], check: reproduce}
+  - {id: E002, owner: '00', state: planned, scope: 06_实验与结果, depends: [T11], check: review}
