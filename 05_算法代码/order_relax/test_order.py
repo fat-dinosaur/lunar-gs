@@ -138,6 +138,31 @@ class Check(unittest.TestCase):
         self.assertRaises(ValueError, Model, problem(views, 1, 1, queries))
         self.assertEqual(certify(problem(views, 0, 1, queries), queries, nodes=0)[0]["action"], "strict")
 
+    def test_affine_potential(self):
+        from planes import potential, affine_point
+        self.assertIsNone(potential(2, [(0,1,F(-1,3)),(1,0,F(1,4))]))
+        v = potential(2, [(0,1,F(-1,3)),(1,0,F(1,3))])
+        self.assertEqual(v[1]-v[0], -F(1,3))
+        m = Model(self.instances["edge32"])
+        self.assertIsNone(affine_point(m, F(0), F(0), [F(0)]*2))
+        self.assertTrue(valid_point(m, affine_point(m, F(1,2), F(), [F()]*2)))
+
+    def test_augmented_witness_only(self):
+        from planes import augment
+        from decide import items
+        orig, updated = read("decisions"), read("affine")
+        targets = {"third32_21/25": "strict", "bars32_1/2": "strict",
+                   "flip2_1/2": "unresolved", "mix32_1/2": "reversible"}
+        for label, case, qs in items():
+            if label not in targets:
+                continue
+            cert = unpack(orig[label])
+            new, _, _ = augment(case, qs, cert)
+            self.assertEqual(cert["anchor"], new["anchor"])
+            self.assertEqual(cert["objective"]["proof"], new["objective"]["proof"])
+            self.assertEqual(new["objective"]["witnesses"], unpack(updated[label]))
+            self.assertEqual(replay(case, qs, new)["action"], targets[label])
+
     def test_random_log(self):
         with (HERE/"random.csv").open() as f:
             records = list(csv.DictReader(f))
