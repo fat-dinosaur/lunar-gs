@@ -1,0 +1,109 @@
+{
+  "id": "C005",
+  "kind": "simulation",
+  "statement": "32 个新地形块中的 0 个达到联合成功标准。主条件下，在相同立体初值之上，高斯优化把同貌对照恢复差误差从 0.169 m 提高到 0.390 m。",
+  "limitations": "预先指定的模拟、局部高斯表面和读出。每块两个直径平均，种子已公开。联合检验失败不等于所有指标都退化，亦不能外推真实地貌或所有高斯方法。",
+  "checks": [
+    {
+      "run": "E003",
+      "path": [
+        "decision",
+        "planned"
+      ],
+      "value": 32
+    },
+    {
+      "run": "E003",
+      "path": [
+        "decision",
+        "complete"
+      ],
+      "value": 32
+    },
+    {
+      "run": "E003",
+      "path": [
+        "decision",
+        "wins"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E003",
+      "path": [
+        "decision",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E003",
+      "path": [
+        "decision",
+        "p_one_sided"
+      ],
+      "value": 1.0
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "pairs",
+        "init_mean_to_refined",
+        "base_loss_m"
+      ],
+      "value": 0.16855177136360214
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "pairs",
+        "init_mean_to_refined",
+        "candidate_loss_m"
+      ],
+      "value": 0.3899794104031113
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "pairs",
+        "init_mean_to_refined",
+        "change",
+        "loss_m",
+        "mean"
+      ],
+      "value": 0.22142763903950916
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "pairs",
+        "init_mean_to_refined",
+        "change",
+        "loss_m",
+        "low"
+      ],
+      "value": 0.18751822719295258
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "pairs",
+        "init_mean_to_refined",
+        "change",
+        "loss_m",
+        "high"
+      ],
+      "value": 0.255060163680029
+    }
+  ]
+}

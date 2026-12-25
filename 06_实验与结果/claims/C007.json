@@ -1,0 +1,114 @@
+{
+  "id": "C007",
+  "kind": "observation",
+  "statement": "在 25 个相邻开发地块上，同源产品 A 与预测相邻格点高差的 MAE 均值从初值的 1.599 m 增至 1.852 m。24 处增大，1 处减小。去掉重复使用的 g13 后均值变化为 +0.252 m。",
+  "limitations": "同源参考的原生 2 m 格点。位置间和相邻边有相关性，平滑程度与产品分辨率影响结果，不代表月面真值或独立精度。",
+  "checks": [
+    {
+      "run": "E004",
+      "path": [
+        "independent"
+      ],
+      "value": false
+    },
+    {
+      "run": "E004",
+      "path": [
+        "all",
+        "pairs",
+        "init_to_refined",
+        "increment_mae_m",
+        "n"
+      ],
+      "value": 25
+    },
+    {
+      "run": "E004",
+      "path": [
+        "all",
+        "pairs",
+        "init_to_refined",
+        "increment_mae_m",
+        "base_mean"
+      ],
+      "value": 1.5985843931875718
+    },
+    {
+      "run": "E004",
+      "path": [
+        "all",
+        "pairs",
+        "init_to_refined",
+        "increment_mae_m",
+        "candidate_mean"
+      ],
+      "value": 1.8521250408519183
+    },
+    {
+      "run": "E004",
+      "path": [
+        "all",
+        "pairs",
+        "init_to_refined",
+        "increment_mae_m",
+        "mean"
+      ],
+      "value": 0.25354064766434614
+    },
+    {
+      "run": "E004",
+      "path": [
+        "all",
+        "pairs",
+        "init_to_refined",
+        "increment_mae_m",
+        "median"
+      ],
+      "value": 0.2805731475977651
+    },
+    {
+      "run": "E004",
+      "path": [
+        "all",
+        "pairs",
+        "init_to_refined",
+        "increment_mae_m",
+        "down"
+      ],
+      "value": 1
+    },
+    {
+      "run": "E004",
+      "path": [
+        "all",
+        "pairs",
+        "init_to_refined",
+        "increment_mae_m",
+        "up"
+      ],
+      "value": 24
+    },
+    {
+      "run": "E004",
+      "path": [
+        "all",
+        "pairs",
+        "init_to_refined",
+        "increment_mae_m",
+        "tied"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E004",
+      "path": [
+        "excluding_reuse",
+        "pairs",
+        "init_to_refined",
+        "increment_mae_m",
+        "mean"
+      ],
+      "value": 0.2524142935004537
+    }
+  ]
+}
