@@ -18,9 +18,12 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-if str(HERE) not in sys.path:
-    sys.path.insert(0, str(HERE))
-from acquire import CACHE, PIDS, check, digest
+if __package__:
+    from .acquire import CACHE, PIDS, check, digest
+else:
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    from acquire import CACHE, PIDS, check, digest
 
 PLAN = json.loads((HERE / "plan.json").read_text(encoding="utf8"))
 R = PLAN["radius_m"]
@@ -183,8 +186,10 @@ def project(cams, lon_deg, lat_deg, h_m=0.):
             out[pid] = dict(inside=False, sample=None, line=None, reason=str(exc))
             continue
         ok = c.inside(s, l)
-        out[pid] = dict(inside=ok, sample=s, line=l,
-                        reason="ok" if ok else "outside_science_columns")
+        reason = "ok" if ok else "outside_science_or_line_bounds"
+        if ok and point @ (c.pose(l)[0]-point) <= 0:
+            ok, reason = False, "not_near_side_of_test_sphere"
+        out[pid] = dict(inside=ok, sample=s, line=l, reason=reason)
     return out
 
 
