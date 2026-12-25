@@ -1,0 +1,47 @@
+{
+  "trial": "E008 synthetic only",
+  "phase": "truth and simulation parameters",
+  "order": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "image_seal_commit": "3f6176c5ce03a47eff7e0a9424de51f6a207d9ff",
+  "prediction_receipt_from_coordinator": {
+    "commit": "616d6b3b959896c5aea408d733e3472735322b69",
+    "prediction_json_sha256": "510bd6689cd3d06aea7bb3c9b5b62f0c112c43b9fe6b4eef7ba4c6732a56728f",
+    "checked_by_generator": false
+  },
+  "sha256_lf": {
+    "seed.hex": "65f404d4252f4db09f499ac51b58fbe6c83faaf7f08a150235532e38e61f6888",
+    "cases.json": "10099a46ee8f63987a8b8aea797e1621e7c1f5272dffe4d677bd11a2e7afb750",
+    "quality.json": "795104107e3ff27dc9e774e9a4f056c80bcc094cf15944f6004bbaab54456977",
+    "verify.py": "e9c0d7e9b417321b8526dd1a0d3d58b2ac4288998e59064662c26b0d8f6ddeea"
+  },
+  "environment": {
+    "system": "Windows",
+    "machine": "AMD64",
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "spiceypy": "8.4.0",
+    "cspice": "CSPICE_N0067",
+    "cpu_threads": 1
+  },
+  "replay": {
+    "command": "simulate.py --released local/lunokhod_sim/public.seed --verify",
+    "shared": "common orbit kernels and spiceypy from shared project root",
+    "same_host": true,
+    "exit_code": 0,
+    "verified_orders": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "scope": "rendered arrays: keys, dtypes, shapes and bytes; exact diagnostic text"
+  }
+}
