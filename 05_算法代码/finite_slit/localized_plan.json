@@ -1,0 +1,6 @@
+{
+  "scope": "Additional E012 S2 localized directions, registered following 7a92410. No changes to main or additional trials.",
+  "fixed_support": "Use plan.json multi.h and multi.c, four views, two rectangles, up diagonal, all five pitches. Physical velocity g = max(1 - ((x-.18)^2+(y+.09)^2)/.65^2,0)^3. Compare detector-domain GL96 and 160; finite difference +/-1e-4 at GL96. Require max discrepancy under 1e-7. Compare mesh gradient contraction against GL160 with last three pitch levels max error order >=1.65 and final pooled relative L2 <2%.",
+  "moving_support": "At each resolution displace just the node (0,0). Compare exact same nodal perturbation to FD +/-1e-5 in both pixels over all 4 views and 5 levels. Require max error <2e-7. Report signed slope and slope/pitch^2, no constant-field limit assumed.",
+  "statement": "Summarize reference.estimates sign-certification counts on the original 80 smooth cases. If |estimated rate| > analytic error bound plus unit-speed quadrature error, predict its sign. Check all certified signs; no lower threshold on counts. This is a conditional exact-arithmetic bound, not a floating-point enclosure."
+}

@@ -1,0 +1,132 @@
+{
+  "trial": "E012 S2. Synthetic finite rectangular detector support; pre-code plan.",
+  "source": "Only the public 76dc638:05_算法代码/official_tangent/protocol.md equations and newly generated analytic controls. No original renderer, flight data, or other test data.",
+  "principle": "Fixed chart; continuous P1 heights and radiance on a conforming grid; perspective triangle projection, clip to pixel, integrate perspective-correct barycentrics with positive Duffy GL. Independent height/material adjoint via weak transport, shared-edge continuity and depth Jacobian cancellation. No perspective image warp, no per-view chart rebuild. Fixed chart is not a claim of exact rotation invariance at finite pitch.",
+  "theory": "Derive gradient over inverse footprint with no normal derivative. Seek O(pitch^2) bounds at fixed nonzero angular area, conditional on C^2 smoothness, visibility margins, bounded positive depth and full detector coverage. Bound numerical quadrature separately.",
+  "software": "Python 3.12, one CPU thread, NumPy, PyTorch only for custom first-order backward. Source remains independent.",
+  "slit": {
+    "H": 30,
+    "s": [
+      0.75,
+      -0.9
+    ],
+    "p_half": 0.5,
+    "q_half": [
+      0.5,
+      0.25
+    ],
+    "zero_limit": "analytic; no degenerate 2D integration",
+    "field": "b=smoothstep(y+.5), h=.37*b, speed=b; c=.2+.7*b or c=.5+.03*x",
+    "phase": "two rows at y=+/-.5, x=.5*i+(.17+j*.5/24)% .5, i=-20..20, j=0..23",
+    "controls": "Report signed derivative error against the original continuous equation AND the discrete linear interpolation in y; no zero-point calibration. Also refine chart [-2,2]^2 sampling original smoothstep."
+  },
+  "alias": "Same original chart samples with c=.2 or .9 on y=+/- .5 as appropriate. On |y|<=.405 define c+/−=.55+/−.7H y/(H−.37 b(y)), smoothly taper to original between .405 and .5. Check simultaneous exact equality of baseline finite rays after +/-q pairing for both s and both widths. Derivatives must have opposite signs. Retain unknown cases, do not use these functions in reconstruction.",
+  "multi": {
+    "angles": "[s,azimuth degree]",
+    "views": [
+      [
+        0.75,
+        0
+      ],
+      [
+        -0.9,
+        37
+      ],
+      [
+        0.38,
+        90
+      ],
+      [
+        -0.43,
+        -31
+      ]
+    ],
+    "pixels_pq": [
+      [
+        -0.5,
+        0.5,
+        -0.5,
+        0.5
+      ],
+      [
+        -0.13,
+        0.81,
+        -0.51,
+        0.19
+      ]
+    ],
+    "pitches": [
+      0.5,
+      0.25,
+      0.125,
+      0.0625,
+      0.03125
+    ],
+    "diagonal": [
+      "up",
+      "down"
+    ],
+    "domain": [
+      -2,
+      2
+    ],
+    "fields": "constant, x coefficient, y coefficient, (a,kx,ky,phi) for each a*sin(kx*x+ky*y+phi)",
+    "h": [
+      0.14,
+      0.06,
+      -0.02,
+      [
+        0.24,
+        0.95,
+        0.62,
+        0.3
+      ],
+      [
+        0.13,
+        -0.5,
+        1.12,
+        -0.4
+      ]
+    ],
+    "g": [
+      0.5,
+      0,
+      0,
+      [
+        0.24,
+        0.4,
+        -0.72,
+        0.2
+      ],
+      [
+        0.11,
+        -0.37,
+        0.88,
+        0.4
+      ]
+    ],
+    "c": [
+      0.46,
+      0,
+      0,
+      [
+        0.14,
+        1.6,
+        0.5,
+        -0.1
+      ],
+      [
+        0.105,
+        -0.43,
+        1.7,
+        -0.7
+      ]
+    ]
+  },
+  "reference": "Detector-domain 16x16/32x32 Gauss-Legendre with scalar height bisection and implicit differentiation; compare centered FD at 1e-4. Verify P1 quadrature with two orders and physical VJP with FD. Measure diagonal, phase and camera effects; retain coarse failures.",
+  "criteria": [
+    "Abort unsupported geometry (nonpositive depth, visible folds, partial coverage). Reject any claim under unresolved intersample folds. Constant-material height derivative <1e-10. Reject same-sample identifiability if opposite-signed responses at identical baseline agree within 1e-12.",
+    "Oracle agreement 1e-10 and finite difference <1e-8; P1 height/material adjoints vs numerical slope <2e-7 off contacts. Explicitly report contacts separately. Geometric and quadrature error upper bounds must hold within 1e-9 for registered smooth fields.",
+    "Report 80 smooth cases without selection. Seek pooled max derivative order >=1.65 over last three levels and relative L2 <2% at finest. Phase-only 2-row case tests sign retention only; no precision guarantee against unknown subcell shape. Report negative cases, no fitting."
+  ]
+}
