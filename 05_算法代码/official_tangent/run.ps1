@@ -6,6 +6,7 @@ $root=(Resolve-Path -LiteralPath "$PSScriptRoot/../../local/official_probe").Pat
 Set-Location -LiteralPath $root
 $env:PYTHONDONTWRITEBYTECODE='1'
 $env:OMP_NUM_THREADS=$env:MKL_NUM_THREADS=$env:OPENBLAS_NUM_THREADS=$env:MAX_JOBS='1'
+$env:MKL_THREADING_LAYER="SEQUENTIAL"
 $env:CONDA_PKGS_DIRS="$root\packages"
 $env:XDG_CACHE_HOME="$root\cache"
 $env:CUDA_CACHE_PATH="$root\cudacache"

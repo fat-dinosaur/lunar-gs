@@ -8,8 +8,8 @@ import math
 from pathlib import Path
 import sys
 
-import numpy as np
 import torch
+import numpy as np
 
 from physical import CASES, TAU, VIEWS, integral, physical_record
 
