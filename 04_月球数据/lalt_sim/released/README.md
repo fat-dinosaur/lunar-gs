@@ -11,3 +11,9 @@
 $d = '04_月球数据/lalt_sim'
 & 'D:\conda\miniconda3\Scripts\conda.exe' run --no-capture-output -n py312 python -B "$d/simulate.py" --released "$d/released/held.json" --verify
 ```
+
+## 原生成器重放
+
+在解封提交 7103f3c 后，使用未改动的 8b04521 生成器对三个算例统一执行 --verify。进程退出码 0。所有 6 个 NPZ 共 30 个数组的键、形状、数据类型与按 C 顺序展开的内容字节一致。原始文件摘要复核通过，逐景几何、I/F 统计、起始行及双景最小余量也与初次记录逐值相同。详见 [重放记录](replay.json)。每个字段的 array_bytes_sha256 只覆盖按 C 顺序展开的数组字节，数据类型与形状另列。
+
+首次解封时生成器在 Windows 写出的 checks.json 使用 CRLF 换行，Git 文本归档按 LF 保存。初次清单中的检查摘要对应本地 CRLF 原件，重放清单用 source_checks_sha256 保留它，checks_sha256 对应已提交的 LF 文件。逐字节确认两者仅换行不同。held.json、联合回执、全部影像和真值的摘要保持不变。
