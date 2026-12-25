@@ -42,6 +42,10 @@ def doctor():
 
 def validate_tasks(project):
     tasks = project["tasks"]
+    owners = project.get("owners", [])
+    if (not owners or len(set(owners)) != len(owners) or
+            not all(isinstance(x, str) and re.fullmatch("[0-9]{2}", x) for x in owners)):
+        raise ValueError("a unique list of two-digit owner IDs is required")
     ids = {x["id"] for x in tasks}
     if not tasks or len(ids) != len(tasks):
         raise ValueError("task IDs must be unique and nonempty")
@@ -51,7 +55,7 @@ def validate_tasks(project):
         title = t["id"]
         if not re.fullmatch(r"(?:T[0-9]{2,}|E[0-9]{3})", title):
             raise ValueError(f"{title}: unexpected id")
-        if t["owner"] not in {f"{i:02}" for i in range(11)}:
+        if t["owner"] not in owners:
             raise ValueError(f"{title}: unknown owner")
         folder = (ROOT/t["scope"]).resolve()
         if not folder.is_relative_to(ROOT) or not folder.is_dir():
