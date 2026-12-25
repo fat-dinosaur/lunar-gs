@@ -1,0 +1,59 @@
+{
+  "site": "NAC_IFPASP_52909N137022_1",
+  "rank_commit": "2c5aed2",
+  "metadata_only": true,
+  "frame": "MOON_ME_DE421",
+  "radius_m": 1737400,
+  "center_lon_lat_deg": [
+    137.021959,
+    52.908868
+  ],
+  "overlap_probe_lon_lat_deg": [
+    136.77,
+    52.91
+  ],
+  "fixed_halfwidths_m": [
+    1024,
+    2048
+  ],
+  "probe_heights_m": [
+    -10000,
+    -8000,
+    -6000,
+    -4000,
+    -2000,
+    -1000,
+    0,
+    1000,
+    2000,
+    4000,
+    6000,
+    8000,
+    10000
+  ],
+  "delta_m": 4,
+  "products": [
+    "M1115627847LC",
+    "M1115656261LC"
+  ],
+  "orbits": [
+    16640,
+    16644
+  ],
+  "source": "PDS3 v1.9 attached labels, central coordinates and approximate overlap from metadata, no pixel data",
+  "orientation": "raw 0-based sample,line centers, no reversal or binning",
+  "local": "x east, y north in equidistant cylindrical coordinates on nominal sphere with standard parallel 52.908868 deg, h radial relative to nominal sphere. Corners as east and south offsets from overlap probe.",
+  "main": "grail + PDS3 time",
+  "alternatives": [
+    "regular + PDS3 time",
+    "grail + XML time"
+  ],
+  "solver_model": "orbit/pushbroom.py",
+  "conditions": {
+    "max_roundtrip_px": 0.002,
+    "max_sincpt_m": 0.0001,
+    "attitude_max_element_diff": 1e-10,
+    "require_gap_free": true,
+    "max_synthetic_closure_m": 0.003
+  }
+}
