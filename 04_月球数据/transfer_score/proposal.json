@@ -1,0 +1,23 @@
+{
+  "status": "proposal_only_not_authorization",
+  "role": "GB-S spatial transfer on the same orbits. Never absolute height validation.",
+  "version": "GB-S-score-proposal-1",
+  "parent": "GB-1",
+  "n_sites": 64,
+  "footprint_half_width_m": 12,
+  "buffer_px": 128,
+  "height_limits_m": [
+    500,
+    2000
+  ],
+  "evidence": "Frozen source grids vs raw simultaneous stereo consistency of two 2010 views. No targets for model building or alignment.",
+  "primary_metric": "target 23 unregistered patch ZNCC",
+  "support": "11 x 11 fixed queries, 2.4 m step in the east/south ground frame. Use actual ray projection and validate all bilinear neighbours. Adapt grid orientation and centre explicitly to GB-S before lock. Do not apply development offsets.",
+  "min_common_sites": 56,
+  "denominator": "64, including missing/failed. Compute every possible method score. Report each failure and use named paired contrasts. No deletions for poor texture or residuals. Count constants as unscorable.",
+  "block": "16 preassigned 2x2 adjacent groups on the 8x8 grid; row and column indices 0..7 grouped by integer division by 2. No pixel-wise inference. Blocks are descriptive.",
+  "sensitivity_gate": "Both fixed plane minus its +8 m and fixed plane minus its -8 m controls must have median >=0.05 and at least 43/64 strict wins each. Also median correct target pair minus wrong-site rotated-by-one-index pairing >=0.05 on at least 48 available pairs. No claim on failure.",
+  "model_gate": "After sensitivity passes and on >=56 sites with candidate and both baselines, require median paired gain >=0.02 against each of flat and stereo, >=43/64 strict wins against each, and >=12/16 positive block medians against each. Blocks with <3 available comparisons count as non-wins. Missing sites count as non-wins. Repeat no tuning or substitution.",
+  "secondary": "Rank correlation, narrow vs wide cross-year pairs and slope or inversion serve only as diagnostics. No promotion or metric switching after opening targets.",
+  "margin": "Proposed practical cutoffs on [-1,1], not a significance level or proof of height accuracy. Freeze code, positions, masks, source-only model and hashes before target access. No GB-S code or data access in this development package."
+}

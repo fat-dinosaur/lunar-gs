@@ -1,0 +1,54 @@
+{
+  "version": "GB-D35-score-v1",
+  "parent": "0a4af483dcffa82ff500996f71bbd6576af78006",
+  "role": "development; no targets used to build or select source predictions",
+  "gb1_sha256": "fbcf1e685133d96fc3b3b6eb083c823c5fbe7592d1b9af2551cc6701cd0c649c",
+  "primary_sha256": "4e9133acdf5594bc27da81dc0195b25a74c5eafac62edfd857e8c48cb8805316",
+  "pids": [
+    "M159284852RC",
+    "M159291638RC",
+    "M143940484RC",
+    "M143947267RC"
+  ],
+  "denominator": 35,
+  "primary": "raw-target-pair ZNCC, no registration",
+  "grid": {
+    "n": 64,
+    "gsd_m": 0.6,
+    "indices": [
+      11.5,
+      51.5,
+      4
+    ],
+    "abs_max_m": 12
+  },
+  "source": {
+    "zncc_width": 7,
+    "height_step_m": 0.5,
+    "median_width": 5,
+    "gaussian_sigma": 1.25,
+    "huber_m": 1,
+    "huber_iterations": 8,
+    "valid_start_stop": [
+      10,
+      54
+    ]
+  },
+  "models": [
+    "flat",
+    "stereo",
+    "slope",
+    "inverted",
+    "down8",
+    "down4",
+    "up4",
+    "up8",
+    "tilt_minus",
+    "tilt_plus"
+  ],
+  "slope_perturbation": 0.25,
+  "controls": "offsets from fixed zero, slopes along rectified x, sign reversal of stereo relief, target B from next scheduled site modulo 35 without skipping failures",
+  "comparison": "paired per-site medians, fraction positive, 10/90 percentiles, keep all failed sites and report ties, no outcome-based deletions",
+  "phase": "2011 hash before opening 2010 development pixels. No GB-S. No reference products. No target registration, gains fitted to targets or target-dependent calibration.",
+  "threads": 1
+}
