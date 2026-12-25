@@ -94,6 +94,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("split", choices=["dev", "test"])
     p.add_argument("commitment")
-    p.add_argument("--name", choices=["paired", "replay"], default="paired")
+    p.add_argument("--name", choices=["paired", "replay", "guarded", "guarded_replay"], default="paired")
     args = p.parse_args()
     evaluate(args.split, args.commitment, args.name)

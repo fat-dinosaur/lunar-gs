@@ -11,7 +11,7 @@ KEYS = ("1", "2", "3")
 DEV = ROOT / "local/lalt_sim/dev"
 
 
-def predict(split, name):
+def predict(split, name, *, solver=solve_pair):
     src = DEV if split == "dev" else BASE / "anonymous"
     out = BASE/split/name
     records = []
@@ -21,7 +21,7 @@ def predict(split, name):
             lon, lat, imgs = artificial(src/key/"image.npz")
             binding = dict(split=split, key=key, lon=lon, lat=lat, row=[st.top for st in imgs],
                            images=[array_hash(st.data) for st in imgs])
-            meta, maps = solve_pair(cams, lon, lat, imgs)
+            meta, maps = solver(cams, lon, lat, imgs)
             meta = independent_route(cams, lon, lat, imgs, meta)
             signature = sha(encoded(binding))
             receipt = store_case(out, key, signature, meta, maps)
