@@ -148,6 +148,10 @@ def experiment(args):
         sys.path.insert(0, str(SRC.parent/"laser_pairs"))
         from score_public import replay
         rows, stats = replay(cfg, target)
+    elif args.id in ("E009", "E010"):
+        sys.path.insert(0, str(EX/"replication"))
+        from paired_archive import replay
+        rows, stats = replay(cfg, target)
     elif args.id == "E011":
         sys.path.insert(0, str(EX/"replication/E011"))
         from archive11 import replay
