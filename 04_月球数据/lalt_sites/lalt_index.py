@@ -1,5 +1,5 @@
 """Fetch WKT metadata for 168 LALT daily products, never the data tables."""
-from fetch import ODE, fetch
+from fetch import JAXA, ODE, fetch
 import json
 import time
 
@@ -14,6 +14,12 @@ def get_page(index):
 
 
 if __name__ == "__main__":
+    fetch("root.html", JAXA)
+    meta = fetch("iipt.json", ODE, dict(query="iipt", target="moon", output="json"))
+    catalog = json.loads(meta)["ODEResults"]["IIPTSets"]["IIPTSet"]
+    item, = (item for item in catalog if item["DataSetId"] == "SLN-L-LALT-4-TOPO-LGT-TS-V2.0")
+    if int(item["NumberProducts"]) != 168 or item["ValidFootprints"] != "T":
+        raise ValueError("review current inventory before screening")
     for index in range(1, 169, 6):
         try:
             get_page(index)
