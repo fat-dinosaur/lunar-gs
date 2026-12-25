@@ -1,0 +1,45 @@
+{
+  "extension": "E012 S2 additional controls after 6ba7c85. Does not modify primary criteria or implementation.",
+  "rationale": "Separate exact invariance at fixed represented physical fields from mesh interpolation error. Separate first variation of the exact integral from the derivative of the cubature program. Require nonzero response at an edge contact.",
+  "affine": {
+    "fields": "as in plan.json",
+    "h": [
+      0.25,
+      0.13,
+      -0.11
+    ],
+    "c": [
+      0.43,
+      0.11,
+      -0.06
+    ],
+    "g": [
+      0.6,
+      -0.14,
+      0.12
+    ],
+    "chart": "[-2,2]^2. Pitches 1,.5,.125 and an interiorly shifted .5 grid with x+.17, y-.11 and unchanged endpoints.",
+    "cases": "Reuse all 4 views, 2 boxes and both diagonals of plan.json, H=30, order=6.",
+    "criteria": "All 64 match the detector reference within 1e-10 in value and rate."
+  },
+  "near": {
+    "case": "Same fields, H=4, grid pitch 1 and up diagonal. All 4 views and both pixels. Reference detector order 32 versus 16.",
+    "orders": [
+      2,
+      4,
+      6,
+      10
+    ],
+    "criteria": "Report all levels against independent continuous integral and centered FD 1e-5. Require <1e-9 quadrature error at order 10 and <2e-7 FD disagreement. A low-order mismatch >1e-9 against FD precludes interpreting the general backward as exact cubature differentiation."
+  },
+  "contact": {
+    "case": "P1 on pitch .5 at nadir H=30, centered unit square exactly touches grid lines. h=0, g=.7+.15*cos(x-y), c=.5+.1*sin(.85*x+y+.33), up diagonal.",
+    "steps": [
+      0.001,
+      0.0001,
+      0.00001,
+      0.000001
+    ],
+    "criteria": "Report both one-sided slopes, require nonzero rate >1e-6 absolute and finest discrepancy <1e-7."
+  }
+}
