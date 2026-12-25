@@ -210,4 +210,4 @@ def estimate(images, angles_deg, gsd_m, *, min_m=-3.0, max_m=3.0, step_m=0.1):
     prepared = _cost(data, np.deg2rad(angles), levels)
     if prepared is None:
         return _empty(data.shape[1:])
-    return _reconstruct(prepared, levels, gsd_m, 2.0, 2.0)
+    return _reconstruct(prepared, levels, gsd_m, 0.5, 0.5)
