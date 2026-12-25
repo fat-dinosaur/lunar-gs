@@ -1,0 +1,310 @@
+{
+  "branch_leaf_count": 19,
+  "center_csv_sha256": "64d2f06e9ff0ff669909bbe643c8b435b3101e86c9d9eca73276d48b30db01b1",
+  "hashes": {
+    "01_\u57fa\u7840\u77e5\u8bc6/cross_track/geometry.py": "f8061454c6707db989e05cd9b3def71f048899b88cc85cd21273df0576235774",
+    "01_\u57fa\u7840\u77e5\u8bc6/cross_track/score.py": "b73f9201534d3fed5ffd74153b70c68302d36b62aa843750b50a9d76788d954f",
+    "01_\u57fa\u7840\u77e5\u8bc6/track_robustness/track_sensitivity.py": "090da0029f7369c7915494ce0403f3438a481b35b68b412c3682e2f7fa368bce",
+    "04_\u6708\u7403\u6570\u636e/lalt_orbit/track_windows.csv": "f16b15aecea0ec26d6bba1ae89506db544d64200007f96ea3db3ed733292ae1f",
+    "05_\u7b97\u6cd5\u4ee3\u7801/external/compare_track.py": "d2bd3e1c940361553d7a60f4b7e8bd9bc34c93075f609f1e92af7e17515cb5a3",
+    "05_\u7b97\u6cd5\u4ee3\u7801/external/score_track.py": "6e590621e6bdf5206ad622919d10f42947a2c72d21086b33131efa31929f2be1",
+    "06_\u5b9e\u9a8c\u4e0e\u7ed3\u679c/protocols/E007.json": "d938830ad922c9092f9c86a72456615924045c8c31d0f54caf6629aba99f4f9c",
+    "06_\u5b9e\u9a8c\u4e0e\u7ed3\u679c/protocols/E007_sources.json": "700088dd453e4056fa4a161cab425883f6e661087037d22631382387236104e1",
+    "06_\u5b9e\u9a8c\u4e0e\u7ed3\u679c/protocols/E007_\u5b9e\u65bd.md": "a6c9953e750b0e6ba0a2c915f06dc03140dbdaff26493c50fb7a091d7754a3cd",
+    "06_\u5b9e\u9a8c\u4e0e\u7ed3\u679c/replication/E007_predictions/prediction.json": "62c32b922930398d20e75cfb682d4601bddc39b67a5e05e0094eef98f75409b0",
+    "06_\u5b9e\u9a8c\u4e0e\u7ed3\u679c/replication/E007_release/first_summary.json": "df68fe129c405b52cebaa45c4ada3c104ecd9d33ef8f85ddd3078b25a321fb2c",
+    "06_\u5b9e\u9a8c\u4e0e\u7ed3\u679c/replication/E007_release/observations.json": "49ecb917dde5e46f0cd5a7a17a1aaf2cb5f385dd83b45bf7cb97a07fa83f8ee8",
+    "06_\u5b9e\u9a8c\u4e0e\u7ed3\u679c/replication/E007_release/release.json": "1061603a50f5eba73ce9b01663b6d867a0aab3d0fbeb8dda88d30f2d8caa8eba"
+  },
+  "matched_source_literals": {
+    "affine_key": "offset_m,half_drift_m",
+    "gap": "control_minus_gs",
+    "schema": "TR01"
+  },
+  "receipts": 154,
+  "reconstructed": {
+    "by_day": {
+      "20080312": {
+        "n": 28,
+        "reason": "insufficient_CT01_support",
+        "status": "missing",
+        "total": 43
+      },
+      "20080326": {
+        "n": 26,
+        "reason": "insufficient_CT01_support",
+        "status": "missing",
+        "total": 35
+      },
+      "20080629": {
+        "n": 32,
+        "reason": "insufficient_CT01_support",
+        "status": "missing",
+        "total": 43
+      }
+    },
+    "equal_pass": {
+      "missing_days": [
+        "20080312",
+        "20080629",
+        "20080326"
+      ],
+      "n": 86,
+      "reason": "incomplete_passes",
+      "status": "missing",
+      "total": 121
+    }
+  },
+  "revision": "4749b01a01bbe936d9997024d75639ccebfd9192",
+  "string_leaf_count": 3,
+  "support": {
+    "20080312": {
+      "ascending_row_order": false,
+      "center_rows_south_north": [
+        47523,
+        47479
+      ],
+      "criteria": {
+        "count": true,
+        "fraction": false,
+        "span": true
+      },
+      "deficit": 5,
+      "gap_crossings": {
+        "lost": 6,
+        "supported": 0
+      },
+      "geometric": 43,
+      "geometric_halfspan_km": [
+        6.2232915308986225,
+        6.287910590652485
+      ],
+      "lost_by_missing_role": {
+        "C+N": 4,
+        "N": 4,
+        "S": 3,
+        "S+C": 3,
+        "S+C+N": 1
+      },
+      "max_lost": 10,
+      "max_reuse": 3,
+      "min_first_second_gap_km": 0.5061077986798501,
+      "min_gate_margin_km": 0.391299176086796,
+      "missing_point_incidences": {
+        "47499": 3,
+        "47500": 3,
+        "47501": 3,
+        "47502": 1,
+        "47503": 3,
+        "47504": 3,
+        "47505": 3,
+        "47506": 2,
+        "47507": 3
+      },
+      "missing_points": {
+        "no_D40": 2,
+        "weak": 7
+      },
+      "n_positions": 53,
+      "nominal": 44,
+      "north_width_km": 82.83529702421313,
+      "ratio": 0.6511627906976745,
+      "required": 33,
+      "span_center_km": 70.33464742860963,
+      "supported": 28,
+      "supported_fullspan_km": [
+        12.496586266,
+        12.511717618
+      ],
+      "supported_halfspan_km": [
+        6.242182978212868,
+        6.257314330074518
+      ],
+      "time_offsets_s": {
+        "4.0": 86
+      },
+      "unique_support_points": 44,
+      "unsupported_geometry": {
+        "gap/ok": 1,
+        "ok/gap": 1,
+        "ok/outside": 4,
+        "outside/ok": 4
+      }
+    },
+    "20080326": {
+      "ascending_row_order": true,
+      "center_rows_south_north": [
+        16927,
+        16966
+      ],
+      "criteria": {
+        "count": true,
+        "fraction": false,
+        "span": true
+      },
+      "deficit": 1,
+      "gap_crossings": {
+        "lost": 9,
+        "supported": 1
+      },
+      "geometric": 35,
+      "geometric_halfspan_km": [
+        6.170771487963996,
+        6.2029748861144425
+      ],
+      "lost_by_missing_role": {
+        "C": 1,
+        "C+N": 1,
+        "N": 2,
+        "S": 3,
+        "S+C": 2
+      },
+      "max_lost": 8,
+      "max_reuse": 3,
+      "min_first_second_gap_km": 0.34587921503864427,
+      "min_gate_margin_km": 0.44930774544819396,
+      "missing_point_incidences": {
+        "16943": 3,
+        "16944": 3,
+        "16945": 1,
+        "16948": 3,
+        "16949": 2
+      },
+      "missing_points": {
+        "no_D40": 2,
+        "weak": 3
+      },
+      "n_positions": 48,
+      "nominal": 43,
+      "north_width_km": 77.37958046260101,
+      "ratio": 0.7428571428571429,
+      "required": 27,
+      "span_center_km": 64.99573641283133,
+      "supported": 26,
+      "supported_fullspan_km": [
+        12.370501776,
+        12.388392552
+      ],
+      "supported_halfspan_km": [
+        6.170771487963996,
+        6.199730287619058
+      ],
+      "time_offsets_s": {
+        "4.0": 70
+      },
+      "unique_support_points": 42,
+      "unsupported_geometry": {
+        "gap/gap": 1,
+        "gap/ok": 2,
+        "ok/gap": 2,
+        "ok/outside": 4,
+        "outside/ok": 4
+      }
+    },
+    "20080629": {
+      "ascending_row_order": false,
+      "center_rows_south_north": [
+        70414,
+        70370
+      ],
+      "criteria": {
+        "count": true,
+        "fraction": false,
+        "span": true
+      },
+      "deficit": 1,
+      "gap_crossings": {
+        "lost": 6,
+        "supported": 0
+      },
+      "geometric": 43,
+      "geometric_halfspan_km": [
+        6.14939352591497,
+        6.262560269697896
+      ],
+      "lost_by_missing_role": {
+        "C": 3,
+        "N": 4,
+        "S": 4
+      },
+      "max_lost": 10,
+      "max_reuse": 3,
+      "min_first_second_gap_km": 0.3573414414989728,
+      "min_gate_margin_km": 0.4204702391948278,
+      "missing_point_incidences": {
+        "70392": 1,
+        "70396": 3,
+        "70397": 3,
+        "70398": 3,
+        "70399": 1
+      },
+      "missing_points": {
+        "no_D40": 3,
+        "weak": 2
+      },
+      "n_positions": 53,
+      "nominal": 48,
+      "north_width_km": 82.18525536117065,
+      "ratio": 0.7441860465116279,
+      "required": 33,
+      "span_center_km": 69.86205801224926,
+      "supported": 32,
+      "supported_fullspan_km": [
+        12.313129997,
+        12.508321403
+      ],
+      "supported_halfspan_km": [
+        6.150394196478967,
+        6.261013778826264
+      ],
+      "time_offsets_s": {
+        "4.0": 86
+      },
+      "unique_support_points": 48,
+      "unsupported_geometry": {
+        "gap/ok": 1,
+        "ok/gap": 1,
+        "ok/outside": 4,
+        "outside/ok": 4
+      }
+    }
+  },
+  "synthetic": {
+    "central_missing": [
+      9,
+      6,
+      9.0,
+      false
+    ],
+    "large_spacing": [
+      0,
+      0,
+      null,
+      false
+    ],
+    "seventeen": [
+      9,
+      9,
+      12.0,
+      true
+    ],
+    "sixteen": [
+      8,
+      8,
+      10.5,
+      false
+    ],
+    "two_adjacent_holes": [
+      17,
+      11,
+      24.0,
+      false
+    ],
+    "two_end_holes": [
+      17,
+      15,
+      21.0,
+      true
+    ]
+  }
+}
