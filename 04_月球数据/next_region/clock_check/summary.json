@@ -1,0 +1,31 @@
+{
+  "source_commit": "4d0dadbdf5dc45fcfbf87e7713f20e7bcdaffc65",
+  "inputs": [
+    {
+      "path": "../spots.csv",
+      "rows": 3148,
+      "bytes": 316020,
+      "sha256": "89f226bd9ac83dfa844916dd7b60cb963b553b99b3257b5d1277257369f6e8b3"
+    },
+    {
+      "path": "../raw/points3.xy",
+      "rows": 100498,
+      "bytes": 8403143,
+      "sha256": "8515a32c149891a0d2d6f79b6f2685baed39dad89309ee5a1b3415d6901abc49"
+    }
+  ],
+  "match": "MET + nearest tick(sub * 2^32) + slot, exact UTC string and exact decimal lon/lat",
+  "orbit": "Inherited from frozen clock_key and checked against local_id. No orbit column in GDS projection.",
+  "matched_once": 3148,
+  "orbits": 16,
+  "order": "spots.csv",
+  "key_sha256_lf": "f69a7a9e0948a11965c0d32f1671e1fbe80d4ac4424a757a15207718d1a80405",
+  "output": {
+    "path": "clock_flags.csv",
+    "rows": 3148,
+    "bytes": 108570,
+    "sha256": "e55a39e1fd6e1578ddf16d628a48a36710a1dbb05d83b827679d50bc3f678f39",
+    "fields": "clock_key,flag,off"
+  },
+  "scope": "GDS projection text only. No raw instrument checks."
+}
