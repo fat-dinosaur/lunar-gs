@@ -14,4 +14,8 @@
 
 ## 给总控
 
-以 `06_实验与结果/protocols/E014_sources.json` 和外部传入的该文件 SHA-256 为信任起点。预冻结白名单必须含公开程序、几何、协议以及全部输入文件摘要。只允许核总控指定的 E008 人工五例汇总承诺，须至少四例合格、危险首峰为零且明确通过。未通过前禁止探查任何资产。副本不含其他测区输入、评分程序、汇总原件、真值、实测量和版本库。只允许显式列举的两件 CDR、主解标签和内核、固定 SpiceyPy 运行文件。程序路径和输入清单待各依赖以已提交版本对齐。
+以 `06_实验与结果/protocols/E014_sources.json` 和外部传入的该文件 SHA-256 为信任起点。预冻结白名单必须含公开程序、几何、协议以及全部输入文件摘要。只允许核总控指定的 E008 人工五例汇总承诺，须至少四例合格、危险首峰为零且明确通过。未通过前禁止探查任何资产。副本不含其他测区输入、评分程序、汇总原件、真值、实测量和版本库。只允许显式列举的两件 CDR、主解标签和内核、固定 SpiceyPy 运行文件。[白名单](whitelist.json)中的 `fixed` 是已逐件锁定的公开依赖，`at_freeze` 是必须在总控签发时逐件承诺的路径。两者连同 `E014.json`、本约定、白名单和两份运行源码一并写入 `prediction`。`inputs` 只允许列出的精确目标路径，按 `sha(encode(inputs(ROOT)))` 写入签发记录 `assets_sha256`。
+
+`next_orbit/support.py` 与 `station_windows.csv` 由影像组对接。只允许影像组向独立稀疏旁证显式传入获准的稳定 64 px 区间。`sensor` 不读区间表，不得据此改变零高裁带、密集搜索或拒判。
+
+稳定依赖依据 `ab3f32c` 的 E008 `pins.json`、`f1bbcf1` 的 `jackson_pair/sources.json` 与 `225644b` 的 `next_orbit/inputs.csv`。主解筛 `both/grail/v02`，4 份标签与 12 个内核共用 `local/next_orbit`，2 份 IMG 位于 `local/next_images`，10 份 SpiceyPy 运行文件保留 `local/pkg/Lib/site-packages/spiceypy` 下相对路径。`0ebd215` 只含几何读取契约。交接未齐时不得从别处查找旧站表、输入或未入库源码。
