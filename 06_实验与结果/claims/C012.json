@@ -1,0 +1,77 @@
+{
+  "id": "C012",
+  "kind": "observation",
+  "statement": "三次过境 154 处中，135 处具名义共同足迹。按过境等权，gs、反查匹配和立体初值与跨任务测高的单点 MAE 分别为 15.226、15.232、15.220 m。",
+  "limitations": "单区一致性。131 处完整压力支持的组成不同，位置及漂移可改变排序。绝对精度与测高处理独立性未获认证。",
+  "checks": [
+    {
+      "run": "E007",
+      "path": [
+        "n"
+      ],
+      "value": 154
+    },
+    {
+      "run": "E007",
+      "path": [
+        "point",
+        "evaluated"
+      ],
+      "value": 135
+    },
+    {
+      "run": "E007",
+      "path": [
+        "protected",
+        "point",
+        "evaluated"
+      ],
+      "value": 131
+    },
+    {
+      "run": "E007",
+      "path": [
+        "point",
+        "equal_pass_mae_m",
+        "gs"
+      ],
+      "value": 15.225634188085612
+    },
+    {
+      "run": "E007",
+      "path": [
+        "point",
+        "equal_pass_mae_m",
+        "inverse"
+      ],
+      "value": 15.231540466230284
+    },
+    {
+      "run": "E007",
+      "path": [
+        "point",
+        "equal_pass_mae_m",
+        "stereo"
+      ],
+      "value": 15.219503056053322
+    },
+    {
+      "run": "E007",
+      "path": [
+        "point",
+        "equal_pass_gain_m",
+        "inverse"
+      ],
+      "value": 0.005906278144671262
+    },
+    {
+      "run": "E007",
+      "path": [
+        "point",
+        "equal_pass_gain_m",
+        "stereo"
+      ],
+      "value": -0.006131132032290172
+    }
+  ]
+}

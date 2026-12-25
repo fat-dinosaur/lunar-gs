@@ -1,0 +1,52 @@
+{
+  "id": "C013",
+  "kind": "observation",
+  "statement": "两日候选层有 85 对名义高差、81 对完整压力支持，后者按日等权时，反查的 MAE 比 gs 大 13.45 mm。",
+  "limitations": "严格同处理弧可认证数为零。高差沿轨间距约 1.5 km，共享端点且不能验证坑内细节。",
+  "checks": [
+    {
+      "run": "E007",
+      "path": [
+        "verified_continuous_arc_pairs"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E007",
+      "path": [
+        "candidate_only",
+        "nominal",
+        "evaluated"
+      ],
+      "value": 85
+    },
+    {
+      "run": "E007",
+      "path": [
+        "candidate_only",
+        "protected",
+        "evaluated"
+      ],
+      "value": 81
+    },
+    {
+      "run": "E007",
+      "path": [
+        "candidate_only",
+        "protected_confirmed",
+        "evaluated"
+      ],
+      "value": 81
+    },
+    {
+      "run": "E007",
+      "path": [
+        "candidate_only",
+        "protected",
+        "equal_pass_gain_m",
+        "inverse"
+      ],
+      "value": 0.013451561091874176
+    }
+  ]
+}
