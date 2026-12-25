@@ -189,9 +189,10 @@ def run():
         if options.save:
             with path.open("x", newline="", encoding="utf-8") as out:
                 out.write(result)
-        elif path.read_text(encoding="utf-8") != result:
-            raise ValueError(f"{path.name} differs, check floating-point environment")
-        print(path.name, len(rows), "saved" if options.save else "identical")
+            print(path.name, len(rows), "saved")
+        else:
+            from replay import compare
+            compare(path, rows)
 
 
 if __name__ == "__main__":

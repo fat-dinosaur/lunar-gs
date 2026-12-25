@@ -24,13 +24,14 @@ def geometry(j, hess):
 
 
 def predict(xy, c, q, sigma, project, *, area=1., ray=None, blur=0.,
-            cutoff=np.inf, return_mask=False):
+            cutoff=np.inf, return_mask=False, match_blur=False):
     """返回各法的一点归一读数。xy[N,2]，c[N]，q[2]，area 为水平面积权。
 
     project(xy, jets=True) 返回 P[N,2], J[N,2,2], K[N,2,2,2]，
     project(xy, jets=False) 只返回 P，需支持 cub 的四点延拓。
     ray[2] 可选，为真实交点。blur 是各向同性像面标准差，cutoff 是核半径倍数。
     project、ray、area、c 可带复步扰动。返回的 mask 只表示基准点入选集。
+    match_blur=True 且 blur>0 时附加两个像面高斯匹配对照，要求 blur/sigma 有界。
     """
     xy, c, q = np.asarray(xy), np.asarray(c), np.asarray(q)
     if xy.ndim != 2 or xy.shape[1] != 2 or not len(xy):
@@ -57,6 +58,9 @@ def predict(xy, c, q, sigma, project, *, area=1., ray=None, blur=0.,
         s = j @ j.swapaxes(-1, -2) + (blur / sigma)**2 * np.eye(2)
         ds = s[:, 0, 0] * s[:, 1, 1] - s[:, 0, 1]**2
         amplitude = 1. / np.sqrt(ds)
+        if match_blur:
+            shifts["tilt_psf"] = shifts["tilt"]
+            shifts["mass_psf"] = shift - blur**2 * product(inv.swapaxes(-1, -2), dlog)
     else:
         amplitude = np.sign(det.real) / det
     values, masks = {}, {}
@@ -79,7 +83,10 @@ def predict(xy, c, q, sigma, project, *, area=1., ray=None, blur=0.,
         else:
             z = product(inv, v)
             r2 = z[:, 0]**2 + z[:, 1]**2
-        accumulate(name, r2, amplitude if name == "mass" else 1.)
+        amp = amplitude if name in ("mass", "mass_psf") else 1.
+        if name == "tilt_psf":
+            amp = amplitude * np.sign(det.real) * det
+        accumulate(name, r2, amp)
     if ray is not None:
         z = (xy - np.asarray(ray)) / sigma
         accumulate("ray", z[:, 0]**2 + z[:, 1]**2)

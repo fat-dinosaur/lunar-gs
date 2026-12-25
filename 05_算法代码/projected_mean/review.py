@@ -10,7 +10,8 @@ from audit import BASE, SCALES, table
 
 def read(name):
     with (BASE / name).open(encoding="utf-8") as f:
-        return [{k: v if k in ("scene", "point", "mode", "case", "method") else float(v)
+        return [{k: v if k in ("scene", "point", "mode", "case", "method", "part", "test4")
+                 else float(v)
                  for k, v in row.items() if v != ""} for row in csv.DictReader(f)]
 
 
