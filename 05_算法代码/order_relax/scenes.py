@@ -2,7 +2,7 @@
 from fractions import Fraction as F
 from random import Random
 
-from model import Instance, View, dot, physical_check, require, weights, total
+from model import Instance, View, physical_check, require
 
 SEED = 27101
 L = F(1, 2)
@@ -81,7 +81,7 @@ def witness(m, source):
     _, _, h0, _, center, _ = next(p for p in nodes if p[0] == 0)
     point = [h0, *shifts]
     for idx, (u, s, _) in enumerate(m.events):
-        _, col = next(((j, j) for j, route in enumerate(m.routes) if idx in route), (None, None))
+        col = next((j for j, route in enumerate(m.routes) if idx in route), None)
         d = shifts[col] if col is not None else F()
         for left, right, h, k, offset, rate in nodes:
             low, high = left-s*h+d, right-s*k+d

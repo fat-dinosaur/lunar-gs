@@ -15,7 +15,7 @@ from scipy.optimize import linprog, OptimizeWarning
 from scipy.sparse import csc_matrix
 
 from model import dot, valid_point
-from check import dual, tree, union
+from check import dual
 
 
 def sparse(rows, n, phase):

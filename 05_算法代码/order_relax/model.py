@@ -88,7 +88,7 @@ class Model:
     def __init__(self, case):
         self.case = case
         H, L = case.H, case.L
-        require(H >= 0 and L > 0, "finite anchor and positive slope bound")
+        require(H >= 0 and L >= 0, "finite anchor and nonnegative slope bound")
         self.bounds = [(-H, H)]+[v.shift for v in case.views]
         self.events, self.channels, self.box, self.base = [], [], [], []
         self.query = {}
