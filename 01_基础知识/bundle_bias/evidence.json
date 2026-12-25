@@ -1,0 +1,539 @@
+{
+  "scope": "frozen membership and weights, synthetic residuals only",
+  "sign": "weighted MAE(B) - weighted MAE(A)",
+  "geometry": {
+    "selected_sha256": {
+      "centers": "637fec0c2ee728fbfcbd36750ae1d352198f4298189cd466ab6dec18b778ce9e",
+      "points": "66a75b70b1fd47c8fdd18c49e48cd8f3e26ad8d82c163d17a970a166c1aaf97d",
+      "same_pairs": "c0050a14a5fe4f2dc655a8e248c0e95a08be92a88b51de179dc37c390d841baf"
+    },
+    "sites": 219,
+    "frames": 612,
+    "edges": 696,
+    "points": 1266,
+    "frame_counts": {
+      "two": 570,
+      "three": 42
+    },
+    "orbit_site_counts": [
+      23,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28
+    ],
+    "channel_pairs": {
+      "1-3": 33,
+      "1-4": 33,
+      "2-3": 7,
+      "2-4": 7,
+      "3-4": 612,
+      "3-5": 2,
+      "4-5": 2
+    },
+    "weight_denominator": 92736,
+    "unique_weights": [
+      "1/1656",
+      "1/184",
+      "1/2016",
+      "1/368",
+      "1/448",
+      "1/552",
+      "1/672"
+    ]
+  },
+  "environment": {
+    "python": "3.12.13",
+    "numpy": "1.26.4"
+  },
+  "source_sha256_lf": {
+    "protocol.md": "d222e53ad07a232bf5b26903ae285dec9bf9f59c8e32ece95df65c8a6e1cbce0",
+    "channel.py": "49635cfadf6f9ebb8b16cfec4f35c3f5fa099abb38f761ea8c8d8e6375c23ba9",
+    "partitions.py": "74a56ad4a9b7ddda1258a2d288696edc558ede16d4b89202f77faf6d2aee61b9",
+    "geometry.py": "714a1a71c8763bd3916a89c11e6d0d26f2ff23282e8bdf6c9d72da4ed8eba48b",
+    "verify.py": "ddd7e2294a87d5dacaa2ff1d7aea765842359223eaaad252201d6fc4b4011c22",
+    "examples.py": "e54d88282447e19727f9d26e78062da24f3f604a4b29d4d8ef0f1510e9d620ad",
+    "run.py": "db6527600adc65c0328ef2932fe4223b22a512ebe18b9bb82e00a74fe0e222f8"
+  },
+  "validate": [
+    "bad_mode",
+    "duplicate",
+    "endpoint_mismatch",
+    "missing_weight",
+    "negative_radius",
+    "negative_weight",
+    "nonfinite",
+    "overflow",
+    "reverse_duplicate"
+  ],
+  "small": {
+    "triangle": {
+      "fixed": "1/3",
+      "frame": "1/3",
+      "independent": "-1/3"
+    },
+    "opposite": {
+      "fixed": "0",
+      "frame": "-1",
+      "critical": {
+        "status": "strict_nominal",
+        "tie": {
+          "status": "bracket",
+          "lower": "4999999/10000000",
+          "upper": "1/2"
+        },
+        "reverse": {
+          "status": "never"
+        },
+        "saturation": "1/2",
+        "radius_queries": 24
+      }
+    },
+    "plateau": {
+      "status": "strict_nominal",
+      "tie": {
+        "status": "bracket",
+        "lower": "4999999/10000000",
+        "upper": "1/2"
+      },
+      "reverse": {
+        "status": "bracket",
+        "lower": "5",
+        "upper": "50000001/10000000"
+      },
+      "saturation": "11/2",
+      "radius_queries": 52
+    }
+  },
+  "exhaustive": {
+    "seed": 27051,
+    "trials": 320,
+    "disconnected": 40,
+    "complete_four": 40,
+    "additional_forest": 80,
+    "rounded_outer_checks": 64
+  },
+  "geometry_trials": {
+    "coherent": {
+      "nominal": "2837/2898",
+      "separated_orders": {
+        "count": 120,
+        "low": "-2837/2898",
+        "high": "2837/2898",
+        "all_pair_means_zero": false
+      },
+      "critical": {
+        "status": "strict_nominal",
+        "tie": {
+          "status": "bracket",
+          "lower": "2499999/10000000",
+          "upper": "1/4"
+        },
+        "reverse": {
+          "status": "bracket",
+          "lower": "1/4",
+          "upper": "2500001/10000000"
+        },
+        "saturation": "2",
+        "radius_queries": 25
+      },
+      "limits": {
+        "1/2": {
+          "fixed": [
+            "-2837/2898",
+            "2837/2898"
+          ],
+          "frame": [
+            "-2837/2898",
+            "2837/2898"
+          ],
+          "edge": [
+            "-2837/2898",
+            "2837/2898"
+          ],
+          "queries": 8,
+          "argmin": {
+            "3": "-1/2",
+            "4": "1/2",
+            "1": "-1/2",
+            "2": "-1/2",
+            "5": "1/2"
+          },
+          "argmax": {
+            "3": "-1/2",
+            "4": "-1/2",
+            "1": "-1/2",
+            "2": "-1/2",
+            "5": "-1/2"
+          }
+        },
+        "1": {
+          "fixed": [
+            "-2837/2898",
+            "2837/2898"
+          ],
+          "frame": [
+            "-2837/2898",
+            "2837/2898"
+          ],
+          "edge": [
+            "-2837/2898",
+            "2837/2898"
+          ],
+          "queries": 19,
+          "argmin": {
+            "3": "-1",
+            "4": "0",
+            "1": "-1",
+            "2": "-1",
+            "5": "1"
+          },
+          "argmax": {
+            "3": "-1",
+            "4": "-1",
+            "1": "-1",
+            "2": "-1",
+            "5": "-1"
+          }
+        }
+      }
+    },
+    "opposite": {
+      "nominal": "905/966",
+      "separated_orders": {
+        "count": 120,
+        "low": "0",
+        "high": "0",
+        "all_pair_means_zero": true
+      },
+      "critical": {
+        "status": "strict_nominal",
+        "tie": {
+          "status": "bracket",
+          "lower": "4999999/10000000",
+          "upper": "1/2"
+        },
+        "reverse": {
+          "status": "never"
+        },
+        "saturation": "2",
+        "radius_queries": 25
+      },
+      "limits": {
+        "1/2": {
+          "fixed": [
+            "0",
+            "905/966"
+          ],
+          "frame": [
+            "-905/966",
+            "905/966"
+          ],
+          "edge": [
+            "-905/966",
+            "905/966"
+          ],
+          "queries": 8,
+          "argmin": {
+            "3": "-1/2",
+            "4": "1/2",
+            "1": "-1/2",
+            "2": "-1/2",
+            "5": "-1/2"
+          },
+          "argmax": {
+            "3": "-1/2",
+            "4": "-1/2",
+            "1": "-1/2",
+            "2": "-1/2",
+            "5": "-1/2"
+          }
+        },
+        "1": {
+          "fixed": [
+            "0",
+            "905/966"
+          ],
+          "frame": [
+            "-905/966",
+            "905/966"
+          ],
+          "edge": [
+            "-905/966",
+            "905/966"
+          ],
+          "queries": 12,
+          "argmin": {
+            "3": "-1",
+            "4": "1",
+            "1": "-1",
+            "2": "-1",
+            "5": "-1"
+          },
+          "argmax": {
+            "3": "-1",
+            "4": "-1",
+            "1": "-1",
+            "2": "-1",
+            "5": "-1"
+          }
+        }
+      }
+    },
+    "triangles": {
+      "nominal": "305/2898",
+      "separated_orders": {
+        "count": 120,
+        "low": "-305/2898",
+        "high": "305/2898",
+        "all_pair_means_zero": false
+      },
+      "critical": {
+        "status": "strict_nominal",
+        "tie": {
+          "status": "bracket",
+          "lower": "6249999/10000000",
+          "upper": "5/8"
+        },
+        "reverse": {
+          "status": "bracket",
+          "lower": "5/8",
+          "upper": "6250001/10000000"
+        },
+        "saturation": "5",
+        "radius_queries": 26
+      },
+      "limits": {
+        "1/2": {
+          "fixed": [
+            "61/2898",
+            "305/2898"
+          ],
+          "frame": [
+            "61/2898",
+            "305/2898"
+          ],
+          "edge": [
+            "-61/2898",
+            "305/2898"
+          ],
+          "queries": 8,
+          "argmin": {
+            "3": "-1/2",
+            "4": "1/2",
+            "1": "-1/2",
+            "2": "-1/2",
+            "5": "-1/2"
+          },
+          "argmax": {
+            "3": "-1/2",
+            "4": "-1/2",
+            "1": "-1/2",
+            "2": "-1/2",
+            "5": "-1/2"
+          }
+        },
+        "1": {
+          "fixed": [
+            "-61/966",
+            "305/2898"
+          ],
+          "frame": [
+            "-61/966",
+            "305/2898"
+          ],
+          "edge": [
+            "-122/1449",
+            "305/2898"
+          ],
+          "queries": 16,
+          "argmin": {
+            "3": "-1/4",
+            "4": "1",
+            "1": "-1",
+            "2": "-1",
+            "5": "-1"
+          },
+          "argmax": {
+            "3": "1/4",
+            "4": "-1",
+            "1": "1",
+            "2": "1",
+            "5": "1"
+          }
+        }
+      }
+    },
+    "rough": {
+      "nominal": "2831/4032",
+      "separated_orders": {
+        "count": 120,
+        "low": "-59309/247296",
+        "high": "59309/247296",
+        "all_pair_means_zero": false
+      },
+      "critical": {
+        "status": "strict_nominal",
+        "tie": {
+          "status": "bracket",
+          "lower": "1109569/1000000",
+          "upper": "11095691/10000000"
+        },
+        "reverse": {
+          "status": "bracket",
+          "lower": "1109569/1000000",
+          "upper": "11095691/10000000"
+        },
+        "saturation": "17/2",
+        "radius_queries": 27
+      },
+      "limits": {
+        "1/2": {
+          "fixed": [
+            "39407/92736",
+            "539515/741888"
+          ],
+          "frame": [
+            "-131777/370944",
+            "14389/10304"
+          ],
+          "edge": [
+            "-135859/370944",
+            "519151/370944"
+          ],
+          "queries": 800,
+          "argmin": {
+            "3": "1/2",
+            "4": "-1/2",
+            "1": "3/8",
+            "2": "1/2",
+            "5": "1/2"
+          },
+          "argmax": {
+            "3": "3/16",
+            "4": "1/2",
+            "1": "1/2",
+            "2": "1/2",
+            "5": "-1/2"
+          }
+        },
+        "1": {
+          "fixed": [
+            "683/10752",
+            "180029/247296"
+          ],
+          "frame": [
+            "-52861/46368",
+            "144757/92736"
+          ],
+          "edge": [
+            "-13327/11592",
+            "144757/92736"
+          ],
+          "queries": 2571,
+          "argmin": {
+            "3": "1",
+            "4": "-1",
+            "1": "1",
+            "2": "7/8",
+            "5": "1"
+          },
+          "argmax": {
+            "3": "7/16",
+            "4": "3/4",
+            "1": "3/4",
+            "2": "13/16",
+            "5": "-1"
+          }
+        }
+      }
+    },
+    "dense": {
+      "nominal": "-3182948437/309120000000",
+      "separated_orders": {
+        "count": 120,
+        "low": "-4907875751/132480000000",
+        "high": "4907875751/132480000000",
+        "all_pair_means_zero": false
+      },
+      "critical": {
+        "status": "strict_nominal",
+        "tie": {
+          "status": "bracket",
+          "lower": "119859/2500000",
+          "upper": "479437/10000000"
+        },
+        "reverse": {
+          "status": "bracket",
+          "lower": "119859/2500000",
+          "upper": "479437/10000000"
+        },
+        "saturation": "2420297/1250000",
+        "radius_queries": 25
+      },
+      "limits": {
+        "1/2": {
+          "fixed": [
+            "-157042607/4480000000",
+            "32953958287/927360000000"
+          ],
+          "frame": [
+            "-146687353363/309120000000",
+            "146687353363/309120000000"
+          ],
+          "edge": [
+            "-146687353363/309120000000",
+            "146687353363/309120000000"
+          ],
+          "queries": 551972,
+          "argmin": {
+            "3": "-3377383/10000000",
+            "4": "1/2",
+            "1": "1418369/10000000",
+            "2": "-1/2",
+            "5": "-1/2"
+          },
+          "argmax": {
+            "3": "563823/2000000",
+            "4": "-1/2",
+            "1": "-2369999/5000000",
+            "2": "1/2",
+            "5": "1/2"
+          }
+        },
+        "1": {
+          "fixed": [
+            "-34093025737/927360000000",
+            "549511927/14720000000"
+          ],
+          "frame": [
+            "-146687353363/309120000000",
+            "146687353363/309120000000"
+          ],
+          "edge": [
+            "-146687353363/309120000000",
+            "146687353363/309120000000"
+          ],
+          "queries": 691807,
+          "argmin": {
+            "3": "-1600693/2500000",
+            "4": "440873/2500000",
+            "1": "1",
+            "2": "-1",
+            "5": "-1"
+          },
+          "argmax": {
+            "3": "3391703/10000000",
+            "4": "-4591173/5000000",
+            "1": "-9955749/10000000",
+            "2": "1",
+            "5": "1"
+          }
+        }
+      }
+    }
+  }
+}
