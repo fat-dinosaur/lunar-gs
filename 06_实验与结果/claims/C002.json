@@ -1,0 +1,97 @@
+{
+  "id": "C002",
+  "kind": "simulation",
+  "statement": "±16° 的真坑组中，首轮 24 个场景有 16 个可共同测深。高斯中位法相对期望法的绝对坑深误差按可用纹理等权变化 −2.22 mm，严格筛选后为 +0.13 mm。",
+  "limitations": "完整设计效应未估计。两种口径对应不同可用样本，结果不能证明稳健的读出优势。",
+  "checks": [
+    {
+      "run": "E001",
+      "path": [
+        "n_fits"
+      ],
+      "value": 336
+    },
+    {
+      "run": "E001",
+      "path": [
+        "n_rows"
+      ],
+      "value": 1680
+    },
+    {
+      "run": "E001",
+      "path": [
+        "by_kind",
+        55,
+        "kind"
+      ],
+      "value": "P"
+    },
+    {
+      "run": "E001",
+      "path": [
+        "by_kind",
+        55,
+        "views"
+      ],
+      "value": "wide"
+    },
+    {
+      "run": "E001",
+      "path": [
+        "by_kind",
+        55,
+        "n"
+      ],
+      "value": 24
+    },
+    {
+      "run": "E001",
+      "path": [
+        "primary",
+        "n_pairs"
+      ],
+      "value": 16
+    },
+    {
+      "run": "E001",
+      "path": [
+        "primary",
+        "n_textures"
+      ],
+      "value": 8
+    },
+    {
+      "run": "E001",
+      "path": [
+        "primary",
+        "delta_m"
+      ],
+      "value": -0.002221751492470503
+    },
+    {
+      "run": "E001",
+      "path": [
+        "primary_strict",
+        "n_pairs"
+      ],
+      "value": 10
+    },
+    {
+      "run": "E001",
+      "path": [
+        "primary_strict",
+        "n_textures"
+      ],
+      "value": 6
+    },
+    {
+      "run": "E001",
+      "path": [
+        "primary_strict",
+        "delta_m"
+      ],
+      "value": 0.00013384626557429632
+    }
+  ]
+}

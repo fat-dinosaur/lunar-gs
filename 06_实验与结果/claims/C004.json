@@ -1,0 +1,99 @@
+{
+  "id": "C004",
+  "kind": "observation",
+  "statement": "在 Apollo 11 一个窗口内，平面扫描、高斯期望和切平面的双目亮度相关系数约为 0.935、0.779、0.650，相对产品 A 的相邻格点高差 MAE 依次为 3.133、0.267、0.061 m。",
+  "limitations": "与同源参考产品的一致性。未证明实际绝对精度。仅一个开发窗口，邻接边共享节点。",
+  "checks": [
+    {
+      "run": "E002",
+      "path": [
+        "independent"
+      ],
+      "value": false
+    },
+    {
+      "run": "E002",
+      "path": [
+        "native",
+        "n_common"
+      ],
+      "value": 93
+    },
+    {
+      "run": "E002",
+      "path": [
+        "native",
+        "n_edges"
+      ],
+      "value": 130
+    },
+    {
+      "run": "E002",
+      "path": [
+        "stereo",
+        "n_common"
+      ],
+      "value": 1533
+    },
+    {
+      "run": "E002",
+      "path": [
+        "native",
+        "methods",
+        "sweep",
+        "increment_mae_m"
+      ],
+      "value": 3.1329096019859066
+    },
+    {
+      "run": "E002",
+      "path": [
+        "stereo",
+        "methods",
+        "sweep",
+        "correlation"
+      ],
+      "value": 0.9353323189351639
+    },
+    {
+      "run": "E002",
+      "path": [
+        "native",
+        "methods",
+        "mean",
+        "increment_mae_m"
+      ],
+      "value": 0.2669106244825973
+    },
+    {
+      "run": "E002",
+      "path": [
+        "stereo",
+        "methods",
+        "mean",
+        "correlation"
+      ],
+      "value": 0.7794840620620265
+    },
+    {
+      "run": "E002",
+      "path": [
+        "native",
+        "methods",
+        "zero",
+        "increment_mae_m"
+      ],
+      "value": 0.06095521830093975
+    },
+    {
+      "run": "E002",
+      "path": [
+        "stereo",
+        "methods",
+        "zero",
+        "correlation"
+      ],
+      "value": 0.6500970305447961
+    }
+  ]
+}
