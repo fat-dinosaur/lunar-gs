@@ -50,6 +50,8 @@ def probe(material, *, linear=False):
             inside = .55+sign*.7*30.*y/denom
             ds = sign*.7*30.*(denom+.37*y*dy)/denom**2
             u = np.clip((abs(y)-.405)/.095, 0., 1.)
+            # Set the exact endpoint branch before evaluating the polynomial.
+            u = np.where(abs(y) >= .5, 1., u)
             w = u**3*(10.-15.*u+6.*u*u)
             dw = 30.*u**2*(1.-u)**2*np.sign(y)/.095
             slope = ds*(1.-w)+slope*w+(value-inside)*dw
