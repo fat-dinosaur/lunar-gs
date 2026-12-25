@@ -1,0 +1,25 @@
+{
+  "scope": "Development supplement after observing empty 128 m sparse support. Do not change the origin, cameras, geometry holdout, or bias estimate. Only two 2011 strips. No 2010, DTM, orthophoto, height fitting or residual culling.",
+  "grid_esu_m": {
+    "east_south": [
+      -72,
+      -48,
+      -24,
+      0,
+      24,
+      48,
+      72
+    ],
+    "up": 0
+  },
+  "window_radius_px": 15,
+  "search_half_width_height_px": [
+    64,
+    32
+  ],
+  "ncc_min": 0.65,
+  "exclusion_half_width_px": 4,
+  "peak_margin_min": 0.08,
+  "reverse_max_px": 1,
+  "refine": "Independent 1D parabolas along sample and line at target. Source patch center rounded to integer. Reject clipped patch, invalid DN, border peak, non-concave peak, low score, ambiguous or reciprocal mismatch. No epipolar residual filtering. Both endpoints use original raw camera when triangulating. Report original and frozen 2011 line supplement."
+}

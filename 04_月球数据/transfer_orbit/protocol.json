@@ -1,0 +1,64 @@
+{
+  "version": "GB-1",
+  "baseline_commit": "e88331c",
+  "frame": "MOON_ME_DE421",
+  "radius_m": 1737400,
+  "development": {
+    "center_lat_lon_e_deg": [
+      36.205,
+      102.51
+    ],
+    "scope": "All four 2560-line strips, all 202 pair ties, all 98 four-view tracks, and all prior terrain and ortho windows are development only.",
+    "views": [
+      "M159284852RC",
+      "M159291638RC",
+      "M143940484RC",
+      "M143947267RC"
+    ],
+    "primary_year": 2011,
+    "secondary_year": 2010,
+    "orbit_primary": "grail",
+    "orbit_sensitivity": "regular",
+    "origin_rule": "At fixed lat/lon, median radial height of up to 9 closest 2011-only tie_points.csv intersections within 384 m horizontal distance. Require positive depths, both pixels valid, convergence >= 10 degrees, gap <= 50 m. Require at least 3, otherwise stop. No joint track filter, terrain, secondary tie or shift. Use identical origin for both orbit solutions.",
+    "affine_radii_m": [
+      32,
+      64,
+      128
+    ],
+    "test_up_m": [
+      -12,
+      0,
+      12
+    ],
+    "cross_epoch": "Report observed minus predicted for all 98 tracks in both target views, display aggregate only as development. No estimated correction fed back."
+  },
+  "sealed": {
+    "name": "GB-S",
+    "center_lat_lon_e_deg": [
+      36.15,
+      102.51
+    ],
+    "axis_order": "east,south,radial_up",
+    "grid_m": {
+      "east_first_last_step": [
+        -112,
+        112,
+        32
+      ],
+      "south_first_last_step": [
+        -112,
+        112,
+        32
+      ],
+      "sites": 64,
+      "patch_half_width_m": 12
+    },
+    "height_envelope_m": [
+      500,
+      2000
+    ],
+    "buffer_px": 128,
+    "rule": "No image residuals, visibility ranking, or height calibration here in this task. Reserve this entire separate area for a future frozen model. No substitution. Reject if any projected site support touches previous four strips padded by buffer_px, or exits the scientific frame for any view. Include a 128 px guard around future source and target windows from training/tuning. Geometry feasibility only now.",
+    "future": "Lock model, threshold and file hashes before opening new patches. Use 2011 only for reconstruction and height choice. No 2010 features, A/B/C, ortho, test-derived adjustment or target-specific registration. At native pixel centers require all bilinear neighbors within cols 24..5023, rows 0..52223, valid raw DN -32752..32767. Drop a source patch if any pixel fails or any input is missing. Score all eligible predictions, count missing targets, out-of-support, failed matches and invalid DN separately in the 64-site denominator. Do not drop by residual, target texture, illumination or agreement. No spatial overlap with development or parameter fitting. This is an independent location within the same orbits, not independent absolute control."
+  }
+}
