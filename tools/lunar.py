@@ -131,6 +131,9 @@ def experiment(args):
     elif args.id == "E003":
         from lunargs.score_challenge import run
         rows, stats = run(cfg, target)
+    elif args.id == "E004":
+        from lunargs.score_field import run
+        rows, stats = run(cfg, target)
     else:
         raise ValueError(f"no runner for {args.id}")
     print(args.id, len(rows), "records", target)
