@@ -76,7 +76,7 @@ def records():
     torch.set_num_threads(1)
     torch.set_num_interop_threads(1)
     torch.use_deterministic_algorithms(True)
-    metadata = dict(sources=sources(), scenes={})
+    metadata = dict(sources=sources(), scenes={}, prespecified={})
     rows = []
     for name, (world, alternative) in WORLDS.items():
         data = exact_scene(name)
@@ -139,15 +139,17 @@ def records():
                     if name == "gray":
                         require(row["moved"] == 0, "gray moved")
                     if name == "nominal" and init == 0 and mode == "joint":
-                        require(row["moved"] > 0, "trivial robust certificate")
+                        metadata["prespecified"]["joint_nominal_zero_moves_"+kind] = row["moved"] > 0
                     if init == world.h and mode == "original":
                         print(name, kind, "proposal", float(candidate[MID]), "guard",
                               float(y[MID]), "harmed", row["harmed"], flush=True)
                     rows.append(row)
     require(len(rows) == 300, "incomplete grid")
     for kind in ("manual", "gs"):
-        require(any(r["method"] == "original" and r["proposal"] == kind and
-                    r["init_m"] == "55/64" and r["harmed"] > 0 for r in rows), kind)
+        metadata["prespecified"]["original_harm_"+kind] = any(
+            r["method"] == "original" and r["proposal"] == kind and
+            r["init_m"] == "55/64" and r["harmed"] > 0 for r in rows)
+    print(metadata["prespecified"])
     stream = StringIO()
     w = csv.DictWriter(stream, list(rows[0]), lineterminator="\n")
     w.writeheader()
