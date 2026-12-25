@@ -13,6 +13,15 @@ IMAGE_CODE = HERE.parent/"jackson_image"
 if str(IMAGE_CODE) not in sys.path:
     sys.path.insert(0, str(IMAGE_CODE))
 
+if ROOT.parts[-4:] == ("local", "external", "E014", "image_run"):
+    if __package__:
+        from . import prediction_stage as _stage
+    else:
+        import prediction_stage as _stage
+    if Path(_stage.__file__).resolve() != HERE/"prediction_stage.py" or _stage.ROOT != ROOT:
+        raise ImportError("wrong stage sensor binding")
+    _stage.prepare_sensor()
+
 PIDS = ("M1112885551RC", "M1112899753RC")
 HEIGHT, WIDTH, HALF = 52224, 5064, 200
 SCIENCE = (24, 5024)
