@@ -102,7 +102,8 @@ def check(light=False):
     env["PYTHONPATH"] = str(SRC) + os.pathsep + env.get("PYTHONPATH", "")
     args = [sys.executable, "-m", "pytest", "-q", str(SRC.parent/"tests")]
     if light:
-        args.append("--ignore-glob=*test_splat*.py")
+        # The lightweight job must be runnable without PyTorch or CUDA.
+        args.extend(["--ignore-glob=*test_splat*.py", "--ignore-glob=*test_pyramid*.py"])
     return subprocess.run(args, cwd=ROOT, env=env).returncode
 
 
