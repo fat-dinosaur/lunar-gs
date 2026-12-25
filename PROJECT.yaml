@@ -34,11 +34,11 @@ tasks:
   - {id: E006, owner: '00', state: verified, scope: 06_实验与结果, depends: [E003], check: reproduce, evidence: 06_实验与结果/records/E006/manifest.json}
   - {id: E007, owner: '00', state: verified, scope: 06_实验与结果, depends: [E005], check: reproduce, evidence: 06_实验与结果/records/E007/manifest.json}
   - {id: E008, owner: '00', state: verified, scope: 06_实验与结果, depends: [E005], check: reproduce, evidence: 06_实验与结果/records/E008/manifest.json}
-  - {id: E009, owner: '02', state: active, scope: 02_高斯泼溅学习, depends: [E003], check: review, next: 完成 960 项匿名输入的预测并独立验签，验收根摘要后才可评分}
-  - {id: E010, owner: '00', state: active, scope: 06_实验与结果, depends: [E006], check: review, next: 以 96 个新相位分别检验等亮伪起伏、层坐标敏感性及真坑响应}
-  - {id: E011, owner: '00', state: review, scope: 06_实验与结果, depends: [E006], check: reproduce, evidence: 06_实验与结果/records/E011/manifest.json, next: 等待全量独立重训和模型失配反例，保留事后无高斯消融}
+  - {id: E009, owner: '02', state: verified, scope: 02_高斯泼溅学习, depends: [E003], check: reproduce, evidence: 06_实验与结果/records/E009/manifest.json}
+  - {id: E010, owner: '00', state: review, scope: 06_实验与结果, depends: [E006], check: reproduce, evidence: 06_实验与结果/records/E010/manifest.json, next: 对照 R039 阅读正式裁决前的独立复算与主分析}
+  - {id: E011, owner: '00', state: verified, scope: 06_实验与结果, depends: [E006], check: reproduce, evidence: 06_实验与结果/records/E011/manifest.json}
   - {id: E012, owner: '05', state: verified, scope: 05_算法代码, depends: [E003], check: review, evidence: 06_实验与结果/replication/E012/README.md}
   - {id: E013, owner: '01', state: verified, scope: 04_月球数据, depends: [E008], check: review, evidence: 04_月球数据/reiner_sites/summary.json}
-  - {id: E014, owner: '01', state: active, scope: 04_月球数据, depends: [E013], check: review, next: 建立十二个新区的位置预筛，按登记顺序复核完整轨道和相机资格}
+  - {id: E014, owner: '00', state: active, scope: 04_月球数据, depends: [E013], check: review, next: 固定 JACKSONPK01 全 16 轨与 436 窗。先核曝光和人工检验，再锁定影像预测并审查签收}
   - {id: E015, owner: '00', state: active, scope: 05_算法代码, depends: [E012], check: review, next: 检验有限格距下非负的投影矩修正能否保持值与高度响应的收敛阶}
   - {id: E016, owner: '00', state: active, scope: 05_算法代码, depends: [E011], check: review, next: 联合保护单格和可观测的多尺度高差，检查保护互相冲突时是否只能拒绝改动}
