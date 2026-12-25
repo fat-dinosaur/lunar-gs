@@ -31,7 +31,7 @@ tasks:
   - {id: E003, owner: '00', state: verified, scope: 06_实验与结果, depends: [E001, T16], check: reproduce, evidence: 06_实验与结果/records/E003/manifest.json}
   - {id: E004, owner: '00', state: verified, scope: 06_实验与结果, depends: [E002, T19], check: reproduce, evidence: 06_实验与结果/records/E004/manifest.json}
   - {id: E005, owner: '00', state: verified, scope: 06_实验与结果, depends: [E004], check: reproduce, evidence: 06_实验与结果/records/E005/manifest.json}
-  - {id: E006, owner: '00', state: active, scope: 06_实验与结果, depends: [E003], check: reproduce, next: 运行 128 个未见模拟地形块并按冻结规则检验四项主张}
-  - {id: E007, owner: '00', state: active, scope: 06_实验与结果, depends: [E005], check: review, next: 独立造景复核六路重建，随后预注册三日 154 个候选的影像预报及激光比较}
+  - {id: E006, owner: '00', state: active, scope: 06_实验与结果, depends: [E003], check: reproduce, next: 封存计分复算已通过，独立重训并审查边界失败与误差分解}
+  - {id: E007, owner: '00', state: active, scope: 06_实验与结果, depends: [E005], check: review, next: 两版人工复核通过，预注册三日 154 个候选的影像预报及激光比较}
   - {id: E008, owner: '00', state: active, scope: 04_月球数据, depends: [E005], check: review, next: 复核月球车二区 219 处的双右几何与同帧 696 对高差支持}
-  - {id: E009, owner: '02', state: active, scope: 02_高斯泼溅学习, depends: [E003], check: review, next: 冻结公平反查与高斯对照后由独立保管者抽取 40 个新地形}
+  - {id: E009, owner: '02', state: active, scope: 02_高斯泼溅学习, depends: [E003], check: review, next: 完成 960 项匿名输入的预测并独立验签，验收根摘要后才可评分}

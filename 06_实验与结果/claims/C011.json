@@ -1,0 +1,60 @@
+{
+  "id": "C011",
+  "kind": "simulation",
+  "statement": "在曲率方案与稳健立体均完整的 124 个模拟地形块中，六项最大误差 R 的均值降低约 7.35 厘米，但真坑与同貌伪坑各自的绝对高差误差均值分别增加约 2.90 和 3.17 厘米。",
+  "limitations": "描述性比较按共同完整地形等权，普通背景的高差误差减少约 22.79 厘米。对截断风险、未交付地形及通过率的判读须分开。",
+  "checks": [
+    {
+      "run": "E006",
+      "path": [
+        "comparisons",
+        "robust",
+        "complete"
+      ],
+      "value": 124
+    },
+    {
+      "run": "E006",
+      "path": [
+        "comparisons",
+        "robust",
+        "R_change_m",
+        "mean"
+      ],
+      "value": -0.07352983695766623
+    },
+    {
+      "run": "E006",
+      "path": [
+        "comparisons",
+        "robust",
+        "components",
+        "P",
+        "mean"
+      ],
+      "value": 0.029027645322335725
+    },
+    {
+      "run": "E006",
+      "path": [
+        "comparisons",
+        "robust",
+        "components",
+        "M",
+        "mean"
+      ],
+      "value": 0.03173105554916109
+    },
+    {
+      "run": "E006",
+      "path": [
+        "comparisons",
+        "robust",
+        "components",
+        "F",
+        "mean"
+      ],
+      "value": -0.22792118800250474
+    }
+  ]
+}

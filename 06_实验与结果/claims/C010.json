@@ -1,0 +1,110 @@
+{
+  "id": "C010",
+  "kind": "simulation",
+  "statement": "128 个新模拟地形块上，自适应曲率方案相对稳健立体、初始高斯读出、扫描锚和一阶正则的联合成功分别为 11、68、53、17 块，四个预设的多数成功检验均未通过。",
+  "limitations": "块须同时满足总体改善、六项不明显恶化、单条件保护与完整覆盖。4 块含边界越界，均保留在 128 的分母。只涉及固定生成器和求解器，未通过不代表方法等效。",
+  "checks": [
+    {
+      "run": "E006",
+      "path": [
+        "n_inputs"
+      ],
+      "value": 3072
+    },
+    {
+      "run": "E006",
+      "path": [
+        "n_blocks"
+      ],
+      "value": 128
+    },
+    {
+      "run": "E006",
+      "path": [
+        "n_rows"
+      ],
+      "value": 8192
+    },
+    {
+      "run": "E006",
+      "path": [
+        "methods",
+        "curvature",
+        "complete"
+      ],
+      "value": 1020
+    },
+    {
+      "run": "E006",
+      "path": [
+        "comparisons",
+        "robust",
+        "wins"
+      ],
+      "value": 11
+    },
+    {
+      "run": "E006",
+      "path": [
+        "comparisons",
+        "robust",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E006",
+      "path": [
+        "comparisons",
+        "init_mean",
+        "wins"
+      ],
+      "value": 68
+    },
+    {
+      "run": "E006",
+      "path": [
+        "comparisons",
+        "init_mean",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E006",
+      "path": [
+        "comparisons",
+        "anchor",
+        "wins"
+      ],
+      "value": 53
+    },
+    {
+      "run": "E006",
+      "path": [
+        "comparisons",
+        "anchor",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E006",
+      "path": [
+        "comparisons",
+        "slope_half",
+        "wins"
+      ],
+      "value": 17
+    },
+    {
+      "run": "E006",
+      "path": [
+        "comparisons",
+        "slope_half",
+        "passed"
+      ],
+      "value": false
+    }
+  ]
+}
