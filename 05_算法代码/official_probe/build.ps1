@@ -46,7 +46,7 @@ try {
             Write-Host "$file complete, peak bytes $([ProbeJob]::Peak())"
         }
         Copy-Item -LiteralPath "$src/diff_gaussian_rasterization/__init__.py" -Destination "$pkg/__init__.py"
-        & link.exe /nologo /DLL "/OUT:$pkg/_C.pyd" objects/ext.obj objects/rasterize_points.obj objects/forward.obj objects/backward.obj objects/rasterizer_impl.obj torch.lib torch_python.lib torch_cpu.lib c10.lib c10_cuda.lib torch_cuda.lib python312.lib cudart_static.lib cudadevrt.lib kernel32.lib user32.lib advapi32.lib
+        & link.exe /nologo /DLL /NODEFAULTLIB:LIBCMT /Brepro "/OUT:$pkg/_C.pyd" objects/ext.obj objects/rasterize_points.obj objects/forward.obj objects/backward.obj objects/rasterizer_impl.obj torch.lib torch_python.lib torch_cpu.lib c10.lib c10_cuda.lib torch_cuda.lib python312.lib cudart_static.lib cudadevrt.lib kernel32.lib user32.lib advapi32.lib
         Get-FileHash -LiteralPath "$pkg/_C.pyd" | Format-List Algorithm,Hash
     }
 } finally {
