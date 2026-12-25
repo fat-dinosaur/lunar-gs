@@ -1,0 +1,123 @@
+{
+  "camera_commit": "f5b4d2b",
+  "camera": [
+    "M1115627847LC",
+    "M1115656261LC"
+  ],
+  "spk": "grail",
+  "clock": "pds3",
+  "shape": [
+    2,
+    400,
+    5064
+  ],
+  "science_columns": [
+    40,
+    5040
+  ],
+  "line0_rule": "nearest integer h=0 unbiased center minus 200, each image independently",
+  "bias_sign": "observed row of view 2 = projected physical row + bias_px. Render line l at camera time for l - bias_px",
+  "anchors_E_N": [
+    [
+      136.831607,
+      52.926416
+    ],
+    [
+      136.885079,
+      52.899673
+    ],
+    [
+      136.75188,
+      52.926106
+    ]
+  ],
+  "truth": {
+    "R": 1737400,
+    "step_m": 2,
+    "n": 97,
+    "axes": "x east y south, equirectangular standard parallel at anchor, radial height relative to R"
+  },
+  "dev": [
+    {
+      "i": 1,
+      "base_m": -4500,
+      "bias_px": 0,
+      "grade": [
+        0,
+        0
+      ],
+      "bowl": null,
+      "waves": 0,
+      "repeat": 0,
+      "seed": 250023
+    },
+    {
+      "i": 2,
+      "base_m": 5500,
+      "bias_px": 12,
+      "grade": [
+        0.049,
+        -0.034
+      ],
+      "bowl": [
+        34,
+        -28,
+        21,
+        4
+      ],
+      "waves": 0,
+      "repeat": 0,
+      "seed": 425111
+    },
+    {
+      "i": 3,
+      "base_m": 1625,
+      "bias_px": -9.75,
+      "grade": [
+        -0.013,
+        -0.012
+      ],
+      "bowl": null,
+      "waves": 1,
+      "repeat": 1,
+      "seed": 990801
+    }
+  ],
+  "held_count": 3,
+  "held_sha256": "0ceec69ac186d3dfb0cb4a762326ba7948508c497194721c4869eb26c3d0d999",
+  "held_rule": "Three independent surface and texture parameter sets at the same anchors. No test images before parent freezes E007. Release held.json after locking, preserve this digest.",
+  "terrain": "constant plus bounded tangent-grade tanh length 2000 m, optional gaussian depression x,y,sigma,depth, optional three directional waves. Subtract features at origin, honor exact center height.",
+  "waves_amplitude_period_angle_deg": [
+    [
+      0.85,
+      78,
+      11
+    ],
+    [
+      0.48,
+      53,
+      134
+    ],
+    [
+      0.2,
+      27,
+      54
+    ]
+  ],
+  "albedo": "seeded world-space spline noise 3.7, 8.5, 19, 49 m, optional 44 m east periodic alias",
+  "illumination": "Sun from de421 for each acquired line. Geometric Lambert and Lommel-Seeliger mixture. Bounded slopes, verify visibility.",
+  "psf_sigma_px": [
+    0.62,
+    0.71
+  ],
+  "gauss_noise_IF": 0.00065,
+  "striping_IF": 0.00018,
+  "exposure_gain_e_per_IF": 84000,
+  "check": {
+    "max_surface_closure_m": 0.00001,
+    "max_roundtrip_px": 0.002,
+    "assert_truth_inside_both": true,
+    "deterministic": true
+  },
+  "separation": "algorithm receives only image.npz. Keep truth.npz, held.json and scene configuration separate. Synthetic phantom only, no real height/pixel inputs, no real accuracy claim."
+}

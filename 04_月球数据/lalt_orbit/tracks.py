@@ -6,8 +6,10 @@ import io
 import json
 from pathlib import Path
 
-from runtime import (CACHE, HERE, R, PIDS, check, esu, jacobian, np, pair,
-                     project, world)
+if __package__:
+    from .runtime import CACHE, HERE, R, PIDS, check, esu, jacobian, np, pair, project, world
+else:
+    from runtime import CACHE, HERE, R, PIDS, check, esu, jacobian, np, pair, project, world
 
 RULES = json.loads((HERE/"track_plan.json").read_text(encoding="utf-8"))
 
@@ -183,6 +185,9 @@ def main(shared, path, verify):
             stats[f"coarse_agreement_{m}"] = sum(v[f"stable_{m}"] for v in rows)
             stats[f"disconnected_{m}"] = sum(len(json.loads(v[k])) > 1 for v in rows)
             stats[f"zero_{m}"] = sum(any(a <= 0 <= b for a, b in json.loads(v[k])) for v in rows)
+            if stats[f"zero_{m}"] == len(rows):
+                spans = [next((a, b) for a, b in json.loads(v[k]) if a <= 0 <= b) for v in rows]
+                stats[f"common_around_zero_{m}_m"] = [max(a for a, b in spans), min(b for a, b in spans)]
         for r in RULES["linearization_radii_m"]:
             stats[f"affine_{r}"] = sum(v.get("max_tested_radius_m", -1) >= r for v in rows)
         for field in ("angle_deg", "condition", "z_noise_m_per_px", "z_observability_px_per_m"):

@@ -1,5 +1,4 @@
 """Fetch only the two PDS3 headers and four selected SPICE kernels, serially."""
-import argparse
 import csv
 import hashlib
 from pathlib import Path
@@ -58,7 +57,8 @@ def fetch_labels(s):
         xml, lbl = CACHE / (pid+".xml"), CACHE / (pid+".lbl")
         if not xml.exists():
             time.sleep(1.5)
-            with s.get(LROC+xml.name, timeout=40, stream=True) as r:
+            with s.get(LROC+xml.name, headers={"Accept-Encoding": "identity"}, timeout=40,
+                       stream=True) as r:
                 r.raise_for_status()
                 xml.write_bytes(r.raw.read(65536))
         root = ET.parse(xml).getroot()
