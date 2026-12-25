@@ -144,6 +144,10 @@ def experiment(args):
         sys.path.insert(0, str(SRC.parent/"external"))
         from score_track import replay
         rows, stats = replay(cfg, target)
+    elif args.id == "E008":
+        sys.path.insert(0, str(SRC.parent/"laser_pairs"))
+        from score_public import replay
+        rows, stats = replay(cfg, target)
     else:
         raise ValueError(f"no runner for {args.id}")
     print(args.id, len(rows), "records", target)
