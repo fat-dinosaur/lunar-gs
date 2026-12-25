@@ -33,4 +33,8 @@
 
 **出处与核验**　据《从月球照片到可信地形》（笔记标注核验日期 2026-10-27）第一至三、六、九节改编。原笔记列有 [P06 术语论文](https://doi.org/10.3390/rs13183581) 和 [S03 正射制图概述](https://pro.arcgis.com/en/pro-app/3.0/help/data/imagery/introduction-to-ortho-mapping.htm)。本页仅核对笔记与算例，未复查外链或实测月面数据。
 
+## 进阶 · 从像素到高程
+
+两景影像各偏 0.4 像素，为什么有时只引起横移，有时却能让高度低估 1 m？阅读 [推扫相机、双目交会与误差传播](从推扫像素到月面高程.md)，再用 [NumPy 仿真](pushbroom_demo.py) 核对 [合成结果](pushbroom_demo.json)。
+
 [项目首页](../README.md) · [研究进度](../00_项目管理/当前研究进度.md)
