@@ -137,6 +137,9 @@ def experiment(args):
     elif args.id == "E005":
         from lunargs.preflight import run
         rows, stats = run(cfg, target)
+    elif args.id == "E006":
+        from lunargs.score_cohort import run
+        rows, stats = run(cfg, target)
     else:
         raise ValueError(f"no runner for {args.id}")
     print(args.id, len(rows), "records", target)
