@@ -202,7 +202,8 @@ def match_pair(reference, target, *, centers_xy=None, initial_xy=(0., 0.),
         raise ValueError("search=(columns, rows)")
     rx, ry = search = tuple(_int(x, 2) for x in search)
     if centers_xy is None:
-        y, x = np.mgrid[r+ry+5:a.shape[0]-r-ry-5:pitch, r+rx+5:a.shape[1]-r-rx-5:pitch]
+        x, y = np.meshgrid(np.arange(r+rx+5, a.shape[1]-r-rx-5, pitch),
+                           np.arange(r+ry+5, a.shape[0]-r-ry-5, pitch))
         centers_xy = np.column_stack((x.ravel(), y.ravel()))
     points = np.asarray(centers_xy)
     if points.ndim != 2 or points.shape[1] != 2:
