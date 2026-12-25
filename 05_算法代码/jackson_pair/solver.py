@@ -42,6 +42,9 @@ class Identity:
                     margin = item["margin_s"]
                     if not np.isfinite(margin) or margin < 0:
                         raise ValueError("discontinuous exposure coverage")
+        self.check_active(cams)
+
+    def check_active(self, cams):
         if cams.model.sp.ktotal("ALL") != self.count:
             raise ValueError("require active JACKSONPK01 kernel context")
 
