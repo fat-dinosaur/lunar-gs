@@ -1,0 +1,124 @@
+{
+  "id": "E004",
+  "kind": "observation",
+  "version": 1,
+  "question": "25 个近邻地块中，最低亮度残差是否也对应最小的局部高差分歧？在相同初始地形和前向成像规则下，高斯更新是否改善这一指标？",
+  "roles": {
+    "evaluation": [
+      "A11-development-RC-2011-shared-A"
+    ]
+  },
+  "independent": false,
+  "pids": [
+    "M150361817RC",
+    "M150368601RC"
+  ],
+  "sites": [
+    "g01",
+    "g02",
+    "g03",
+    "g04",
+    "g05",
+    "g06",
+    "g07",
+    "g08",
+    "g09",
+    "g10",
+    "g11",
+    "g12",
+    "g13",
+    "g14",
+    "g15",
+    "g16",
+    "g17",
+    "g18",
+    "g19",
+    "g20",
+    "g21",
+    "g22",
+    "g23",
+    "g24",
+    "g25"
+  ],
+  "reuse": "g13",
+  "n": 64,
+  "gsd_m": 0.6,
+  "radius_m": 1737400,
+  "margin_px": 12,
+  "stereo": {
+    "window": 5,
+    "increment_m": 0.1,
+    "max_abs_m": 12
+  },
+  "fit": {
+    "steps": 100,
+    "seed": 11,
+    "chunk_rows": 32
+  },
+  "sensor_assumption": {
+    "noise_sd": 0.015,
+    "detector_sigma_px": 0.65
+  },
+  "opacity_threshold": 0.5,
+  "methods": [
+    "zero",
+    "constant",
+    "plane",
+    "sweep",
+    "robust",
+    "splat",
+    "init",
+    "refined",
+    "wrong_rows"
+  ],
+  "pairs": [
+    [
+      "init",
+      "refined"
+    ],
+    [
+      "robust",
+      "refined"
+    ],
+    [
+      "plane",
+      "refined"
+    ],
+    [
+      "zero",
+      "refined"
+    ],
+    [
+      "constant",
+      "refined"
+    ],
+    [
+      "splat",
+      "refined"
+    ],
+    [
+      "sweep",
+      "refined"
+    ],
+    [
+      "wrong_rows",
+      "refined"
+    ],
+    [
+      "sweep",
+      "wrong_rows"
+    ]
+  ],
+  "quality": [
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "min_cells": 30,
+  "min_edges": 30,
+  "min_im": 100,
+  "huber_m": 0.5,
+  "plane_iter": 12
+}
