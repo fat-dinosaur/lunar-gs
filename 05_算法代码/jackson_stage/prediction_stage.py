@@ -22,17 +22,17 @@ CODE = "05_算法代码/jackson_stage/"
 JOB = "local/external/E014/image_run"
 LOCK = "06_实验与结果/protocols/E014_sources.json"
 PROTOCOL = "06_实验与结果/protocols/E014.json"
-SUMMARY = "06_实验与结果/replication/E008_phantoms/report/summary.json"
+SUMMARY = "06_实验与结果/replication/E014_phantoms/report/summary.json"
 SCHEMA = "E014.image-only.1"
-ARTIFICIAL = "E008.double-right.synthetic.1"
+ARTIFICIAL = "E014.JACKSONPK01.double-right.synthetic.1"
 PIDS = ("M1112885551RC", "M1112899753RC")
 GATE_FIELDS = {"summary", "summary_sha256", "prediction_sha256"}
 GATE_DIGESTS = GATE_FIELDS-{"summary"}
-NAMES = ("INTERFACE.md", "prediction_stage.py", "sensor.py", "whitelist.json")
+NAMES = ("INTERFACE.md", "history.py", "prediction_stage.py", "sensor.py", "whitelist.json")
 KEYS = {f"{i:03d}" for i in range(1, 437)}
 PACKAGE = "local/pkg/Lib/site-packages/spiceypy/"
 GROUPS = ("local/next_images/", "local/next_orbit/", PACKAGE)
-PINS_SHA = "c37343675a5f77be857b15dbd2fbb865d393b9044a404b01351886d02aee5017"
+PINS_SHA = "e3efe959ae53f45a5d2614fe750b66dc0050939995aa866896b630c846b422ac"
 
 
 def require(value, reason):
@@ -104,6 +104,26 @@ def checked(path, expected, limit=2_000_000, canonical=False):
 
 
 PINS = checked(HERE/"whitelist.json", PINS_SHA, canonical=True)
+_ADMITTED = None
+
+
+def snapshot_module():
+    if __package__:
+        from . import history
+    else:
+        import history
+    require(Path(history.__file__).resolve() == HERE/"history.py", "unexpected snapshot module")
+    return history
+
+
+def prepare_sensor():
+    """Called only on the isolated sensor import, before SpiceyPy or the camera runtime."""
+    require(_ADMITTED == ROOT == Path.cwd() and ROOT.parts[-4:] == tuple(JOB.split("/")),
+            "check the signed job before importing the sensor")
+    for name, expected in PINS["inputs"].items():
+        if name.startswith(PACKAGE):
+            require(digest(ROOT/name) == expected, "runtime changed before import")
+    snapshot_module().install(ROOT, PINS)
 
 
 def inventory():
@@ -118,9 +138,10 @@ def source_list(root):
     src = {p: digest(root/p) for p in inventory()}
     require(all(src[name] == expected for name, expected in PINS["fixed"].items()), "changed fixed source")
     require(src[CODE+"whitelist.json"] == PINS_SHA, "whitelist changed")
-    pair = parse(clean(root/"05_算法代码/jackson_pair/sources.json").read_bytes())
-    require(pair["sha256_lf"] and all(src.get(name) == pin(h) for name, h in pair["sha256_lf"].items()),
-            "missing or changed solver dependency")
+    for manifest in ("sources.json", "camera_sources.json"):
+        pair = parse(clean(root/"05_算法代码/jackson_pair"/manifest).read_bytes())
+        require(pair["sha256_lf"] and all(src.get(name) == pin(h) for name, h in pair["sha256_lf"].items()),
+                "missing or changed solver dependency "+manifest)
     return src
 
 
@@ -168,19 +189,36 @@ def environment():
                 packages=versions, spiceypy="8.4.0", device="cpu", threads_per_process=1)
 
 
+def summary_location(name):
+    """The owner binds exactly one dedicated summary in the external freeze."""
+    parts = PurePosixPath(relative(name)).parts
+    require(parts[-1] == "summary.json" and
+            ((len(parts) >= 4 and parts[:2] == ("06_实验与结果", "replication"))
+             or (len(parts) >= 3 and parts[0] == "local" and parts[1].casefold() != "worktrees"))
+            and any(part.lower().startswith("e014") for part in parts[1:-1]), "wrong E014 gate location")
+    return name
+
+
 def passage(gate, report):
-    require(set(gate) == GATE_FIELDS and gate["summary"] == SUMMARY, "wrong E008 gate")
+    require(set(gate) == GATE_FIELDS, "wrong E014 gate fields")
+    summary_location(gate["summary"])
     for k in GATE_DIGESTS:
         pin(gate[k])
-    require(report["schema"] == ARTIFICIAL and report["split"] == "test"
+    require(report["schema"] == ARTIFICIAL and report["split"] == "test" and report["primary"] == "common6"
             and type(report["n"]) is int and report["n"] == 5
             and type(report["qualified"]) is int and 4 <= report["qualified"] <= 5
             and type(report["dangerous"]) is int and report["dangerous"] == 0
             and report["proceed"] is True and report["prediction_sha256"] == gate["prediction_sha256"],
-            "E008 synthetic admission denied")
-    require(set(report["tables_sha256"]) == {k+".csv" for k in
-            ("locations", "methods", "edges", "sectors", "bearings")}, "incomplete E008 table commitments")
-    for h in report["tables_sha256"].values():
+            "E014 synthetic admission denied")
+    # Extension results are checked for internal consistency only, never used as a second threshold.
+    ten = report["qualified10"]
+    require(type(ten) is int and 0 <= ten <= report["qualified"]
+            and type(report["extension_losses"]) is int
+            and report["extension_losses"] == report["qualified"]-ten
+            and report["extension_pass"] is (ten >= 4), "inconsistent extension fields")
+    require(set(report["artifacts"]) == {"cases", "methods", "edges", "sectors", "bearings"},
+            "incomplete E014 artifact commitments")
+    for h in report["artifacts"].values():
         pin(h)
 
 
@@ -194,8 +232,8 @@ def admission(root, freeze_digest):
     require(lock["prediction"] == src and pin(lock["assets_sha256"]) == sha(encode(inputs(root))),
             "incomplete or changed freeze")
     gate = lock["gate"]
-    require(set(gate) == GATE_FIELDS and gate["summary"] == SUMMARY, "unauthorized gate location")
-    report = checked(root/SUMMARY, gate["summary_sha256"], 100_000)
+    require(set(gate) == GATE_FIELDS, "unauthorized gate fields")
+    report = checked(root/summary_location(gate["summary"]), gate["summary_sha256"], 100_000)
     passage(gate, report)
     return src, {k: gate[k] for k in GATE_DIGESTS}
 
@@ -255,6 +293,7 @@ def stage(freeze_digest, *, images, orbit, spice=None):
     require(Path.cwd() == clean(root) and root.parts[-4:] != tuple(JOB.split("/")), "wrong launch directory")
     src, gate = admission(root, freeze_digest)
     assets = inputs(root)
+    snapshot_module().verify_checkout(root, PINS)
     # No asset resolution, probing or copying occurs until admission has fully passed.
     roots = dict(zip(GROUPS, (images, orbit, root/PACKAGE if spice is None else spice), strict=True))
     paths = {}
@@ -282,6 +321,8 @@ def stage(freeze_digest, *, images, orbit, spice=None):
 
 
 def check_stage(job_sha256, *, for_prediction=False):
+    global _ADMITTED
+    _ADMITTED = None
     root = ROOT
     require(Path.cwd() == clean(root) and root.parts[-4:] == tuple(JOB.split("/"))
             and type(for_prediction) is bool, "wrong job directory or check mode")
@@ -296,6 +337,7 @@ def check_stage(job_sha256, *, for_prediction=False):
         require(job["environment"] == environment(), "runtime environment changed")
         for name, expected in job["assets"].items():
             require(digest(root/name) == expected, "asset mismatch "+name)
+    _ADMITTED = root
     return job
 
 

@@ -21,8 +21,9 @@ def put(path, raw):
 
 def artificial_report():
     return dict(schema=p.ARTIFICIAL, n=5, split="test", qualified=4, dangerous=0, proceed=True,
-                prediction_sha256="1"*64, tables_sha256={name+".csv": "2"*64 for name in
-                ("locations", "methods", "edges", "sectors", "bearings")})
+                primary="common6", qualified10=3, extension_losses=1, extension_pass=False,
+                prediction_sha256="1"*64, artifacts={name: "2"*64 for name in
+                ("cases", "methods", "edges", "sectors", "bearings")})
 
 
 @contextmanager
@@ -39,7 +40,10 @@ def sandbox():
         for key in p.inventory():
             put(root/key, b"not executable\n")
         item = "05_算法代码/external/guarded.py"
-        put(root/"05_算法代码/jackson_pair/sources.json", p.encode({"sha256_lf": {item: p.digest(root/item)}}))
+        for name in ("sources.json", "camera_sources.json"):
+            put(root/"05_算法代码/jackson_pair"/name, p.encode({"sha256_lf": {item: p.digest(root/item)}}))
+        # This fixture has no real Git history. The public checkout proof is tested in check_interfaces.
+        patches.enter_context(patch.object(p.snapshot_module(), "verify_checkout", return_value=None))
         table = io.StringIO(newline="")
         writer = csv.writer(table)
         writer.writerow(["solution", "kind", "file", "bytes", "sha256"])
@@ -110,11 +114,29 @@ class TestStage(unittest.TestCase):
         r = artificial_report()
         gate = dict(summary=p.SUMMARY, summary_sha256="2"*64, prediction_sha256=r["prediction_sha256"])
         for qualified in (4, 5):
-            p.passage(gate, dict(r, qualified=qualified))
+            p.passage(gate, dict(r, qualified=qualified, extension_losses=qualified-3))
         for change in (dict(qualified=3), dict(qualified=6), dict(n=4), dict(n=5.0), dict(dangerous=False),
                        dict(dangerous=1), dict(split="dev"), dict(proceed=1), dict(prediction_sha256="9"*64),
-                       dict(tables_sha256={}), dict(proceed=False)):
+                       dict(artifacts={}), dict(proceed=False), dict(extension_pass=True),
+                       dict(qualified10=5), dict(primary="common"), dict(schema="E008.double-right.synthetic.1")):
             self.assertRaises(ValueError, p.passage, gate, dict(r, **change))
+
+    def test_gate_scope(self):
+        self.assertEqual(p.summary_location("local/external/E014/artifacts/summary.json"),
+                         "local/external/E014/artifacts/summary.json")
+        for path in ("local/Worktrees/E014/summary.json", "local/E014/../summary.json",
+                     "06_实验与结果/replication/E008_phantoms/report/summary.json", "local/E014/cases.csv"):
+            self.assertRaises(ValueError, p.summary_location, path)
+
+    def test_snapshot_and_camera_manifest(self):
+        with sandbox() as f:
+            with patch.object(p.snapshot_module(), "verify_checkout", side_effect=ValueError("snapshot mismatch")):
+                self.assertRaisesRegex(ValueError, "snapshot mismatch", p.stage, f.freeze, **f.sources)
+                self.assertFalse(f.job.exists())
+            target = f.root/"05_算法代码/jackson_pair/camera_sources.json"
+            put(target, p.encode({"sha256_lf": {"unknown": "a"*64}}))
+            p.PINS["fixed"]["05_算法代码/jackson_pair/camera_sources.json"] = p.digest(target)
+            self.assertRaisesRegex(ValueError, "camera_sources.json", p.source_list, f.root)
 
     def test_copy_and_seal(self):
         with sandbox() as f:

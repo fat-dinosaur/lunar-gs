@@ -13,10 +13,22 @@ conda run -n py312 python -B -X utf8 "$stage/prediction_stage.py" inventory
 
 `missing` 非空时 `prediction=null`。`present_sha256` 只作查缺，不得拿它代替完整清单。`inventory()` 列相对路径，`source_list(root)` 复核源码和求解器嵌套依赖，`inputs(root)` 从公开标签清单和内核清单重建目标路径到整件 SHA-256 的映射。代码用原始字节，禁止行尾改写。
 
-- 预测源包含 `next_region/{centers,spots,edges}.csv`、`next_images/products.json`、`next_orbit` 主解和几何契约、`jackson_image/{contract,delivery,observables,predict_track}.py`、`jackson_pair` 及显式列出的算法依赖。E008 原清单的 `beam_group`、`beam_shift`、`laser_support` 运行源码和 `external/guarded.py` 均在内。只用旧算法定义，不复制旧测区影像、站表或结果。
+- 按 `7d06457` 锁定 66 项公开依赖，含 `jackson_pair/{sources,camera_sources}.json` 及其 19 项求解依赖、9 项相机依赖，`next_orbit/lock.json`、窗口身份、公开隔离表和运行时按需提取的两份定义源码。另有本目录 5 件和总控 `E014.json`，共 72 项。程序不复制其他测区的原始材料、测高或评分程序。
 - 主解输入为 2 件 CDR、4 份标签、12 个主解内核、10 个 SpiceyPy 文件，共 28 件。`sha(encode(inputs(root)))` 固定为 `20428d766f9d9ebfe6fa50f04beb87659e567b50c4031209234b9d8e15087bca`。`encode` 与 `jackson_image.contract` 在这些记录上的规范编码相同。未从实际资产取数。
 - 签发文件 `06_实验与结果/protocols/E014_sources.json` 固定为 `id="E014"`、完整 `prediction`、上述 `assets_sha256` 及 `gate`。允许另有 `scoring` 字段，其列出的材料不进入作业。`gate` 只含 `summary`、`summary_sha256` 和 `prediction_sha256`。独立保留签发文件原始 SHA-256。总控须核每项均为已提交并批准的版本，程序的摘要比对不代替授权或身份认证。
-- 与 E008 约定相同，唯一可在批准打包时读取的人工汇总是 `06_实验与结果/replication/E008_phantoms/report/summary.json`。检查摘要、`E008.double-right.synthetic.1`、`test`、严格整数 5 例、4 至 5 例合格、危险首峰 0、`proceed=true`、预测承诺和五张表的摘要字段。未通过前不解析输入目录，不读取独立个例或结果表。本次开发没有打开该汇总。
+- 只按总控承诺核一份 `summary.json`。路径可为 `06_实验与结果/replication/E014_phantoms/report/summary.json` 或 `local/external/E014/report/summary.json` 等，须在 `06_实验与结果/replication` 或 `local` 的 E014 专用目录下，不许指向其他工作树。只接受 `E014.JACKSONPK01.double-right.synthetic.1`、`split=test`、严格整数五例、`primary=common6`、四或五例合格、危险首峰为零、`proceed=true`。检查十法合格数、扩展损失与扩展通过标志自洽，十法不参与放行。五个 `artifacts` 键为 `cases, methods, edges, sectors, bearings`，不带扩展名。只核摘要格式和预测承诺，不开单例或分表。旧 E008 汇总不适用。
+
+## 01 与 02 的五例交接
+
+`04_月球数据/next_sim/release14.py` 生成的匿名公开层仅有 `1..5/image.npz`，字段 `if_image, pid, line0, lon_E, lat_N` 对齐 `jackson_blind/predict.py`。沿用原生双右顺序、零高行偶数舍入减 200、两条 400 × 5064 带。真值字段 `height_m, lon_E, lat_N, spacing_m, row_bias_px` 对齐 `jackson_blind/score.py`。第二景行偏按观测减名义取正。
+
+**私有生成目录不能直接作为评分输入。** 01 每例同时含 `image.npz`、`truth.npz` 和 `checks.json`，根层还有私有记录。02 仅接受独立目录的 `1..5/truth.npz`。总控须在另行授权评分后按私有清单逐例核 SHA-256 并单独交接真值副本。生成清单摘要、预测包摘要、评分汇总摘要、实景冻结摘要各不相同。此脚本不负责拣取真值，也不会把匿名材料带入实景作业。
+
+## 历史对象与隔离
+
+`next_orbit/reference.py` 和 `gate.py` 需要历史定义与预案。打包前 [history.py](history.py) 在授权发放仓库用真实 Git 核验 `3f163ff` 是 `4d0dadb` 的直接父提交，再核 12 个路径对象身份、10 个唯一公开文件的原始字节与祖先查询。`50a371f` 的宽带几何和右相机定义、`4d0dadb` 的六份位置材料与两份预案，以及 `3f163ff` 对应两份预案全部按固定相对路径承诺。每个对象同时核 Git blob 身份和 SHA-256。
+
+预测进程先调用 `check_stage`，再导入 `sensor`。此时核对 SpiceyPy 文件，按白名单重建上述 23 个已验证查询的返回值，仅在本进程内将 `next_orbit.reference.git` 设为此有限只读查询函数。原相机文件和 `gate.locked()` 保持不变。不得预加载相机、查询 HEAD 或回退读取父仓库。签发记录的来源是外部保存的 SHA-256，作业不含 Git 库和提交人信息。
 
 ## 只供另行获准的保管方使用
 
@@ -35,8 +47,8 @@ conda run -n py312 python -B -X utf8 -m unittest discover -v -s $stage -p 'test_
 conda run -n py312 python -B -X utf8 "$stage/check_interfaces.py"
 ```
 
-[六项读带测试](test_sensor.py)和[七项隔离测试](test_stage.py)均通过。临时目录仅建在本目录内，使用内存构造的数组、两件四行虚拟 IMG 和 28 件小型替身。覆盖半像素舍入、首末合法行、无效列和 DN、头偏移、只读、错标签、错门槛、重放、额外输出、输入篡改、缺件、路径及硬链接拒绝。人工汇总和签发仅存在于测试副本。
+[六项读带测试](test_sensor.py)和[九项隔离测试](test_stage.py)均通过。临时目录仅建在本目录内，使用内存构造的数组、两件四行虚拟 IMG 和 28 件小型替身。覆盖半像素舍入、首末合法行、无效列和 DN、头偏移、只读、错标签、错门槛、重放、额外输出、输入篡改、缺件、路径及硬链接拒绝。人工汇总和签发仅存在于测试副本。
 
-[独立接口演练](check_interfaces.py)使用本地 Git 中的公开对象，依赖 `ab3f32c`、`56b2a3b`、`f1bbcf1`、`1255f06`。载入白名单中的相应源码，核 19 项求解器复用依赖、输入承诺和 436 个公开窗的次序、经纬度、轨号及 64 px 区间状态。人工相机得到起行 300、502，实际 `jackson_pair.Strip` 和 `delivery.identify` 对两条人工带的回执一致。未调用真实相机、预测或评分。最初演练把本机主机名查询和 NumPy 的处理器探查误当作外部访问，复验仅允许本机主机名查询，子进程保持禁用并按不可用返回。
+[独立接口演练](check_interfaces.py)按 `7d06457` 的公开 Git 对象和当前保管模块复算 71/72 个文件。仅缺总控 `E014.json`。用人工公私目录、匿名占位字节和判定记录测试 01 的目录检查及 02 的输入检查和纯函数 `decision`，六法四例、十法三例、零危险这一构造通过主门槛，混合私有目录被拒。未调用生成、预测、正式评分或实景入口。
 
-本分支初始集成树只有 38 项可见。上述交接快照合计核到 53/56 项，尚缺 `next_orbit/runtime.py`、`jackson_pair/target.py` 与总控 `E014.json`。`56b2a3b` 的 `reference.py` 尚有 Git 取源路径。相机正式入口若调用它，须先由相机组提供不依赖版本库的绑定，补齐所有实际依赖再重新冻结。本次没有验证实物标签校准字段、内核覆盖、封存人工五例成绩或实景作业。
+演练在本目录临时副本内另造协议及 28 件输入替身并重新绑定其摘要。真实历史查询在本工作树校验，临时树逐字节与其对照。进入作业根后禁止 Git 子进程、网络和副本外项目输入。相机依赖导入、原几何身份检查、全部 436 窗与原表对齐均通过。两条人工带的起行是 300、502，`jackson_pair.Strip` 和 `delivery.identify` 对接通过。首次隔离导入中 Torch 回溯读取测试脚本被拒，复验在进入副本前缓存本测试文件。未打开真实内核或相机上下文，未核实真实标签标定、五例成绩、观测像元或正式作业有效性。
