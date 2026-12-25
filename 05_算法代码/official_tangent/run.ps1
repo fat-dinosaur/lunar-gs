@@ -1,5 +1,5 @@
 # Use a fresh PowerShell process. All caches and result files stay in the isolated root.
-param([Parameter(Mandatory)][ValidatePattern('^[a-z][a-z0-9_]{0,31}$')][string]$Name)
+param([Parameter(Mandatory)][ValidatePattern('^[a-z][a-z0-9_]{0,31}$')][string]$Name,[switch]$Diagnose)
 $ErrorActionPreference='Stop'
 $PSNativeCommandUseErrorActionPreference=$true
 $root=(Resolve-Path -LiteralPath "$PSScriptRoot/../../local/official_probe").Path
@@ -21,8 +21,9 @@ $conda='D:\conda\miniconda3\Scripts\conda.exe'
 if (-not (Test-Path -LiteralPath "$env:PYTHONPATH/torch/include/torch/extension.h")) {throw 'Set PYTHONPATH to verified GPU runtime only'}
 if (Test-Path -LiteralPath "$root/tangent_$Name") {throw 'Use a new run name'}
 . "$PSScriptRoot/../official_probe/bound.ps1"
+$program = if ($Diagnose) {"diagnostic.py"} else {"tangent.py"}
 try {
-    & $conda run --no-capture-output -n py312 python -B -X utf8 "$PSScriptRoot/tangent.py" "$Name"
+    & $conda run --no-capture-output -n py312 python -B -X utf8 "$PSScriptRoot/$program" "$Name"
 } finally {
     Write-Host "job peak bytes $([ProbeJob]::Peak())"
 }
