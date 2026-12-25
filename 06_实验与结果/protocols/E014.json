@@ -1,0 +1,134 @@
+{
+  "axes": [
+    "south",
+    "east"
+  ],
+  "beams": 3148,
+  "camera": "R/R ES04 GRAIL v02 PDS3",
+  "cap_m": [
+    1,
+    5,
+    20
+  ],
+  "channel_m": [
+    0.5,
+    1
+  ],
+  "contrasts": [
+    {
+      "candidate": "gs",
+      "comparator": "prior",
+      "mask": "common6"
+    },
+    {
+      "candidate": "p_gs",
+      "comparator": "prior",
+      "mask": "common"
+    },
+    {
+      "candidate": "p_gs",
+      "comparator": "p_direct",
+      "mask": "common"
+    },
+    {
+      "candidate": "p_gs",
+      "comparator": "p_inverse",
+      "mask": "common"
+    },
+    {
+      "candidate": "p_gs",
+      "comparator": "gs",
+      "mask": "common"
+    },
+    {
+      "candidate": "p_gs",
+      "comparator": "traditional",
+      "mask": "common"
+    },
+    {
+      "candidate": "p_gs",
+      "comparator": "stereo",
+      "mask": "common"
+    }
+  ],
+  "cross": 6547,
+  "exclusion_m": 96000,
+  "frame": "MOON_ME_DE421",
+  "frames": 1015,
+  "gain_gt_m": 0.01,
+  "grid": [
+    129,
+    129
+  ],
+  "id": "E014",
+  "independent": false,
+  "kind": "observation",
+  "leave_one_gt_m": 0.0,
+  "location": "JACKSONPK01",
+  "methods": [
+    "plane",
+    "stereo",
+    "prior",
+    "gs",
+    "inverse",
+    "joint",
+    "traditional",
+    "p_direct",
+    "p_gs",
+    "p_inverse"
+  ],
+  "minimum_coverage": 0.5,
+  "nominal_disk_m": 5,
+  "orbits": [
+    876,
+    1216,
+    1911,
+    2432,
+    2954,
+    3475,
+    3997,
+    4518,
+    5388,
+    5561,
+    6431,
+    7474,
+    8169,
+    10079,
+    10254,
+    10949
+  ],
+  "pressure_radius_m": [
+    3,
+    6
+  ],
+  "primary": "R(prior) - R(gs), common6 D5 same-frame reference service, cap=cost=5 m",
+  "radius_m": 1737400,
+  "required_orbits": 16,
+  "roles": {
+    "evaluation": [
+      "M1112885551RC",
+      "M1112899753RC",
+      "LOLARDR_092480502_DAT",
+      "LOLARDR_092751207_DAT",
+      "LOLARDR_093300259_DAT",
+      "LOLARDR_100060104_DAT",
+      "LOLARDR_100470104_DAT",
+      "LOLARDR_100872310_DAT",
+      "LOLARDR_101282318_DAT",
+      "LOLARDR_101692118_DAT",
+      "LOLARDR_102380503_DAT",
+      "LOLARDR_102511904_DAT",
+      "LOLARDR_103200243_DAT",
+      "LOLARDR_110370004_DAT",
+      "LOLARDR_110911407_DAT",
+      "LOLARDR_112411411_DAT",
+      "LOLARDR_112550804_DAT",
+      "LOLARDR_113092145_DAT"
+    ]
+  },
+  "same": 4202,
+  "selection_plan": "04_月球数据/next_region/plan.md",
+  "sites": 436,
+  "step_m": 1.5,
+  "version": 1
+}
