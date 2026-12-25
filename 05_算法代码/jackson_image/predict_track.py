@@ -11,6 +11,7 @@ for variable in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
 os.environ["OPENCV_OPENCL_RUNTIME"] = "disabled"
 
 import contract as c
+
 STAGE = c.HERE.parent/"jackson_stage"
 
 
@@ -133,18 +134,22 @@ def issue(out, job, job_sha256, stations):
     c.require(c.sha(c.encode(job)) == job_sha256, "wrong seal identity")
     c.require(tuple(p["key"] for p in stations) == c.KEYS, "incomplete station list")
     check_out(out, complete=True)
-    sealed = out/"sealed"
-    sealed.mkdir(exist_ok=True)
-    records = []
+    # Complete the audit before creating a seal directory. A premature seal request
+    # while a worker is interrupted must not lock a partially completed job.
+    payloads, records = {}, []
     for site in stations:
         key = site["key"]
         r, raw = read_case(out/key, c.binding(site, job_sha256))
         validate_sensor(r["sensor"])
-        persist(sealed/(key+".json"), raw)
+        payloads[key] = raw
         records.append(dict(key=key, site=site["site"], receipt_sha256=c.sha(raw),
                             status=r["result"]["status"]))
     manifest = dict(schema=c.SCHEMA, job=job, job_sha256=job_sha256, records=records)
     payload = c.encode(manifest)
+    sealed = out/"sealed"
+    sealed.mkdir(exist_ok=True)
+    for key, raw in payloads.items():
+        persist(sealed/(key+".json"), raw)
     persist(sealed/"prediction.json", payload)
     signature = c.sha(payload)
     c.read_seal(sealed, signature)

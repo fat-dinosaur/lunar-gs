@@ -14,6 +14,7 @@ import numpy as np
 import contract as c
 import delivery
 import observables as obs
+import verify_public as public
 from beam_shift import frame_offsets
 
 
@@ -149,7 +150,6 @@ class Pressure(unittest.TestCase):
         self.assertFalse(a["6"]["box_full"])
         self.assertIsNone(a["6"]["numerical_m"])
 
-
     def test_disk_tangency_point_and_domain_loss(self):
         # Nearest invalid square starts at x=3. Disk centered at 0.5 m is tangent.
         mask = obs.FULL.copy()
@@ -175,9 +175,21 @@ class Pressure(unittest.TestCase):
             self.assertEqual(len(spot["common6"]["disc_m"]), 6)
             self.assertEqual(len(spot["fixed"]["disc_m"]), 10)
             self.assertFalse(spot["common"]["disc_full"])
+        self.assertEqual(public.state(True, summary["spots"]), "lost_at_ten")
 
 
 class Issuance(unittest.TestCase):
+    def test_premature_seal_does_not_block_resume(self):
+        sites = obs.positions()[:1]
+        with scratch() as out, patch.object(c, "KEYS", ("001",)):
+            (out/"001").mkdir()
+            (out/"001/maps.npz.part").write_bytes(b"partial")
+            job = {"schema": "SYNTHETIC-INTERRUPTION"}
+            with self.assertRaisesRegex(ValueError, "inventory mismatch"):
+                runner.issue(out, job, c.sha(c.encode(job)), sites)
+            self.assertFalse((out/"sealed").exists())
+            runner.check_out(out, complete=False)
+
     def test_audit_ten_grids(self):
         result, maps = mock_ok()
         del maps["images"]
@@ -211,6 +223,7 @@ class Issuance(unittest.TestCase):
             directory = out/"001"
             r, raw = delivery.read_case(directory, c.binding(site, "1"*64))
             self.assertNotIn("images", r["files"]["maps.npz"]["arrays"])
+            self.assertTrue(public.pressure(out, r)["full"].all())
             with self.assertRaisesRegex(ValueError, "wrong station binding"):
                 delivery.read_case(directory, c.binding(site, "9"*64))
             sensor.describe.return_value = dict(blank_sensor(), finite=[1, 0])
@@ -225,7 +238,9 @@ class Issuance(unittest.TestCase):
     def test_full_blank_inventory(self):
         with scratch() as out:
             sites = obs.positions()
-            job = dict(schema="E014-SYNTHETIC-ALL-REFUSALS")
+            sources = {public.REGION+k: c.file_digest(c.ROOT/public.REGION/k)
+                       for k in public.HORIZONTAL}
+            job = dict(schema="E014-SYNTHETIC-ALL-REFUSALS", prediction=sources)
             digest = c.sha(c.encode(job))
             for site in sites:
                 delivery.save_case(out/site["key"], c.binding(site, digest),
@@ -235,7 +250,11 @@ class Issuance(unittest.TestCase):
             first = runner.issue(out, job, digest, sites)
             second = runner.issue(out, job, digest, sites)
             self.assertEqual(first, second)
-            _, records = c.read_seal(out/"sealed", first)
+            manifest, records = c.read_seal(out/"sealed", first)
+            summary = public.support(manifest, records, out)
+            self.assertEqual(summary["all_tracks"]["same_original_weight"]["refused"], 1.)
+            self.assertEqual(summary["all_tracks"]["spots"]["refused"], 3148)
+            self.assertEqual(summary["all_tracks"]["same"]["refused"], 4202)
             self.assertEqual(len(records), c.COUNT)
             self.assertEqual(sum(len(r["spots"]) for r in records), c.BEAMS)
             self.assertEqual(sum(len(r["same_edges"]) for r in records), c.SAME)
@@ -245,6 +264,8 @@ class Issuance(unittest.TestCase):
             last.write_bytes(last.read_bytes()+b"x")
             with self.assertRaisesRegex(ValueError, "changed"):
                 delivery.read_case(last.parent, c.binding(sites[-1], digest))
+            with self.assertRaisesRegex(ValueError, "changed pressure"):
+                public.pressure(out, records[-1])
             sealed = out/"sealed/436.json"
             sealed.write_bytes(sealed.read_bytes()+b"x")
             with self.assertRaisesRegex(ValueError, "changed"):
