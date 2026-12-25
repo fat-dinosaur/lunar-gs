@@ -72,27 +72,37 @@ def expected_binding(position, job):
                 pids=VIEWS, methods=METHODS, masks=DOMAINS)
 
 
+PINSET = "6f11dab580117af1d36adf85199b1322ca676397b403b5b9aaab41e099a319aa"
+PACKAGES = {"numpy", "scipy", "torch", "opencv-python", "opencv-python-headless",
+            "opencv-contrib-python", "threadpoolctl"}
+GATE_DIGESTS = {"summary_sha256", "prediction_sha256"}
+
+
 def check_job(job, expected):
     check(type(job) is dict and sha(encode(job)) == pin(expected), "external job commitment")
-    # E008-style metadata. This is a version check on declarations, never a loader for job paths.
-    check(job["schema"] == SCHEMA, "job schema")
+    check(set(job) == {"schema", "freeze_sha256", "prediction", "assets", "environment", "gate"}
+          and job["schema"] == SCHEMA, "job schema")
     pin(job["freeze_sha256"])
+    check(type(job["gate"]) is dict and set(job["gate"]) == GATE_DIGESTS, "job gate fields")
+    for field in GATE_DIGESTS:
+        pin(job["gate"][field])
     env = job["environment"]
-    check(env["device"] == "cpu" and type(env["threads_per_process"]) is int and
-          env["threads_per_process"] == 1 and env["spiceypy"] == "8.4.0", "job CPU or SPICE")
-    for section in ("prediction", "assets"):
-        check(type(job[section]) is dict and job[section], "missing source/asset digests")
-        for digest in job[section].values():
-            pin(digest)
-    src = job["prediction"]
-    known = PINS["files"] | PINS["core"]
-    required = {k for k in PINS["files"] if not k.endswith(".md")}
-    check(required <= src.keys(), "job missing frozen inputs")
-    check(all(src[k] == known[k] for k in src.keys() & known.keys()), "changed frozen inputs")
-    products = [k.split("/")[-1] for k in job["assets"] if k.lower().endswith(".img")]
-    check(sorted(products) == [pid+".IMG" for pid in VIEWS], "asset pair declaration")
-    return dict(matched=sorted(src.keys() & known.keys()), not_in_job=sorted(known.keys()-src.keys()),
-                external_only=sorted(src.keys()-known.keys()), asset_count=len(job["assets"]))
+    check(set(env) == {"system", "machine", "python", "packages", "spiceypy", "device",
+                       "threads_per_process"} and env["device"] == "cpu"
+          and type(env["threads_per_process"]) is int and env["threads_per_process"] == 1
+          and env["spiceypy"] == "8.4.0", "job CPU or SPICE")
+    def text(value):
+        return type(value) is str and bool(value.strip())
+    check(all(text(env[k]) for k in ("system", "machine", "python")) and
+          set(env["packages"]) == PACKAGES and all(text(v) or (k.startswith("opencv-") and v is None)
+          for k, v in env["packages"].items()), "job environment")
+    check(sha(encode(PINS)) == PINSET, "unregistered R041 pin set")
+    check(job["prediction"] == PINS["files"] and len(job["prediction"]) == 72, "source allowlist")
+    check(job["assets"] == PINS["inputs"] and len(job["assets"]) == 28, "asset pair and input allowlist")
+    return dict(revision=PINS["image"], source_count=72, asset_count=28,
+                prediction_sources_sha256=sha(encode(job["prediction"])),
+                assets_sha256=sha(encode(job["assets"])), gate=job["gate"],
+                environment=env, summary_content_checked=False, assets_opened=False)
 
 
 def manifest(raw, expected, job, stations):
@@ -119,7 +129,8 @@ def sensor(info, seen):
     starts = []
     for pid, total, sig in zip(VIEWS, info["finite"], info["strip_sha256"], strict=True):
         h = info["zero_height"][pid]
-        check(h["inside"] is True and h.get("reason", "ok") == "ok" and finite(h["sample"]) and
+        check(set(h) == {"sample", "line", "inside", "reason"} and h["inside"] is True and
+              h["reason"] == "ok" and finite(h["sample"]) and
               finite(h["line"]) and 23.5 <= h["sample"] < 5023.5, "zero-height metadata")
         start = round(h["line"])-200
         check(0 <= start <= 51824 and type(total) is int and 0 <= total <= 2000000, "crop limits")
@@ -134,10 +145,6 @@ def specification(ok, keys):
     grid = (N, N)
     fields = {k: (grid, "<f8") for k in METHODS+["peak", "raw", "gap", "residual_init_m"]}
     fields.update(slopes=((2, N, N, 2), "<f8"), plane_offset_es=((3,), "<f8"))
-    # The four extra maps can be delivered as float32 or float64. Preserve their
-    # native precision in the digest, promote only for numerical re-integration.
-    for k in METHODS[6:]:
-        fields[k] = (grid, ("<f4", "<f8"))
     for k in METHODS[2:6]:
         fields[k+"_coverage"] = (grid, "<f4")
     flags = DOMAINS+[m+"_inside" for m in METHODS[1:]]+[m+"_"+f for m in METHODS[2:6]
@@ -157,8 +164,11 @@ def unpack(raw, ledger, spec):
     check(set(ledger) == {"sha256", "arrays"} and sha(raw) == ledger["sha256"] and
           set(ledger["arrays"]) == set(spec), "NPZ identity")
     results = {}
+    limit = 2_000_000 if "disc_m" in spec else 12_000_000
+    check(len(raw) < limit, "archive size")
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         check(sorted(archive.namelist()) == sorted(n+".npy" for n in spec), "NPZ inventory")
+        check(sum(entry.file_size for entry in archive.infolist()) < limit, "expanded archive size")
         for name, (shape, dtype) in spec.items():
             part = archive.getinfo(name+".npy")
             allowed = (dtype,) if isinstance(dtype, str) else dtype

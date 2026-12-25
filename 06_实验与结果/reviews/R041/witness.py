@@ -2,6 +2,7 @@
 This program cannot approve, publish, acquire or score a prediction.
 """
 import argparse
+import stat
 from collections import Counter
 from pathlib import Path
 
@@ -17,14 +18,21 @@ LIMITS = [
     "仅检查外部摘要约束下的交付、水平几何和声明的一致性，未授权签收。",
     "未见原图、相机与作业资产，不能重投影或验证姿态、64 px 区间和裁片内容。",
     "不能独立重建未保存的候选、光度、有效率、稀疏匹配、拒判现场及优化步骤。",
+    "作业内只核门禁摘要声明，不会按声明路径取回或批准汇总。",
     "共同域以已保存的有效性、可用性和覆盖字段为条件。无测高或评分。",
 ]
 
 
 def plain(path):
-    check(path.is_absolute() and ".." not in path.parts, "absolute path required")
-    for p in (path, *path.parents):
-        check(not p.is_symlink() and not p.is_junction(), "linked path")
+    check(path.is_absolute() and ".." not in path.parts and not path.anchor.startswith("\\\\")
+          and not any(":" in p or p.endswith((".", " ")) for p in path.parts[1:]), "absolute path required")
+    for p in (*reversed(path.parents), path):
+        try:
+            info = p.lstat()
+        except FileNotFoundError:
+            continue
+        check(not stat.S_ISLNK(info.st_mode) and not getattr(info, "st_file_attributes", 0) & 0x400,
+              "linked or reparse path")
     return path
 
 
@@ -61,7 +69,7 @@ class Sources:
         directory = plain(self.out/key)
         if name == "receipt.json":
             check({f.name for f in directory.iterdir()} == set(PARTS), "station contents")
-        return read_only(directory/name, 2_000_000 if name == "receipt.json" else 12_000_000)
+        return read_only(directory/name, 12_000_000 if name == "maps.npz" else 2_000_000)
 
 
 def station_check(src, station, rec, job, seen):
@@ -99,6 +107,7 @@ def station_check(src, station, rec, job, seen):
                 clock_keys_sha256=sha(encode(station["clock_keys"])),
                 array_count=sum(map(len, files.values())), sparse=result["sparse"]["status"],
                 comparison=result["sparse"]["comparison"], chosen=result["chosen"],
+                common_reasons=dict(Counter(x["common"]["reason"] or "full" for x in r["spots"])),
                 competitor_gap=result.get("competitor_gap"), **details, **stats), flags
 
 
@@ -108,7 +117,7 @@ def examine(src, stations, job, expected):
     for station, entry in zip(stations, obj["records"], strict=True):
         try:
             row, support = station_check(src, station, entry, job, seen)
-            row["bits"] = ledger.add(station, support)
+            row["bits"] = ledger.add(station, support, mapped=row["phase"] == "mapped")
             reviews.append(row)
         except Exception as exc:
             raise ValueError(f"window {entry['key']} {entry['site']} failed: {exc}") from exc
@@ -117,6 +126,11 @@ def examine(src, stations, job, expected):
     check(totals["spots"]*289 == totals["total_nodes"], "lost pressure stations")
     maxima = {k: max(row["maxima"].get(k, 0.) for row in reviews)
               for k in set().union(*(r["maxima"] for r in reviews))}
+    coverage = ledger.finish()
+    reasons = sum((Counter(r["common_reasons"]) for r in reviews), Counter())
+    check(sum(reasons.values()) == totals["spots"] and
+          reasons["full"] == coverage["all_tracks"]["spots"]["full_ten"], "disc reason totals")
+    coverage.update(common_disc_reasons=dict(reasons), pressure_checked=True)
     return dict(study="E014", n=len(reviews), prediction_sha256=expected,
                 job_sha256=job, freeze_sha256=obj["job"]["freeze_sha256"],
                 job_audit=audit, status="unapproved", public_mirror=src.mirror is not None,
@@ -124,7 +138,7 @@ def examine(src, stations, job, expected):
                 verifier_sha256={k: sha((HERE/k).read_bytes()) for k in
                                  ("identity.py", "logic.py", "discs.py", "horizontal.py",
                                   "support.py", "witness.py", "pins.json", "PLAN.md")},
-                limits=LIMITS, reviews=reviews, support=ledger.finish(),
+                limits=LIMITS, reviews=reviews, support=coverage,
                 failures={r["key"]: r["status"] for r in reviews if r["phase"] != "mapped"},
                 mapped_missing_common={r["key"]: r["bits"]["common"].count("0")
                                        for r in reviews if r["phase"] == "mapped" and "0" in r["bits"]["common"]},

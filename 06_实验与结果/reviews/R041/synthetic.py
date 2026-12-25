@@ -4,7 +4,7 @@ from itertools import combinations
 import math
 import io
 
-from identity import AXIS, DOMAINS, GSD, METHODS, MID, N, PINS, SCHEMA, VIEWS, encode, np, sha
+from identity import AXIS, DOMAINS, GSD, METHODS, MID, N, PACKAGES, PINS, SCHEMA, VIEWS, encode, np, sha
 from horizontal import reconstruct
 
 
@@ -17,9 +17,13 @@ def pack(arrays):
 
 
 def job():
-    return dict(schema=SCHEMA, freeze_sha256="1"*64, prediction=PINS["files"] | PINS["core"],
-                assets={"virtual/"+pid+".IMG": sha(pid.encode()) for pid in VIEWS},
-                environment=dict(device="cpu", threads_per_process=1, spiceypy="8.4.0"))
+    # Public digest strings only. No filenames in the job are opened.
+    return dict(schema=SCHEMA, freeze_sha256="1"*64, prediction=dict(PINS["files"]),
+                gate=dict(summary_sha256="2"*64, prediction_sha256="3"*64),
+                assets=dict(PINS["inputs"]),
+                environment=dict(device="cpu", threads_per_process=1, spiceypy="8.4.0",
+                                 system="toy", machine="toy", python="toy",
+                                 packages=dict.fromkeys(PACKAGES, "toy")))
 
 
 def toy_geometry(n=3):
