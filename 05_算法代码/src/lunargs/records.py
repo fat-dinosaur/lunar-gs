@@ -121,6 +121,9 @@ def write_result(cfg, rows, summary, out, modules, *, extra=None):
 def verify_record(folder):
     path = Path(folder)
     record = read_json(path/"manifest.json")
+    if path.name == "E003" and (record.get("run",{}).get("split") != "evaluation" or
+            read_json(path/"summary.json").get("split") != "evaluation"):
+        raise ValueError("development data must not enter the evaluation record")
     if record["id"] != path.name or record["kind"] != config(path.name)["kind"]:
         raise ValueError(f"{path.name}: inconsistent evidence")
     if not record["inputs"] or set(record["outputs"]) != {"summary.json", "trials.csv"}:
