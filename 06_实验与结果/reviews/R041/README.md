@@ -1,15 +1,18 @@
 # R041　E014 JACKSONPK01 影像预测的独立审查器
 
-**当前只有预登记、审查程序和合成测试。未读取正式预测，未生成审查记录或签收。** [预登记](PLAN.md)先提交于 `0395ea11040de8676a51a5d63c71eec868867b71`。该文件 SHA-256 为 `6790e0ed1e6da7bc55c4e5742c0c1b8032a3c8576de6d75a22d306f04fa74e67`。
+**已按 `ced870d` 核对冻结前接口。未读取正式预测，未生成审查记录或签收。** [预登记](PLAN.md)先提交于 `0395ea11040de8676a51a5d63c71eec868867b71`。该文件 SHA-256 为 `6790e0ed1e6da7bc55c4e5742c0c1b8032a3c8576de6d75a22d306f04fa74e67`。
+
+[版本差异与门禁前核验](MIGRATION.md) · [静态复核结果](preflight.json) · [人工测试记录](synthetic_checks.json)
 
 ## 使用
 
-在本工作树根目录运行 PowerShell 7。Python 使用 py312、NumPy、threadpoolctl，单进程单线程。只需 Git 对象，不必切换工作树或导入工程代码。下列命令只做人工测试和显示帮助。
+在本工作树根目录运行 PowerShell 7。Python 使用 py312、NumPy、threadpoolctl，单进程单线程。只需 Git 对象，不必切换工作树或导入工程代码。下列命令依次检查公开版本、执行全部人工测试和显示帮助。
 
 ```powershell
 $d = '06_实验与结果/reviews/R041'
 $conda = 'D:\conda\miniconda3\Scripts\conda.exe'
-& $conda run --no-capture-output -n py312 python -B -X utf8 "$d/test_witness.py"
+& $conda run --no-capture-output -n py312 python -B -X utf8 "$d/preflight.py"
+& $conda run --no-capture-output -n py312 python -B -X utf8 "$d/test_transition.py"
 & $conda run --no-capture-output -n py312 python -B -X utf8 "$d/witness.py" --help
 ```
 
@@ -23,7 +26,7 @@ $conda = 'D:\conda\miniconda3\Scripts\conda.exe'
 
 ## 证据链和兼容边界
 
-[固定版本](pins.json)按 Git 对象取自 `f2e833c` 的 `jackson_image` 和 `f1bbcf1` 的 `jackson_pair`，两个提交分属不同分支。当前专题分支没有检出 `next_region`。三个公开水平表在 `f2e833c` 和 R038 的 `4d0dadb` 对应同一组 Git blob。程序按完整提交从本仓库仅读这三份固定几何，禁用替代对象和延迟抓取。`pins.json` 中的 `core` 来自 `jackson_pair/sources.json` 的依赖声明。与 R025 对应的 18 项依赖摘要完全一致，另有 `paired_innovation`。沿用该次独立审稿的峰判别、局部筛选与盘积分方法，在本目录独立运行，没有导入交付器、原检查器、相机、优化器或评分器。
+[固定版本](pins.json)对应 `ced870d7fcb35bace8de3da5138132cd95c2e005`。初版的两处源码变化及完整来源清单见[版本核验](MIGRATION.md)。三个公开水平表与 R038 的 `4d0dadb` 对应同一组 Git blob。正式审查入口仅读该固定提交的三份水平几何和明确提供的预测输出，不读取工作区中的同名数据。禁用替代对象和延迟抓取。沿用 R025 独立审稿的峰判别、局部筛选与盘积分方法，没有导入交付器、原检查器、相机、优化器或评分器。
 
 [文件和身份](identity.py)及[入口](witness.py)只允许如下文件。
 
@@ -32,11 +35,11 @@ $conda = 'D:\conda\miniconda3\Scripts\conda.exe'
 | `out/sealed/prediction.json` | 外部原始摘要、规范 JSON、作业规范字节摘要、逐窗清单及顺序 |
 | `out/sealed/001.json` 至 `436.json` | 各自的清单摘要、评价角色、绑定签名、固定位置、方法和域、两景、网格、基准球和盘参数 |
 | `out/NNN/receipt.json` | 与公开回执逐字节相等，拒绝多余文件、分片、软链接、目录联接或多硬链接文件 |
-| 每窗 `maps.npz` 和 `pressure.npz` | 先验文件摘要，再查 ZIP 成员、NPY 头、形状、类型和长度。按 dtype、形状和 C 序数据核各数组摘要。不反序列化对象。成功窗 40 个地图数组，拒判窗 0 个，两者均交付 4 个压力数组。 |
+| 每窗 `maps.npz` 和 `pressure.npz` | 先验文件摘要，再查 ZIP 成员、NPY 头、形状、类型和长度。按 dtype、形状和 C 序数据核各数组摘要。不反序列化对象。压力表压缩前后均小于 2,000,000 字节。成功窗 40 个地图数组，拒判窗 0 个，两者均交付 4 个压力数组。 |
 
-正式作业外壳尚未提供。当前按 R025 的 E008 风格假设 `job` 含 `schema,freeze_sha256,prediction,assets,environment`，其 `schema` 与公开清单同为 `E014.image-only.1`。校验 CPU、每进程单线程、spiceypy 8.4.0 及资产声明中仅两个指定 IMG 文件名。要求来源表用仓库相对路径映射至 SHA-256，至少列出 `pins.json` 的 `files` 中除说明文档外的文件。重合的依赖逐项匹配，缺席的依赖、额外来源和资产数量在 `job_audit` 中明列。额外声明只受外部作业摘要约束，不读取任何声明路径。正式锁若有不同字段或源码，先核版本和预案再判断，不能用这类结构差异直接认定预测错误。
+正式 `job` 应有且仅有 `schema,freeze_sha256,gate,prediction,assets,environment` 六项。要求来源与 72 项白名单逐名逐摘要匹配，28 项资产声明同样严格匹配。核环境字段、每进程 CPU 单线程及 spiceypy 8.4.0。作业内 `gate` 只含 `summary_sha256`、`prediction_sha256`，不含路径。`job_audit` 记录核对范围，不会打开任何作业声明的资产或汇总。实物身份、门禁实际判定仍需保管方按外部承诺另核。
 
-窗口回执逐景检查零高位置、科学列、四百行原生裁片起点、有效数量和同景同起行摘要相容。没有独立相机表，不能重新投影或核实标签、姿态、稳定 64 px 区间、裁片和影像摘要的内容。不能据包内声明认证未开放资产、先后时序或全程无参考访问。
+窗口回执逐景检查零高位置、科学列、四百行原生裁片起点、有效数量和同景同起行摘要相容。公开相机窗口表在本轮只核文件身份，未独立重投影或核实标签、姿态、稳定 64 px 区间、裁片和影像摘要的内容。不能据包内声明认证未开放资产、先后时序或全程无参考访问。
 
 ## 重建次序
 
@@ -51,4 +54,4 @@ $conda = 'D:\conda\miniconda3\Scripts\conda.exe'
 
 [合成构造](synthetic.py)完全在内存生成。三窗分别成功、搜索拒判和初值拒判，包含 6 帧、15 斑、12 主边、18 跨帧边、4,335 个压力节点。仿射解析面有 1,445 个有效节点，十法最大绝对差约 8.9×10⁻¹⁶ m，两类边的有效原权各为 1/3。另用常数、倾斜和横向、纵向、对角折痕的解析均值核全部位移。以上均为人工量。
 
-[23 个测试](test_witness.py)通过。覆盖小样本 CLI、模拟目录、错站错签、改写地图后重封、首峰替换、双路冲突、拒判夹带、全空、切触、邻接与压力轴交换等。单独构造新增一路反转两个单元，使六个节点仅退出十法域。另一个用例只丢一斑，即损失两条主边和两条诊断边，损失权与边数比例不同。测试时替换 Git 读取器为合成表，验证小清单不能通过正式分母检查。未用真实几何执行验收，未调用原检查器，未产生正式影像侧或测高侧结论。
+[23 个原测试](test_witness.py)及 [8 个迁移测试](test_transition.py)均通过。覆盖小样本 CLI、模拟目录、错站错签、改写地图后重封、首峰替换、双路冲突、拒判夹带、全空、切触、邻接与压力轴交换等。单独构造新增一路反转两个单元，使六个节点仅退出十法域。另一个用例只丢一斑，即损失两条主边和两条诊断边，损失权与边数比例不同。测试时替换 Git 读取器为合成表，验证小清单不能通过正式分母检查。未用真实几何执行验收，未调用原检查器，未产生正式影像侧或测高侧结论。
