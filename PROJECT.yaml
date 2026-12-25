@@ -23,9 +23,10 @@ tasks:
   - {id: T15, owner: '08', state: active, scope: 08_汇报与答辩, depends: [], check: private}
   - {id: T16, owner: '09', state: verified, scope: 06_实验与结果, depends: [], check: review, evidence: 06_实验与结果/reviews/R001/README.md}
   - {id: T17, owner: '10', state: active, scope: 02_高斯泼溅学习, depends: [], check: review, next: 复查选片一阶相消与越界条件}
-  - {id: T18, owner: '11', state: active, scope: 06_实验与结果, depends: [T16], check: review}
-  - {id: T19, owner: '12', state: active, scope: 04_月球数据, depends: [T11], check: review}
+  - {id: T18, owner: '11', state: verified, scope: 06_实验与结果, depends: [T16], check: review, evidence: 06_实验与结果/replication/E001/retrain.json}
+  - {id: T19, owner: '12', state: verified, scope: 04_月球数据, depends: [T11], check: review, evidence: 04_月球数据/tiles/verification.json}
   - {id: E000, owner: '00', state: verified, scope: 06_实验与结果, depends: [], check: reproduce, evidence: 06_实验与结果/records/E000/manifest.json}
-  - {id: E001, owner: '00', state: active, scope: 06_实验与结果, depends: [T12, T13, E000], check: reproduce}
+  - {id: E001, owner: '00', state: verified, scope: 06_实验与结果, depends: [T12, T13, E000], check: reproduce, evidence: 06_实验与结果/records/E001/manifest.json}
   - {id: E002, owner: '00', state: verified, scope: 06_实验与结果, depends: [T11], check: reproduce, evidence: 06_实验与结果/records/E002/manifest.json}
-  - {id: E003, owner: '00', state: active, scope: 06_实验与结果, depends: [E001, T16], check: reproduce, next: 冻结粗糙地形上的配对试验与干扰敏感性}
+  - {id: E003, owner: '00', state: active, scope: 06_实验与结果, depends: [E001, T16], check: reproduce, next: 运行已冻结的 384 组新地形观测和联合收益检验}
+  - {id: E004, owner: '00', state: active, scope: 06_实验与结果, depends: [E002, T19], check: review, next: 开发区多位置匹配和可见性敏感性}

@@ -1,5 +1,9 @@
 # E001 补充实验 R1　冻结场复算与缺测审计
 
+**独立重训已完成。** 总控在全新克隆和空缓存中以同一 CPU 运行环境重训 336 个场景。逐例核验输入影像与六项输出数组，1,680 行测量表和汇总的文件字节也相同。[重训核对](retrain.py) · [验证记录](retrain.json)
+
+原始各次拟合累计耗时 2,060.256 s，复跑 1,430.160 s。并行度和系统负载不同，两个数字既非单独的墙钟时间，也不能用来比较算法速度。原审计器要求原始缓存的计时匹配原记录。对新训练传入其输出目录，按该次自己的运行清单核验计时及峰值，再对照旧档的数组散列。举例为 `python 06_实验与结果/replication/E001/retrain.py --replay local/fresh-E001`。只在同一数值环境验证了严格相等。
+
 **24 个主条件中只有 16 对满足坑深测量条件。** 8 次失败都来自坑底，16 m 坑占实际权重的 62.5%。在这些可测对上，中位读出相对均值读出的坑深绝对误差差值为 −2.222 mm。完整设计效应未估计。扫描法和零平面在各自域上能测全部 24 个主条件，五法共用掩膜会把其中 8 个也记成缺测。
 
 本次按 [R001 第 1、3、4 节](../../reviews/R001/README.md)做事后复算。依据为[执行前约定](../../protocols/E001_实施.md)、[E001 参数](../../protocols/E001.json)及[原始清单](../../records/E001/manifest.json)。保留原有代码、协议和记录。对象为局部正交模拟，0.5 m 格网，已知相机和评价坑区。8 个纹理共享地形族。重复初始化和格点不增加独立实验数。不能由此确认某种读出普遍占优或推断真实月面精度。
@@ -67,7 +71,7 @@
 
 ```powershell
 $job = '06_实验与结果/replication/E001'
-$cache = '../../04_训练输出/E001/cache'
+$cache = 'local/04_训练输出/E001/cache'
 & $conda run --no-capture-output -n py312 python -B "$job/test_r1.py"
 & $conda run --no-capture-output -n py312 python -B "$job/audit.py" --cache $cache
 & $conda run --no-capture-output -n py312 python -B "$job/field.py" --cache $cache
