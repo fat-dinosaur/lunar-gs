@@ -67,6 +67,9 @@ def sources():
     pair = alg/"jackson_pair"
     orbit = DATA/"next_orbit"
     pins = json.loads((pair/"sources.json").read_bytes())["sha256_lf"]
+    camera = json.loads((pair/"camera_sources.json").read_bytes())["sha256_lf"]
+    require(all(k not in pins or pins[k] == h for k,h in camera.items()), "inconsistent pins")
+    pins.update(camera)
     files = {pair/"__init__.py", pair/"target.py", orbit/"runtime.py", orbit/"plan.json",
              orbit/"support.py", orbit/"station_windows.csv",
              orbit/"lock.json", orbit/"inputs.csv", orbit/"index.csv",
@@ -75,7 +78,7 @@ def sources():
              *(HERE/f for f in ("predict.py", "seals.py", "gate.py", "score.py", "nominal.py"))}
     for folder in (pair, orbit, DATA/"beam_group", DATA/"laser_support"):
         files.update(folder.glob("*.py"))
-        for name in ("sources.json", "INTERFACE.md"):
+        for name in ("sources.json", "camera_sources.json", "INTERFACE.md"):
             if (folder/name).is_file():
                 files.add(folder/name)
     for rel in pins:
