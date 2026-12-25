@@ -27,7 +27,7 @@ OUTPUTS = {"height_m": ("<f8", (N, N)), "valid": ("|b1", (N, N)),
            "fitted": ("<f4", (2, N, N)), "gain": ("<f4", (2,)), "bias": ("<f4", (2,))}
 INPUTS = {"slopes": (2, 2), "image": (2, N, N), "spacing_m": ()}
 FILES = ("receipt.json", "solutions.npz")
-LOCAL = ("PROTOCOL.md", "sources.json", "archive.py", "predict.py")
+LOCAL = ("PROTOCOL.md", "AMENDMENT.md", "sources.json", "archive.py", "predict.py")
 
 
 def expect(test, message):
@@ -137,7 +137,7 @@ def code_ids():
 
 
 def configuration():
-    return dict(steps=40, main_intercept=.5, extra_horizontal=list(EXTRA), initial=list(INIT),
+    return dict(seeds_formal=96, steps=40, main_intercept=.5, extra_horizontal=list(EXTRA), initial=list(INIT),
                 methods=list(METHODS), half_angle_deg=16, n=N, spacing_m=GSD, offset_px=0,
                 backend="cpu", threads=1)
 
@@ -240,11 +240,13 @@ def binding(settings, key, item, identity_row):
 
 def pack(solutions):
     stream = BytesIO()
-    np.savez(stream, **{k: np.ascontiguousarray(solutions[k]) for k in OUTPUTS})
+    from identifiability import initial
+    starts = np.stack([initial(N, GSD, k) for k in INIT])
+    np.savez(stream, initial_m=starts, **{k: np.ascontiguousarray(solutions[k]) for k in OUTPUTS})
     return stream.getvalue()
 
 
-def audit(arrays, angle):
+def audit(arrays, angle, *, starts=None, comparison=False):
     slots = order(angle)
     expect(set(arrays) == set(OUTPUTS), "wrong solution fields")
     for name, (dtype, shape) in OUTPUTS.items():
@@ -252,9 +254,19 @@ def audit(arrays, angle):
         expect(a.shape == (len(slots), *shape) and a.dtype.str == dtype and np.isfinite(a).all(),
                "invalid solution "+name)
     from identifiability import initial
+    bank = {k: initial(N, GSD, k) for k in INIT}
+    if starts is not None:
+        expect(starts.shape == (3, N, N) and starts.dtype.str == "<f8" and
+               np.isfinite(starts).all(), "incorrect saved initial conditions")
+        for key, z in zip(INIT, starts, strict=True):
+            if comparison:
+                expect(np.all(abs(bank[key]-z) <= 2.e-5+1.e-6*abs(z)), "initial condition changed")
+            else:
+                expect(np.array_equal(bank[key], z), "initial condition changed")
+            bank[key] = z
     first, rows = {}, []
     for i, (init_mode, method, phase) in enumerate(slots):
-        initial_z = initial(N, GSD, init_mode)
+        initial_z = bank[init_mode]
         j = first.setdefault(init_mode, i)
         for field in ("valid", "gain", "bias"):
             expect(np.array_equal(arrays[field][i], arrays[field][j]), "asymmetric support/exposure")
@@ -275,7 +287,7 @@ def store(path, b, arrays):
     return persist(path/"receipt.json", encoded(record))
 
 
-def load(path, settings, key, expected=None, *, reference=None):
+def load(path, settings, key, expected=None, *, reference=None, comparison=False):
     expect(path.name == key and not path.is_symlink() and not path.is_junction(), "bad case path")
     files(path, FILES)
     record = read_json(path/"receipt.json", expected)
@@ -285,8 +297,11 @@ def load(path, settings, key, expected=None, *, reference=None):
     need = binding(settings, key, b["input_record"], b["identity"])
     expect(b == need and record["status"] == "ok", "unbound solution")
     raw = read_file(path/"solutions.npz", 1_500_000, record["solutions_sha256"])
-    arrays = member_arrays(raw, OUTPUTS, 1_500_000)
-    fits = audit(arrays, b["identity"]["angle_deg"])
+    arrays = member_arrays(raw, {*OUTPUTS, "initial_m"}, 1_500_000)
+    starts = arrays.pop("initial_m")
+    fits = audit(arrays, b["identity"]["angle_deg"], starts=starts, comparison=comparison)
+    if comparison:
+        arrays["initial_m"] = starts
     expect(fits == record["fits"], "fit identity mismatch")
     return record, arrays
 
@@ -312,7 +327,7 @@ def manifest(settings, records):
     return dict(job=settings, fits=n, cases=items)
 
 
-def verified(root, mode, signature):
+def verified(root, mode, signature, *, comparison=False):
     """Validate every solution before any label access. Return metadata, not full arrays."""
     names = {"cases", "prediction.json"}
     if (root/"timing").exists():
@@ -329,7 +344,7 @@ def verified(root, mode, signature):
     records = []
     for case in h["cases"]:
         k = case["key"]
-        r, _ = load(folder/k, settings, k, case["receipt_sha256"])
+        r, _ = load(folder/k, settings, k, case["receipt_sha256"], comparison=comparison)
         records.append(r)
     expect(manifest(settings, records) == h, "invalid prediction ledger")
     return h, records
