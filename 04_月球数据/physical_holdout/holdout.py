@@ -52,6 +52,15 @@ def _sources():
             for p in paths}
 
 
+def _cardinality():
+    _check(CFG["angles"] == [0, 37, 90] and CFG["kinds"] == ["null", "weak", "pit"]
+           and CFG["depth_m"] == [0, 2], "unexpected physical factors")
+    for mode, seeds in (("demo", 1), ("formal", 96)):
+        total = seeds * len(CFG["angles"]) * len(CFG["kinds"]) * len(CFG["depth_m"])
+        _check(CFG["modes"][mode] == {"seeds": seeds, "count": total}, "inconsistent population")
+
+
+_cardinality()
 SOURCES = _sources()
 _check(SOURCES[GEN.relative_to(HERE.parents[1]).as_posix()] == CFG["generator_sha256_lf"],
        "wrong development generator")
@@ -96,6 +105,7 @@ def _shuffled(count, stream):
 
 
 def _setup(master, demo):
+    _cardinality()
     _check(isinstance(master, bytes) and len(master) == 32, "master must be exactly 32 bytes")
     _check(isinstance(demo, bool) and demo == (master == DEMO), "formal/demo isolation")
     _check(SOURCES == _sources(), "source changed during import")
