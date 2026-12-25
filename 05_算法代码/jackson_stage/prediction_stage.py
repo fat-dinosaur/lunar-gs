@@ -32,7 +32,7 @@ NAMES = ("INTERFACE.md", "prediction_stage.py", "sensor.py", "whitelist.json")
 KEYS = {f"{i:03d}" for i in range(1, 437)}
 PACKAGE = "local/pkg/Lib/site-packages/spiceypy/"
 GROUPS = ("local/next_images/", "local/next_orbit/", PACKAGE)
-PINS_SHA = "2541c0b0de338c6a8a0d5dd5dbfccb6a486b83ce8537d7a2585551d3a03670f7"
+PINS_SHA = "c37343675a5f77be857b15dbd2fbb865d393b9044a404b01351886d02aee5017"
 
 
 def require(value, reason):
