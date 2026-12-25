@@ -1,0 +1,176 @@
+{
+  "id": "E007-appearance-D1",
+  "base": "91ec9a991c545824e57a7b715662e8be7077b075",
+  "threads": 1,
+  "scope": "Only synthetic data and prescribed GB-1 development CDR crops. No H1, GB-S, other holdouts, LALT imagery, laser data or terrain. Do not open the new site's cameras. Code interface review only.",
+  "software": "py312 CPU, OpenCV SIFT 4.13.0, numpy 1.26.4, scipy 1.17.1. No parameter search or reseeding after measurement.",
+  "inputs": "Array-only matching. No geolocation, absolute heights, column or line shifts, or camera priors for detection. Real-image coordinates restored only for rays.",
+  "images": {
+    "percentiles": [
+      1,
+      99
+    ],
+    "sift_max": 4500,
+    "contrast": 0.025,
+    "edge": 12,
+    "sigma": 1.6,
+    "root": true,
+    "min_valid_margin": 15,
+    "ratio": 0.76,
+    "distance": 0.55,
+    "scale": [
+      0.65,
+      1.54
+    ],
+    "match": "2-way Euclidean 2-NN, unique 4 px cells, refine second image at +/-4 px by 19x19 normalized correlation, no peak on boundary",
+    "ncc": 0.65,
+    "trend": "deterministic consensus y1-y0 vs (x0+x1)/2, abs slope <=.25, residual <=6 px; trend is NOT camera bias",
+    "local": "at least 3 other matches within 240 px in both views whose disparity differences <= 5+0.40*pixel distance in first",
+    "support": "at least 16 points, span >=350 px in both strips and >=3 distinct 160 px bins in each"
+  },
+  "rays": {
+    "convention": "observed minus ideal relative line delta = e1-e0. Remove symmetric errors with y0+delta/2, y1-delta/2. No absolute control or known height. Camera ray units m.",
+    "min_angle_deg": 5,
+    "max_delta_px": 32,
+    "derivative_px": 1,
+    "max_signed_error_px": 1.5,
+    "model": "median signed closest approach root by central derivative at 0, relinearize once about median. Check half-by-x median estimates (>=6 each, difference <=2 px). Keep positive depths only, >=60% support and same spatial requirements.",
+    "local": "fit plane in raw image 0 within radius 180 px, >=6, query in convex hull, MAD scaled <=12 m, 5 Huber updates. Include failed queries. No output on insufficient support."
+  },
+  "synthetic": {
+    "seed": 27007,
+    "axes": "1.7 m/px east and north, second plane rotated +4 deg. Column translations -50 and +50 px. dh = [-.18,+.094] px/m. Generated truth used only for rendering and evaluation. Smooth terrain with slopes and cross-track foreshortening, directional light, negative lighting controls and invalid masks.",
+    "fields": [
+      "name",
+      "rows",
+      "columns",
+      "height0_m",
+      "relative_line_px",
+      "illumination"
+    ],
+    "cases": [
+      [
+        "A",
+        160,
+        3000,
+        1100,
+        0,
+        "normal"
+      ],
+      [
+        "B",
+        200,
+        3800,
+        3400,
+        6,
+        "low_sun"
+      ],
+      [
+        "C",
+        256,
+        5000,
+        5800,
+        -6,
+        "shadow"
+      ],
+      [
+        "D",
+        300,
+        5000,
+        6900,
+        24,
+        "low_sun"
+      ],
+      [
+        "E",
+        192,
+        3200,
+        -2550,
+        -24,
+        "shadow"
+      ],
+      [
+        "F",
+        240,
+        4200,
+        -5450,
+        12,
+        "low_sun"
+      ],
+      [
+        "G",
+        280,
+        5000,
+        -7500,
+        -12,
+        "shadow"
+      ],
+      [
+        "H",
+        160,
+        4000,
+        4800,
+        18,
+        "period_mix"
+      ],
+      [
+        "N1",
+        200,
+        3200,
+        1100,
+        12,
+        "flat"
+      ],
+      [
+        "N2",
+        240,
+        4000,
+        3400,
+        -24,
+        "unrelated"
+      ],
+      [
+        "N3",
+        256,
+        5000,
+        5800,
+        24,
+        "period_only"
+      ],
+      [
+        "N4",
+        300,
+        5000,
+        -5450,
+        0,
+        "masked"
+      ]
+    ],
+    "evaluation": "A-H positive. For each model report ties before/after rays. Correct if measured image 1 location within 2 px of truth transferred from measured image 0. Require >=90% correct among accepted ray points, |delta error| <=1 px, median |height error| <=5 m. N1-N4 negative must reject. No case replacement. Also report accepted local queries and their errors.",
+    "queries": "image 0 fixed 19x3 grid spanning 5% to 95% width at 25%,50%,75% height. No overlap filtering. Keep all failures."
+  },
+  "gb": {
+    "role": "Previously seen development only; ascending 2010, never use tie tables, coarse heights or earlier offsets as solver input",
+    "pids": [
+      "M143940484RC",
+      "M143947267RC"
+    ],
+    "strip_first": [
+      3840,
+      3072
+    ],
+    "start_offsets": [
+      384,
+      1152,
+      1920
+    ],
+    "rows": 256,
+    "samples": [
+      24,
+      5024
+    ],
+    "solution": "grail",
+    "radius_m": 1737400,
+    "check": "Report all sites including refusal, signed relative rows and raw/corrected gap, x-half stability, coverage. No elevation accuracy claims."
+  }
+}
