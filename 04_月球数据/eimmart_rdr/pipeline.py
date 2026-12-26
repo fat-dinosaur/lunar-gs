@@ -9,7 +9,7 @@ from ledger import Job, Book, check_set, CAP, ARCHIVE_CAP, GAP_NS
 from official import fmt, validate_label, scan_line
 
 # Concrete source locks are added only after authorized Git handoff.
-SOURCE = None
+SOURCE = ("0264d104793ae91ac2267c49bc2efc3d77757b03","04_月球数据/eimmart_clock/")
 PRECEDING = {}
 AREA = "04_月球数据/eimmart_rdr/"
 
