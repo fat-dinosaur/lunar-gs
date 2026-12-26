@@ -1,0 +1,495 @@
+\section{The sharp zero-noise radius}
+\label{ba:section}
+
+We now determine the leading constant in the term subtracted from
+the noisy radius. Fix \(0<B<\pi\) and an integer \(R\ge1\).
+For the space \(X_B\) of bounded real functions with distributional
+spectra in \([-B,B]\), use the smooth representatives and write
+\(\mathsf{S}_R g=(g(n))_{n=-R}^R\). Recall the zero-data characterization
+\begin{equation}
+\label{ba:radius}
+ D_R(0)=\sup\bigl\{|g'(0)|:g\in X_B,\ \|g\|_\infty\le1,\
+                                  \mathsf{S}_R g=0\bigr\}.
+\end{equation}
+Indeed, opposite inputs with zero samples give the lower bound,
+and half the difference of any two inputs with equal samples
+satisfies the constraints on the right. Taking the midpoint of
+the range of compatible derivatives gives the upper bound.
+
+\begin{theorem}[Zero-noise constant]
+\label{ba:main}
+Let \(q=\tan^2(B/4)\). As \(R\to\infty\) through integers,
+\begin{equation}
+\label{ba:limit}
+ D_R(0)=q^R\bigl(\pi\tan(B/4)+o(1)\bigr).
+\end{equation}
+The remainder inside the parentheses tends to zero uniformly
+for \(B\) in any compact subinterval of \((0,\pi)\).
+\end{theorem}
+
+The samples force a block of cosine moments to vanish. The first
+moments beyond this block determine an analytic function on the
+disk. The real-axis bound on the input gives a sharp constraint on
+its boundary modulus. We first derive that constraint and then
+construct inputs attaining the resulting bound asymptotically.
+
+\subsection{Moments beyond the window}
+
+Taking the odd part preserves the derivative at zero and the
+constraints in \eqref{ba:radius}. For an odd input \(g\), normalize
+its spectral distribution \(\mathcal P\) by
+\(\mathcal P[e^{ix\xi}]=g(x)\). Use a smooth cutoff equal to one
+near the band whenever needed. On tests supported in a fixed compact
+interval we have
+\begin{equation}
+\label{ba:order}
+ |\mathcal P[f]|\le C\|g\|_\infty\|f\|_{C^2}
+\end{equation}
+by integrating the inverse transform in absolute value, using two
+integrations by parts for \(|x|>1\). Throughout this section the
+constants may be taken locally uniform in \(B\).
+
+Put \(b=\sin(B/2)\), \(h=\cos(B/2)\), and define
+\[
+ s(\xi)=\frac{\cos\xi-1+b^2}{b^2},\qquad
+ \omega(\theta)=2\arcsin\bigl(b\sin(\theta/2)\bigr),
+ \qquad 0\le\theta\le\pi .
+\]
+Thus \(s(\omega(\theta))=\cos\theta\). With
+\(\mathcal T_j(\cos\theta)=\cos(j\theta)\), set
+\[
+ u_j=\mathcal P[i\sin\xi\,\mathcal T_j(s(\xi))].
+\]
+These numbers are real. The functions \(\sin(n\xi)/\sin\xi\),
+\(1\le n\le R\), form a basis of the polynomials in \(s\) of degree
+less than \(R\). Hence the sample constraints are precisely
+\(u_0=\cdots=u_{R-1}=0\).
+
+\begin{lemma}
+\label{ba:moments}
+For \(\|g\|_\infty\le1\) we have \(|u_j|\le C\sqrt{j+1}\).
+For an odd input with zero samples,
+\begin{equation}
+\label{ba:series}
+ g'(0)=\sum_{j\ge R}(-1)^j c_j u_j,\qquad
+ c_j=q^j\sqrt{\frac{\pi}{hj}}\bigl(1+O(j^{-1})\bigr)
+ \quad(j\ge1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(j\ge1\), extend the multiplier \(\mathcal T_j(s(\xi))\)
+smoothly from a neighborhood of the closed band to a compact interval.
+To bound the inverse transform, use a smooth partition into a central
+piece and dyadic pieces at distances \(d\) from either endpoint,
+down to \(d\asymp j^{-2}\). Each piece has length \(O(d)\), cutoff
+derivative \(O(1/d)\), amplitude \(O(1)\), and derivative
+\(O(j/\sqrt d+1/d)\). Indeed, differentiation of \(\cos(j\theta)\)
+gives the first term, since \(|d\theta/d\xi|=O(d^{-1/2})\)
+near a band edge. At zero, \(s'(0)=0\) cancels the square-root
+singularity and the derivative is \(O(j)\) on the central piece.
+On the last piece keep the polynomial up to distance \(c/j^2\)
+outside the band, then cut it off over another interval of this
+length. The formula \(\cosh(j\operatorname{arcosh}|s|)\) for its
+modulus outside the band gives bounds \(O(1)\) and \(O(j^2)\)
+for the amplitude and derivative there.
+
+For each piece \(a\), Plancherel and Cauchy--Schwarz with an
+optimized weight \(1+(x/T)^2\) give
+\[
+ \|\check a\|_1\le C(\|a\|_2\|a'\|_2)^{1/2}
+       \le C\sqrt j\,d^{1/4}.
+\]
+Summing the geometric series and multiplying by \(i\sin\xi\),
+which only takes two translates, proves the moment bound.
+The case \(j=0\) is immediate.
+
+For the second assertion, substitution of \(\tanh(v/2)\) gives
+\[
+ \frac{\xi}{\sin\xi}
+ =\int_0^\infty\frac{dv}{\cosh v+\cos\xi}
+ =\sum_{j\ge0}c_j\mathcal T_j(-s(\xi)).
+\]
+Indeed, with
+\(\gamma(v)=\operatorname{arcosh}((\cosh v+1-b^2)/b^2)\),
+the geometric series in \(e^{-\gamma(v)}\) gives
+\[
+ c_j=\frac{2-\mathbf 1_{\{j=0\}}}{b^2}
+             \int_0^\infty\frac{e^{-j\gamma(v)}}{\sinh\gamma(v)}\,dv .
+\]
+Here \(\gamma(v)=-\log q+v^2/(4h)+O(v^4)\) and
+\(\sinh\gamma(0)=2h/b^2\). Near zero change variables to
+\(y=\sqrt{\gamma(v)-\gamma(0)}\). Then \(dv/dy=2\sqrt h+O(y^2)\).
+The half-line Gaussian integral gives the stated asymptotic,
+with exponentially smaller contributions away from zero.
+The series converges on a complex neighborhood of the closed band,
+since the exponential growth factor of \(\mathcal T_j(s)\) can be
+made arbitrarily close to one there by shrinking the neighborhood.
+This follows from \(2\mathcal T_j(s)=z^j+z^{-j}\) for
+\(2s=z+z^{-1}\). Thus all fixed derivatives converge on the band,
+and pairing with \(\mathcal P\) after multiplication by \(i\sin\xi\)
+proves \eqref{ba:series}.
+\end{proof}
+
+Consider any sequence of admissible odd inputs \(g_R\) with
+\(R\to\infty\). We suppress the dependence of the moments on \(R\).
+After extraction of a diagonal subsequence,
+\begin{equation}
+\label{ba:profile}
+ u_{R+j}/\sqrt R\longrightarrow a_j\quad(j\ge0),\qquad
+ A(z)=\sum_{j\ge0}a_j z^j\quad(|z|<1).
+\end{equation}
+The \(a_j\) are real and uniformly bounded. Initially we interpret
+\(A(e^{i\theta})\) as a distribution on the circle. By
+Lemma~\ref{ba:moments}, the term indexed by \(R+j\) in
+\eqref{ba:series}, divided by \(q^R\), is bounded by \(Cq^j\).
+Hence on this subsequence
+\begin{equation}
+\label{ba:evaluation}
+ \frac{(-1)^R g_R'(0)}{q^R}\longrightarrow
+                 \sqrt{\frac{\pi}{h}}\,A(-q).
+\end{equation}
+
+\subsection{The constraint imposed by real inputs}
+
+Define
+\[
+ r(\theta)=\frac1{\omega'(\theta)},\qquad
+ \theta_y=r^{-1}(y),\qquad
+ \varphi(y)=\theta_y-y\omega(\theta_y).
+\]
+The map \(r\) increases from \(1/b\) to infinity on \(0<\theta<\pi\).
+In fact
+\begin{equation}
+\label{ba:geometry}
+ \omega'=\frac{b\cos(\theta/2)}{\sqrt{1-b^2\sin^2(\theta/2)}},
+ \qquad
+ -\omega''=\frac{bh^2\sin(\theta/2)}
+                 {2(1-b^2\sin^2(\theta/2))^{3/2}} .
+\end{equation}
+Thus \(\varphi'=-\omega(\theta_y)<0\) and
+\(\varphi''=-\omega'(\theta_y)/r'(\theta_y)<0\).
+
+\begin{lemma}[Boundary modulus]
+\label{ba:boundary}
+Every limit in \eqref{ba:profile} has an integrable boundary function
+satisfying, for almost every \(0<\theta<\pi\),
+\begin{equation}
+\label{ba:modulus}
+ |A(e^{i\theta})|\le
+ \sin\omega(\theta)\sqrt{\frac{\pi r'(\theta)\omega'(\theta)}2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Positive frequencies.}
+Write \(\mathcal P_R\) for the spectrum of \(g_R\).
+For every \(f\in C_c^\infty((0,\infty))\), oddness gives
+\begin{equation}
+\label{ba:reconstruct}
+ 2\mathcal P_R[f]=\frac2\pi\sum_{j\ge R}u_j
+ \int_0^\pi\cos(j\theta)\frac{f(\omega(\theta))}
+                                  {i\sin\omega(\theta)}\,d\theta .
+\end{equation}
+Indeed, the quotient extends smoothly by even reflection at both
+endpoints. Its cosine series, multiplied by \(i\sin\xi\) after
+substitution of \(s(\xi)\), represents \(f(\xi)-f(-\xi)\)
+on the band. The missing low terms pair to zero.
+
+For clarity, this argument also applies at the band edges.
+The cosine coefficients decay faster than any power. The derivatives
+of each fixed order of \(\mathcal T_j\) on \([-1,1]\) grow at most
+polynomially in \(j\), as follows by iterating the finite cosine
+expansion of \(j\sin(j\theta)/\sin\theta\). Thus the partial sums
+after substitution converge in \(C^3[-B,B]\). There is a bounded
+extension to compactly supported \(C^3\) functions, obtained at
+each endpoint by a cubic Taylor polynomial times a fixed cutoff.
+By \eqref{ba:order}, the pairing extends to compactly supported
+\(C^2\) tests by density. Changing a test by a \(C^3\) function
+vanishing on the band does not affect the pairing. Indeed, cutting
+this difference off to a shrinking neighborhood of the band gives
+a \(C^2\) norm tending to zero by Taylor's formula. This justifies
+\eqref{ba:reconstruct} without any assumption of finite spectral
+variation.
+
+\emph{Resolving the oscillations.}
+On compact subintervals of \(1/b<y<\infty\), the pushforward of
+\(dy\) by \(y\mapsto(y,R\varphi(y)\bmod 2\pi)\) converges weakly to
+\(dy\,d\alpha/(2\pi)\). This follows by integration by parts for
+every nonconstant Fourier mode in the second variable, followed by
+uniform approximation. For the pushforwards of \(g_R(-Ry)\,dy\),
+pass to a further subsequence on an exhaustion by compact intervals.
+Their total variations are dominated by the unweighted measures.
+Testing against continuous functions gives a limit of the form
+\[
+ G(y,\alpha)\,dy\,\frac{d\alpha}{2\pi},\qquad
+ G\ \text{real},\qquad |G|\le1 .
+\]
+For \(m\ge1\) and \(\chi\in C_c^\infty((1/b,\infty))\), the
+corresponding Fourier mode is tested by
+\begin{equation}
+\label{ba:mode}
+\begin{aligned}
+ \int \chi(y)g_R(-Ry)e^{-imR\varphi(y)}\,dy&=\mathcal P_R[f_R],\\
+ f_R(\xi)&=\int\chi(y)e^{-iR(m\varphi(y)+y\xi)}\,dy .
+\end{aligned}
+\end{equation}
+The phase derivative in \(y\) is bounded away from zero near the
+nonpositive part of the band. On a fixed neighborhood of this part,
+\(f_R\) and its first two derivatives are \(O_N(R^{-N})\) for every
+\(N\) by integration by parts. By \eqref{ba:order} we may insert a
+smooth positive-frequency cutoff in \(f_R\) and then apply
+\eqref{ba:reconstruct}, with negligible error.
+
+\emph{Exclusion of higher modes.}
+When \(m\ge2\), the phases in \eqref{ba:reconstruct} are
+\[
+ -R(m\varphi(y)+y\omega(\theta))\pm j\theta,\qquad j\ge R.
+\]
+A vanishing \(y\)-derivative would imply
+\(\omega(\theta)=m\omega(\theta_y)\), hence
+\(\theta>\theta_y\) and \(y\omega'(\theta)<1\) on the positive arc.
+The \(\theta\)-derivative then cannot vanish. Use even reflection of
+the amplitude and of \(\omega\) to integrate the cosine on the circle.
+The cutoff removes a neighborhood of zero, and reflection is smooth
+at \(\pi\). The negative arc gives the same test with
+\(|\theta|\) in place of \(\theta\).
+For bounded \(j/R\), compactness bounds the gradient norm below by
+\(c(R+j)\). For large \(j/R\) the angular derivative gives this
+bound directly. Repeated integration by parts along the gradient
+gives \(O_N((R+j)^{-N})\), since all positive-order derivatives of
+the phase are \(O(R+j)\) on the support. These bounds are summable
+against \(C\sqrt{j+1}\) and their sum tends to zero for \(N>2\).
+Thus all modes of \(G\) of order at least two vanish.
+
+\emph{First mode.}
+For \(m=1\), the phase \(\varphi(y)+y\omega(\theta)\) has its
+unique stationary point at \(y=r(\theta)\), with value \(\theta\).
+On a compact interior arc containing all stationary points over
+the support of \(\chi\), stationary phase gives
+\begin{equation}
+\label{ba:stationary}
+ f_R(\omega(\theta))=
+ \frac{e^{-iR\theta+i\pi/4}}{\sqrt R}
+ \left(\chi(r(\theta))\sqrt{\frac{2\pi r'(\theta)}{\omega'(\theta)}}
+             +O_{C^4}(R^{-1})\right).
+\end{equation}
+Here the error is measured after removing the displayed oscillation.
+To see this, localize smoothly to the stationary point and change
+variables by the signed square root of twice the phase drop.
+The phase becomes \(\theta-z^2/2\), with Jacobian
+\(1/\sqrt{-\varphi''(r(\theta))}\) at zero. The transformed
+amplitude is smooth and compactly supported with uniform bounds
+for its derivatives on the arc. Fourier inversion and the oscillatory
+Gaussian integral give the factor \(e^{i\pi/4}\sqrt{2\pi/R}\)
+and the Fourier multiplier \(e^{-i\zeta^2/(2R)}\).
+The Gaussian integral can first be taken with positive damping.
+Replacing the multiplier by one costs at most \(\zeta^2/(2R)\)
+pointwise, which is integrable against the rapidly decreasing
+Fourier transform of the amplitude and its first four parameter
+derivatives. Outside this localization, integration by parts gives
+arbitrary decay, also for any fixed number of derivatives.
+In particular we can confine \eqref{ba:stationary} to a slightly
+larger interior arc by a smooth cutoff.
+
+Insert \eqref{ba:stationary} into \eqref{ba:reconstruct}.
+The factor \(\cos((R+j)\theta)e^{-iR\theta}\) is the sum of
+\(e^{ij\theta}/2\) and \(e^{-i(2R+j)\theta}/2\).
+Four integrations by parts give a summable majorant even after
+multiplication by \(|u_{R+j}|/\sqrt R\le C\sqrt{1+j}\).
+Only the first exponential contributes to the limit. Returning to
+\(dy=r'(\theta)d\theta\) gives the distributional identity
+\begin{equation}
+\label{ba:gamma}
+ \Gamma(y):=\int_0^{2\pi}G(y,\alpha)e^{-i\alpha}
+               \frac{d\alpha}{2\pi}
+ =\frac{-i e^{i\pi/4} A(e^{i\theta})}
+        {\sin\omega(\theta)\sqrt{2\pi r'(\theta)\omega'(\theta)}},
+ \qquad \theta=\theta_y .
+\end{equation}
+In particular the positive-frequency factor \(1/2\) from
+\eqref{ba:reconstruct}, the cosine coefficient \(2/\pi\), and the
+surviving exponential's factor \(1/2\) give \(1/(2\pi)\)
+before stationary phase and the change of variables.
+
+Since \(G\) is real and all higher modes vanish, for almost every
+\(y\) its Fourier series reduces to
+\[
+ G(y,\alpha)=G_0(y)+2\operatorname{Re}(\Gamma(y)e^{i\alpha})
+ \quad\text{for almost every }\alpha .
+\]
+The right side is continuous in \(\alpha\). Its maximum absolute
+value is \(|G_0|+2|\Gamma|\le1\). Equation \eqref{ba:gamma} identifies
+\(A\) on the open arc with a function satisfying
+\eqref{ba:modulus}.
+
+\emph{The endpoints.}
+By \eqref{ba:geometry}, the right side of \eqref{ba:modulus}
+simplifies to
+\begin{equation}
+\label{ba:weight}
+ \sqrt\pi\,b h\,\frac{\sin^{3/2}(\theta/2)}{\cos^{1/2}(\theta/2)}
+ =\frac{\sqrt\pi\,b h}{2}
+     |1-e^{i\theta}|^{3/2}|1+e^{i\theta}|^{-1/2}.
+\end{equation}
+This bound is integrable, and the negative arc is obtained by
+conjugation since the coefficients are real. The difference of
+the original distribution and this integrable function is supported
+at \(0,\pi\). It is a finite sum of derivatives of point masses.
+Indeed, a distribution of finite order supported at a point only
+depends on the Taylor polynomial to that order, by a shrinking
+cutoff at the point. Its Fourier coefficients here have the form
+\(P(n)+(-1)^n Q(n)\) for polynomials \(P,Q\). They tend to zero
+as \(n\to-\infty\), since the original distribution has no negative
+frequencies and the integrable representative has vanishing Fourier
+coefficients at infinity. Taking negative even and odd indices
+separately forces \(P=Q=0\).
+\end{proof}
+
+\subsection{Sharpness on the full real axis}
+
+\begin{proof}[Proof of Theorem~\ref{ba:main}]
+\emph{Upper bound.}
+By Lemma~\ref{ba:boundary}, \(A\) is the analytic Poisson extension
+of its integrable boundary function. Define
+\begin{equation}
+\label{ba:outer}
+ \mathcal O_B(z)=\frac{\sqrt\pi\,b h}{2}
+                     (1-z)^{3/2}(1+z)^{-1/2},
+\end{equation}
+with the branches positive at zero. The modulus of its boundary
+values is the weight in \eqref{ba:weight}. To pass the boundary
+inequality to the disk, for \(0<\lambda<1\) multiply
+\(A/\mathcal O_B\) by
+\[
+ \left(\frac{1+\lambda}{2}\frac{1-z}{1-\lambda z}\right)^2 .
+\]
+This factor has modulus at most one and its quotient by
+\(\mathcal O_B\) extends continuously to the closed disk.
+The resulting analytic function therefore converges radially in
+\(L^1\) to boundary values of modulus at most one. The Poisson
+formula bounds it by one inside. Letting \(\lambda\uparrow1\)
+gives \(|A(z)|\le|\mathcal O_B(z)|\).
+
+The normalized radii are bounded by Lemma~\ref{ba:moments}.
+Take a subsequence realizing their upper limit and, for each of
+its radii, an odd admissible input with
+\(|g_R'(0)|\ge D_R(0)-q^R/R\). Apply the extraction in
+\eqref{ba:profile} and Lemma~\ref{ba:boundary} to these inputs.
+Equation \eqref{ba:evaluation} gives
+\begin{equation}
+\label{ba:upper}
+ \limsup_{R\to\infty}\frac{D_R(0)}{q^R}
+ \le \sqrt{\frac{\pi}{h}}\,\mathcal O_B(-q)
+ =\frac{\pi b}{1+h}=\pi\tan(B/4).
+\end{equation}
+
+\emph{Exact zeros for the lower bound.}
+Fix \(0<\rho<1\) and put
+\[
+ A_\rho(z)=\mathcal O_B(z)
+  \left(\frac{1+\rho}{2}\frac{1-z^2}{1-\rho z^2}\right)^6,\qquad
+ U_R(\theta)=\frac{2\sqrt R}{\pi}
+             \operatorname{Re}\bigl(e^{iR\theta}A_\rho(e^{i\theta})\bigr).
+\]
+The additional factor has modulus at most one and supplies zeros
+at both endpoints. Set
+\begin{equation}
+\label{ba:synthesis}
+ g_R(x)=\int_0^\pi
+    \frac{\sin(x\omega(\theta))}{\sin\omega(\theta)}U_R(\theta)\,d\theta .
+\end{equation}
+The integral converges absolutely, and \(g_R\) is real and odd
+with a finite spectral measure on the closed band. The spectrum
+of \(\sin(x\omega)\) is \((\delta_\omega-\delta_{-\omega})/(2i)\)
+in our normalization. Thus the \(j\)-th moment in
+Lemma~\ref{ba:moments} is exactly
+\(\int_0^\pi U_R(\theta)\cos(j\theta)\,d\theta\).
+Since \(A_\rho\) has real Taylor coefficients and no negative
+frequencies, this moment vanishes for \(j<R\), and
+\(u_{R+j}=\sqrt R\,[z^j]A_\rho(z)\) for \(j\ge0\).
+In particular the sample constraints hold exactly for every \(R\).
+
+\emph{Uniform amplitude bound.}
+We claim that, for fixed \(\rho\),
+\begin{equation}
+\label{ba:amplitude}
+ \limsup_{R\to\infty}\|g_R\|_\infty\le1 .
+\end{equation}
+Write \eqref{ba:synthesis} as \(\sqrt R/\pi\) times the imaginary
+part of the sum of two integrals with phases \(x\omega\pm R\theta\).
+Their amplitudes are \(A_\rho/\sin\omega\) and
+\(\overline{A_\rho}/\sin\omega\) on the circle. Both have modulus
+at most \(\sqrt{\pi r'\omega'/2}\) by \eqref{ba:weight}.
+
+First use a smooth cutoff between zero and one, supported in
+\([\delta,\pi-\delta]\) and equal to one on
+\([2\delta,\pi-2\delta]\). At most one phase has a stationary
+point, where \(|x|/R=r(\theta)\). If this point lies in the
+larger arc \([\delta/2,\pi-\delta/2]\), the ratio \(|x|/R\)
+ranges over a compact interval. The stationary phase calculation
+of \eqref{ba:stationary}, with the sign of the quadratic term
+chosen according to the phase, applies uniformly. The bound for
+this contribution is
+\[
+ \frac{\sqrt{2\pi}}{\pi\sqrt{r|\omega''|}}
+                 \sqrt{\frac{\pi r'\omega'}2}+o(1)
+       =1+o(1),\qquad r|\omega''|=r'\omega' .
+\]
+For either phase with no stationary point on the larger arc, the
+derivative on the support of the cutoff is bounded below in modulus
+by \(c_\delta(R+|x|)\). Integration by parts gives \(o(1)\) there.
+This also controls stationary points crossing the cutoff region.
+
+For the complementary cutoff, divide each endpoint region into
+dyadic intervals at distance \(s\) from its endpoint and of length
+comparable to \(s\). By \eqref{ba:outer}, the amplitude and \(s\)
+times its derivative are \(O_\rho(s^{13/2})\) at zero and
+\(O_\rho(s^{11/2})\) at \(\pi\), including the cutoffs.
+If \(|x|\le R/2\), the phase derivatives are monotone and have
+modulus at least \(R/2\). Integration by parts gives a total bound
+\(O_\rho(R^{-1/2})\) including the prefactor.
+If \(|x|>R/2\), the second derivatives have modulus at least
+\(cRs\) near zero and \(cR\) near \(\pi\), by \eqref{ba:geometry}.
+For a lower bound \(M\) of this kind, the portion where the
+first derivative has modulus below \(\sqrt M\) has length at most
+\(2/\sqrt M\). Integrate by parts on the remaining intervals,
+using monotonicity of the first derivative. After multiplication
+by \(\sqrt R\), the respective bounds per interval are
+\(C_\rho s^6\) and \(C_\rho s^{11/2}\). Summing and then letting
+\(\delta\downarrow0\) proves \eqref{ba:amplitude}. In particular
+the estimate includes \(|x|/R\) approaching \(1/b\) and
+\(|x|/R\) tending to infinity.
+
+Divide \eqref{ba:synthesis} by \(\max(1,\|g_R\|_\infty)\).
+The denominator tends to one and all prescribed zeros are retained.
+The moment identity and \eqref{ba:evaluation} now give
+\[
+ \liminf_{R\to\infty}\frac{D_R(0)}{q^R}
+ \ge \sqrt{\frac{\pi}{h}}\, A_\rho(-q).
+\]
+This uses convergence along the full sequence at fixed \(\rho\).
+Letting \(\rho\uparrow1\) proves the reverse of \eqref{ba:upper}.
+
+\emph{Uniformity.}
+For \(B_R\to B_*\in(0,\pi)\) use the parameters of \(B_R\) in
+each moment, phase and synthesis formula. The geometric majorant in
+\eqref{ba:evaluation} is common to this sequence, and the limiting
+evaluation point is \(-q_*\), with \(q_*=\tan^2(B_*/4)\).
+In the upper bound take the test functions of \(y\) supported
+strictly inside \((1/\sin(B_*/2),\infty)\). Each such support
+eventually lies in the corresponding open interval for \(B_R\).
+The stationary and nonstationary estimates on these supports are
+uniform by \eqref{ba:geometry}. In the lower bound the regularized
+functions for \(B_R\) have convergent Taylor coefficients and uniform
+endpoint estimates for each fixed \(\rho\). The limit thus holds
+along every convergent sequence of bandwidths in the stated range,
+which implies uniformity by compactness.
+\end{proof}
+
+\begin{remark}
+\label{ba:accuracy}
+The noise increment uses the exact \(D_R(0)\). For
+\(\epsilon=o(q^R)\), the remainder in \eqref{ba:limit} alone gives
+no bound of order \(\epsilon\).
+\end{remark}
