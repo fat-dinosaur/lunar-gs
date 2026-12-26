@@ -28,7 +28,12 @@ def number(x):
     if isinstance(x, Integral):
         return Fraction(int(x))
     try:
-        return Fraction(*x.as_integer_ratio())
+        # R050: Fraction may retain np.int64 numerators and silently wrap
+        # a subsequent exact-bound product. Normalize both integers first.
+        num,den=x.as_integer_ratio()
+        require(isinstance(num,Integral) and isinstance(den,Integral)
+                and int(den)>0, "invalid ratio")
+        return Fraction(int(num),int(den))
     except (AttributeError, ValueError, OverflowError) as exc:
         raise ValueError("finite real scalar required") from exc
 
