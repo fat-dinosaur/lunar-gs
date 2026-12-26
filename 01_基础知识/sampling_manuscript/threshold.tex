@@ -1,0 +1,1031 @@
+\section{The moving threshold and the cost of crossing it}
+\label{th:section}
+
+Keep \(0<B<\pi\) fixed. We distinguish three radii, in units of
+\(Rq^R\). The limiting radius is \(T=T_B\) in \eqref{tr:constants}.
+The finite-window radius for all odd data is \(t_R=\rho_R/(Rq^R)\)
+from Corollary~\ref{tr:radius}. Write \(T_R\) for the largest \(x\)
+for which the alternating data
+\(g(n)=(-1)^{n-1}Rq^R x\), \(1\le n\le R\), are feasible.
+Both finite radii tend to \(T\), by Theorem~\ref{tr:prescribed} and
+Corollary~\ref{tr:radius}. We use
+\begin{align*}
+ G_R(x)&=q^{-R}D_R(xRq^R)-xRA_R,&
+ G(x)&=C_* F_*(x/T),\\
+ I_R(x)&=\frac{D_R(xRq^R)-D_R(0)}{xRq^R},&
+ W_R(x)&=R\bigl(N_R(xRq^R)-A_R\bigr).
+\end{align*}
+Here \(I_R\) is used only for \(x>0\). Each optimal rule supplies a
+supergradient \(W_R\) of the concave function \(G_R\), by
+\eqref{sc:dual}. Write \(a_n=a_{R,n}\),
+\(\beta_n=(-1)^{n-1}[p_{xRq^R}]_n\), \(X_n=n/\sqrt R\) and
+\(y_n=h X_n^2\). Define
+\[
+ \pi_n=\frac{p(X_n)}{\sqrt R},\qquad
+ \psi_n=\frac{f(X_n)}{\sqrt R}=\frac{\pi_n}{y_n},\qquad
+ s_R=\sum_{n=1}^R\pi_n .
+\]
+The vector of the \(\pi_n\) will be denoted by \(\bm\pi\).
+The trapezoidal rule gives \(s_R=1+O_B(R^{-1})\), since
+\(p(0)=0\), \(p''\) is integrable and the omitted tail is
+exponentially small.
+
+The first part of this section determines the loss at any sequence
+\(x_R\to T\) in terms of \(T_R\), including an absolute remainder
+when the loss diverges after multiplication by \(R\).
+It does not require a rate for the interpolation radius.
+Our quantitative real-axis estimate is used later for three purposes:
+an upper bound on \(T_R-T\), a supporting line with an error smaller
+than the displacement of the radius, and bounds on optimal weights
+inside the narrow region where the normalized loss tends to zero.
+
+\subsection{Reduction to one sample direction}
+
+In the real odd subspace of \(X_B\) take the quotient by the common
+kernel of evaluation at \(1,\ldots,R\). Let \(S_R(d)\) be the class
+of inputs taking values \((-1)^{n-1}Rq^R d_n\) there. Every vector is
+interpolable with finite norm by the reflected functions of
+Theorem~\ref{pr:bandcost}. The quotient norm is the least uniform norm
+of an interpolant, attained by compactness as in
+Corollary~\ref{tr:radius}. In particular
+\[
+ \|S_R(\mathbf1)\|=1/T_R,\qquad
+ \sup_{\|d\|_\infty\le1}\|S_R(d)\|=1/t_R .
+\]
+
+\begin{lemma}\label{th:columns}
+For the coordinate vectors \(e_n\), define
+\[
+ D_n=S_R(e_n)-(\pi_n/s_R)S_R(\mathbf1).
+\]
+Then
+\begin{equation}\label{th:columnbound}
+ |a_n-\psi_n|+\|D_n\|
+ \le C_B R^{-3/2}(1+X_n)^{-3}\qquad (1\le n\le R).
+\end{equation}
+For any fixed \(A>0\), uniformly on \(y_n\le A\log R\),
+\begin{equation}\label{th:relative}
+ a_n=(1+o(1))\psi_n,\qquad \|D_n\|=o(\pi_n).
+\end{equation}
+Given any \(L>0\), for sufficiently large fixed \(A=A(B,L)\),
+\begin{equation}\label{th:super}
+ \sum_{y_n>A\log R}\bigl(a_n+\pi_n+\|S_R(e_n)\|\bigr)
+       =O_{B,L}(R^{-L}),\qquad
+ 0\le T_R-t_R=O_{B,L}(R^{-L}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Uniform moment expansion.}
+Use \(b_{j,n}\) of Lemma~\ref{tr:profiles}. For integers \(K,N\ge1\)
+and \(j,n\ge1\), with \(X=n/\sqrt j\), there are odd polynomials
+\(P_i^\circ\), with \(P_0^\circ(X)=2h c_*X\), such that
+\begin{equation}\label{th:gauss}
+ jq^j b_{j,n}
+ =e^{-hX^2}\sum_{i=0}^{K-1}j^{-i}P_i^\circ(X)
+       +O_{B,K,N}\bigl(j^{-K}(1+X)^{-N}\bigr).
+\end{equation}
+To see this, isolate a small neighborhood of zero with a smooth even
+cutoff in the reflected integral in Lemma~\ref{tr:profiles}.
+The periodically extended amplitude on the complementary arc, after
+multiplication by \(q^j\), is exponentially small with all fixed
+derivatives. Indeed for \(2z=w+w^{-1}\) the growth rate of
+\(\mathcal T_j(z)\) is bounded by
+\(\log\max(|w|,|w|^{-1})\), strictly below \(-\log q\) there.
+The gap persists in a fixed complex neighborhood, so Cauchy estimates
+apply before the cutoff. Periodic integration by parts supplies any
+fixed inverse power of \(n\).
+
+On the small arc write the hyperbolic phase as
+\(-\log q-v^2 H(v^2)\), where \(H(0)=1/(4h)\), and extend \(H\)
+smoothly with a positive lower bound. The decreasing exponential
+branch is negligible. On setting \(t=\sqrt j\,v\), \(s=1/j\), the
+remaining amplitude for the sine transform in \eqref{th:gauss} is
+\[
+ \frac{t}{\pi}\frac{\sin(\sqrt s\,t)}{\sqrt s\,t}
+        \chi(st^2)\exp(-t^2 H(st^2)).
+\]
+Every fixed mixed derivative in \(t,s\) is bounded by a polynomial in
+\(|t|\) times \(e^{-ct^2}\), uniformly for \(0\le s\le1\).
+Here the sinc factor is smooth in \(st^2\) and the cutoff is compact
+in that variable. Taylor expansion in \(s\) thus has remainder
+\(O(s^K)\) in any fixed Schwartz seminorm. The retained odd
+polynomials times a Gaussian give \eqref{th:gauss} by Fourier
+transformation. The leading transform is \(c_*p(X)\).
+
+\emph{The singular weight profile.}
+For each \(n\ge1\) one has
+\(\sum_{j\ge0} c_j b_{j,n}=2/n\). Indeed the expansion of
+\(\xi/\sin\xi\) in Lemma~\ref{ba:moments} extends to every compact
+subinterval of \((-\pi,\pi)\), since the growth rate just used stays
+below \(-\log q\) there before reflection. The coefficient identity
+follows by taking the sine coefficients of \(\xi\) and alternating
+their signs. Interchange is justified by
+\(\|q^j r_j\|_{L^1(-\pi,\pi)}\le C_B/j\) from the same Gaussian
+estimate, and \(q^{-j}c_j=O_B(j^{-1/2})\).
+By \eqref{th:gauss} and \eqref{ba:series},
+\[
+ c_j b_{j,n}=j^{-3/2}p(n/\sqrt j)
+     +O_B\bigl(j^{-5/2}(1+n/\sqrt j)^{-5}\bigr).
+\]
+The derivative of the leading term with respect to real \(j\)
+has the same error bound. Summing from \(R\) and comparing with the
+integral gives error \(O_B((R+n^2)^{-3/2})\), by splitting at
+\(j=n^2\). The integral equals \(2(1-e^{-hn^2/R})/n\).
+Subtracting it from \(2/n\) proves the weight bound in
+\eqref{th:columnbound}.
+
+For \(y_n\le(\log R)/2\) this already implies the relative bound.
+For \(y_n>(\log R)/2\) only \(j\ge n-1\gtrsim\sqrt R\) contribute
+to \(a_n\). Fix \(D>A\) large. Where \(hn^2/j\le D\log R\),
+the leading approximation to \(c_j b_{j,n}\) above has relative
+error \(o(1)\), by \eqref{th:gauss} with \(K>2D+2\).
+Each retained correction divided by the leading term costs at most
+a fixed power of \(\log R\) times \(j^{-1}\).
+Where \(hn^2/j>D\log R\), all retained terms, including the model
+term, are \(O_{B,K}(R^{-D/2})\), and the remainder is
+\(O_{B,K}(R^{-K/2})\) for \(j\ge n-1\).
+The model terms with \(1\le j<n-1\) are also negligible there.
+Even after summing over \(j,n\le R\) these errors are smaller than
+any prescribed power of \(R^{-1}\) by choosing \(D\), then \(K\).
+For \(y_n>2\) the model \(2hn j^{-2}e^{-hn^2/j}\) increases on
+\(0<j\le R\). Its integral is \(\psi_n\) and the endpoint error is
+at most \(\psi_n y_n/R\). This proves the first part of
+\eqref{th:relative} and the asserted tail estimate for \(a_n\).
+
+\emph{Quotient norm.}
+For \(1\le j\le R\) write \(z_j=(-1)^R u_{R-j}/\sqrt R\). The exact correction in the proof of
+Theorem~\ref{tr:prescribed}, using \eqref{pr:osc}, gives the linear
+map \(Q_R\) from these coordinates to the quotient with
+\[
+ S_R(d)=Q_R z(d),\qquad
+ \|Q_R z\|\le C_B\sum_{j=1}^R(1+j)^2|z_j|.
+\]
+For \(j\le R/2\), \(k=R-j\), one has
+\(z_j(e_n)=(-q)^j\sqrt R\,q^k b_{k,n}\).
+Compare \((R/k)p(X_n\sqrt{R/k})\) with \(p(X_n)\) in
+\eqref{th:gauss}. Their difference is
+\(O_{B,N}((j/R)(1+X_n)^{-N})\) for every fixed \(N\).
+For \(j>R/2\) use \eqref{tr:negtail} to absorb any prescribed
+power of \(R\). We obtain, with \(V_R=Q_R((c_*(-q)^j)_{j=1}^R)\),
+\begin{align}
+ \|S_R(e_n)-\pi_n V_R\|
+     &\le C_{B,N}R^{-3/2}(1+X_n)^{-N},\label{th:V}\\
+ \sum_{j=1}^R(1+j)^2|z_j(d)-c_*(-q)^j\bm\pi\cdot d|
+     &\le C_B\|d\|_\infty/R.\label{th:z}
+\end{align}
+Summation gives \(\|S_R(\mathbf1)-s_R V_R\|=O_B(1/R)\)
+and hence \eqref{th:columnbound}.
+On \(y_n\le A\log R\) the right side of \eqref{th:V} may be
+replaced by \(o(\pi_n)\). Use \(K>A+2\) in \eqref{th:gauss}.
+The relative change in the leading term is at most
+\(C_B(1+X_n^2)j/R\), the higher retained terms use oddness of
+\(P_i^\circ\) and cost \(O_{B,K}((1+\log R)^{C_K}/R)\) relatively,
+and \(X_n\ge R^{-1/2}\) bounds the relative remainder by
+\(O_{B,K}(R^{-K+1/2+A})\). Sum against \((1+j)^2q^j\).
+The same expansion gives the tail in \eqref{th:super} by first
+taking \(A\) and then \(K\) large. This proves
+\eqref{th:relative} also for \(D_n\).
+
+Finally take a dual unit functional \(\ell_R\) attaining
+\(\sum_n|\ell_R S_R(e_n)|=1/t_R\), with sign chosen so
+\(\ell_R V_R\ge0\). This is a finite-dimensional norm identity.
+Equation~\eqref{th:V} yields \(\ell_R V_R\to1/T>0\).
+Thus \(\ell_R S_R(e_n)\ge0\) on \(y_n\le A\log R\) eventually.
+The tail estimate gives \(1/t_R\le1/T_R+O_{B,L}(R^{-L})\).
+Together with \(t_R\le T_R\) this proves \eqref{th:super}.
+\end{proof}
+
+\subsection{The loss relative to the finite-window radius}
+
+For \(x>0\) write
+\[
+ \mathcal J_x(d)=2x E_1\left(\log\frac{2x}{d}\right)
+       \quad(0<d<2x),\qquad \mathcal J_x(0)=0.
+\]
+In the next statements \(x=x_R\to T\), with no condition on the side
+or rate of approach. Write
+\[
+ d=(x-T_R)_+,\qquad Y=\log(2x/d)\quad\text{when }d>0 .
+\]
+The loss of the truncated rule on the best feasible sample vector is
+\begin{equation}\label{th:loss}
+ \mathfrak M_R(x)=\min\left\{\sum_{n=1}^R a_n l_n:
+ 0\le l_n\le2x,\quad \|S_R(x\mathbf1-l)\|\le1\right\}.
+\end{equation}
+The loss is zero when \(x\le T_R\).
+
+\begin{theorem}\label{th:layer}
+For every such sequence,
+\begin{align}
+ \mathfrak M_R(x)&=\mathcal J_x(d)+o(R^{-1}),\label{th:mloss}\\
+ G_R(x)&=G(T)-R\mathcal J_x(d)+o(1),\label{th:gloss}\\
+ R\bigl(I_R(x)-\log R-\kappa_B\bigr)
+   &=\tfrac12-\frac R{x}\mathcal J_x(d)+o(1).\label{th:iloss}
+\end{align}
+The remainders are absolute even if \(R\mathcal J_x(d)\to\infty\).
+In addition, along any subsequence on which \(d\ge R^{-L}\)
+for some fixed \(L>0\),
+\begin{equation}\label{th:mlossrelative}
+ \mathfrak M_R(x)\sim d/Y .
+\end{equation}
+One may replace \(T_R\) by \(t_R\) in these asymptotic formulas.
+\end{theorem}
+
+\begin{proof}
+\emph{A discrete optimization with one constraint.}
+For \(\eta\ge0\), \(\eta=o(1)\), let
+\[
+ B_R(\eta)=\min\{\bm\psi\cdot l:0\le l_n\le2x,\
+                                  \bm\pi\cdot l\ge\eta\}.
+\]
+Completing the largest indices first until the total mass equals
+\(\eta\), with a partial last entry if necessary, gives
+\[
+ B_R(\eta)=\max_{c\ge0}\{c\eta-xH_R^\circ(c)\},\qquad
+ H_R^\circ(c)=2\sum_{n=1}^R(c\pi_n-\psi_n)_+.
+\]
+Indeed \(c\) equal to the last filled ratio \(1/y_n\) gives equality
+in the elementary multiplier bound. Take \(c=0\) for zero mass.
+These multipliers tend to zero because every fixed tail \(X_n>U\)
+has limiting capacity \(2T e^{-hU^2}>0\).
+
+For any \(c=c_R\ge0\) tending to zero,
+\begin{equation}\label{th:kink}
+ H_R^\circ(c)=H^\circ(c)+o(R^{-1}),\qquad
+ H^\circ(c)=2\int_0^\infty (c-1/y)_+e^{-y}\,dy.
+\end{equation}
+In fact \(H_R^\circ\) is the mesh \(R^{-1/2}\) trapezoidal sum of
+\(2(cp(u)-f(u))_+\), extended by zero at the origin, up to an
+exponentially small tail. For a continuous function with derivative
+of bounded variation the integrated interpolation error on a mesh
+interval is bounded by the mesh width squared times the variation
+of the derivative there. This follows by subtracting the mean
+derivative on that interval. Here the jump of the derivative at
+\(u_c=1/\sqrt{hc}\) is at most \(2|cp'(u_c)-f'(u_c)|\).
+The remaining variation is at most
+\(2\int_{u_c}^\infty(c|p''|+|f''|)\,du\).
+Both tend to zero, including the case when the moving corner
+leaves the window. The case \(c=0\) is immediate.
+
+Since \((H^\circ)'(c)=2e^{-1/c}\) for \(c>0\), the continuous
+maximum of \(c\eta-xH^\circ(c)\) is \(\mathcal J_x(\eta)\),
+with maximizing multiplier \(1/\log(2x/\eta)\) for \(\eta>0\).
+Testing each objective at the other's maximizer in
+\eqref{th:kink} yields
+\begin{equation}\label{th:scalar}
+ B_R(\eta)=\mathcal J_x(\eta)+o(R^{-1}).
+\end{equation}
+In particular, changing a vanishing nonnegative mass by \(O(R^{-1})\)
+changes the optimum by \(o(R^{-1})\), since
+\(\partial_\eta\mathcal J_x(\eta)=1/\log(2x/\eta)\to0\).
+
+\emph{Returning to the true sample constraint.}
+For \(0\le l_n\le2x\) we have
+\begin{equation}\label{th:qapprox}
+ \left|\|S_R(x\mathbf1-l)\|
+       -\frac{|x-\bm\pi\cdot l/s_R|}{T_R}\right|
+ \le\sum_n l_n\|D_n\|=O_B(R^{-1})
+\end{equation}
+by \eqref{th:columnbound}. A feasible vector thus has mass at least
+\(\eta_-=[s_R(x-T_R)-K/R]_+\) for a large fixed \(K\).
+Conversely the scalar minimizer of mass
+\(\eta_+=[s_R(x-T_R)+K/R]_+\) is feasible by the same estimate,
+since its signed moment is positive eventually. Both masses equal
+\(d+O_B(R^{-1})\).
+
+If either \(\sum_n a_n l_n=o(1)\) or \(\sum_n\psi_n l_n=o(1)\),
+both hold by \eqref{th:columnbound}, and in fact
+\begin{equation}\label{th:smallloss}
+ \sum_n |a_n-\psi_n|l_n=o(R^{-1}).
+\end{equation}
+On \(X_n\le U\) we have \(\psi_n\ge2e^{-hU^2}/(U\sqrt R)\),
+so \(\sum_{X_n\le U}l_n/\sqrt R=o(1)\). Apply
+\eqref{th:columnbound} there and sum the bound on the remaining
+tail to get \(O_B(R^{-1}(1+U)^{-2})\) on that tail. Then let
+\(U\to\infty\). The scalar competitor of mass \(\eta_+\) has
+vanishing cost by \eqref{th:scalar}, so the true minimum tends to
+zero as well. Using \eqref{th:smallloss} on both minimizers gives
+\[
+ B_R(\eta_-)-o(R^{-1})\le \mathfrak M_R(x)
+               \le B_R(\eta_+)+o(R^{-1}).
+\]
+This proves \eqref{th:mloss}.
+
+\emph{The derivative residual.}
+Write \(E_R(g)=q^{-R}(g'(0)-\mathcal L_{P_R}(g))\).
+It is bounded on the unit ball by \eqref{tr:tail}. For a maximizing
+odd input and for an interpolant of the minimizing vector in
+\eqref{th:loss}, the costs \(a\cdot l\) therefore differ by
+\(O_B(R^{-1})\). Both tend to zero. In either case
+\(\bm\pi\cdot l\to0\), by \(\pi_n=y_n\psi_n\) on \(X_n\le U\)
+and the integrable tail of \(p\). Consequently
+\(\bm\pi\cdot(x\mathbf1-l)\to T\). In the proof of
+Theorem~\ref{tr:prescribed}, every extracted disk function satisfies
+\(F(-q)=-1\) by \eqref{tr:pole}. The maximum principle forces
+\(F\equiv-1\). Equations \eqref{tr:reslimit} and \eqref{tr:pick}
+then give \(E_R(g)\to G(T)\) along both sequences. Using the
+minimizing data for a lower bound and the derivative maximizer for
+an upper bound proves
+\begin{equation}\label{th:rigid}
+ G_R(x)=G(T)-R \mathfrak M_R(x)+o(1).
+\end{equation}
+This proves \eqref{th:gloss}. For \eqref{th:iloss} use
+\(I_R(x)=A_R+(G_R(x)-G_R(0))/(xR)\), \(G_R(0)\to C_*\) and
+\(\alpha_B+(G(T)-C_*)/T=1/2\) from \eqref{ka:exp}.
+The denominator of the possibly unbounded term in
+\eqref{th:iloss} is kept at \(x\).
+
+\emph{Relative accuracy at polynomially small excess.}
+Take \(d\ge R^{-L}\). By \eqref{th:relative}--\eqref{th:super}
+the right side of \eqref{th:qapprox} is also
+\(o(1)\bm\pi\cdot l+O_{B,L}(R^{-L-2})\).
+Thus feasibility requires \(\bm\pi\cdot l\ge(1-o(1))d\).
+Conversely, any vanishing mass at least \((1+c)d\), for fixed
+\(c>0\), suffices. Uniformly for \(1\ll U\le A\log R\), monotone
+quadrature gives
+\begin{equation}\label{th:ptail}
+ \sum_{y_n\ge U}\pi_n=e^{-U}
+     \bigl(1+O_{B,A}(\sqrt{\log R/R})\bigr).
+\end{equation}
+The first mesh value costs at most \(O_B(\sqrt{U/R}\,e^{-U})\).
+At \(U=Y+\sqrt Y\), the mass above this cutoff is \(o(d)\).
+For the remaining entries \eqref{th:relative} gives cost at least
+\((1-o(1))d/U\). For the opposite bound set \(l_n=2x\) above
+\(U=Y-\log(1+2c)\), zero below. This has mass
+\((1+2c+o(1))d\) and cost at most \((1+2c+o(1))d/U\), by
+\eqref{th:relative}--\eqref{th:super} with \(A\) large enough.
+Let \(c\downarrow0\). The change from \(T_R\) to \(t_R\) follows
+from \eqref{th:super}, using also the derivative of \(\mathcal J_x\)
+for the absolute statement.
+\end{proof}
+
+\begin{corollary}\label{th:counter}
+Let \(z_R=R(x_R-T_R)_+/\log R\). If \(z_R\to z\in[0,\infty]\), then
+\[
+ G_R(x_R)\to G(T)-z,\qquad
+ R\bigl(I_R(x_R)-\log R-\kappa_B\bigr)\to\tfrac12-z/T .
+\]
+Conversely either extended limit implies the corresponding limit of
+\(z_R\). In particular the coefficient \(1/2\) holds exactly when
+\((x_R-T_R)_+=o(\log R/R)\).
+\end{corollary}
+
+\begin{proof}
+For \(d>0\), integration by parts gives
+\(d/(Y+1)\le\mathcal J_x(d)\le d/Y\).
+At \(d=c\log R/R\) for any fixed \(c>0\), both bounds multiplied by
+\(R\) tend to \(c\). Monotonicity in \(d\) handles \(z=0,\infty\)
+as well as finite \(z\), keeping \(x=x_R\) in both comparisons.
+Apply Theorem~\ref{th:layer} and extract subsequences for the converse.
+\end{proof}
+
+For example, \(x_R=T_R+c\log R/R\), \(c\in\mathbb R\), gives
+the coefficient \(1/2-c_+/T\), while \(x_R=T_R+R^{-1/2}\)
+gives divergence to \(-\infty\). These sequences use a finite
+interpolation radius defined independently of the derivative optimum.
+The positive margin in \eqref{ep:radius} puts them on the right of
+\(T\) eventually. In contrast, \(x_R=T\) gives \(1/2\).
+No assertion about \(W_R\) follows by differentiating the
+remainders in Theorem~\ref{th:layer}.
+
+\subsection{A quantitative bound on the real first harmonic}
+\label{th:harmonics}
+
+We now prove the estimate needed to locate the moving radius and
+to control the slope at \(T\). The factor \(1/2\) in the real
+first-harmonic constraint in Lemma~\ref{ba:boundary} is essential
+here. Simply integrating the absolute value of the leading sinusoid
+in the inverse transform would give a factor \(4/\pi\) in place
+of \(1\) below.
+
+Let \(g\) be real, odd, in the unit ball of \(X_B\), and assume
+that its samples have the form \eqref{tr:data} with a bounded array.
+Write \(\mathcal P\) for its spectral distribution. We use only
+\begin{equation}\label{th:momentbounds}
+ |u_k|\le C\sqrt{k+1},\qquad
+ |u_{R-j}|/\sqrt R\le C\sqrt{1+j}\,q^j,\quad 1\le j\le R,
+\end{equation}
+by Lemma~\ref{ba:moments} and \eqref{tr:negtail}, in addition to
+the norm and band constraints. Form the circular distribution
+\[
+ \mathcal U_R(\theta)=\frac{(-1)^R}{\sqrt R}e^{-iR\theta}
+         \sum_{k\in\mathbb Z}u_{|k|}e^{ik\theta}.
+\]
+Angle brackets denote mean with respect to \(d\theta/(2\pi)\),
+using distributional pairing when needed. Put \(O=\mathcal O_B\).
+We use \(r,\theta_y,\varphi\) and \(\omega\) from
+Lemma~\ref{ba:boundary}. Constants in this subsection may depend
+on fixed bounds in \eqref{th:momentbounds} and on the fixed
+rescaled supports and smoothness bounds of the cutoffs.
+
+\begin{lemma}[Localized real-axis bound]\label{th:localized}
+Let \(\Phi(-\theta)=\overline{\Phi(\theta)}\). On the positive
+arc suppose \(\Phi=M a\,e^{i\kappa}\), \(M>0\), with \(a\)
+nonnegative and smooth, compactly supported in an interval as in the
+table. After rescaling the interval to fixed length, \(a,\kappa\)
+are real with uniformly bounded derivatives of all fixed orders,
+including order zero. The scale \(u\) is set to one in the interior.
+Here \(V\) is the frequency width, \(Y_0\) the width in \(y=r(\theta)\),
+and \(O_0\) the size of \(|O|\), up to constant factors.
+\[
+\begin{array}{c|cccc}
+ \text{positive arc}& V&Y_0&\lambda=RVY_0&O_0\\ \hline
+ \theta\asymp u&u&u^2&Ru^3&u^{3/2}\\
+ \text{fixed interior arc}&1&1&R&1\\
+ \pi-\theta\asymp u&u^2&1/u&Ru&u^{-1/2}
+\end{array}
+\]
+Put \(D=M u O_0\). For some sufficiently large fixed \(K\),
+\begin{equation}\label{th:local}
+ |\langle\Phi\mathcal U_R\rangle|\le
+ \begin{cases}
+ \langle|\Phi O|\rangle+C D/\lambda,&\lambda\ge K,\\
+ C_K D/\sqrt\lambda,&0<\lambda<K.
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Fourier inversion.}
+By the cosine expansion on the closed band,
+\[
+ \langle\Phi\mathcal U_R\rangle
+ =\frac{(-1)^R}{\sqrt R}\mathcal P
+   [i\sin\xi\,\Re(\Phi(\theta)e^{-iR\theta})],
+       \qquad \theta=\arccos s(\xi).
+\]
+The real part is even in \(\xi\). Extend the odd multiplier by zero
+off the band. The result equals
+\((-1)^R\int_{\mathbb R}g(x)k(x)\,dx\), with a real odd kernel
+\begin{align*}
+ k(x)=\frac1{2\pi\sqrt R}\Im\int_0^B \sin\xi
+ \bigl(&\Phi(\theta)e^{i(x\xi-R\theta)}\\
+       &+\overline{\Phi(\theta)}e^{i(x\xi+R\theta)}\bigr)\,d\xi .
+\end{align*}
+It suffices to integrate over \(x=Ry>0\) and double the result.
+Set \(\xi=\xi_0+Vz\), \(y=y_0+Y_0t\), with \(y_0=1/b\) on the
+first row of the table and zero otherwise. Choose \(\xi_0\) in the
+frequency interval. Apart from a phase independent of \(z\), the
+minus branch has phase \(\lambda(tz-L(z))\) with
+\(L'=(r(\theta)-y_0)/Y_0\). Its second derivative \(L''\)
+is bounded above and below by positive constants, and all higher
+derivatives are uniformly bounded. These statements follow from
+\eqref{ba:geometry}, or by expanding
+\(\omega=b\theta-bh^2\theta^3/24+O_B(\theta^5)\) at zero and
+\(B-\omega\) in powers of \((\pi-\theta)^2\) at the other end.
+The rescaled amplitudes divided by \(M\sup|\sin\xi|\) are uniformly
+smooth on fixed compact supports. The plus branch reduces to
+negative \(y\) by conjugation.
+
+For bounded \(\lambda\), remove the linear modulation and integrate
+twice by parts in the rescaled frequency for large dual variable.
+Each kernel has \(L^1\) norm bounded by
+\(C_K M\sup|\sin\xi|/\sqrt R\le C'_K D/\sqrt\lambda\).
+For \(\lambda\ge K\), stationary phase on a slightly larger compact
+\(t\)-interval has error \(O(\lambda^{-3/2})\), after removing the
+amplitude and frequency-width factors. Indeed the signed square
+root of twice the phase drop has uniformly smooth inverse near the
+critical point, and the Fourier multiplier of the resulting Gaussian,
+after extracting the leading factor, differs from one by at most
+\(|\zeta|^2/(2\lambda)\), as in \eqref{ba:stationary}. Outside this
+interval two integrations by parts give
+\(O(\lambda^{-2}(1+|t|)^{-2})\). The plus branch has no stationary
+point for \(y>0\). Restoring the factors and integrating the errors
+in \(x\) costs \(O(D/\lambda)\), since
+\[
+ RY_0 V M\sup|\sin\xi|/\sqrt R\asymp D\sqrt\lambda .
+\]
+The leading term, including both half-axes, is
+\begin{equation}\label{th:wave}
+ (-1)^R\int_0^\pi g(Rr(\theta))\,
+ 2\sin\bigl(-R\varphi(r(\theta))+\kappa-\pi/4\bigr)\,
+ |\Phi O|\,\frac{d\theta}{\pi}.
+\end{equation}
+Here \(dy=r'(\theta)d\theta\) and
+\(|O|=\sin\omega\sqrt{\pi r'\omega'/2}\).
+
+\emph{Replacing the sinusoid by signed point masses.}
+In \(t\) coordinates the positive weight in \eqref{th:wave}
+becomes \(D a_0(t)\,dt\), where \(a_0\) is uniformly smooth,
+nonnegative and compactly supported. Set
+\(\alpha(t)=-R\varphi(y)+\kappa-\pi/4\). Since
+\(\varphi'=-\omega(\theta_y)\), on the first two rows
+\(\alpha'\asymp\lambda\) and all higher derivatives are
+\(O_j(\lambda)\). At the last endpoint use \(R/u\) instead of
+\(\lambda\) in these bounds, which only improves the estimates.
+It suffices to prove, for each fixed positive integer \(N\),
+\begin{equation}\label{th:alias}
+ \sum_{\substack{m\ge3\\m\ {\rm odd}}}
+ \left|\int a_0(t)g(Ry)e^{-im\alpha(t)}\,dt\right|
+       \le C_N\lambda^{-N}.
+\end{equation}
+Indeed the signed measure
+\((\delta_{\pi/2}-\delta_{3\pi/2})/2\) on the phase circle has
+total variation one. Its density relative to normalized angular
+measure, interpreted distributionally, has first harmonic
+\(2\sin\alpha\), with all other modes odd and coefficients of
+modulus at most one. Convolve with a smooth nonnegative even
+approximate identity. The absolute value of the resulting density
+is bounded by the same convolution of the variation measure.
+The latter has mean one and bounded Fourier coefficients.
+Integrating its nonconstant modes against \(a_0(t)\) costs
+\(O_N(\lambda^{-N})\) by repeated integration by parts and summation.
+Use \(|g|\le1\) for this comparison, and \eqref{th:alias} and
+conjugation to remove the higher odd modes of the signed density.
+Let the smoothing tend to zero. This bounds \eqref{th:wave}
+by \(\langle|\Phi O|\rangle+O_N(D\lambda^{-N})\).
+
+\emph{The last endpoint and the interior in \eqref{th:alias}.}
+Write the integral as \(\mathcal P[J]\) with
+\[
+ J(\xi)=\int a_0(t)e^{iRy\xi-im\alpha(t)}\,dt .
+\]
+At the last endpoint take the interval small enough that
+\(3\omega(\theta_y)>B+c\). On a fixed neighborhood of the band,
+the phase derivative in \(t\) has modulus at least \(c'mR/u\).
+Higher derivatives cost at most \(C_j mR/u\). Integration by parts
+absorbs the powers from two \(\xi\)-derivatives in \eqref{ba:order}
+and gives the required summable estimates. The same argument on
+fixed interior supports covers all sufficiently large \(m\).
+For each remaining \(m\) in the interior the nonpositive and small
+positive frequencies can be discarded with arbitrary power savings
+by integration by parts in \(t\). Insert a smooth cutoff and expand
+\(J(\omega(\theta))/\sin\omega(\theta)\) in cosines as in
+\eqref{ba:reconstruct}, now retaining the known low moments.
+A stationary point in \(t\) requires
+\(\omega(\theta)=m\omega(\theta_y)+O(1/R)\), whence
+\(y\omega'(\theta)\le1-c\) for a fixed \(c>0\) by compactness.
+For \(k\ge (1-c/2)R\) this gives a gradient lower bound \(c'(R+k)\)
+for the joint phases \(Ry\omega(\theta)-m\alpha(t)\pm k\theta\).
+Use even reflection at \(\pi\), then integrate by parts along the
+gradient as in Lemma~\ref{ba:boundary}. The remaining moments
+are exponentially small by \eqref{th:momentbounds}.
+
+\emph{Small angles with \(v=mu\ge v_0\).}
+Fix a sufficiently small \(v_0>0\), then shrink the angular
+neighborhood of zero. We have \(m\lambda=Ru^2v\gtrsim R^{1/3}v\)
+since \(\lambda\ge K\). For \(v\) larger than a fixed constant,
+the phase derivative in \(t\) has modulus \(\gtrsim m\lambda\)
+on a neighborhood of the band. The same integrations by parts
+as at the last endpoint absorb the factor \(O(R^2)\) from
+\eqref{ba:order} and give a summable bound of arbitrary order
+in \(m\lambda\). For bounded \(v\ge v_0\) discard \(\xi<c v_0\)
+by this argument with a smooth cutoff and small fixed \(c>0\).
+On the remaining angular support \(y\omega'(\theta)\le1-c'(v_0)\)
+because \(y=1/b+O(u^2)\). Integrations by parts in \(\theta\)
+alone handle the high cosine coefficients, and the low moments
+are exponentially small. The number of such \(m\) is \(O(R^{1/3})\),
+absorbed by the arbitrary power savings.
+
+\emph{Small angles with \(v=mu<v_0\).}
+We spell out the frequency cutoff, since an estimate losing a fixed
+power of \(R\) would be insufficient when \(Ru^3\) stays bounded.
+By a nonnegative smooth subdivision into a fixed number of intervals
+we may assume \(u\le\theta_y\le1.1u\), with comparable new \(u\).
+The subdivision can be made before choosing the fixed lower bound
+on \(\lambda\). Write \(\alpha(t)=\lambda H(t)\). Then
+\[
+ H'(t)=\omega(\theta_y)/u+O(1/\lambda),\qquad
+ J(\xi)=e^{iR\xi/b}\int a_0(t)e^{im\lambda(t\xi/v-H(t))}\,dt .
+\]
+All positive derivatives of \(H\) are bounded. For sufficiently
+small \(u\) and sufficiently large \(K\) the range of \(H'\)
+lies in \([0.95b,1.15b]\). Choose a smooth cutoff
+\(\chi(\xi/v)\) equal to one on a neighborhood of this interval
+and supported in \((0.9b,1.25b)\) in the scaled coordinate.
+After removal of the linear modulation the discarded part is
+\(O_N((m\lambda)^{-N})\) in any fixed Schwartz seminorm in \(\xi/v\)
+by integration by parts in \(t\). Its inverse transform has \(L^1\)
+norm of the same order, unchanged by scaling and modulation.
+
+Put \(\theta=vz\), \(L=Rv^3=m^3\lambda\). On positive angles the
+retained test divided by \(\sin\xi\) takes the form
+\(v^{-1}e^{iR\theta}U(\theta/v)\), where
+\begin{align*}
+ U(z)&=\int a_0(t)\frac{v\chi(\omega(vz)/v)}{\sin\omega(vz)}
+                         e^{iL\Psi(z,t)}\,dt,\\
+ \Psi(z,t)&=\frac{\omega(vz)/b-vz}{v^3}
+                +\frac{t\omega(vz)/v-H(t)}{m^2}.
+\end{align*}
+The support in \(z\) is a fixed positive compact interval and
+the amplitude and all positive-order phase derivatives are bounded
+uniformly. In fact \(z\ge0.9\) since \(\omega(vz)\le b v z\),
+so \(vz\ge2.7u>2\theta_y\). The identity
+\[
+ \Psi_z=\frac{y\omega'(vz)-1}{v^2}
+\]
+and \(-\omega''(\theta)\asymp\theta\) near zero give
+\(-C_1\le\Psi_z\le-c_1<0\), uniformly on the entire support.
+This strict gap uses \(m\ge3\).
+
+With Fourier kernel \(e^{-ipz}\), split \(U=U_0+U_1\) using a
+multiplier \(\rho(p/L)\) for \(U_0\), where \(\rho\) is smooth,
+supported in \((-2C_1,-c_1/2)\) and one near \([-C_1,-c_1]\).
+On the complementary support,
+\(|L\Psi_z-p|\gtrsim L+|p|\).
+Integration by parts in \(z\), including any fixed number of
+\(p\)-derivatives before integrating, gives
+\begin{equation}\label{th:rescaled}
+ \sup_z(1+|z|)^j|\partial_z^k U_1(z)|\le C_{j,k,N} L^{-N}.
+\end{equation}
+Periodize each \(v^{-1}e^{iR\theta}U_i(\theta/v)\) with period
+\(2\pi\), then add its angular reflection. Their sum is the even
+extension of the retained quotient since the original positive
+support lies strictly inside \((0,\pi)\). Before reflection the
+\(k\)-th coefficient is \(\widehat U_i((k-R)v)/(2\pi)\).
+For \(U_0\) these are bounded and, by reducing \(v_0\) if necessary,
+occur only at
+\[
+ R/2\le k\le R-c_1 Rv^2/2.
+\]
+Consequently pairing after restoration of \(\sin\xi\) costs
+\(O_N(L^{-N})\) by \eqref{th:momentbounds}, since
+\(Rv^2\gtrsim R^{1/3}\) and \(L=O(R)\).
+
+For \(U_1\), near \(\xi=0\) retain the untranslated term and its
+reflection. Use the analytic odd inverse \(\theta=\omega^{-1}(\xi)\)
+on this neighborhood. Restore \(\sin\xi\), remove the respective
+modulations \(e^{\pm iR\xi/b}\), and set \(\eta=\xi/v\).
+With a fixed smooth even cutoff in \(\xi\), every fixed Schwartz
+seminorm in \(\eta\) is \(O_N(L^{-N})\). Indeed
+\(|\sin(v\eta)|/v\le|\eta|\),
+\(|\theta(v\eta)|/v\asymp|\eta|\), and
+\(R(\theta(v\eta)-v\eta/b)\) and any fixed \(\eta\)-derivative
+are bounded by \(C_j L(1+|\eta|)^3\). All losses are absorbed
+by \eqref{th:rescaled}. The inverse-transform \(L^1\) estimate
+therefore gives the desired pairing bound. The other translates,
+and the part away from zero, gain arbitrarily many powers of \(v\)
+from \eqref{th:rescaled}, also after summing the translates.
+This pays for all fixed derivative losses since \(R=L/v^3\).
+At \(\pi\) the even reflection controls three closed-band derivatives
+by six angular derivatives. This follows by iterating
+\(f'(s)/s=\int_0^1 f''(ts)\,dt\) for an even smooth \(f\), using
+\(B-\omega(\theta)\) as a smooth coordinate in \((\pi-\theta)^2\).
+The closed-band extension argument after \eqref{ba:reconstruct}
+now applies. Throughout this conversion oddness gives
+\(2\mathcal P[J]=\mathcal P[J(\xi)-J(-\xi)]\).
+
+The two error bounds \((m\lambda)^{-N}\) and
+\(L^{-N}=(m^3\lambda)^{-N}\) are summable after taking \(N\)
+large enough. This proves \eqref{th:alias} and finishes the lemma.
+\end{proof}
+
+\subsection{Three disk tests and a supporting line}
+\label{th:disk}
+
+For an odd unit input realizing a uniformly bounded data array \(d'\)
+in \eqref{tr:data}, put \(m=\bm\pi\cdot d'\) and \(\sigma=m/T\).
+The following bounds depend on Lemma~\ref{th:localized}.
+All constants are uniform for a fixed bound on \(\|d'\|_\infty\).
+
+\begin{proposition}\label{th:tests}
+For every such input,
+\begin{align}
+ |\sigma|&\le1+O_B(R^{-1/3}),\label{th:eval}\\
+ E_R(g)&\le C_*(2-2q\sigma)+O_B(R^{-2/3}),\label{th:upper}\\
+ E_R(g)&\ge C_*(-2+(4-2q)\sigma)-O_B(R^{-1/3}).\label{th:lower}
+\end{align}
+In particular, uniformly on fixed bounded intervals of \(x\ge0\),
+\begin{equation}\label{th:line}
+ G_R(x)\le \Lambda(x)+O_B(R^{-2/3}),\qquad
+ \Lambda(x)=C_*(2-2qx/T).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Analytic replacement of the negative coefficients.}
+Use \(z=e^{i\theta}\), \(w=B_q(z)=(z+q)/(1+qz)\) and
+\(P=d\arg w/d\theta=(1-q^2)/|1+qz|^2\). Define
+\[
+ A(z)=\sum_{j\ge0}\frac{(-1)^R u_{R+j}}{\sqrt R}z^j
+              -\frac{q c_*m}{z+q},\qquad
+ L(w)=\frac{wA(z)}{O(z)} .
+\]
+The pole is removable in \(L\). No bound on its disk norm is imposed.
+By the calculation in \eqref{tr:pole}--\eqref{tr:pick},
+\begin{equation}\label{th:der}
+ L(0)=-\sigma,\qquad
+ E_R(g)=C_*\bigl(L'(0)+2(1-q)\sigma\bigr)+O_B(R^{-1}).
+\end{equation}
+Here \(\sqrt R\,q^{-R}c_{R+j}\) differs from \(q^j/c_*\) by
+\(O_B(q^j(1+j)/R)\), summable against the normalized moments in
+\eqref{th:momentbounds}. In particular \(L(0),L'(0)\) are bounded.
+
+\emph{Test functions.}
+Set \(\delta=R^{-1/3}\), \(\eta=R^{-2/3}\), and
+\[
+ J_e(z)=\left((1-e/2)\frac{1-z}{1-(1-e)z}\right)^6.
+\]
+Write \(D_0=J_\delta(z)J_\eta(-z)\) and
+\(D_1=J_\eta(z)J_\eta(-z)\).
+For \(0<e<1\) the modulus of \(J_e\) is at most one on the disk,
+and \(J_e=1+O(e)\) on fixed interior compact sets with the same
+error for derivatives of the difference. Use the tests
+\begin{align*}
+ \Phi_0&=P\frac{w}{O(z)}D_0,&
+ \Phi_1&=P\frac{w}{O(z)}(w+w^{-1}-2)D_1,\\
+ \Phi_2&=-(w+w^{-1}+2)\Phi_0 .
+\end{align*}
+Differentiating in the \(w\) coordinate, we have
+\begin{align}
+ \langle\Phi_0 A\rangle&=(D_0L)(0),\notag\\
+ \langle\Phi_1 A\rangle&=(D_1L)'(0)-2(D_1L)(0),\label{th:testid}\\
+ \langle\Phi_2 A\rangle&=-(D_0L)'(0)-2(D_0L)(0).\notag
+\end{align}
+For a precise interpretation, first insert a radial factor \(r^j\)
+in the nonnegative powers of \(A\), \(r<1\). The compensated products
+are continuous on the closed disk since \(D_i/O\) is continuous
+there. Change the circle variable and apply the Cauchy formula,
+then take \(r\uparrow1\) using the convergent Fourier pairings
+justified below. The values and derivatives on the right converge
+by local uniform convergence.
+
+\emph{Reflection errors.}
+In passing from \(A\) to \(\mathcal U_R\), the total discrepancy of
+the coefficients at \(-1,\ldots,-R\) is \(O_B(R^{-1})\) by
+\eqref{th:z}. The tests have \(L^1\) norms \(O_B(\delta^{-1/2})\)
+for \(\Phi_0,\Phi_2\) and \(O_B(1)\) for \(\Phi_1\). The remaining
+negative coefficients below \(-R\) are reflected moments and cannot
+be estimated by the low-moment bound. For all three tests,
+\begin{equation}\label{th:fourth}
+ \|\partial_\theta^4\Phi_i\|_1
+       \le C_B(\delta^{-9/2}+\eta^{-5/2}).
+\end{equation}
+Indeed at \(\theta\asymp u\) their respective sizes are bounded by
+constant multiples of
+\[
+ u^{-3/2}\min(1,(u/\delta)^6) \quad(i=0,2),\qquad
+ u^{1/2}\min(1,(u/\eta)^6) \quad(i=1).
+\]
+At \(\pi-\theta\asymp u\) the second bound holds for every test.
+Each angular derivative costs at most a further fixed multiple of
+\(u^{-1}\), giving \eqref{th:fourth} by dyadic summation.
+It follows that the sum of the reflected errors is bounded by
+\[
+ C_B(\delta^{-9/2}+\eta^{-5/2})
+       \sum_{j>R}j^{-4}\sqrt{1+j/R}=O_B(R^{-4/3}).
+\]
+These estimates also justify the Fourier pairings and the use of
+dyadic partitions, whose tails at either endpoint tend to zero
+in the norm of four integrable derivatives at fixed \(R\).
+
+\emph{Local bounds.}
+Apply \eqref{th:local} on a nonnegative smooth partition into
+interior and dyadic endpoint pieces. The amplitudes satisfy the
+rescaled derivative bounds with \(M\) given by the respective
+estimates above, up to a fixed factor. The phase derivatives are
+also uniformly bounded in scaled coordinates. Near zero the
+denominators \(1-(1-e)z\) have size comparable to \(u+e\),
+and the factors \(1-z\) have size comparable to \(u\).
+The same reasoning applies near \(-1\) and to \(1\pm w\), since
+\(w=B_q(z)\) is a fixed smooth circle diffeomorphism. Continuous
+branches of the argument can be taken on each piece before applying
+the partition cutoff. The sums of the leading bounds are at most
+\(\langle P\rangle=1\) and
+\(\langle P(2\mp w\mp w^{-1})\rangle=2\).
+
+Near zero, \(\lambda=Ru^3\), and \(D\) in \eqref{th:local} is at
+most a constant times
+\[
+ u\min(1,(u/\delta)^6)\quad(i=0,2),\qquad
+ u^3\min(1,(u/\eta)^6)\quad(i=1).
+\]
+For \(\lambda\ge K\), summing \(D/\lambda\) gives respectively
+\(O_B(R^{-1/3})\) and \(O_B(\log R/R)\). For \(\lambda<K\),
+summing \(D/\sqrt\lambda\) gives \(O_B(R^{-1/3})\) and \(O_B(R^{-1})\).
+At the other endpoint \(D\le C_B u\), \(\lambda=Ru\), so both
+ranges together cost \(O_B(\log R/R)\). Interior errors cost
+\(O_B(R^{-1})\). Removing the factors \(D_i\) from
+\eqref{th:testid} at the interior point \(w=0\) now gives
+\begin{align*}
+ |L(0)|&\le1+O_B(R^{-1/3}),\\
+ L'(0)-2L(0)&\le2+O_B(R^{-2/3}),\\
+ -L'(0)-2L(0)&\le2+O_B(R^{-1/3}).
+\end{align*}
+These yield \eqref{th:eval}--\eqref{th:lower} by \eqref{th:der}.
+The improved exponent in the second line comes from the double
+zero of the angular weight at \(w=1\).
+
+\emph{From specified data to the optimum.}
+If \(|d'_n|\le x\), set \(l_n=x-d'_n\ge0\).
+By \eqref{th:upper}, with \(k=2C_*q/T\),
+\[
+ q^{-R}g'(0)-xRA_R
+ \le \Lambda(x)+\sum_n(k\pi_n-Ra_n)l_n+O_B(R^{-2/3}).
+\]
+On \(y_n\le A\log R\), \(a_n\ge\psi_n/2\) eventually by
+\eqref{th:relative}, so the coefficient of \(l_n\) is nonpositive.
+The rest is bounded by the tail of \(k\bm\pi\) in \eqref{th:super}
+with \(A\) sufficiently large. Taking the supremum gives
+\eqref{th:line}.
+\end{proof}
+
+\subsection{The displacement of the radius and the slope at equality}
+
+\begin{theorem}\label{th:critical}
+Put \(c_0=T h^{1/3}/25\). There are positive constants \(C_B,K_B\)
+such that eventually
+\begin{equation}\label{th:sharp}
+ T+c_0 R^{-1/3}-K_B R^{-1/2}
+ \le t_R\le T_R\le T+C_B R^{-1/3}.
+\end{equation}
+In particular the displacements of both radii have exact order
+\(R^{-1/3}\). Suppose \(x=x_R\to T\) and
+\begin{equation}\label{th:range}
+ \sqrt R\bigl(T+c_0R^{-1/3}-x_R\bigr)\longrightarrow+\infty .
+\end{equation}
+Then
+\begin{align}
+ I_R(x)&=\log R+\kappa_B+\frac1{2R}+o(R^{-1}),\label{th:inc}\\
+ N_R(xRq^R)&=\log R+\kappa_B+
+       \frac{h^2+2h-1}{4hR}+o(R^{-1}),\label{th:norm}\\
+ \left\|R(\bm\beta-\bm a)-G'(T)\bm\pi\right\|_1&\longrightarrow0,
+ \qquad G'(T)=-\frac{2q^2}{1-q^2}.\label{th:vector}
+\end{align}
+The norm assertion applies to every optimal rule, and the vector
+assertion to every optimal sine polynomial. This covers \(x_R=T\),
+approach from the left, and
+\(\limsup R^{1/3}(x_R-T)<c_0\). No optimal leading constant in
+\eqref{th:sharp} is claimed.
+\end{theorem}
+
+\begin{proof}
+The line \(\Lambda(x)=G(T)+G'(T)(x-T)\) is tangent to \(G\) at
+\(T\). The lower bound in \eqref{th:sharp} is \eqref{ep:radius}.
+For the upper bound apply \eqref{th:eval} to \(d'=T_R\mathbf1\),
+using \(T_R\to T\) and \(s_R=1+O_B(1/R)\). In the stated range
+\(x_R\le T_R\) eventually. Thus \(G_R(x_R)\to G(T)\) and
+\eqref{th:inc} follow from Theorem~\ref{th:layer} using just the
+lower bound on the radius.
+
+\emph{A point to the right with a controlled residual.}
+Choose \(K_B\) sufficiently large and put
+\(x_*=T+c_0R^{-1/3}-K_B R^{-1/2}\).
+For the particular data \(d'=x_*\mathbf1\), the construction in
+Proposition~\ref{ep:linear} satisfies the unit bound by
+\eqref{ep:bound} and \eqref{ep:gain}, since \(m=s_R x_*\).
+All samples attain the upper alternating values, so
+\eqref{ep:res}--\eqref{ep:constant} give
+\begin{align}
+ G_R(x_*)&\ge L_R s_R x_*-O_B(R^{-1})\notag\\
+ &\ge C_*\left(2(1-q)-\frac{2q h^{1/3}}{25}R^{-1/3}\right)
+                        -O_B(R^{-1/2})\notag\\
+ &=\Lambda(x_*)-O_B(R^{-1/2}).\label{th:witness}
+\end{align}
+This step uses the residual of the constructed interpolant in
+addition to its feasibility.
+
+\emph{Controlling every active slope.}
+For each fixed \(0<a<T\), supergradient monotonicity and
+Theorem~\ref{tr:main} give
+\(\limsup W_R(x_R)\le G'(a)\). Let \(a\uparrow T\).
+For the opposite inequality, the secant to the point just constructed
+and \eqref{th:line} give
+\[
+ W_R(x_R)\ge\frac{G_R(x_*)-G_R(x_R)}{x_*-x_R}
+       \ge G'(T)-\frac{O_B(R^{-1/2})}{x_*-x_R}.
+\]
+The last error tends to zero by \eqref{th:range}.
+Thus \(W_R(x_R)\to G'(T)\), giving \eqref{th:norm} by
+\eqref{ka:exp}. For any optimal linear rule, odd projection
+cannot increase the residual norm or the coefficient sum, and a
+strict decrease of the latter at a positive noise level would
+contradict optimality. The coefficient sum therefore equals that of
+the optimal odd projection.
+
+\emph{A common direction for the whole vector.}
+For any sine polynomial rule put \(v=R(\bm\beta-\bm a)\) and
+\(K_R=q^{-R}\mathcal R_B(p_{xRq^R})\), using its own residual.
+For every array \(d'\), evaluation of the two residuals at a
+least-norm interpolant gives
+\begin{equation}\label{th:qdual}
+ |v\cdot d'|\le(K_R+C_B)\|S_R(d')\|.
+\end{equation}
+Taking \(d'=\mathbf1\) and then
+\(d'=w'-(\bm\pi\cdot w')\mathbf1/s_R\), \(\|w'\|_\infty\le1\),
+and using \eqref{th:columnbound} gives
+\begin{equation}\label{th:v}
+ \alpha_R=\frac{v\cdot\mathbf1}{s_R},\qquad
+ |\alpha_R|\le C_B(K_R+1),\qquad
+ \|v-\alpha_R\bm\pi\|_1\le C_B(K_R+1)/R.
+\end{equation}
+For an optimal rule the exact dual identity yields
+\begin{equation}\label{th:cost}
+ K_R=G_R(x)-xW_R(x),\qquad
+ W_R(x)=v\cdot\mathbf1+2\sum_n(-Ra_n-v_n)_+ .
+\end{equation}
+Here \(K_R\to G(T)-TG'(T)=2C_*\).
+The negative part in \eqref{th:cost} sums to \(o(1)\) by
+\eqref{th:v} and the argument after \eqref{th:upper} for bounded
+\(k=|\alpha_R|\). Hence \(\alpha_R\to G'(T)\), which proves
+\eqref{th:vector}.
+\end{proof}
+
+\subsection{Slopes above the finite-window radius}
+
+\begin{theorem}\label{th:right}
+Let \(x=x_R\to T\), \(d=x-T_R>0\), \(Y=\log(2x/d)\).
+For any fixed \(L>0\), on any subsequence with \(d\ge R^{-L}\),
+every optimal slope satisfies
+\begin{equation}\label{th:oneside}
+ W_R(x)\le -(1-o(1))R/Y .
+\end{equation}
+If \(d/(R^{-4/3}\log R)\to\infty\), then
+\begin{equation}\label{th:rightboth}
+ W_R(x)\sim-R/Y,\qquad
+ \|Y(\bm\beta-\bm a)+\bm\pi\|_1\longrightarrow0 .
+\end{equation}
+If \(d=R^{-p+o(1)}\) for a fixed \(p>0\), then
+\begin{align*}
+ -W_R(x)&\sim R/(p\log R)&& (0<p\le4/3),\\
+ -W_R(x)&\asymp_{B,p} R/\log R&& (p>4/3).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+\emph{Complementary slackness.}
+The one-sided bound \eqref{th:oneside} requires no quantitative
+harmonic estimates. With the notation of \eqref{th:qdual}, take
+\(d'=e_n\). On \(y_n\le A\log R\) we obtain from \eqref{th:relative}
+\[
+ |v_n|\le (K_R+C_B)(1/T_R+o(1))\pi_n .
+\]
+Choose a maximizing odd input, which exists by compactness and
+continuity of the derivative under locally uniform convergence in
+the bounded bandlimited ball. Write its array as \(x\mathbf1-l\).
+Equality in \eqref{sc:dual} requires
+\(\bm\beta\cdot(x\mathbf1-l)=x\|\bm\beta\|_1\), so
+\(\beta_n>0\) implies \(l_n=0\). By the mass lower bound in
+the proof of \eqref{th:mlossrelative} and by \eqref{th:ptail},
+some \(n\) with \(y_n\le Y+\sqrt Y\) has \(l_n>0\).
+There \(Ra_n\le |v_n|\), whence by \eqref{th:relative}
+\[
+ K_R\ge (1-o(1)) T_R R/Y .
+\]
+Now \eqref{th:cost} and \(G_R(x)\le C_B\) give
+\eqref{th:oneside}.
+
+\emph{More precise residual control.}
+In the range \(\liminf Rd/Y>0\), one can use
+\eqref{th:rigid} and \eqref{th:mlossrelative} directly for the
+secant argument below. To handle smaller excess, use
+\eqref{th:sharp} and \eqref{th:upper}--\eqref{th:lower}.
+For any feasible \(l\),
+\[
+ \bm\pi\cdot l\le C_B\log R\,(\bm a\cdot l)+O_B(R^{-2})
+\]
+by \eqref{th:relative} and \eqref{th:super}. For the derivative
+maximizer, the upper bound in \eqref{th:upper} then gives
+\[
+ G_R(x)\le G(T)+O_B(R^{-1/3}+d)
+                   -(R-C_B\log R)\mathfrak M_R(x),
+\]
+since \(x=T+O_B(R^{-1/3}+d)\).
+Using an interpolant of the minimizing data in \eqref{th:loss}
+and \eqref{th:lower} gives the opposite bound with errors of the
+same order. We conclude that
+\begin{equation}\label{th:sharper}
+ G_R(x)=G(T)-R\mathfrak M_R(x)
+      +O_B\bigl(R^{-1/3}+d+\log R\,\mathfrak M_R(x)\bigr).
+\end{equation}
+Under the condition in \eqref{th:rightboth} this error is
+\(o(Rd/Y)\). Use \eqref{th:mlossrelative} and \eqref{th:sharper}
+at \(x\) and \(x+d\), where the excess is doubled and the logarithm
+changes by a bounded amount. Every active slope satisfies
+\[
+ W_R(x)\ge\frac{G_R(x+d)-G_R(x)}{d}
+        =-(1+o(1))R/Y .
+\]
+This and \eqref{th:oneside} give the slope in \eqref{th:rightboth}.
+For the vector, \eqref{th:cost} gives \(K_R=O_B(R/Y)\), hence
+\(v=\alpha_R\bm\pi+O_{\ell^1}(1/Y)\), \(|\alpha_R|=O_B(R/Y)\)
+by \eqref{th:v}. On any \(y_n\le U\) with \(U\) fixed,
+\(Ra_n+\alpha_R\pi_n\ge0\) eventually by \eqref{th:relative}.
+Outside this interval the sum of the negative parts is bounded by
+\(O_B(R/Y)\sum_{y_n>U}\pi_n\). Let \(R\to\infty\), then
+\(U\to\infty\), to obtain
+\(\sum_n(-Ra_n-v_n)_+=o(R/Y)\). Thus
+\(\alpha_R\sim-R/Y\), as required.
+
+For \(p<4/3\) the claimed equivalent follows at once.
+At \(p=4/3\), compare slopes with the larger argument
+\(T_R+\max(2d,R^{-4/3}(\log R)^2)\). There
+\eqref{th:rightboth} applies and \(Y\sim(4/3)\log R\)
+at both points. Supergradient monotonicity and \eqref{th:oneside}
+give the result. For \(p>4/3\) the same comparison bounds
+\(-W_R(x)\log R/R\) from above by \(3/4+o(1)\) and
+\eqref{th:oneside} bounds it from below by \(1/p-o(1)\).
+\end{proof}
+
+\begin{remark}
+For \(1<p\le4/3\), the choice \(x_R=T_R+R^{-p}\) gives the
+increment coefficient \(1/2\) by Corollary~\ref{th:counter},
+yet the optimal coefficient sum differs from \(A_R\) by
+\(-(1+o(1))/(p\log R)\). This separates the two kinds of
+asymptotics at the same budgets. The arguments do not determine
+the slope at \(x_R=T_R\), the equivalent for \(p>4/3\), or
+the optimal constant multiplying \(R^{-1/3}\) in the radius.
+The exponent \(4/3\) marks the extent of the equivalent proved
+here. We have no converse showing a new transition at that exponent.
+\end{remark}
