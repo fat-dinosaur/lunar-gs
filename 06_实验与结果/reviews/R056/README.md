@@ -68,7 +68,13 @@
 - 零高行列 `s1,l1,s2,l2` 至少保留 9 位小数，728 个中心行中最近的半整数边界仍差 0.00064135 px。按 `round(l)-200` 取 400 行，首末像素中心与五点各高度抽查行极值之间至少差 25.27816 px。五点是中心及东南轴各 ±87 m 的角点，不能推出全部格点、搜索层或真实影像均有支持。未来回执以直接零高投影逐轴核对，允许差 $10^{-6}$ px，起行严格一致。另有插值列 `zero_center_margin_px` 与直接算出的边距最多相差 0.000128391 px，不能替代直接行列。人工测试分别通过小偏差并拒绝超差和起行漂移。
 - 此版本的 `support.py` 缺少影像入口要求的 `read_windows()`，已报告整合方。后续发布版本须复核。
 
-## 五、仍待核的生产作业约束
+## 五、核验器接线测试和待核项目
+
+[审查接口](review.py) 复用 R041 的逐站文件检查、状态复核与全量权重记账。保留包外作业及预测摘要、可选发布副本比对和未签记录接口，禁止用人工内存源替代实际目录。新增零高投影逐窗对账。[门禁接口](gate.py) 仅收冻结、门禁汇总的字节及作业字典和摘要。[生产预检](preflight.py) 当前还没有完整声明，主动拒绝任何真实调用。
+
+[测试程序](review_test.py) 首先以审查开发过程中的 35 份公开材料和 18 条非运行库资产声明临时组装人工声明，表中每项各作改摘要、删项、改名，计 159 次均拒绝。门槛检查试遍原六法合格 4 或 5、十法不超过六法的 11 组合法组合，并拒绝 12 个格式或阈值错误。内存人工回执使用 728 对公开零高行列、人工摘要，额外测试源类型拒绝和禁止以人工结果写实际核验记录。[人工输出](dry_run.json) 的数量和模式名仅供接线，不是生产白名单。
+
+**仍待核的生产作业约束**
 
 1. 另固定 E020 完整打包、求解、门禁、作业和来源清单。逐名逐摘要核 `eimmart_pair`、`eimmart_stage`、`eimmart_image` 及 `eimmart_images`、`eimmart_region`、`eimmart_orbit`。检查地区专属门禁和环境字段、资产声明、窗口投影字段、相机裁片长度及科学列范围，不能凭改名前缀认定逻辑相同。
 2. 将正式来源、资产和头部声明与人工夹具完全分开。旧核验器的固定数量、相机限制和历史区域名须逐个核对。保持原 364 窗、3,374 斑及两类边顺序，使用本次 `positions_sha256` 和 `clock_keys_sha256` 对账。
@@ -85,7 +91,7 @@ $env:OMP_NUM_THREADS = '1'
 $env:NUMEXPR_NUM_THREADS = '1'
 Push-Location -LiteralPath '06_实验与结果/reviews/R056'
 try {
-    foreach ($file in 'layout.py','fixtures.py','rehearsal.py','declarations.py') {
+    foreach ($file in 'layout.py','fixtures.py','rehearsal.py','declarations.py','review_test.py') {
         & 'D:\conda\miniconda3\Scripts\conda.exe' run --no-capture-output -n py312 python -B -X utf8 $file
         if ($LASTEXITCODE -ne 0) { throw $file }
     }

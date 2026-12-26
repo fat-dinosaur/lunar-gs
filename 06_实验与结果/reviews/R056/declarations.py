@@ -72,7 +72,7 @@ def check_sensor(row,info):
                 "wrong zero projection or starting row")
         for k in ("sample","line"):
             value = abs(h[k]-float(row[k[0]+str(j)]))
-            require(value<=1e-6,"unexpected zero projection discrepancy")
+            require(value<=1e-6,f"unexpected zero projection discrepancy {pid} {k} {value!r} px")
             diff.append(value)
     return max(diff)
 
