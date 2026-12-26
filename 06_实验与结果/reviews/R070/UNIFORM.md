@@ -15,8 +15,7 @@
 有只依赖 B 与维数的正常数 c、C，使任意 $R\ge1$、任意允许的 $v,t,\varepsilon$ 都满足
 $$
 c\max\left\{\frac{t^p q^R}{(R+2)^2},\min(1,\varepsilon/t)\right\}
-\ \le M\ \le\
-C\min\bigl\{1,(R+1)t^p q^R+R^d\varepsilon/t\bigr\}.
+\ \le M\ \le C\min\bigl\{1,(R+1)t^p q^R+R^d\varepsilon/t\bigr\}.
 \tag{1}
 $$
 第一、第三行的下界还可把分母换成 $\sqrt{R+1}$。这些估计对**全部方向和步长一致**，没有把 $t^{-1}$ 藏进常数。
