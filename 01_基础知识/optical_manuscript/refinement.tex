@@ -1,0 +1,183 @@
+\section{Separate note on the minimizing bandwidth}
+\label{sec:refinement}
+
+The supplementary calculation R106 takes the scalar formula
+\eqref{eq:constants} as input. It checks the minimization by a
+different route from the quadrature in Appendix~\ref{sec:certificate}.
+It neither verifies the reduction from the two image windows nor
+enters the proof of either theorem. We record the argument and the
+finite checks here to specify precisely the status of the sharper
+figures. The accompanying reproducibility notes identify the
+integer implementation and its output.
+
+The calculation gives a unique minimizing bandwidth $B_*$ at
+$t=1/2$. Writing $h_*=\cos(B_*/2)$, its enclosures are
+\begin{equation}\label{eq:fine}
+ \begin{aligned}
+ |h_*-0.318962660806235293262234807829|&<10^{-27},\\
+ 0.888177960291499366085479<\min Q&<0.888177960291499366085480 .
+ \end{aligned}
+\end{equation}
+These are statements about the scalar optimization. In particular
+the extra digits do not quantify any finite-window accuracy.
+
+\subsection{A curve through the inner optimum}
+Use strict decrease in $t$ from Section~\ref{sec:ratio} and set
+$t=1/2$. Retain $h,p,s,\E$ from \eqref{eq:halfstep}. In this note
+write
+\[
+ \begin{gathered}
+ d=\frac{1-\lambda^2}{1+\lambda^2},\qquad
+ \alpha=\sqrt{1-d^2},\qquad C=\frac p{\sqrt{p^2+s}},\\
+ D=\sqrt{1-\alpha^2 h^2},\qquad M_j=\E C^j,\qquad\mu=M_1.
+ \end{gathered}
+\]
+The parameter $d$ runs through $[0,1]$ in reverse order.
+Since $(1-\alpha C)(1+\alpha C)=(s+p^2d^2)/(s+p^2)$,
+\eqref{eq:affine} gives
+\begin{equation}\label{eq:pathobjective}
+ \Phi(h,d)=2\log Q_\lambda
+ =\log\frac{1+d}{2}+\E\log(1+\alpha C)-2\operatorname{arsinh}(pd).
+\end{equation}
+Indeed $\E\log(1+x^2/s)=2\operatorname{arsinh}x$ for $x\ge0$,
+and differentiation at $x=p$ also gives $M_2=h$. Thus
+\[
+ \begin{aligned}
+ \Phi_d&=\frac1{1+d}-\frac d\alpha\E\frac{C}{1+\alpha C}
+                           -\frac{2h}D,\\
+ \Phi_{dd}&=-\frac1{(1+d)^2}-\E\frac{C}{\alpha^3(1+\alpha C)}
+       -\frac{d^2}{\alpha^2}\E\frac{C^2}{(1+\alpha C)^2}
+       +\frac{2dh^3}{D^3}.
+ \end{aligned}
+\]
+For $0.31\le h\le0.33$ and $0<d<1$, $D>0.94$ and the last
+term is less than $1/4$. Hence $\Phi$ is strictly concave in $d$
+throughout that strip.
+
+Follow a curve $pd=k$ with the derivative
+$\mathcal L=h(1-h^2)\partial_h-d\partial_d$ in $\log p$.
+From $\mathcal L C=C(1-C^2)$ and $\mathcal L\alpha=d^2/\alpha$
+we have $\mathcal L\log(1+\alpha C)=C/\alpha-C^2$. Hence
+\begin{equation}\label{eq:pathsign}
+ \begin{aligned}
+ g=\mathcal L\Phi&=\mu/\alpha-h-d/(1+d),\\
+ \mathcal Lg&\ge
+ \frac{\mu-h}{\alpha}-\frac{\mu d^2}{\alpha^3}
+                    -h(1-h^2)+\frac{d}{(1+d)^2}.
+ \end{aligned}
+\end{equation}
+The inequality uses $\mathcal L\mu=\mu-M_3$ and $M_3\le M_2=h$.
+A point satisfying $\Phi_d=g=0$ in the strip is an inner maximum.
+If $g$ changes sign only there, from negative to positive along
+its curve, then every other bandwidth on the curve admits a
+trial parameter giving a strictly larger value. This proves
+uniqueness for the outer minimum on that range without following
+the actual inner maximizers.
+
+\subsection{Locating the point and checking the curve}
+
+Let $h_0$ be the decimal center in \eqref{eq:fine},
+$d_0=0.293577151524781422651863836599$, and $r=10^{-27}$.
+On $[0.31,0.33]\times[0.29,0.30]$, $\alpha>0.95$ and
+$0\le C_h=C(1-C^2)/(h(1-h^2))<4$. Substitution yields
+\[
+ \Phi_{dd}<-1/2,\quad -4<\Phi_{dh}<0,\quad
+ g_d<0,\quad |\Phi_d|<2,\quad |\Phi_h|<6 .
+\]
+For instance,
+$\Phi_{dh}=-(d/\alpha)\E[C_h/(1+\alpha C)^2]-2/D^3$ and
+$g_d=\mu d/\alpha^3-1/(1+d)^2$.
+The integer evaluations described below give
+\[
+ \begin{gathered}
+ |\Phi_d(h_0,d_0)|<r,\qquad
+ \Phi_d(h_0-r,d_0)>0>\Phi_d(h_0+r,d_0),\\
+ g(h_0-r,d_0)<0<g(h_0+r,d_0).
+ \end{gathered}
+\]
+For $|h-h_0|\le r$, $|\Phi_d(h,d_0)|<5r$. Thus there is a
+unique continuous root $d(h)$ of $\Phi_d=0$ between
+$d_0\pm16r$. At the left endpoint it exceeds $d_0$ and at the
+right endpoint it is below $d_0$. Since $g_d<0$, the strict signs
+of $g$ persist at these roots. Continuity gives a joint zero
+$(h_*,d_*)$ in the interior of the box, and its objective differs
+from $\Phi(h_0,d_0)$ by less than $38r$. The parameter
+$\lambda_*=\sqrt{(1-d_*)/(1+d_*)}$ is approximately
+$0.7389859829236533$.
+
+The box maps into $0.09880\le k\le0.09881$. For that entire
+interval the following lower bounds hold with $d=k/p\in(0,1)$.
+The outer strips use closed cells of width $0.001$, while the
+middle is a single cell.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Range of $h$ & Cells & Quantity & Certified lower bound\\
+\midrule
+$[0.115,0.315]$ &200& $-g$ & $0.000693840694736$\\
+$[0.315,0.325]$ &1& right side of \eqref{eq:pathsign} for $\mathcal Lg$
+ & $0.025395002130263$\\
+$[0.325,0.600]$ &275& $g$ & $0.001704101067744$\\
+\bottomrule
+\end{tabular}
+\end{center}
+It follows that on the curve through the joint zero, $g$ has
+the required sign on each side of $h_*$. For $h\le0.115$ take
+$\lambda=0$, giving $Q\ge\sqrt{(1-h)/(1+h)}>0.89$. For $h\ge0.6$
+take $\lambda=1$, giving $Q>\sqrt{(1+h)/2}>0.89$.
+Both exceed the upper endpoint of \eqref{eq:fine}.
+
+\subsection{Reproducing the finite inequalities}
+
+Use integer endpoint arithmetic at scale $10^{130}$, rounding
+each operation outward and taking square roots by integer square
+root with outward rounding. For the strips use monotonicity of
+$C$ in $h$ and $\mu=h/\operatorname{AGM}(1,h)$. To see this
+identity, write
+\[
+ I(A,B)=\int_0^\infty \frac{dx}{\sqrt{(x^2+A^2)(x^2+B^2)}}.
+\]
+In $I(1,h)$ substitute $x=\tan\psi$ to get $\pi\mu/(2h)$.
+The change $y=(x-AB/x)/2$ and evenness give
+$I(A,B)=I((A+B)/2,\sqrt{AB})$. The arithmetic and geometric
+iterates bracket their common limit, at which the integral is
+$\pi$ divided by twice the limit. Eight iterations at each
+endpoint suffice for the table.
+
+For the point checks at $h=h_0,h_0\pm r$ with $d=d_0$, let
+$z=(1-\alpha C)/2\in[0,1/2]$ and $Z_n=\E z^n$. Then
+\[
+ \begin{aligned}
+ \Phi &=\log(1+d)-2\artanh(dh/D)-\sum_{n\ge1}Z_n/n,\\
+ \Phi_d&=\frac1{1+d}-\frac{2h}{D}
+          -\frac d{\alpha^2}\left(1-\tfrac12\sum_{n\ge0}Z_n\right),\\
+ Z_n&=2^{-n}\sum_{j=0}^n\binom nj(-\alpha)^j M_j .
+ \end{aligned}
+\]
+Truncate at $N=120$, adding nonnegative tails bounded by
+$2^{-N}/(N+1)$ and $2^{-N}$ respectively before subtraction or
+multiplication. Use $M_0=1,M_2=h$. For $j=1,3$ the binomial
+expansion of $C^j=h^j(1-(1-h^2)\cos^2\psi)^{-j/2}$ and the
+even cosine moments give $M_j=\sum_{m\ge0}t_m$ with
+\[
+ t_0=h^j,\qquad
+ t_{m+1}=t_m(1-h^2)\frac{(j+2m)(1+2m)}{4(m+1)^2}.
+\]
+The ratio is at most $1-h^2$ for both seeds. Use $1200$ terms
+and bound the tail by $t_{1200}/h^2$. Integrating the derivative
+of $\sin\psi\cos\psi\,C^j$ and eliminating
+$s=p^2(C^{-2}-1)$ gives
+\[
+ jM_{j+2}=(j-1)(1+h^2)M_j-(j-2)h^2M_{j-2},\qquad j\ge2 .
+\]
+For $\log x$ use $2\artanh((x-1)/(x+1))$. For all occurrences
+of $\artanh v$, sum $36$ terms and allow absolute error
+$|v|^{73}/(73(1-v^2))$.
+
+Finally compare the interval for $\Phi(h_0,d_0)$ enlarged by
+$38r$ in both directions with twice the logarithms of the two
+rational endpoints in \eqref{eq:fine}. The positive margins
+after rounding are at least $40311516\cdot10^{-32}$ at the
+lower end and $177268581\cdot10^{-32}$ at the upper end.
+These comparisons and the curve test establish the separate
+enclosure and uniqueness claim.
