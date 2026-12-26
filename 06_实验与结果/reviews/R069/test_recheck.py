@@ -76,6 +76,42 @@ class Review(unittest.TestCase):
             self.assertRaises(ValueError, rc.header, pid, raw, product(1-i)[1], p, check)
             self.assertRaises(ValueError, rc.header, pid, raw[:-1], label, p, check)
 
+    def test_scaled_if_exact_label(self):
+        check = rc.header_checker(ROOT/rc.STAGE/"sensor.py")
+        # Synthetic product, using only the unit, scale and channel settings reported by the owner.
+        scaled = dict(UNIT='"Scaled I/F"', OFFSET=None, SCALING_FACTOR="3.05185094759972e-05",
+                      **{"LRO:CHANNEL_A_OFFSET": 39, "LRO:CHANNEL_B_OFFSET": 77})
+        for i in (0, 1):
+            report = rc.header(*product(i, **scaled), check)
+            self.assertEqual(report["explicit_units"], {"UNIT": "Scaled I/F"})
+            self.assertFalse(report["explicit_offset"])
+            for change in (dict(UNIT='"SCALED I/F"'), dict(UNIT='"scaled I/F"'),
+                           dict(UNIT='"Scaled I/F "'), dict(UNIT='"Scaled  I/F"'),
+                           dict(UNIT='"Scaled I/F extra"'), dict(UNIT='""Scaled I/F""'),
+                           dict(UNIT="Scaled I/F"), dict(UNIT='"Scaled radiance"'),
+                           dict(UNIT=None, UNITS='"Scaled I/F"'), dict(UNIT=None, SAMPLE_UNIT='"Scaled I/F"'),
+                           dict(UNITS='"I/F"'), dict(SAMPLE_UNIT='"W"'), dict(OFFSET=39),
+                           dict(VALUE_OFFSET=77), dict(SCALING_FACTOR="32767"), dict(SCALING_FACTOR="1"),
+                           dict(SCALING_FACTOR="3.05185094759972001e-05"),
+                           dict(SAMPLE_TYPE="MSB_INTEGER"), dict(PRODUCT_VERSION_ID="v1.1")):
+                with self.subTest(scene=i, change=change):
+                    self.assertRaises(ValueError, rc.header, *product(i, **(scaled | change)), check)
+
+    def test_scaled_if_all_signed_codes(self):
+        # Cover the entire signed domain once in science columns of a synthetic strip.
+        dn = np.arange(-32768, 32768, dtype=np.int32)
+        data = np.zeros((14, 5064), dtype="<i2")
+        row, col = np.divmod(np.arange(dn.size), 5000)
+        data[row, col+24] = dn
+        result = sensor.to_if(data)[row, col+24]
+        valid = dn >= -32752
+        self.assertEqual(int(valid.sum()), 65520)
+        self.assertTrue(np.isnan(result[~valid]).all())
+        self.assertEqual(rc.SCALE, sensor.SCALE)
+        self.assertNotEqual(rc.SCALE, 1/32767)
+        reference = (dn[valid].astype(np.float64)/32767).astype("<f4")
+        self.assertEqual(result[valid].tobytes(), reference.tobytes())
+
     def test_bounded_header_read(self):
         root = PurePosixPath("invented")
         assets, products, fs, reads = {}, [], {}, []
