@@ -1,0 +1,764 @@
+\section{Attainment at the critical noise level}
+\label{ep:section}
+
+Keep \(0<B<\pi\) fixed. We use the constants in \eqref{tr:constants},
+the radius in Corollary~\ref{tr:radius} and the functions
+\[
+ G_R(x)=q^{-R}D_R(xRq^R)-xR A_R,\qquad G(x)=C_*F_*(x/T_B).
+\]
+In the construction of Theorem~\ref{tr:prescribed}, the disk value
+in \eqref{tr:pole} reaches modulus one at the threshold. The limiting
+disk function must then be constant. To realize the limiting data we
+need a finite-window correction. Its size is set by the cubic term in
+\(\omega\) at zero.
+
+\begin{theorem}[Critical increment]
+\label{ep:main}
+For some \(K_B>0\) and all sufficiently large integers \(R\),
+\begin{equation}
+\label{ep:radius}
+ \frac{\rho_R}{T_B Rq^R}
+ \ge 1+\frac{h^{1/3}}{25}R^{-1/3}-K_B R^{-1/2}.
+\end{equation}
+Let \(\epsilon_R=\tau_R Rq^R\), where \(\tau_R\to T_B\) and
+\begin{equation}
+\label{ep:range}
+ \limsup_{R\to\infty} R^{1/3}(\tau_R/T_B-1)<h^{1/3}/25.
+\end{equation}
+Then
+\begin{equation}
+\label{ep:increment}
+\begin{aligned}
+ G_R(\tau_R)&\longrightarrow 2C_*(1-q),\\
+ \frac{D_R(\epsilon_R)-D_R(0)}{\epsilon_R}
+ &=\log R+\kappa_B+\frac1{2R}+o_B(R^{-1}).
+\end{aligned}
+\end{equation}
+In particular these conclusions hold for \(\tau_R=T_B\), where
+\begin{equation}
+\label{ep:one}
+ G_R(T_B)\ge G(T_B)-\frac{2C_* h^{1/3}}{25}R^{-1/3}
+                        -K_B R^{-1/2}
+\end{equation}
+after increasing \(K_B\) if necessary.
+\end{theorem}
+
+The coefficients in \eqref{ep:radius} and \eqref{ep:one} are
+one-sided bounds. The theorem concerns the increment in the recovery
+error. Differentiating its remainder would require a separate estimate
+for the optimal coefficient sum.
+
+\subsection{A rational multiplier at a cubic turning point}
+
+All terminating decimals in the proof denote exact rationals. Set \(a=3/5\) and
+\[
+ (b_1,b_2,b_3,b_4)=(0.04,0.78,-0.4,0.15),\qquad
+ H(s)=1+\sum_{j=1}^4\frac{b_j}{(a+s)^j}.
+\]
+Use the principal square root in the oscillatory integral
+\begin{equation}
+\label{ep:turn}
+ U_H(c)=\frac1{\sqrt\pi}\operatorname{Im}\left[
+ e^{3\pi i/4}\int_0^\infty t^{1/2}e^{i(ct-t^3/3)}H(it)\,dt\right].
+\end{equation}
+A positive coefficient of \(1/s\) in \(H(s)\) will increase the
+interpolation radius. The next lemma controls the cost in amplitude.
+
+\begin{lemma}[Turning point bound]
+\label{ep:filter}
+For real \(n\ge10\), \(|H(in)|\le1-0.7/n^2\). Moreover
+\begin{equation}
+\label{ep:strict}
+ |U_H(c)|\le
+ \begin{cases}
+  1/2& c\le-8,\\
+  0.99991&-8\le c\le100,\\
+  1-0.1/c&c\ge100.
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Rotation and the left tail.}
+Rotating to \(t=e^{-i\pi/6}v\) gives
+\[
+ U_H(c)=\frac1{\sqrt\pi}\operatorname{Re}\int_0^\infty
+ v^{1/2}\exp(-v^3/3+c e^{i\pi/3}v)H(e^{i\pi/3}v)\,dv .
+\]
+On a connecting arc \(t=r e^{-i\alpha}\), the exponential has
+modulus \(\exp(cr\sin\alpha-r^3\sin(3\alpha)/3)\).
+For \(0\le\alpha\le\pi/6\) the arc integral is \(O_c(r^{-3/2})\),
+and the pole at \(ia\) lies outside the sector. Since
+\(1+\sum |b_j|a^{-j}<7\), the rotated integral is bounded in modulus
+by \(7\sqrt2\,|c|^{-3/2}\) for \(c<0\). This proves the left tail.
+
+\emph{Two polynomial inequalities.}
+Put \(P(w)=w^4+0.04w^3+0.78w^2-0.4w+0.15\).
+For \(w=a+in\), the polynomial
+\(n^2(|w|^8-|P(w)|^2)-1.4|w|^8\) is
+\[
+ \frac{69 n^8}{625}-\frac{245363 n^6}{62500}
+ -\frac{1566727 n^4}{1562500}
+ -\frac{55116369 n^2}{156250000}-\frac{45927}{1953125}.
+\]
+It is positive for \(n\ge10\), as is seen after division by \(n^8\).
+Taking square roots proves the bound for \(H(in)\). For
+\(w=a+(-1+i)r\), \(r\ge0\), we have \(|P(w)|\le4|w|^4\).
+Indeed, putting \(Q(r)=16|w|^8-|P(w)|^2\), direct expansion gives
+strictly positive coefficients in each of
+\[
+ Q(2/5+x),\qquad (1+x)^8 Q\bigl(2x/(5(1+x))\bigr).
+\]
+The two substitutions with \(x\ge0\) cover the whole half-line.
+
+\emph{Right tail.}
+Put \(c=n^2\), \(n\ge10\). Deform the original path in
+\eqref{ep:turn} to \(t=(1+i)r\), \(0\le r\le n/2\), followed by
+\(t=n+(1-i)u\), \(-n/2\le u<\infty\). The two pieces meet at
+\((1+i)n/2\). The pole at \(ia\) stays outside the deformation.
+The arc estimate above remains valid down to angle \(-\pi/4\).
+On the first piece the real exponent is \(-n^2r+2r^3/3\), so the
+modulus of its normalized contribution is at most
+\[
+ \frac{4\cdot2^{3/4}}{\sqrt\pi}\int_0^\infty
+ r^{1/2}e^{-5n^2r/6}\,dr<4.5/n^3 .
+\]
+Write \(F(t)=\sqrt{t/n}\,H(it)\) on the second piece. Up to a
+constant of modulus one the complex integral there is
+\[
+ \sqrt{2n/\pi}\int_{-n/2}^\infty
+ e^{-2nu^2}F(n+(1-i)u)e^\zeta\,du,\qquad
+ \zeta=(-2+2i)u^3/3.
+\]
+Here \(|t|\ge n/\sqrt2\ge7\), \(|a+it|\ge0.91|t|\).
+Termwise differentiation yields
+\[
+ |H(it)|\le1.03,\quad |tH'(it)|\le0.056,\quad
+ |t^2H''(it)|\le0.19 .
+\]
+Thus \(|F'(n)|\le0.6/n\) and \(|F''(t)|\le1/n^2\)
+on the entire ray. Replace \(F(t)e^\zeta\) by
+\(F(n)+F'(n)(1-i)u+F(n)\zeta\).
+Taylor's formula for \(F\), followed by the integral remainders for
+\(e^\zeta-1\) and \(e^\zeta-1-\zeta\), bounds the error by
+\[
+ e^{nu^2/3}\bigl(u^2/n^2+0.85u^4/n+u^6/2\bigr),
+\]
+using \(\operatorname{Re}\zeta\le nu^2/3\).
+Integration against the original Gaussian costs at most
+\[
+ n^{-3}\sqrt{6/5}\,
+ (0.3+0.85\cdot3\cdot0.3^2+15\cdot0.3^3/2)<0.9/n^3.
+\]
+Extending the replacement integral to the full line costs at most
+\(5e^{-n^3/4}<0.1/n^3\), by
+\(e^{-2nu^2}\le e^{-n^3/4}e^{-nu^2}\) on the omitted tail
+and the absolute Gaussian moments up to order three. The odd terms
+integrate to zero. The resulting bound is
+\(1-0.7/n^2+5.5/n^3\), proving the last line of \eqref{ep:strict}.
+
+\emph{Integer certificate for the compact interval.}
+The remaining calculation uses the accompanying Python script
+\texttt{reviews/R103/certify.py} in the experimental results tree.
+The certified source has Git blob identifier
+\begin{center}
+\texttt{dee1fc8438d7023fa9518696aba3f2492fc383db}.
+\end{center}
+Run it with assertions enabled. It uses integer arithmetic throughout
+and checks 216 entire intervals of length \(1/2\).
+We give the equations and error bounds so that the finite check can
+be reproduced independently.
+
+Let \(U\) be \eqref{ep:turn} with \(H\) replaced by one.
+Differentiation on the rotated ray and integration by parts give
+\[
+ U'''+cU'+\tfrac32 U=0.
+\]
+For the integration by parts one differentiates
+\(t^{3/2}e^{i(ct-t^3/3)}\) along that ray.
+The Laplace representations of the four rational terms give
+\begin{align*}
+ U_H&=U+\sum_{j=1}^4 b_jY_j,\qquad
+ Y_j(c)=\int_0^\infty \frac{u^{j-1}e^{-au}}{(j-1)!}U(c-u)\,du,\\
+ Y_j'&=Y_{j-1}-aY_j\quad(1\le j\le4),\qquad Y_0=U .
+\end{align*}
+Fubini applies on the rotated ray by absolute convergence.
+
+The routine \texttt{initial} computes \(U^{(j)}(0)\), \(0\le j\le2\),
+from
+\[
+ U^{(j)}(0)=\frac{\cos(j\pi/3)}{\sqrt\pi}
+             \int_0^\infty v^{j+1/2}e^{-v^3/3}\,dv .
+\]
+Put \(A=15625/3\). On \([0,25]\) the terms of the integrated Taylor
+polynomial through degree \(21999\) in \(-v^3/3\) are
+\[
+ \frac{2\cdot5^{2j+3}(-A)^l}{l!(6l+2j+3)},\qquad
+ 0\le l<22000.
+\]
+The integrated remainder is at most
+\(2\cdot5^7(eA/22000)^{22000}<2^{-7000}\).
+The tail beyond 25 is also below \(2^{-7000}\), using
+\(v^3/3\ge A+625(v-25)\) and \(v^{j+1/2}\le v^3\).
+At scale \(2^{18000}\) each integer division rounds down. An error in
+the recurrence for \((-A)^l/l!\) is amplified by at most \(e^A\),
+since a product of \(r\) subsequent factors has modulus at most
+\(A^r/r!\). Even allowing \(22000^2\) propagated errors and the
+factor \(2\cdot5^7\), this costs less than \(2^{-10000}\).
+For \(\pi=16\arctan(1/5)-4\arctan(1/239)\), the accumulated rounding
+and alternating series tails cost less than \(2^{20-18000}\).
+Taking a downward integer square root at the same scale and then
+rounding the three final quotients down at scale \(S=2^{6200}\)
+leaves errors below \(2^{-6198}\) in each initial value.
+
+The seven coordinates are \(U,U',U'',Y_1,\ldots,Y_4\).
+First integrate from 0 to \(-60\), keeping the first three
+coordinates and resetting the last four to zero there. Then integrate
+forward to \(100\). The temporary \(Y_j\)'s have no effect on \(U\).
+For \(c\ge-8\) the missing prehistory in the forward calculation
+costs less than
+\[
+ \sum_{j=1}^4 |b_j|\int_{52}^\infty
+ \frac{u^{j-1}e^{-0.6u}}{(j-1)!}\,du<10^{-6}.
+\]
+Indeed the omitted \(U(c-u)\) has argument at most \(-60\), and the
+left-tail estimate above applies with the factor 7 removed.
+
+In each call to \texttt{advance} put \(c=(x_2+\sigma v)/2\),
+\(\sigma=\pm1,\ 0\le v\le1\). Comparing powers of \(v\) in the
+system gives the Taylor coefficients through order 1100.
+For example, writing \(u_l,v_l,w_l\) for the coefficients of the
+first three states, \(v_{-1}=0\),
+\[
+ w_{l+1}=\frac{-\sigma(x_2v_l+3u_l)-v_{l-1}}{4(l+1)} .
+\]
+Use the maximum norm after dividing the coordinates by
+\(1,14,196,1,1,1,1\), respectively. In every complex disk of
+radius 32 in the physical variable \(c\) about a step origin,
+\(|c|\le132\) and the system matrix has norm at most 14.
+The script checks that each computed starting coordinate has modulus
+at most \(2^{100}\). For the exact solution from that start, Cauchy's
+estimate bounds the Taylor remainder in the original coordinates by
+\[
+ 196\cdot 2^{100} e^{448}\sum_{l>1100}64^{-l}<2^{-5800}.
+\]
+For fixed-point rounding, the error of coefficient \(l\ge1\)
+in the weighted norm is at most \(1/S\) plus \(8/l\) times the
+larger of the preceding two errors. Each new error in the running
+maximum is thus amplified by at most
+\(\prod_{l\ge1}\max(1,8/l)\le e^8\).
+The sum of all coefficient errors in any original coordinate is
+bounded by \(196(1101)^2e^8/S\).
+Over the two paths of total length 220 the amplification is at most
+\(e^{14\cdot220}\), with a nonexpansive reset. Summing the errors over
+440 steps, including the three initial errors, leaves less than
+\(2^{-1200}\) in the combination for \(U_H\), throughout each step.
+
+Finally \texttt{hull} bounds the polynomial on each forward step
+in \([-8,100]\). For \(100 U_H\) retain powers 0 through \(d=40\),
+rounding the coefficients down to multiples of \(2^{-80}\).
+Charge the sum of the absolute values of all higher coefficients
+and 41 units of the last place against the bound. One extra unit
+covers rounding down the tail charge. With retained coefficients
+\(p_j\), the Bernstein control values on \([0,1]\) are
+\[
+ \sum_{j=0}^k \binom{k}{j}p_j\big/\binom{d}{j},
+ \qquad 0\le k\le d.
+\]
+Multiplication by \(d!\) clears the additional denominators.
+The convex hull of the controls bounds the whole range. If needed,
+de Casteljau subdivision at the midpoint gives two sets of controls,
+with another factor \(2^d\) clearing denominators. Failure by depth
+12 would reject the certificate. All 216 intervals pass the bound
+\(0.9999\) for the computed polynomial for \(U_H\), including the
+charges. Adding the prehistory and propagation errors proves the
+middle line of \eqref{ep:strict}.
+\end{proof}
+
+\subsection{Uniform control on the real axis}
+
+Set
+\[
+ k=(Rh^2/8)^{1/3},\qquad \delta=R^{-1/2},\qquad
+ C(z)=\frac{1-z}{1+z}.
+\]
+With \(\mathcal O_B\) from \eqref{ba:outer} and
+\(B_q(z)=(z+q)/(1+qz)\), put
+\begin{equation}
+\label{ep:carrier}
+ M_R(z)=\frac{H(2k C(z))}{(1+\delta C(z))^6},\qquad
+ \mathcal A_R(z)=-\frac{\mathcal O_B(z)}{B_q(z)}M_R(z).
+\end{equation}
+The map \(C\) sends the disk into the right half-plane.
+After extension at \(-1\), \(M_R\) is analytic in a neighborhood
+of the closed disk and has a zero of order six at \(-1\).
+The function \((z+q)\mathcal A_R(z)\) is analytic in the open disk
+and continuous up to the circle. Since \(C(-q)=1/h\),
+\begin{equation}
+\label{ep:gain}
+ M_R(-q)=1+\frac{h}{50k}+O_B(R^{-1/2})
+        =1+\frac{h^{1/3}}{25}R^{-1/3}+O_B(R^{-1/2}).
+\end{equation}
+
+\begin{lemma}[Uniform synthesis]
+\label{ep:synthesis}
+Use \eqref{ba:synthesis} with
+\[
+ U_R(\theta)=\frac{2(-1)^R\sqrt R}{\pi}
+   \operatorname{Re}\left(e^{iR\theta}\mathcal A_R(e^{i\theta})\right).
+\]
+The resulting \(g_R^*\) is an odd member of \(X_B\) with
+\begin{equation}
+\label{ep:uniform}
+ \|g_R^*\|_\infty\le 1+O_B(R^{-1/2}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(d(\theta)=\sqrt{1-b^2\sin^2(\theta/2)}\) and
+\(a_R(\theta)=\mathcal A_R(e^{i\theta})/\sin\omega(\theta)\).
+On \(0<\theta<\pi\),
+\[
+ \frac{\mathcal O_B(e^{i\theta})}{\sin\omega(\theta)}
+ =\frac{\sqrt\pi h}{2d(\theta)}
+   \sqrt{\tan(\theta/2)}\,e^{i(\theta/2-3\pi/4)},\qquad
+ C(e^{i\theta})=-i\tan(\theta/2).
+\]
+Put \(m(w)=\min(1,(w/\delta)^6)\). For every fixed integer \(j\ge0\)
+we have, on dyadic pieces at the indicated ends,
+\begin{equation}
+\label{ep:dyadic}
+ |\partial_\theta^j a_R(\theta)| \le C_{B,j}
+ \begin{cases}
+  u^{1/2-j}&\theta\asymp u\text{ near }0,\\
+  w^{-1/2-j}m(w)&\pi-\theta\asymp w\text{ near }\pi .
+ \end{cases}
+\end{equation}
+On compact interior arcs the derivatives are uniformly bounded.
+Indeed \(\tan(\theta/2)\) and its derivatives in the rescaled
+coordinate are \(O(u)\) and \(O(1/w)\) at the respective ends,
+with matching lower bounds for the function. Differentiating each
+rational factor in \eqref{ep:carrier} gives \eqref{ep:dyadic},
+since \(|a+it|\asymp a+|t|\) for real \(t\). In particular the
+synthesis has an absolutely integrable amplitude and gives a finite
+spectral measure supported on \([-B,B]\).
+
+\emph{Local estimates.}
+By oddness it suffices to take \(x\ge0\). The function \(g_R^*(x)\)
+is \((-1)^R\) times the imaginary part of
+\begin{equation}
+\label{ep:phase}
+ \frac{\sqrt R}{\pi}\int_0^\pi
+ \left(e^{i\Phi_+}a_R+e^{i\Phi_-}\overline{a_R}\right)d\theta,
+ \qquad \Phi_\pm=x\omega(\theta)\pm R\theta .
+\end{equation}
+Use smooth partitions with bounded derivatives after rescaling each
+piece to unit size. Suppose a piece has width \(s\) and amplitude
+of size \(D\), including its rescaled derivatives through order two.
+If the rescaled phase has first derivative of modulus at least
+\(c_0\Lambda\), and second and third derivatives of size
+\(O(\Lambda)\), the piece contributes at most
+\begin{equation}
+\label{ep:ibp}
+ C_B\sqrt R\,sD(1+\Lambda)^{-2}.
+\end{equation}
+This follows by absolute values for small \(\Lambda\) and by two
+integrations by parts otherwise. All the dyadic cutoffs are compactly
+supported in \((0,\pi)\).
+
+By \eqref{ba:geometry} the only possible interior stationary point
+is \(\alpha\) of \(\Phi_-\), given by \(x\omega'(\alpha)=R\)
+when \(bx>R\). Localize to it by a cutoff equal to one in a
+neighborhood of fixed rescaled size. Assume \(\Lambda\ge1\), that
+in rescaled coordinates \(-\Phi_-''/\Lambda\) is bounded above
+and below by positive constants, and that each fixed higher
+derivative of \(\Phi_-/\Lambda\) is bounded. Here the second
+derivative is also taken in the rescaled coordinate.
+If all fixed rescaled amplitude derivatives are \(O_B(D)\),
+the contribution is
+\begin{equation}
+\label{ep:sp}
+ \frac{\sqrt R}{\pi}
+ \sqrt{\frac{2\pi}{x|\omega''(\alpha)|}}\,
+ e^{i\Phi_-(\alpha)-i\pi/4}\overline{a_R(\alpha)}
+   +O_B\bigl(\sqrt R\,sD\Lambda^{-3/2}\bigr).
+\end{equation}
+In the leading term \(\omega''\) uses the original angle. To see the
+uniformity of the remainder, change the rescaled phase difference
+to \(-\Lambda y^2/2\) by its signed square root. The curvature bounds
+control the Jacobian in both directions. The integral form of Taylor's
+formula controls its higher derivatives. After division by \(D\), the
+new amplitude has compact support and uniformly bounded derivatives.
+The Fourier argument of \eqref{ba:stationary} now gives a relative
+multiplier \(e^{i\zeta^2/(2\Lambda)}\), differing from one by at most
+\(\zeta^2/(2\Lambda)\) in modulus. This proves \eqref{ep:sp}. By
+\eqref{ba:geometry} and \eqref{ba:weight} the leading term has
+modulus exactly \(|M_R(e^{i\alpha})|\).
+
+\emph{The end at \(\pi\) and fixed interior arcs.}
+Fix a sufficiently small \(\eta>0\).
+On \(\pi-\theta\asymp w\) the plus sign in \eqref{ep:phase}
+allows \(\Lambda=w(R+xw)\) in \eqref{ep:ibp}, since
+\(\omega'\asymp w\). For the minus sign, when there is no interior
+stationary point or \(\alpha\le\pi-\eta\), take the end arc narrow
+enough that \(x\omega'\le R/2\). Otherwise put \(v=\pi-\alpha<\eta\)
+and use an end arc of width \(3\eta\). Separate a stationary cutoff
+equal to one on \(|\pi-\theta-v|\le v/4\) and supported in
+\(|\pi-\theta-v|<v/2\). On the remaining support,
+\[
+ |x\omega'-R|\gtrsim x(w+v)\asymp xw+R
+\]
+by \(-\omega''\asymp1\) on this arc. The rescaled second and third
+derivatives are \(O_B(xw^2)\). Thus the total nonstationary cost at
+this end is bounded by
+\begin{equation}
+\label{ep:upperend}
+ C_B\sum_{w\ \mathrm{dyadic}}\sqrt{Rw}\,m(w)(1+Rw)^{-2}
+ \le C'_B (R\delta)^{-3/2}.
+\end{equation}
+Use \((1+Rw)^{-2}\le(Rw)^{-2}\) and sum on both sides of \(\delta\).
+
+At zero the plus sign always allows \(\Lambda=u(R+x)\).
+If \(\alpha\ge\eta\), the same holds for the minus sign on a
+sufficiently small fixed arc, since \(\omega'(\theta)-\omega'(\alpha)\)
+has a strictly positive lower bound there. The resulting bound is
+\begin{equation}
+\label{ep:lowerend}
+ C_B\sqrt R\sum_{u\ \mathrm{dyadic}}u^{3/2}(1+(R+x)u)^{-2}
+ \le C'_B\sqrt R(R+x)^{-3/2}\le C'_B/R.
+\end{equation}
+On a fixed interior arc at fixed positive distance from a stationary
+point, \eqref{ep:ibp} with \(\Lambda=R+x\) gives \(O_B(R^{-3/2})\).
+For \(\alpha>\pi-\eta\) we end that interior arc at \(\pi-2\eta\),
+so the estimate continues to hold as \(x/R\to\infty\).
+
+For \(\eta\le\alpha\le\pi-\eta\), use a fixed small width and
+\(\Lambda=R\) in \eqref{ep:sp}, giving an \(O_B(R^{-1})\) remainder.
+When \(v=\pi-\alpha<\eta\), take
+\(s=v,\ D=v^{-1/2}m(v),\ \Lambda=Rv\).
+Indeed \(x\asymp R/v\), so the rescaled curvature is comparable to
+\(Rv\). For \(Rv\ge1\) the remainder in \eqref{ep:sp} is
+\[
+ O_B\bigl(m(v)/(Rv)\bigr)=O_B((R\delta)^{-1}).
+\]
+For \(Rv<1\) the absolute integral is
+\(O_B(\sqrt{Rv}\,m(v))=O_B((R\delta)^{-6})\).
+In both angular ranges \(\alpha\ge\eta\) we have
+\(2k\tan(\alpha/2)\ge10\) for large \(R\).
+Lemma~\ref{ep:filter} and \(|1+\delta C(e^{i\alpha})|\ge1\)
+bound the stationary term by one. Combined with
+\eqref{ep:upperend} and \eqref{ep:lowerend} this proves
+\eqref{ep:uniform} throughout these ranges.
+
+\emph{The end at zero.}
+It remains to treat the case of no interior stationary point or
+\(0<\alpha<\eta\), so \(x=O_B(R)\).
+Cut off near zero, taking the cutoff equal to one on \([0,2\eta]\)
+and supported in \([0,3\eta)\). The whole plus branch and the
+complementary part of the minus branch cost \(O_B(R^{-3/4})\)
+by the preceding nonstationary estimates, since
+\((R\delta)^{-3/2}=R^{-3/4}\).
+Write
+\[
+ c=(bx-R)/k .
+\]
+
+For \(c<0\) put \(d_0=R-bx\). On \(\theta\asymp u\),
+\(|\Phi_-'|\asymp_B d_0+xu^2\), and the rescaled derivatives of
+order at least two are \(O_B(xu^3)\). Thus \eqref{ep:ibp} gives
+\[
+ C_B\sqrt R\sum_u u^{3/2}(1+d_0u)^{-2}
+ \le C'_B\sqrt R\,d_0^{-3/2}=O_B(|c|^{-3/2}).
+\]
+For \(c<-K\) and a sufficiently large fixed \(K\), the total
+amplitude is therefore less than one for all large \(R\).
+
+For \(c>K\) we have \(bx-R\asymp_B R\alpha^2\), hence
+\(c\asymp_B(k\alpha)^2\).
+Use a stationary cutoff equal to one for
+\(|\theta-\alpha|\le\alpha/4\) and supported where
+\(|\theta-\alpha|<\alpha/2\). Take
+\(s=\alpha,\ D=\alpha^{1/2},\ \Lambda=R\alpha^3\)
+in \eqref{ep:sp}. The curvature condition follows from
+\(-\omega''(\theta)\asymp_B\theta\) and the higher rescaled
+derivatives have the required bounds. The remainder is
+\(O_B((R\alpha^3)^{-1})\). On the complementary support,
+\[
+ |\Phi_-'|\gtrsim_B R(u^2+\alpha^2),\qquad \theta\asymp u,
+\]
+by integrating \(-\omega''\) between \(\theta\) and \(\alpha\).
+The rescaled derivatives of order at least two are \(O_B(Ru^3)\).
+The nonstationary cost at zero from \eqref{ep:ibp} is bounded by
+\[
+ C_B\sqrt R\sum_u u^{3/2}(1+R\alpha^2u)^{-2}
+ \le C'_B/(R\alpha^3).
+\]
+Increase \(K\) so that \(n=2k\tan(\alpha/2)\asymp k\alpha\)
+is at least 10. Lemma~\ref{ep:filter} bounds the stationary term
+plus both errors on this arc by
+\[
+ 1-\frac{0.7}{n^2}+\frac{C_B}{R\alpha^3}
+ \le 1-\frac{c_B}{(k\alpha)^2}+\frac{C'_B}{(k\alpha)^3}\le1,
+\]
+where \(c_B>0\) and the last step may increase \(K\) once more.
+
+Fix this \(K\) and take \(|c|\le K\). Under \(\theta=t/k\),
+uniformly on every fixed \(0\le t\le L\),
+\begin{align*}
+ x\omega(t/k)-Rt/k&=ct-t^3/3+o(1),\\
+ \frac{\sqrt R}{\pi k}\overline{a_R(t/k)}
+ &\longrightarrow-\frac{t^{1/2}}{\sqrt\pi}e^{3\pi i/4}H(it).
+\end{align*}
+The phase uses
+\(\omega(\theta)=b\theta-bh^2\theta^3/24+O_B(\theta^5)\).
+The sign of the argument of \(H\) follows from the conjugated
+amplitude, since \(C(e^{-i\theta})=i\tan(\theta/2)\).
+For large \(L\) and \(u\gtrsim L/k\), the phase derivative has
+modulus at least \(c_B Ru^2\). Starting with a sharp cutoff at
+\(L/k\), use the monotone first derivative bound and
+\eqref{ep:dyadic} on each dyadic piece. This gives at most
+\(C_B\sqrt R\,u^{1/2}/(Ru^2)\) per piece and \(O_B(L^{-3/2})\)
+in total. In \eqref{ep:turn} the amplitude and its variation on
+\(t\asymp L\) are \(O(\sqrt L)\), so the limiting tail has the
+same bound. Hence
+\[
+ \sup_{|c|\le K}
+ \left|(-1)^{R+1}g_R^*((R+ck)/b)-U_H(c)\right|\longrightarrow0 .
+\]
+The strict margin in \eqref{ep:strict} on this fixed compact set
+finishes the proof. All estimates apply to the original function
+on the real line, with no spatial averaging.
+\end{proof}
+
+\subsection{Quantitative correction of the prescribed moments}
+
+For a real array \(d=(d_{R,n})_{1\le n\le R}\) use \eqref{tr:data}
+to define the targets and \(m_R\), without assuming convergence.
+Write \(\|d\|_\infty=\max_n|d_{R,n}|\). We keep the dependence on
+this norm explicit.
+
+\begin{lemma}[Moment error]
+\label{ep:mom}
+The first \(R\) moments \(u_i\) determined by the targets satisfy
+\begin{equation}
+\label{ep:sum}
+ \sum_{j=1}^R(1+j)^2
+ \left|\frac{(-1)^R u_{R-j}}{\sqrt R}-c_*m_R(-q)^j\right|
+ \le \frac{C_B}{R}\|d\|_\infty .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \(l,n\ge1\) we first strengthen \eqref{tr:momentprofile} to
+\begin{equation}
+\label{ep:profile}
+ lq^l b_{l,n}=c_*p(n/\sqrt l)
+ +O_B\left(l^{-1}(1+n/\sqrt l)^{-4}\right).
+\end{equation}
+Start with the reflected sine integral in Lemma~\ref{tr:profiles}.
+Localize near zero with a smooth even cutoff. On the complementary
+arc the amplitude multiplied by \(q^l\), with its first four
+derivatives, is exponentially small. Indeed the growth factor
+\(\max(|w|,|w^{-1}|)\) in
+\(\mathcal T_l(z)=(w^l+w^{-l})/2,\ w+w^{-1}=2z\),
+is uniformly below \(q^{-1}\) on a fixed complex neighborhood
+of the complementary arc, with \(z=(1-b^2+\cos y)/b^2\).
+Cauchy's estimate applies. The odd periodic extension allows
+four integrations by parts with no endpoint terms.
+
+Near zero write
+\[
+ \operatorname{arcosh}((1-b^2+\cos y)/b^2)+\log q
+   =-y^2 H_0(y^2),\qquad H_0(0)=1/(4h).
+\]
+Shrink the cutoff so that \(H_0\) is bounded below by a positive
+constant there, and extend it smoothly, keeping a positive lower
+bound and making it constant far away. The decaying exponential
+branch makes an exponentially small contribution, also after four
+derivatives. Set \(t=\sqrt l\,y,\ v=1/l\). The remaining amplitude
+in the sine integral for \(lq^l b_{l,n}\) at frequency \(n/\sqrt l\)
+is
+\[
+ \frac{t}{\pi}\frac{\sin(\sqrt v\,t)}{\sqrt v\,t}\,
+             \chi(vt^2)e^{-t^2H_0(vt^2)},
+\]
+where \(\chi\) is smooth, compactly supported and one near zero.
+One \(v\)-derivative together with up to four \(t\)-derivatives
+is bounded for \(0\le v\le1\) by a fixed polynomial times a
+Gaussian. The sinc factor is smooth in \(vt^2\).
+Setting \(v=0\) therefore costs \(O_B(l^{-1})\) in the \(L^1\)
+norms of the first four \(t\)-derivatives and of the function.
+Odd extension and four integrations by parts give
+\eqref{ep:profile}, using the sine transform in Lemma~\ref{tr:profiles}.
+
+For \(j\le R/2\) let \(l=R-j\). We have
+\[
+ \frac{(-1)^R u_{R-j}}{\sqrt R}
+   =(-q)^j\sum_{n=1}^R\sqrt R\,q^l b_{l,n}d_{R,n}.
+\]
+With \(x_n=n/\sqrt R\) and \(\lambda=R/l\in[1,2]\),
+\eqref{ep:profile} gives
+\[
+ \left|\sqrt R\,q^l b_{l,n}-c_*\pi_{R,n}\right|
+ \le C_B(1+j) R^{-3/2}(1+x_n)^{-4}.
+\]
+Indeed \(\lambda p(\sqrt\lambda\,x)\) has a rapidly decreasing
+\(\lambda\)-derivative uniformly on this interval.
+Sum over \(n\), then over \(j\) with weights \((1+j)^2q^j\).
+For \(j>R/2\), \eqref{tr:negtail} applied after division by
+\(\|d\|_\infty\) gives an exponentially small contribution for
+unit data, and the zero array is immediate.
+\end{proof}
+
+\subsection{Interpolation and the critical derivative}
+
+\begin{proposition}[Linear interpolation estimate]
+\label{ep:linear}
+For every real array \(d\) there is an odd \(g_R\in X_B\) realizing
+\eqref{tr:data}, depending linearly on \(d\), with
+\begin{align}
+ \|g_R\|_\infty
+ &\le\frac{|m_R|}{T_B M_R(-q)}(1+C_B R^{-1/2})
+                        +\frac{C_B}{R}\|d\|_\infty ,
+ \label{ep:bound}\\
+ q^{-R}\bigl(g_R'(0)-\mathcal L_{P_R}(g_R)\bigr)
+ &=L_R m_R+O_B(R^{-1}\|d\|_\infty),
+ \label{ep:res}
+\end{align}
+for all sufficiently large \(R\), where
+\begin{equation}
+\label{ep:constant}
+\begin{aligned}
+ L_R&=\frac{C_*}{T_B}\left[2(1-q)
+                   -(1-q^2)\frac{M_R'(-q)}{M_R(-q)}\right]\\
+    &=\frac{C_*}{T_B}\left[2(1-q)-\frac{2h^{1/3}}{25}R^{-1/3}
+                                    +O_B(R^{-1/2})\right].
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write \(a_j\) for the Laurent coefficients of \(\mathcal A_R\)
+in \eqref{ep:carrier}, suppressing their dependence on \(R\).
+They are real and uniformly bounded since \(|\mathcal O_B|\) is
+integrable and \(M_R\) is uniformly bounded on the circle.
+Let \(m_0=T_B M_R(-q)\). By \eqref{tr:pole} the residue at
+\(-q\) is \(-q c_*m_0\). Removing the principal part leaves a
+function continuous on the closed disk and analytic in its interior.
+Thus there are no additional distributions at the two ends and
+\[
+ a_{-j}=c_*m_0(-q)^j\qquad(j\ge1).
+\]
+The exact identity \eqref{tr:exact} applies at every \(R\),
+including the doubled constant term. For \(i=R-j\), the reflected
+term \(a_{-i-R}\) has weighted absolute sum bounded by
+\(C_B\sum_{j=1}^R(1+j)^2q^{2R-j}=O_B(R^2q^R)\).
+
+Set \(\lambda_R=m_R/m_0\), so \(|\lambda_R|\le C_B\|d\|_\infty\).
+For the desired moments \(u_i\) and the actual moments \(u_i^*\)
+of \(g_R^*\), let \(e_i=u_i-\lambda_R u_i^*\), \(0\le i<R\).
+Equation \eqref{ep:sum} and the reflected term estimate show that
+\[
+ R^{-1/2}\sum_{i=0}^{R-1}(R+1-i)^2|e_i|
+           \le C_B R^{-1}\|d\|_\infty .
+\]
+With the reflected tests \(g_j\) of \eqref{pr:osc}, define
+\[
+ J_R=\sum_{j=0}^{R-1}\left(e_0+2\sum_{i=1}^j e_i\right)g_j,
+ \qquad g_R=\lambda_Rg_R^*+J_R .
+\]
+As in Theorem~\ref{tr:prescribed}, the coordinate identity
+\eqref{pr:coordinate} gives the first \(R\) moments of \(J_R\)
+exactly, and \eqref{pr:osc} yields
+\(\|J_R\|_\infty\le C_B R^{-1}\|d\|_\infty\).
+The triangular change of basis now gives all target samples.
+Lemma~\ref{ep:synthesis} proves \eqref{ep:bound}.
+
+For the residual define
+\[
+ \mathcal E_R(g)=q^{-R}(g'(0)-\mathcal L_{P_R}(g)),\qquad
+ \mathcal A_{R,+}(z)=\sum_{j\ge0}a_j z^j .
+\]
+Using \eqref{tr:tail} and \eqref{tr:exact},
+\begin{align*}
+ \mathcal E_R(g_R^*)
+ &=\sum_{j\ge0}(-1)^j\sqrt R\,q^{-R}c_{R+j}
+                              (a_j+a_{-2R-j})\\
+ &=\sqrt{\pi/h}\,\mathcal A_{R,+}(-q)+O_B(R^{-1}).
+\end{align*}
+By \eqref{ba:series} the prefactor
+differs from \(\sqrt{\pi/h}(-q)^j\) by at most
+\(C_B q^j(1+j)/R\), and \(a_{-2R-j}=O_B(q^{2R+j})\).
+Taking the finite part at the pole as in \eqref{tr:pick} gives
+\[
+ \sqrt{\pi/h}\,\mathcal A_{R,+}(-q)
+  =C_*\left[2(1-q)M_R(-q)-(1-q^2)M_R'(-q)\right].
+\]
+Multiply by \(\lambda_R\) and apply \eqref{tr:tail} to \(J_R\)
+to obtain \eqref{ep:res}. In a fixed compact neighborhood of \(-q\)
+inside the disk,
+\[
+ M_R(z)=1+\frac{1+z}{50k(1-z)}+O_B(R^{-1/2}).
+\]
+Cauchy's estimate gives the differentiated remainder at \(-q\).
+Consequently
+\[
+ (1-q^2)\frac{M_R'(-q)}{M_R(-q)}
+ =\frac{h}{25k}+O_B(R^{-1/2})
+ =\frac{2h^{1/3}}{25}R^{-1/3}+O_B(R^{-1/2}),
+\]
+as asserted in \eqref{ep:constant}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ep:main}]
+The trapezoidal rule gives
+\(s_R=\sum_{n=1}^R\pi_{R,n}=1+O_B(R^{-1})\), since \(p(0)=0\),
+\(p''\in L^1(0,\infty)\) and the tail is exponentially small.
+In \eqref{ep:bound} use \(|m_R|\le s_R\|d\|_\infty\).
+The output stays in the unit ball whenever
+\[
+ \|d\|_\infty\le
+ \left[\frac{s_R}{T_B M_R(-q)}(1+C_B R^{-1/2})
+                  +\frac{C_B}{R}\right]^{-1}.
+\]
+This proves \eqref{ep:radius} by \eqref{ep:gain}. All corrections
+precede the norm estimate, so the samples remain exact.
+
+For data \(d_{R,n}=\tau_R\) satisfying \eqref{ep:range}, this same
+construction is feasible for all large \(R\). By the alternating
+signs of \(P_R\),
+\(\mathcal L_{P_R}(g_R)=\tau_R Rq^R A_R\).
+The recovery formula and \eqref{ep:res} therefore give
+\[
+ G_R(\tau_R)\ge L_R\tau_R s_R-O_B(R^{-1}).
+\]
+The right side converges to \(G(T_B)\). When \(\tau_R=T_B\),
+\eqref{ep:constant} also proves \eqref{ep:one}.
+Alternatively, once feasibility is known, every sequence realizing
+these data in the odd unit ball has normalized residual converging
+to \(G(T_B)\). Indeed, each subsequential disk limit in the proof of
+Theorem~\ref{tr:prescribed} has \(F(-q)=-1\), hence \(F\equiv-1\).
+Equations \eqref{tr:reslimit} and \eqref{tr:pick} give the claim.
+This argument uses the full closed-band distributional statement
+of that proof.
+
+For the upper bound take fixed \(0<a_0<b_0<T_B\).
+Concavity from \eqref{sc:dual} gives eventually
+\[
+ G_R(\tau_R)\le G_R(b_0)+(\tau_R-b_0)
+                  \frac{G_R(b_0)-G_R(a_0)}{b_0-a_0}.
+\]
+Apply \eqref{tr:secondlimit} and then let \(b_0\uparrow T_B\).
+This proves the first line of \eqref{ep:increment}. Finally,
+\[
+ \frac{D_R(\epsilon_R)-D_R(0)}{\epsilon_R}
+   =A_R+\frac{G_R(\tau_R)-G_R(0)}{\tau_R R}.
+\]
+By \eqref{ba:limit} and \eqref{ka:exp} the coefficient of \(R^{-1}\)
+is
+\[
+ \alpha_B+\frac{C_*}{T_B}(1-2q)
+ =\frac{1-2h+3h^2+(1-h^2)(1-2q)}{4h}=\frac12,
+\]
+where \(q=(1-h)/(1+h)\). No rate in the zero-noise limit is needed.
+\end{proof}
