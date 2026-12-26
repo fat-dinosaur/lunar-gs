@@ -102,8 +102,13 @@ $\pi$. Their cosine series converge with every fixed number of
 derivatives when pulled back to the closed band by
 $\cos\theta=s(\xi)$. In fact the coefficients decrease faster than
 every power, whereas the fixed-order derivatives of $\cT_j$ on
-$[-1,1]$ grow at most polynomially by the polynomial derivative
-inequality. The constant moment always vanishes. To justify the
+$[-1,1]$ grow at most polynomially. For example, differentiating
+$\cT_j(\cos\theta)=\cos(j\theta)$ gives
+$\cT_j'(\cos\theta)=j\sin(j\theta)/\sin\theta$, a sum of $j$
+complex exponentials multiplied by $j$. Pairing opposite
+frequencies gives a cosine polynomial of coefficient sum at most
+$j^2$. Iteration gives $\|\cT_j^{(m)}\|_\infty\le j^{2m}$ for
+$j\ge1$. The constant moment always vanishes. To justify the
 pairing up to the band edges, a $C^3$ function on $[-B,B]$ has a
 bounded $C^3$ extension to a fixed compact interval by attaching
 its degree-three Taylor polynomials with a cutoff. Use

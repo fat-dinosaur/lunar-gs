@@ -58,14 +58,12 @@ and periodicity. Since $H$ is even, taking the odd part of any
 feasible centered object preserves feasibility and derivative.
 Thus the single-frame supremum can be approached by odd objects $p$.
 
-Let $V$ be the real translation operator specified by the periodic
-multiplier
+Define an operator $V$ by the periodic multiplier
 \[
  -i\tan\left(\frac{t\epsilon}{2}\arcsin(\sin(\xi/\epsilon))\right).
 \]
-Here a translation operator means an absolutely summable real
-linear combination of translations. To verify this description,
-the triangle wave $\arcsin(\sin v)$ has sine coefficients
+We realize $V$ as an absolutely summable real linear combination
+of translations. Indeed the triangle wave $\arcsin(\sin v)$ has sine coefficients
 $4(-1)^j/(\pi(2j+1)^2)$ at $2j+1$ for $j\ge0$, by integration
 on its linear pieces. Their absolute sum is $\pi/2$ by evaluation
 at $\pi/2$. The Taylor coefficients of the tangent are nonnegative
@@ -93,12 +91,17 @@ since $\cos(t\xi)+i\sin(t\xi)(-i\tan(t\xi/2))=1$ on the passband.
 Also $VA$ is even, so the first derivative at zero is
 $A'(0)/(1+c)$. Taking suprema gives, for all $R$,
 \[
- \frac{M_R(t)}{S_R}\ge\frac{1}{1+\tan(\pi/512)}>0.99 .
+ \frac{M_R(t)}{S_R}\ge\frac{1}{1+\tan(\pi/512)}>0.9939 .
 \]
+For the last inequality, $\pi<3.142$ follows by bounding
+$\arctan(1/2)+\arctan(1/3)=\pi/4$ from above with the two
+alternating series through degree nine. Use
+$\tan x\le x/(1-x^2/2)$ at $x=\pi/512$ and compare rationals.
 For the nominal $B,t$, the optimum has $\lambda_*=1$ and
 $\omega=2\arctan(\sin\psi)$. On the upper half of the
 $\psi$ interval we have $\omega\ge\pi/3$, whence
-$Q(B,t)\le\sqrt{\cos(\pi/12)}<0.983$. Thus the ratio conclusion
+$Q(B,t)\le\sqrt{\cos(\pi/12)}=\sqrt{(\sqrt6+\sqrt2)/4}<0.983$.
+Thus the ratio conclusion
 of Theorem~\ref{thm:optics} fails without its integrability
 hypothesis even with a strictly positive denominator.
 
