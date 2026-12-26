@@ -1,4 +1,5 @@
 schema: 1
+# 2026-12-26 全面暂停。所有任务等待所有者明确授权，状态表示证据阶段。
 name: lunar-gs
 question: 高斯泼溅何时能辨认真实月面起伏，何时会将亮度变化误判为地形？
 entry: tools/lunar.py
@@ -51,9 +52,9 @@ tasks:
   - {id: E020, owner: '00', state: verified, scope: 04_月球数据, depends: [E014], check: review, evidence: 06_实验与结果/replication/E020_phantoms/outcome.md}
   - {id: E021, owner: '00', state: verified, scope: 06_实验与结果, depends: [E018], check: reproduce, evidence: 06_实验与结果/records/E021/manifest.json}
   - {id: E022, owner: '00', state: verified, scope: 06_实验与结果, depends: [E020], check: review, evidence: 06_实验与结果/records/E022/manifest.json}
-  - {id: E023, owner: '00', state: active, scope: 01_基础知识, depends: [E018], check: review, next: 核验移动带宽下的幅度与斜率极限、先例重合及反例}
+  - {id: E023, owner: '00', state: review, scope: 01_基础知识, depends: [E018], check: review, next: 暂停待授权后复核 R120 有界参数常数和文献优先权}
   - {id: E024, owner: '00', state: verified, scope: 06_实验与结果, depends: [E019], check: reproduce, evidence: 06_实验与结果/records/E024/manifest.json}
   - {id: E025, owner: '00', state: verified, scope: 06_实验与结果, depends: [E022], check: reproduce, evidence: 06_实验与结果/records/E025/manifest.json}
   - {id: E026, owner: '00', state: verified, scope: 06_实验与结果, depends: [E025], check: reproduce, evidence: 06_实验与结果/records/E026/manifest.json}
   - {id: E027, owner: '00', state: verified, scope: 06_实验与结果, depends: [E026], check: reproduce, evidence: 06_实验与结果/records/E027/manifest.json}
-  - {id: E028, owner: '04', state: review, scope: 05_算法代码, depends: [E026], check: review, next: 在相同预算下核对倾斜尾界能否独立提高有效覆盖}
+  - {id: E028, owner: '04', state: review, scope: 05_算法代码, depends: [E026], check: review, next: 事后结果已存于 equal_budget，暂停待独立新样本验证}
