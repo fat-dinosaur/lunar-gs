@@ -5,7 +5,7 @@
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
-  pdftitle={Finite-window differentiation and opposite shifts of optically filtered bandlimited signals},
+  pdftitle={Optical differentiation and shift ambiguity from finite samples},
   pdfsubject={Noiseless one-dimensional sampling and optical differentiation}
 }
 \widowpenalty=10000
@@ -28,26 +28,27 @@
 \newcommand{\cT}{\mathcal T}
 \DeclareMathOperator{\arcosh}{arcosh}
 \DeclareMathOperator{\artanh}{artanh}
-\title{Finite-window differentiation and opposite shifts\\
-of optically filtered bandlimited signals}
-\author{Working manuscript}
+\title{Optical differentiation and shift ambiguity\\from finite samples}
+\author{}
 \date{}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-How large a central derivative can remain compatible with either
-sign of a prescribed displacement? We compare this two-frame
-ambiguity with the minimax error of differentiating one sampled
-image. For real one-dimensional objects taking values in $[0,1]$,
-we compute both leading constants as the noiseless sampling window
-grows. A common smooth Hermitian transfer function contributes
-the same weighted geometric mean to both constants. When this mean
-is positive, the limiting ratio depends only on bandwidth and shift.
-It decreases strictly with the shift up to half a sample. We enclose
-its global minimum between $0.88817795$ and $0.88817797$ by an
-integer calculation. The asymptotics allow arbitrarily small positive
-shifts. Two examples delimit the result when the transfer has zeros.
+Two noiseless sample windows can admit both signs of a displacement
+even when each sign must explain both frames with a single object.
+How large can the central image derivative then be? We compare this
+supremum with the minimax error of estimating the same derivative
+from one frame. For one-dimensional objects valued in $[0,1]$ with
+fixed angular bandwidth $0<B<\pi$, both quantities have explicit
+leading coefficients at scale $\tan^{2R}(B/4)$ for integer samples
+from $-R$ to $R$. A common smooth Hermitian transfer contributes
+the same weighted geometric mean of its modulus to both coefficients.
+When this mean is positive, their ratio decreases strictly with the
+displacement magnitude up to half a sample, with global minimum
+between $0.88817795$ and $0.88817797$. The asymptotics are uniform
+over all such positive displacements. A smooth filter with a spectral
+gap shows why the positivity condition matters.
 \end{abstract}
 
 \input{problem}
@@ -59,4 +60,6 @@ shifts. Two examples delimit the result when the transfer has zeros.
 \input{limits}
 \appendix
 \input{certificate}
+\input{refinement}
+\input{references}
 \end{document}

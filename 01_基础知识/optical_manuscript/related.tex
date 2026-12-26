@@ -1,0 +1,54 @@
+\subsection{Related work}
+
+\paragraph{Finite samples and differentiation.}
+For a linear functional on a norm ball, the minimax error is
+determined by the null space of the observations. This is the
+zero-subspace case of the recovery framework of DeVore et al.\
+\cite[Theorem~3.1]{DFPW}. Lin and Zhang
+\cite[Theorem~2]{LZ} bound derivative errors for a Gaussian-regularized
+Shannon formula on a Paley--Wiener $L^2$ unit ball. For the first
+derivative and fixed bandwidth their bound is
+$O_B(n^{-1/2}e^{-(\pi-B)(n-2)/2})$.
+For optimal \emph{value} recovery on $[0,1]$ from the samples
+$-n+1,\ldots,n$ on that ball, Huang and Zhang
+\cite[Theorem~2.5]{HZ} obtain matching bounds of order
+$n^{-1/2}\tan^{2n+1/2}(B/4)$. Thus the same geometric factor
+already occurs in localized recovery. Here the input is bounded
+in supremum norm, can have infinite energy, and is filtered before
+both sampling and differentiation.
+
+\paragraph{Shifted sampling grids.}
+Vandewalle et al.\ \cite[Section~II]{VSSV} formulate joint
+registration and reconstruction using a common periodic signal
+with finitely many Fourier coefficients and unknown sampling
+offsets. Aguerrebere et al.\ \cite[Sections~II--III]{ADBS}
+analyze statistical bounds for translations of a common image.
+Their sampling model assumes negligible energy outside the observed
+grid. We allow unrestricted continuation beyond the window subject
+to the global amplitude and bandwidth constraints. We ask when
+two different continuations give exactly the same data.
+
+A finite-window example already follows from Lee and Ferreira's
+minimum-energy interpolation theorem \cite[Theorem~1]{LF}.
+With identity transfer, prescribe zero values on the union of
+the two candidate shifted grids and the original grid, removing
+duplicates, and prescribe derivative one at zero. Take the real
+part, scale by a small positive constant and add $1/2$. The
+interpolant is bounded by compact spectral support and finite
+energy. It fits both signs with positive derivative. The permissible
+scale can shrink with the window. Quantifying this shrinkage also
+requires specifying whether the competing hypotheses may choose
+different objects, as Section~\ref{sec:shared} illustrates.
+
+\paragraph{Filtering and phase.}
+Zhang \cite[Theorem~1.1]{Zhang} derives exponential reconstruction
+bounds from localized averages with a symmetric sampling measure
+of sufficiently small support. There the target is the underlying
+signal. Bhakta, Somayaji and Christensen \cite[Section~2]{BSC}
+separate optical blur, detector integration and sampling phase in
+a one-dimensional model and analyze the effect of aliasing on the
+sampled phase response. We impose a strict spectral cutoff before
+sampling. Even in this regime the phase of the transfer can prevent
+reflection of an admissible object from reflecting its image.
+Our construction takes this phase into account separately for
+the two hypotheses.
