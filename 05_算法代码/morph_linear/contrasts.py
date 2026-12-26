@@ -5,11 +5,13 @@ import numpy as np
 
 from guarded_detail.operators import SIZE,check,base,dual,factor,stress,need
 from guarded_detail.segments import window
-from blind_linear_risk import bank,waves,engine
+from blind_linear_risk import waves,engine
+from .spatial import LOCAL,material,build
 from .local_metric import gram,inner
 
 FIRST=("detail","boost","east_boost")
-ACTIVE=FIRST
+SECOND=FIRST+LOCAL
+ACTIVE=SECOND
 PHASE=.008
 COST_PAD=1.e-10
 
@@ -20,7 +22,7 @@ def triple(z):
 
 @lru_cache(None)
 def summary(name):
-    w,sign,eig,fro=bank.bank(name)
+    w,sign,eig,fro=material(name)
     p=len(w)
     ev=np.zeros((2,3,p))
     norms=np.zeros((2,3))
@@ -77,9 +79,9 @@ def calibrated(y,noise,names):
         "nominal":(0.,0.),"stress":(1.,1.),"segment":(0.,1.)}[noise]
     cost=math.log(4*3*len(names)/(.05-(.01 if noise=="calibrated" else 0.)-PHASE))
     b=base(y)
-    d,_,_=bank.form(y,names)
+    d=build(y,names)
     q=triple(d)
-    v=np.stack([inner(L(q),L(q)) for L in (factor,stress)])
+    v=np.stack([(L(q)**2).sum(axis=(-1,-2)) for L in (factor,stress)])
     e,n=zip(*(summary(name) for name in names),strict=True)
     beta,p=engine.schedule(names,e,np.stack(n,axis=-1),cost)
     upper=engine.envelope(beta,p,v,lo,hi)

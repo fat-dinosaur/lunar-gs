@@ -4,7 +4,6 @@ for key in ("OMP_NUM_THREADS","OMP_THREAD_LIMIT","OPENBLAS_NUM_THREADS","MKL_NUM
             "BLIS_NUM_THREADS","VECLIB_MAXIMUM_THREADS","NUMEXPR_NUM_THREADS"):
     os.environ[key]="1"
 import csv
-import io
 import json
 from pathlib import Path
 import sys
@@ -83,8 +82,8 @@ def report(rows):
 
 
 def main():
-    if not __debug__ or len(sys.argv)!=3 or sys.argv[1] not in ("first","active") or sys.argv[2] not in ("--record","--check"):
-        raise SystemExit("development.py first|active --record|--check")
+    if not __debug__ or len(sys.argv)!=3 or sys.argv[1] not in ("first","second","active") or sys.argv[2] not in ("--record","--check"):
+        raise SystemExit("development.py first|second|active --record|--check")
     name=sys.argv[1]
     rows=run(getattr(contrasts,name.upper()))
     report(rows)
