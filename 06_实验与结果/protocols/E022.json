@@ -1,0 +1,143 @@
+{
+  "axes": [
+    "south",
+    "east"
+  ],
+  "beams": 3374,
+  "camera": "R/R GRAIL GRGM900C L600 bus v02 PDS3 -X",
+  "cap_m": [
+    1,
+    5,
+    20
+  ],
+  "channel_m": [
+    0.5,
+    1
+  ],
+  "contrasts": [
+    {
+      "candidate": "gs",
+      "comparator": "prior",
+      "mask": "common6"
+    },
+    {
+      "candidate": "p_gs",
+      "comparator": "prior",
+      "mask": "common"
+    },
+    {
+      "candidate": "p_gs",
+      "comparator": "p_direct",
+      "mask": "common"
+    },
+    {
+      "candidate": "p_gs",
+      "comparator": "p_inverse",
+      "mask": "common"
+    },
+    {
+      "candidate": "p_gs",
+      "comparator": "gs",
+      "mask": "common"
+    },
+    {
+      "candidate": "p_gs",
+      "comparator": "traditional",
+      "mask": "common"
+    },
+    {
+      "candidate": "p_gs",
+      "comparator": "stereo",
+      "mask": "common"
+    },
+    {
+      "candidate": "gs",
+      "comparator": "traditional",
+      "mask": "common"
+    },
+    {
+      "candidate": "traditional",
+      "comparator": "prior",
+      "mask": "common"
+    },
+    {
+      "candidate": "stereo",
+      "comparator": "traditional",
+      "mask": "common"
+    }
+  ],
+  "cross": 8179,
+  "exclusion_m": 76000,
+  "frame": "MOON_ME_DE421",
+  "frames": 883,
+  "gain_gt_m": 0.01,
+  "grid": [
+    129,
+    129
+  ],
+  "id": "E022",
+  "independent": false,
+  "kind": "observation",
+  "leave_one_gt_m": 0.0,
+  "location": "EIMMARTA",
+  "methods": [
+    "plane",
+    "stereo",
+    "prior",
+    "gs",
+    "inverse",
+    "joint",
+    "traditional",
+    "p_direct",
+    "p_gs",
+    "p_inverse"
+  ],
+  "minimum_coverage": 0.5,
+  "nominal_disk_m": 5,
+  "orbits": [
+    1168,
+    1863,
+    2038,
+    3081,
+    4124,
+    4992,
+    6730,
+    7601,
+    7773,
+    8296,
+    8468,
+    8991,
+    9686
+  ],
+  "pressure_radius_m": [
+    3,
+    6
+  ],
+  "primary": "R(prior) - R(gs), common6 D5 same-frame reference service, cap=cost=5 m",
+  "radius_m": 1737400,
+  "required_orbits": 13,
+  "roles": {
+    "evaluation": [
+      "M1098408548RC",
+      "M1098422839RC",
+      "LOLA-orbit-1168",
+      "LOLA-orbit-1863",
+      "LOLA-orbit-2038",
+      "LOLA-orbit-3081",
+      "LOLA-orbit-4124",
+      "LOLA-orbit-4992",
+      "LOLA-orbit-6730",
+      "LOLA-orbit-7601",
+      "LOLA-orbit-7773",
+      "LOLA-orbit-8296",
+      "LOLA-orbit-8468",
+      "LOLA-orbit-8991",
+      "LOLA-orbit-9686"
+    ]
+  },
+  "same": 5648,
+  "selection_plan": "04_月球数据/eimmart_region/PLAN.md",
+  "sites": 364,
+  "step_m": 1.5,
+  "version": 1
+}
