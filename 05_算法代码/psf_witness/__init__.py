@@ -17,7 +17,14 @@ def certify(y, z, eps):
         inner = [[-.5, .5]]
     elif outer["status"] != "conflict":
         from .search import search
-        pieces, calls = search(a, b, e, int(lo*D), int(hi*D))
+        if e < 2.**-28:
+            from fractions import Fraction
+            from .correction import lift
+            guides, calls = search(a, b, Fraction(1, 1 << 28), int(lo*D), int(hi*D), budget=58)
+            pieces, additional = lift(a, b, guides, 64-calls)
+            calls += additional
+        else:
+            pieces, calls = search(a, b, e, int(lo*D), int(hi*D))
         inner = merge((p["left"], p["right"]) for p in pieces)
     else:
         inner = []

@@ -133,7 +133,8 @@ def check_piece(a, b, eps, piece):
     err = F(0)
     for obs, row in zip(a, _moments(m, density, 0, controls, 0), strict=True):
         err = max(err, max(abs(F(entry[0], denom)+half-obs) for entry in row))
-    require(err+F(2*bins, S) <= eps, "first frame")
+    if "right_inverse" not in piece:
+        require(err+F(2*bins, S) <= eps, "first frame")
     base = denom*X**Q*factorial(Q)
     factors = [width**k * X**(Q-k) * (factorial(Q)//factorial(k)) for k in range(Q+1)]
     second = F(0)
@@ -143,6 +144,10 @@ def check_piece(a, b, eps, piece):
             second = max(second, abs(F(value, base*comb(p+Q, j))+half-obs))
     # Spatial weight errors and Taylor remainder, valid on the full interval.
     upper = max(err+F(2*bins, S), second+F(4*bins, S)+F(width, X)**5/4)
+    if "right_inverse" in piece:
+        from .correction import bounds
+        bounds(m, piece, upper)
+        return left, right, F(0)
     require(upper <= eps, "second frame or Taylor error")
     return left, right, upper
 

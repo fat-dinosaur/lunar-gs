@@ -25,7 +25,7 @@ def matrices(m, density, center):
     return mass[:, :, :-1]-mass[:, :, 1:]
 
 
-def propose(a, b, left, right, p, density):
+def propose(a, b, left, right, p, density, margin=0.):
     """Fit the coefficientwise noise box in the Bernstein basis."""
     n = len(a)
     m = n//2
@@ -54,7 +54,7 @@ def propose(a, b, left, right, p, density):
     objective[-1] = 1.
     with warnings.catch_warnings():
         warnings.filterwarnings("ignore", "Unrecognized options.*threads", OptimizeWarning)
-        result = linprog(objective, matrix, np.r_[y, -y]*scale, bounds=[(-.5, .5)]*cols+[(0., None)],
+        result = linprog(objective, matrix, np.r_[y, -y]*scale, bounds=[(-.5+margin, .5-margin)]*cols+[(0., None)],
                          method="highs-ds", options={"threads": 1, "maxiter": 3000,
                          "primal_feasibility_tolerance": 1.e-8, "dual_feasibility_tolerance": 1.e-8})
     if result.x is None or not np.all(np.isfinite(result.x)):
@@ -76,9 +76,8 @@ def attempt(a, b, eps, left, right, p, density):
         return None
 
 
-def search(a, b, eps, lo, hi):
+def search(a, b, eps, lo, hi, budget=64):
     """Spend a bounded number of LPs, prioritizing a wide low-residual component."""
-    from .proof import LIMIT
     density = 16 if len(a) <= 9 else 8
     calls, estimates, pieces = 0, {}, []
 
@@ -131,12 +130,12 @@ def search(a, b, eps, lo, hi):
         return [], calls
     queue = [(left, right)]
     # Refuse failed pieces and subdivide without joining any unproved gap.
-    while queue and calls < LIMIT:
+    while queue and calls < budget:
         k = max(range(len(queue)), key=lambda i: queue[i][1]-queue[i][0])
         x, y = queue.pop(k)
         degrees = (1, 2) if eps >= 1.e-6 else (2, 3)
         for p in degrees:
-            if calls >= LIMIT:
+            if calls >= budget:
                 break
             calls += 1
             piece = attempt(a, b, eps, x, y, p, density)

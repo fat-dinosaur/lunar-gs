@@ -55,6 +55,7 @@ def report(names, exponents, path, save=False):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] not in ([], ["--record"]):
+    if sys.argv[1:]:
         raise SystemExit("run without arguments to verify")
-    report(CASES, (10, 28), HERE/"baseline.json", bool(sys.argv[1:]))
+    report(CASES, (10, 28), HERE/"baseline.json")
+    report(CASES, (0,), HERE/"zero.json")
