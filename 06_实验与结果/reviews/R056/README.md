@@ -66,7 +66,8 @@
 - 两景原始产品顺序、年积日、v1.9、预卷钟、首末 UTC、附着与分离标签的曝光表示、尺寸和四个标签摘要均能对齐。已发布 19 项姿轨文件中的主解为 `both + grail + v02 + v07`，4 份标签、12 个核，另有两个 IMG 摘要。平台 v02 在此区使用重装段文件 `e020_v02.bc`，右头使用 v07。仅证实声明一致，未验完整平台核。
 - 364 个窗口均按中心表原序对准，首末 UTC 与光斑表一致。两档中心与五点掩膜、89 个高度节点及非空中心段相符。内缩 64 px 的中心可见段交集约 [−7199.77, +1854.31] m，全部站共同通过的五点离散层为 −6750…+1500 m、每 250 m。能以唯一稳定中心段严格覆盖 [−4300, +3450] m 的有 308 窗，包含开发窗 `9686-279-3`。去掉开发轨后五带分别有 38、54、54、63、71 窗，各自 10、9、10、11、10 轨，每带至少五轨，存在五轨互异的抽法。未抽种或选取门禁个案。这项人工可行性检查不会删掉实景的任何窗口。
 - 零高行列 `s1,l1,s2,l2` 至少保留 9 位小数，728 个中心行中最近的半整数边界仍差 0.00064135 px。按 `round(l)-200` 取 400 行，首末像素中心与五点各高度抽查行极值之间至少差 25.27816 px。五点是中心及东南轴各 ±87 m 的角点，不能推出全部格点、搜索层或真实影像均有支持。未来回执以直接零高投影逐轴核对，允许差 $10^{-6}$ px，起行严格一致。另有插值列 `zero_center_margin_px` 与直接算出的边距最多相差 0.000128391 px，不能替代直接行列。人工测试分别通过小偏差并拒绝超差和起行漂移。
-- 此版本的 `support.py` 缺少影像入口要求的 `read_windows()`，已报告整合方。后续发布版本须复核。
+- 在 `23da0e3` 的 `support.py` 中发现缺少影像入口要求的 `read_windows()`，已报告并在 `b0e0102` 修复。以整合版 `8b9cb33` 的公开代码做[连接核对](connections.py)，[核验记录](connections.json)中 364 窗全部通过。给 `read_windows` 提供已固定的 CSV 内存流，在纯函数 `approved_bounds` 中逐窗核对身份和窗口段。门禁端 `eligible_windows` 取同一表和来自水平表的站点，308 个候选键及区间与独立计算相同。未运行任何正式门禁例。
+- 求解清单 23 件、相机清单 10 件，分别与 `160d60a`、`122d5a8` 及整合版逐字对齐。主解函数的参数、人工相机和求解目标的选项相符，均为 GRAIL、PDS3、v02、v07、CSPICE。相机依赖表本身未覆盖站窗读取器和全部历史对象，仍须在整批隔离清单另核。门禁模块与本区影像合同共用短名 `E020.double-right.synthetic.1`。十法顺序相符。
 
 ## 五、核验器接线测试和待核项目
 
@@ -91,7 +92,7 @@ $env:OMP_NUM_THREADS = '1'
 $env:NUMEXPR_NUM_THREADS = '1'
 Push-Location -LiteralPath '06_实验与结果/reviews/R056'
 try {
-    foreach ($file in 'layout.py','fixtures.py','rehearsal.py','declarations.py','review_test.py') {
+    foreach ($file in 'layout.py','fixtures.py','rehearsal.py','declarations.py','connections.py','review_test.py') {
         & 'D:\conda\miniconda3\Scripts\conda.exe' run --no-capture-output -n py312 python -B -X utf8 $file
         if ($LASTEXITCODE -ne 0) { throw $file }
     }
