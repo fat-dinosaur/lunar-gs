@@ -42,6 +42,20 @@ $$
 在半整数圆 $|w|=\pi(N+1/2)$ 上，若 $|\operatorname{Im}w|\le1$，则 $0\le |w|-\operatorname{Re}w\le 1/|w|\le2/\pi$。故 $|\sin w|\ge\cos(2/\pi)$。否则用 $|\sinh\operatorname{Im}w|$。两者统一给 $|\sin w|\ge c e^{|\operatorname{Im}w|}$，可取 $c=\min(e^{-1}\cos(2/\pi),(1-e^{-2})/2)$。近轴两侧 $|\operatorname{Im}w|=-(2/3)\operatorname{Re}(-z)^{3/2}$。余下扇区直接取 $\xi=-z,\ \eta=\pi/6$，端线两种证明均成立。由此得到 (26)，不需在割线上使用 (21)。
 - 在 $c_n$ 对正弦商求导，得到 $(-1)^n 3/(2c_n)$。另两因子乘积为 $D^2 e^{-2\operatorname{Re}E(c_ne^{i\pi/3})}/c_n$。因 $3/(2D^2)=2D$，(23) 的奇偶和常数都成立。
 
+### 不用旋转恒等式再定一次常数
+
+在 $\xi>0$ 直接对 $G(t)=\log(\xi+A t^p)$ 用梯形公式。记 $U=A N^p$，$I_N=\int_0^N(\xi+A t^p)^{-1}dt$，$E_N$ 为 (20) 截到 N。分部所得积分为 $N\log(\xi+U)-pN+p\xi I_N$。端点和误差加回得
+$$
+ \sum_{n=1}^N G(n)
+ =(N+1/2)\log(\xi+U)-\tfrac12\log\xi-pN+p\xi I_N-E_N .
+$$
+由第一节，$I_N=3N^{1/3}/A-\sqrt\xi+O_\xi(N^{-1/3})$。扣除 $N\log A+p\log(N!)+3\xi N^{1/3}/A$。Stirling 公式给 $\log(N!)=(N+1/2)\log N-N+\tfrac12\log(2\pi)+o(1)$。其中 $(N+1/2)\log(1+\xi/U)=\xi N^{1/3}/A+o(1)$。发散系数 $1+3p-3=0$，余下
+$$
+ \log\Pi(-\xi)=\tfrac12\log A-\tfrac p2\log(2\pi)
+ -\tfrac12\log\xi-p\xi^{3/2}-E(\xi).
+$$
+故 $D=\sqrt A/(2\pi)^{p/2}=(3/4)^{1/3}$，与旋转核对一致。
+
 ## 3　增强零点斜率下界
 
 对 $y=A t^p/c_n$，将 (20) 的分式乘 $c_n$ 后取实部，分母为 $(1+y+y^2)^2$，分子为 $y^3+7y^2/6+y/6+1/6$。记商为 Q，恒正。直接整理得
