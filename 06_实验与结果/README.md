@@ -1,6 +1,6 @@
 # 实验与结果
 
-最新记录见 [E025 噪声不确定时的起伏恢复](records/E025/)、[E024 相同外观的坑丘](replication/E024/RESULTS.md)、[E023 有限窗理论](../01_基础知识/sampling_manuscript/)和 [E022 外区实测](records/E022/)。其余按 [项目索引](../PROJECT.yaml) 和 [记录目录](records/) 查找。下表保留早期实验登记时间的状态。
+最新记录见 [E026 全数据更新和局部衰减](records/E026/)、[E025 噪声不确定时的起伏恢复](records/E025/)、[E024 相同外观的坑丘](replication/E024/RESULTS.md)、[E023 有限窗理论](../01_基础知识/sampling_manuscript/)和 [E022 外区实测](records/E022/)。其余按 [项目索引](../PROJECT.yaml) 和 [记录目录](records/) 查找。下表保留早期实验登记时间的状态。
 
 先读[研究约定](protocols/E000-E001_研究约定.md)和[统计分析方案](protocols/统计分析方案.md)。下表的记录关联配置、原始统计、复查与论文图表。核心结果只在有明确测量对象时比较。
 
