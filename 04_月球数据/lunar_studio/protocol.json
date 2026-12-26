@@ -1,0 +1,58 @@
+{
+  "role": "external_synthetic_pilot_only",
+  "acquired_utc": "2026-12-25",
+  "doi": "10.5281/zenodo.21133765",
+  "license": "CC BY 4.0",
+  "archive_url": "https://zenodo.org/records/21133765/files/oblique.zip?download=1",
+  "archive_bytes": 4192186371,
+  "archive_md5_as_published_not_verified": "19472755e520bbf5243c4728305c6b32",
+  "ranges": [
+    {
+      "file": "oblique-head.bin",
+      "first": 0,
+      "last": 1219671,
+      "sha256": "292577b4612a04866cae4b505bf8ffa8642e993a35f124d92aad1d37e6fee8c3"
+    },
+    {
+      "file": "catalogue",
+      "first": 4184824427,
+      "last": 4192186370,
+      "sha256": "51987b0238105e5feddf9b41546ffdc0ede3a1a8466d9c3daa8361dac11cdf21"
+    }
+  ],
+  "readme_url": "https://zenodo.org/records/21133765/files/ReadMe.txt?download=1",
+  "readme_sha256": "c28250d5371607f9eb270c9e16173354c21974929c0408456d8cfca830bacb9d",
+  "group": "oblique/im_00000..00005",
+  "independent_geometry_count": 1,
+  "radius_proxy_m": 1737400,
+  "matcher": {
+    "stride_px": 16,
+    "patch_radius_px": 5,
+    "levels": 513,
+    "near_multiple": 0.3,
+    "far_multiple": 6,
+    "minimum_std_dn": 3,
+    "minimum_zncc": 0.6,
+    "minimum_gap": 0.02,
+    "excluded_peak_radius": 2
+  },
+  "contrasts": {
+    "same_light": [
+      "AA",
+      "BB",
+      "CC"
+    ],
+    "fixed_left": [
+      "AA",
+      "AB",
+      "AC"
+    ]
+  },
+  "direction": "left_to_right",
+  "seed": null,
+  "failures": [
+    "Reject a checksum mismatch, a pose change across lights, a non-rotation, or ambiguous depth conventions.",
+    "Keep all attempted positions in the target. Report null for errors on an empty mask.",
+    "No blind score, no training, no post-fit scale or offset."
+  ]
+}

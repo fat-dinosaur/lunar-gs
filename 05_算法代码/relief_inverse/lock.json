@@ -1,0 +1,239 @@
+{
+  "files": {
+    "__init__.py": "5986bb8899aa44a6487557a7510294992f451862c416a5b8d86ec972a6f7f8d2",
+    "relief_inverse.py": "ec2bac29df0c8f33d997828af423d3ae2c8e2ab067edf10e8b0f630bc76988fd",
+    "phase.py": "8c5472cd0acf521888263fd0b4d712d6da606303ea4f6a99263f098ec8081967",
+    "test_inverse.py": "d3f3efd94bd7d63b3000d8db80b31bc943379470b08ab258feae4aab45a79d0b",
+    "study.py": "70ea7f6fda8cccf0aac11a1e8c2c2a618173ab3dca13ada122b92340501af844",
+    "plan.md": "2d68ecad48390b10a7b9d01d8eed63adbe868ae6156ff5fbd4bdc868acf1d1e0",
+    "forward_lock": "a3459dd7a9923c13184092766e0e2f53e45e5219268faa125fcd1179c26cc3b9"
+  },
+  "methods": {
+    "initial": {
+      "steps": 0
+    },
+    "prior": {
+      "photo": false
+    },
+    "gs": {},
+    "joint": {
+      "method": "joint"
+    },
+    "pair": {},
+    "linear": {
+      "kernel": "linear"
+    },
+    "sinc": {
+      "kernel": "sinc"
+    },
+    "quad": {
+      "kernel": "quad"
+    },
+    "difference": {
+      "method": "difference"
+    },
+    "wrong": {
+      "mismatch": true
+    }
+  },
+  "steps": 40,
+  "tests": [
+    [
+      211,
+      "nominal",
+      {}
+    ],
+    [
+      211,
+      "affine",
+      {
+        "lighting": "affine"
+      }
+    ],
+    [
+      211,
+      "balanced",
+      {
+        "slopes": [
+          [
+            -0.15,
+            -0.2
+          ],
+          [
+            0.15,
+            0.2
+          ]
+        ]
+      }
+    ],
+    [
+      211,
+      "oblique",
+      {
+        "slopes": [
+          [
+            -0.12,
+            0.23
+          ],
+          [
+            0.31,
+            0.11
+          ]
+        ],
+        "quant_px": 0.5
+      }
+    ],
+    [
+      211,
+      "weak",
+      {
+        "slopes": [
+          [
+            0.13,
+            -0.02
+          ],
+          [
+            0.22,
+            0.04
+          ]
+        ],
+        "quant_px": 0.25
+      }
+    ],
+    [
+      211,
+      "cliff",
+      {
+        "cliff": true
+      }
+    ],
+    [
+      211,
+      "spatial",
+      {
+        "cliff": true,
+        "lighting": "spatial"
+      }
+    ],
+    [
+      211,
+      "precise",
+      {
+        "quant_px": 0.0625,
+        "initial_sd": 0.05
+      }
+    ],
+    [
+      347,
+      "nominal",
+      {}
+    ],
+    [
+      347,
+      "affine",
+      {
+        "lighting": "affine"
+      }
+    ],
+    [
+      347,
+      "balanced",
+      {
+        "slopes": [
+          [
+            -0.15,
+            -0.2
+          ],
+          [
+            0.15,
+            0.2
+          ]
+        ]
+      }
+    ],
+    [
+      347,
+      "oblique",
+      {
+        "slopes": [
+          [
+            -0.12,
+            0.23
+          ],
+          [
+            0.31,
+            0.11
+          ]
+        ],
+        "quant_px": 0.5
+      }
+    ],
+    [
+      347,
+      "weak",
+      {
+        "slopes": [
+          [
+            0.13,
+            -0.02
+          ],
+          [
+            0.22,
+            0.04
+          ]
+        ],
+        "quant_px": 0.25
+      }
+    ],
+    [
+      347,
+      "cliff",
+      {
+        "cliff": true
+      }
+    ],
+    [
+      347,
+      "spatial",
+      {
+        "cliff": true,
+        "lighting": "spatial"
+      }
+    ],
+    [
+      347,
+      "precise",
+      {
+        "quant_px": 0.0625,
+        "initial_sd": 0.05
+      }
+    ],
+    [
+      521,
+      "large",
+      {
+        "n": 128,
+        "datum": 28.0,
+        "lighting": "affine"
+      }
+    ],
+    [
+      613,
+      "fine97",
+      {
+        "n": 97,
+        "quant_px": 0.0625,
+        "initial_sd": 0.05
+      }
+    ],
+    [
+      919,
+      "fine97",
+      {
+        "n": 97,
+        "quant_px": 0.0625,
+        "initial_sd": 0.05
+      }
+    ]
+  ]
+}

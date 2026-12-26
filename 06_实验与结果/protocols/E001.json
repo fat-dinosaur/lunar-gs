@@ -1,0 +1,100 @@
+{
+  "id": "E001",
+  "kind": "simulation",
+  "version": 1,
+  "question": "固定高斯场时，改变表面提取能改善坑深且避免在同貌平地上造坑吗？",
+  "roles": {
+    "development": [
+      "texture-3",
+      "texture-9"
+    ],
+    "evaluation": [
+      "texture-1031",
+      "texture-1049",
+      "texture-1193",
+      "texture-1201",
+      "texture-1297",
+      "texture-1361",
+      "texture-1429",
+      "texture-1597"
+    ],
+    "control": []
+  },
+  "n": 64,
+  "gsd_m": 0.5,
+  "diameter_m": [
+    4,
+    8,
+    16
+  ],
+  "depth_ratio": 0.13,
+  "sun_elevation_deg": 42,
+  "subpixels": 3,
+  "detector_sigma_px": 0.65,
+  "texture_sd": 0.12,
+  "noise_sd": 0.015,
+  "kinds": [
+    "P",
+    "M",
+    "F"
+  ],
+  "views": {
+    "narrow": [
+      -4,
+      4
+    ],
+    "wide": [
+      -16,
+      16
+    ],
+    "four": [
+      -16,
+      -6,
+      6,
+      16
+    ],
+    "eight": [
+      -16,
+      -12,
+      -8,
+      -4,
+      4,
+      8,
+      12,
+      16
+    ]
+  },
+  "fits": [
+    11,
+    41,
+    73
+  ],
+  "repeats_for": [
+    "wide"
+  ],
+  "repeat_diameter_m": 8,
+  "steps": 100,
+  "chunk_rows": 32,
+  "smooth_weight": 0.002,
+  "opacity_threshold": 0.5,
+  "margin_px": 8,
+  "require_region_fraction": 0.75,
+  "floor_radius_ratio": 0.25,
+  "rim_band": [
+    0.86,
+    1.1
+  ],
+  "primary": {
+    "kind": "P",
+    "views": "wide",
+    "target": "median_minus_mean_mae_depth_m",
+    "cluster": "texture",
+    "comparison": "All view and diameter variants are paired. Equal weight to independent texture seeds. Use first fit per scene, repeats for sensitivity only."
+  },
+  "negative": "M, F signed and absolute apparent relief",
+  "stereo": {
+    "max_abs_m": 3,
+    "increment_m": 0.1,
+    "window": 5
+  }
+}

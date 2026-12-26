@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "longitude": "east_deg_0_360",
+  "latitude": "planetocentric_north_deg",
+  "overlap_resolution": "holdout > buffer > diagnostic > development. Use full footprint plus context, never only the centre.",
+  "applies_to": "New Apollo 11 image-derived methods after E002. Prior aggregate DTM and LOLA surveys mean no retrospective blindness.",
+  "regions": [
+    {
+      "name": "LALT-20080307",
+      "role": "holdout",
+      "lon": [
+        23.37,
+        23.385
+      ],
+      "lat": [
+        -90,
+        90
+      ]
+    },
+    {
+      "name": "west-buffer",
+      "role": "buffer",
+      "lon": [
+        23.385,
+        23.39
+      ],
+      "lat": [
+        -90,
+        90
+      ]
+    },
+    {
+      "name": "LOLA-low-angle-south",
+      "role": "holdout",
+      "lon": [
+        23.39,
+        23.51
+      ],
+      "lat": [
+        0.42,
+        0.52
+      ]
+    },
+    {
+      "name": "north",
+      "role": "diagnostic",
+      "lon": [
+        23.39,
+        23.51
+      ],
+      "lat": [
+        0.95,
+        1.05
+      ]
+    },
+    {
+      "name": "LM",
+      "role": "development",
+      "lon": [
+        23.39,
+        23.51
+      ],
+      "lat": [
+        0.63,
+        0.72
+      ]
+    }
+  ],
+  "prohibited": [
+    "training on withheld target values",
+    "height fitting with a held-out observation or a co-registered DTM reference",
+    "screening on residual size",
+    "relabeling development data as blind validation"
+  ]
+}

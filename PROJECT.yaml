@@ -1,0 +1,49 @@
+schema: 1
+name: lunar-gs
+question: 高斯泼溅何时能辨认真实月面起伏，何时会将亮度变化误判为地形？
+entry: tools/lunar.py
+owners: ['00','01','02','03','04','05','06','07','08','09','10','11','12']
+milestones:
+  - {id: v0.1, goal: 换机后可以离线重跑几何与模拟验证}
+  - {id: v0.2, goal: 区分真实起伏与相同外观的平地}
+  - {id: v0.3, goal: 可复现的同场高斯提取对照和立体匹配基线}
+  - {id: v0.4, goal: 真实 NAC 推扫与独立测高检查}
+  - {id: v0.5, goal: 训练和测试完全隔离的候选改进与消融}
+  - {id: v0.6, goal: 异地复核与盲测}
+  - {id: v0.7, goal: 短窗位移与坑丘幅值的可辨性及双右外区复验}
+  - {id: v1.0, goal: 经核验的论文和公开研究归档}
+tasks:
+  - {id: T07, owner: '00', state: verified, scope: tools, depends: [], check: check, evidence: tools/lunar.py}
+  - {id: T08, owner: '01', state: verified, scope: 01_基础知识, depends: [], check: review, evidence: 01_基础知识/从推扫像素到月面高程.md}
+  - {id: T09, owner: '02', state: verified, scope: 02_高斯泼溅学习, depends: [], check: review, evidence: 02_高斯泼溅学习/pilot/README.md}
+  - {id: T10, owner: '03', state: verified, scope: 03_参考文献, depends: [], check: review, evidence: 03_参考文献/重点综述与技术路线矩阵.md}
+  - {id: T11, owner: '04', state: verified, scope: 04_月球数据, depends: [], check: review, evidence: 04_月球数据/orbit/README.md}
+  - {id: T12, owner: '05', state: verified, scope: 05_算法代码, depends: [], check: check, evidence: 05_算法代码/splat_demo/measurements.json}
+  - {id: T13, owner: '06', state: verified, scope: 06_实验与结果, depends: [], check: check, evidence: 06_实验与结果/protocols/评价接口.md}
+  - {id: T14, owner: '07', state: active, scope: 07_毕业论文, depends: [], check: private}
+  - {id: T15, owner: '08', state: active, scope: 08_汇报与答辩, depends: [], check: private}
+  - {id: T16, owner: '09', state: verified, scope: 06_实验与结果, depends: [], check: review, evidence: 06_实验与结果/reviews/R001/README.md}
+  - {id: T17, owner: '10', state: verified, scope: 06_实验与结果, depends: [], check: review, evidence: 06_实验与结果/reviews/R004/README.md}
+  - {id: T18, owner: '11', state: verified, scope: 06_实验与结果, depends: [T16], check: review, evidence: 06_实验与结果/replication/E001/retrain.json}
+  - {id: T19, owner: '12', state: verified, scope: 04_月球数据, depends: [T11], check: review, evidence: 04_月球数据/tiles/verification.json}
+  - {id: E000, owner: '00', state: verified, scope: 06_实验与结果, depends: [], check: reproduce, evidence: 06_实验与结果/records/E000/manifest.json}
+  - {id: E001, owner: '00', state: verified, scope: 06_实验与结果, depends: [T12, T13, E000], check: reproduce, evidence: 06_实验与结果/records/E001/manifest.json}
+  - {id: E002, owner: '00', state: verified, scope: 06_实验与结果, depends: [T11], check: reproduce, evidence: 06_实验与结果/records/E002/manifest.json}
+  - {id: E003, owner: '00', state: verified, scope: 06_实验与结果, depends: [E001, T16], check: reproduce, evidence: 06_实验与结果/records/E003/manifest.json}
+  - {id: E004, owner: '00', state: verified, scope: 06_实验与结果, depends: [E002, T19], check: reproduce, evidence: 06_实验与结果/records/E004/manifest.json}
+  - {id: E005, owner: '00', state: verified, scope: 06_实验与结果, depends: [E004], check: reproduce, evidence: 06_实验与结果/records/E005/manifest.json}
+  - {id: E006, owner: '00', state: verified, scope: 06_实验与结果, depends: [E003], check: reproduce, evidence: 06_实验与结果/records/E006/manifest.json}
+  - {id: E007, owner: '00', state: verified, scope: 06_实验与结果, depends: [E005], check: reproduce, evidence: 06_实验与结果/records/E007/manifest.json}
+  - {id: E008, owner: '00', state: verified, scope: 06_实验与结果, depends: [E005], check: reproduce, evidence: 06_实验与结果/records/E008/manifest.json}
+  - {id: E009, owner: '02', state: verified, scope: 02_高斯泼溅学习, depends: [E003], check: reproduce, evidence: 06_实验与结果/records/E009/manifest.json}
+  - {id: E010, owner: '00', state: verified, scope: 06_实验与结果, depends: [E006], check: reproduce, evidence: 06_实验与结果/records/E010/manifest.json}
+  - {id: E011, owner: '00', state: verified, scope: 06_实验与结果, depends: [E006], check: reproduce, evidence: 06_实验与结果/records/E011/manifest.json}
+  - {id: E012, owner: '05', state: verified, scope: 05_算法代码, depends: [E003], check: review, evidence: 06_实验与结果/replication/E012/README.md}
+  - {id: E013, owner: '01', state: verified, scope: 04_月球数据, depends: [E008], check: review, evidence: 04_月球数据/reiner_sites/summary.json}
+  - {id: E014, owner: '00', state: verified, scope: 06_实验与结果, depends: [E013], check: reproduce, evidence: 06_实验与结果/records/E014/manifest.json}
+  - {id: E015, owner: '00', state: verified, scope: 05_算法代码, depends: [E012], check: review, evidence: 06_实验与结果/replication/E015/pressure/README.md}
+  - {id: E016, owner: '00', state: verified, scope: 06_实验与结果, depends: [E011], check: reproduce, evidence: 06_实验与结果/records/E016/manifest.json}
+  - {id: E017, owner: '00', state: verified, scope: 06_实验与结果, depends: [E015], check: reproduce, evidence: 06_实验与结果/records/E017/manifest.json}
+  - {id: E018, owner: '00', state: active, scope: 06_实验与结果, depends: [E017], check: review, next: 从两帧连续模糊观测认证亚格位移。按公开输入承诺封存 9216 个单窗结果后揭盲核分}
+  - {id: E019, owner: '01', state: active, scope: 06_实验与结果, depends: [E016], check: review, next: 在新 64 组人工地形上检验连续形状限制能否给出中心起伏幅值保证}
+  - {id: E020, owner: '00', state: active, scope: 04_月球数据, depends: [E014], check: review, next: 按双右相机预案在 EIMMARTA 检查 13 轨原权服务损失与稳健局部平面对照}

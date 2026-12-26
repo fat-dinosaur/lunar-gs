@@ -1,0 +1,322 @@
+{
+  "runtime": {
+    "python": "3.12.13",
+    "numpy": "1.26.4",
+    "rasterio": "1.5.0",
+    "gdal": "3.12.3",
+    "pyproj": "3.7.2",
+    "proj": "9.7.1",
+    "scipy": "1.17.1"
+  },
+  "products": {
+    "A": {
+      "dem": {
+        "file": "NAC_DTM_APOLLO11_E008N0234.IMG",
+        "pds4": {
+          "logical_identifier": "urn:nasa:pds:lro-l-lroc-5-rdr:lrolrc_2001_data:sdp.nac_dtm.apollo11.nac_dtm_apollo11_e008n0234",
+          "version_id": "2.0",
+          "product_version_id": "1.9",
+          "creation_date_time": "2012-09-14T23:02:09",
+          "start_date_time": "2011-01-22T18:55:49Z",
+          "stop_date_time": "2011-01-22T20:49:11Z",
+          "data_type": "IEEE754LSBSingle",
+          "map_projection_name": "Equirectangular",
+          "latitude_type": "Planetocentric",
+          "longitude_direction": "Positive East",
+          "a_axis_radius": "1737.4",
+          "xml_offset_bytes": 8444,
+          "attached_offset_bytes": 8444
+        },
+        "crs_wkt": "PROJCS[\"EQUIRECTANGULAR MOON\",GEOGCS[\"GCS_MOON\",DATUM[\"D_MOON\",SPHEROID[\"MOON_localRadius\",1737400,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"standard_parallel_1\",1],PARAMETER[\"central_meridian\",180],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+        "width": 2111,
+        "height": 13978,
+        "bands": 1,
+        "dtype": "float32",
+        "nodata": -3.4028226550889045e+38,
+        "scale": 1.0,
+        "offset": 0.0,
+        "corner_affine": [
+          2.0000000000006,
+          0.0,
+          -4748754.000001425,
+          0.0,
+          -2.0000000000006,
+          37496.00000001125
+        ],
+        "area_or_point": null,
+        "corner_bbox_lon_lat_deg": [
+          23.372275755294982,
+          0.31460903450844335,
+          23.511529599937422,
+          1.236538821585806
+        ],
+        "valid": 28643571,
+        "accepted": 26735129,
+        "accepted_but_invalid": 0,
+        "min_m": -2069.795166015625,
+        "max_m": -1807.9019775390625
+      },
+      "quality": {
+        "file": "NAC_DTM_APOLLO11_CONF.IMG",
+        "pds4": {
+          "logical_identifier": "urn:nasa:pds:lro-l-lroc-5-rdr:lrolrc_2001_data:sdp.nac_dtm.apollo11.nac_dtm_apollo11_conf",
+          "version_id": "2.0",
+          "product_version_id": "1.9",
+          "creation_date_time": "2020-10-10T19:14:13",
+          "start_date_time": "2011-01-22T18:55:49Z",
+          "stop_date_time": "2011-01-22T20:49:11Z",
+          "data_type": "UnsignedByte",
+          "map_projection_name": "Equirectangular",
+          "latitude_type": "Planetocentric",
+          "longitude_direction": "Positive East",
+          "a_axis_radius": "1737.4",
+          "xml_offset_bytes": 2111,
+          "attached_offset_bytes": 6333
+        },
+        "crs_wkt": "PROJCS[\"EQUIRECTANGULAR MOON\",GEOGCS[\"GCS_MOON\",DATUM[\"D_MOON\",SPHEROID[\"MOON_localRadius\",1737400,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Equirectangular\"],PARAMETER[\"standard_parallel_1\",1],PARAMETER[\"central_meridian\",180],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+        "width": 2111,
+        "height": 13978,
+        "bands": 1,
+        "dtype": "uint8",
+        "nodata": 0.0,
+        "scale": 1.0,
+        "offset": 0.0,
+        "corner_affine": [
+          2.0000000000006,
+          0.0,
+          -4748754.000001425,
+          0.0,
+          -2.0000000000006,
+          37496.00000001125
+        ],
+        "area_or_point": null,
+        "corner_bbox_lon_lat_deg": [
+          23.372275755294982,
+          0.31460903450844335,
+          23.511529599937422,
+          1.236538821585806
+        ],
+        "counts": {
+          "0": 863987,
+          "3": 1908442,
+          "10": 35507,
+          "11": 298383,
+          "12": 2015759,
+          "13": 8324836,
+          "14": 16060644
+        }
+      },
+      "observations_LR": [
+        "M150361817",
+        "M150368601"
+      ]
+    },
+    "B": {
+      "dem": {
+        "file": "NAC_IFPASP_00775N023427_1_DEM.TIF",
+        "pds4": {
+          "logical_identifier": "urn:nasa:pds:lro-l-lroc-5-rdr:lrolrc_2001_data:sdp.nac_ifpasp.00775n023427_1.nac_ifpasp_00775n023427_1_dem",
+          "version_id": "1.0",
+          "product_version_id": "1.0",
+          "creation_date_time": "2022-10-24T17:26:32",
+          "start_date_time": "2011-01-22T18:55:49Z",
+          "stop_date_time": "2011-01-22T20:49:11Z",
+          "data_type": "UnsignedMSB2",
+          "map_projection_name": "Polar Stereographic",
+          "latitude_type": "Planetocentric",
+          "longitude_direction": "Positive East",
+          "a_axis_radius": "1737.4"
+        },
+        "crs_wkt": "PROJCS[\"unnamed\",GEOGCS[\"Geographic Coordinate System\",DATUM[\"D_Moon\",SPHEROID[\"Moon_polarRadius\",1737400,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",0.77498775],PARAMETER[\"central_meridian\",23.42689475],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",SOUTH],AXIS[\"Northing\",SOUTH]]",
+        "width": 2692,
+        "height": 17556,
+        "bands": 1,
+        "dtype": "int16",
+        "nodata": -32767.0,
+        "scale": 1.0,
+        "offset": 0.0,
+        "corner_affine": [
+          1.616007,
+          0.0,
+          -1771.9516755,
+          0.0,
+          -1.616007,
+          -1722867.8868854998
+        ],
+        "area_or_point": "Area",
+        "corner_bbox_lon_lat_deg": [
+          23.36796665836709,
+          0.31514948343901966,
+          23.512640060680923,
+          1.2508941219811929
+        ],
+        "valid": 43781933,
+        "accepted": 43726663,
+        "accepted_but_invalid": 40827,
+        "min_m": -2072.0,
+        "max_m": -1807.0
+      },
+      "quality": {
+        "file": "NAC_IFPASP_00775N023427_1_GOODPIXEL.TIF",
+        "pds4": {
+          "logical_identifier": "urn:nasa:pds:lro-l-lroc-5-rdr:lrolrc_2001_data:sdp.nac_ifpasp.00775n023427_1.nac_ifpasp_00775n023427_1_goodpixel",
+          "version_id": "1.0",
+          "product_version_id": "1.0",
+          "creation_date_time": "2026-05-28T23:24:09",
+          "start_date_time": "2011-01-22T18:55:49Z",
+          "stop_date_time": "2011-01-22T20:49:11Z",
+          "data_type": "UnsignedByte",
+          "map_projection_name": "Polar Stereographic",
+          "latitude_type": "Planetocentric",
+          "longitude_direction": "Positive East",
+          "a_axis_radius": "1737.4"
+        },
+        "crs_wkt": "PROJCS[\"unnamed\",GEOGCS[\"Geographic Coordinate System\",DATUM[\"D_Moon\",SPHEROID[\"Moon_polarRadius\",1737400,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",0.77498775],PARAMETER[\"central_meridian\",23.42689475],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",SOUTH],AXIS[\"Northing\",SOUTH]]",
+        "width": 2673,
+        "height": 17881,
+        "bands": 3,
+        "dtype": "uint8",
+        "nodata": null,
+        "scale": 1.0,
+        "offset": 0.0,
+        "corner_affine": [
+          1.6159768742216918,
+          0.0,
+          -1698.423341937111,
+          0.0,
+          -1.6159768742216918,
+          -1722360.730037063
+        ],
+        "area_or_point": "Area",
+        "corner_bbox_lon_lat_deg": [
+          23.370395286165092,
+          0.3145746469115699,
+          23.51408720980308,
+          1.2677610093841274
+        ],
+        "counts": {
+          "black": 2184245,
+          "red": 1837841,
+          "gray": 43773827
+        }
+      },
+      "observations_LR": [
+        "M150361817",
+        "M150368601"
+      ]
+    },
+    "C": {
+      "dem": {
+        "file": "NAC_IFPASP_00674N023417_1_DEM.TIF",
+        "pds4": {
+          "logical_identifier": "urn:nasa:pds:lro-l-lroc-5-rdr:lrolrc_2001_data:sdp.nac_ifpasp.00674n023417_1.nac_ifpasp_00674n023417_1_dem",
+          "version_id": "1.0",
+          "product_version_id": "1.0",
+          "creation_date_time": "2022-10-24T12:27:52",
+          "start_date_time": "2013-07-24T21:22:06Z",
+          "stop_date_time": "2013-07-24T23:21:12Z",
+          "data_type": "UnsignedMSB2",
+          "map_projection_name": "Polar Stereographic",
+          "latitude_type": "Planetocentric",
+          "longitude_direction": "Positive East",
+          "a_axis_radius": "1737.4"
+        },
+        "crs_wkt": "PROJCS[\"unnamed\",GEOGCS[\"Geographic Coordinate System\",DATUM[\"D_Moon\",SPHEROID[\"Moon_polarRadius\",1737400,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",0.674227],PARAMETER[\"central_meridian\",23.41671925],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",SOUTH],AXIS[\"Northing\",SOUTH]]",
+        "width": 3221,
+        "height": 15622,
+        "bands": 1,
+        "dtype": "int16",
+        "nodata": -32767.0,
+        "scale": 1.0,
+        "offset": 0.0,
+        "corner_affine": [
+          3.503907,
+          0.0,
+          -4458.7216575,
+          0.0,
+          -3.503907,
+          -1709992.4617215
+        ],
+        "area_or_point": "Area",
+        "corner_bbox_lon_lat_deg": [
+          23.267323647524954,
+          -0.22443916077734788,
+          23.64547873474315,
+          1.580927704334224
+        ],
+        "valid": 46105482,
+        "accepted": 46068242,
+        "accepted_but_invalid": 45789,
+        "min_m": -2176.0,
+        "max_m": -1608.0
+      },
+      "quality": {
+        "file": "NAC_IFPASP_00674N023417_1_GOODPIXEL.TIF",
+        "pds4": {
+          "logical_identifier": "urn:nasa:pds:lro-l-lroc-5-rdr:lrolrc_2001_data:sdp.nac_ifpasp.00674n023417_1.nac_ifpasp_00674n023417_1_goodpixel",
+          "version_id": "1.0",
+          "product_version_id": "1.0",
+          "creation_date_time": "2026-05-28T23:11:34",
+          "start_date_time": "2013-07-24T21:22:06Z",
+          "stop_date_time": "2013-07-24T23:21:12Z",
+          "data_type": "UnsignedByte",
+          "map_projection_name": "Polar Stereographic",
+          "latitude_type": "Planetocentric",
+          "longitude_direction": "Positive East",
+          "a_axis_radius": "1737.4"
+        },
+        "crs_wkt": "PROJCS[\"unnamed\",GEOGCS[\"Geographic Coordinate System\",DATUM[\"D_Moon\",SPHEROID[\"Moon_polarRadius\",1737400,0]],PRIMEM[\"Reference_Meridian\",0],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Polar_Stereographic\"],PARAMETER[\"latitude_of_origin\",0.674227],PARAMETER[\"central_meridian\",23.41671925],PARAMETER[\"false_easting\",0],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1],AXIS[\"Easting\",SOUTH],AXIS[\"Northing\",SOUTH]]",
+        "width": 2466,
+        "height": 11853,
+        "bands": 3,
+        "dtype": "uint8",
+        "nodata": null,
+        "scale": 1.0,
+        "offset": 0.0,
+        "corner_affine": [
+          4.671066938571737,
+          0.0,
+          -4572.014245969286,
+          0.0,
+          -4.671066938571737,
+          -1709852.3058460308
+        ],
+        "area_or_point": "Area",
+        "corner_bbox_lon_lat_deg": [
+          23.26351508437981,
+          -0.2402945813362623,
+          23.649500900009585,
+          1.5856121765238476
+        ],
+        "counts": {
+          "black": 2784238,
+          "red": 495963,
+          "gray": 25949297
+        }
+      },
+      "observations_LR": [
+        "M1129340193",
+        "M1129347305"
+      ]
+    }
+  },
+  "comparison_grid": {
+    "width": 1055,
+    "height": 6989,
+    "corner_affine": [
+      4.0,
+      0.0,
+      -4748754.0,
+      0.0,
+      -4.0,
+      37496.0
+    ],
+    "crs_wkt": "PROJCRS[\"unknown\",BASEGEOGCRS[\"unknown\",DATUM[\"unknown\",ELLIPSOID[\"unknown\",1737400,0,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Reference meridian\",0,ANGLEUNIT[\"degree\",0.0174532925199433,ID[\"EPSG\",9122]]]],CONVERSION[\"unknown\",METHOD[\"Equidistant Cylindrical (Spherical)\",ID[\"EPSG\",1029]],PARAMETER[\"Latitude of 1st standard parallel\",1,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8823]],PARAMETER[\"Longitude of natural origin\",180,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8802]],PARAMETER[\"False easting\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8806]],PARAMETER[\"False northing\",0,LENGTHUNIT[\"metre\",1],ID[\"EPSG\",8807]]],CS[Cartesian,2],AXIS[\"(E)\",east,ORDER[1],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]],AXIS[\"(N)\",north,ORDER[2],LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]]",
+    "full_extent": {
+      "west_deg": 23.372275755341978,
+      "south_deg": 0.31460903450834893,
+      "east_deg": 23.51146363416502,
+      "north_deg": 1.2365388215854352
+    }
+  }
+}

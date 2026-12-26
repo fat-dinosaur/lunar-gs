@@ -1,0 +1,112 @@
+{
+  "trial": "E010 development only",
+  "commit": "1907211b59b61539f09e44fba089aa3c18568f80",
+  "generator_blob": "c057c6d15d19344c4d37bc74d065ae1a723d4dde",
+  "seed": 1701,
+  "depths_m": [
+    0,
+    2
+  ],
+  "base": {
+    "n": 49,
+    "spacing": 1.5,
+    "angle": 37,
+    "kind": "weak",
+    "half_angle_deg": 20,
+    "psf_px": 0.55,
+    "samples": 8,
+    "skew_deg": 0,
+    "row_bias_px": 0,
+    "light": 0,
+    "shadow": false
+  },
+  "refinement_samples": 12,
+  "noise_sd": 0.001,
+  "covariances": {
+    "white": [
+      0,
+      0
+    ],
+    "correlated": [
+      0.4,
+      0.6
+    ]
+  },
+  "alpha": 0.05,
+  "power": 0.9,
+  "accuracy": 0.95,
+  "radius_per_class_whitened": 0.25,
+  "robust": {
+    "case": "weak37",
+    "gain": [
+      0.97,
+      1.03
+    ],
+    "row_bias_px": [
+      -0.1,
+      0.1
+    ],
+    "intervals": 20
+  },
+  "cases": {
+    "null0": {
+      "kind": "null",
+      "angle": 0
+    },
+    "null37": {
+      "kind": "null"
+    },
+    "null90": {
+      "kind": "null",
+      "angle": 90
+    },
+    "null_row": {
+      "kind": "null",
+      "row_bias_px": 0.75
+    },
+    "null_skew": {
+      "kind": "null",
+      "skew_deg": 0.1
+    },
+    "weak0": {
+      "angle": 0
+    },
+    "weak37": {},
+    "weak90": {
+      "angle": 90
+    },
+    "weak_small": {
+      "half_angle_deg": 4
+    },
+    "weak_sharp": {
+      "psf_px": 0.2
+    },
+    "weak_blur": {
+      "psf_px": 1
+    },
+    "strong37": {
+      "kind": "pit"
+    },
+    "no_parallax": {
+      "half_angle_deg": 0
+    },
+    "lit_no_parallax": {
+      "kind": "null",
+      "half_angle_deg": 0,
+      "light": 0.02
+    },
+    "lit02": {
+      "kind": "null",
+      "light": 0.02
+    },
+    "lit30": {
+      "kind": "null",
+      "light": 0.3
+    },
+    "shadow30": {
+      "kind": "null",
+      "light": 0.3,
+      "shadow": true
+    }
+  }
+}

@@ -1,0 +1,928 @@
+{
+  "binding": {
+    "axes": [
+      "south",
+      "east"
+    ],
+    "diameter_m": 5.0,
+    "frame": "MOON_ME_DE421",
+    "height_unit": "m",
+    "job_sha256": "3e49b901679d2b469831bcc57761a57584bd702174e6407c199dde9169b34b4c",
+    "kernel": "P1-uniform-disc",
+    "masks": [
+      "common",
+      "fixed"
+    ],
+    "methods": [
+      "plane",
+      "stereo",
+      "prior",
+      "gs",
+      "inverse",
+      "joint"
+    ],
+    "pids": [
+      "M1113965174RC",
+      "M1113986482RC"
+    ],
+    "position": {
+      "frames": 3,
+      "key": "084",
+      "lat_N": 25.66860665,
+      "lon_E": 30.9778947,
+      "orbit": 1723,
+      "point_keys": [
+        "1723/13305/3",
+        "1723/13305/4",
+        "1723/13306/3",
+        "1723/13306/4",
+        "1723/13307/3",
+        "1723/13307/4"
+      ],
+      "same_edges": 3,
+      "site": "1723-13305-3"
+    },
+    "pressure_axis_m": [
+      -6.0,
+      -5.25,
+      -4.5,
+      -3.75,
+      -3.0,
+      -2.25,
+      -1.5,
+      -0.75,
+      0.0,
+      0.75,
+      1.5,
+      2.25,
+      3.0,
+      3.75,
+      4.5,
+      5.25,
+      6.0
+    ],
+    "pressure_radii_m": [
+      3,
+      6
+    ],
+    "reference_radius_m": 1737400,
+    "role": "evaluation",
+    "schema": "E008.image-only.1",
+    "shape": [
+      129,
+      129
+    ],
+    "step_m": 1.5
+  },
+  "center": {
+    "common": {
+      "disc_m": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "fraction": 0.0,
+      "n": 0,
+      "point_m": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "fixed": {
+      "disc_m": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "fraction": 0.0,
+      "n": 0,
+      "point_m": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "files": {
+    "maps.npz": {
+      "arrays": {},
+      "sha256": "8739c76e681f900923b900c9df0ef75cf421d39cabb54650c4b9ad19b6a76d85"
+    },
+    "pressure.npz": {
+      "arrays": {
+        "axis_m": "23f4f2967f4942ba8f2f8b63522ee034fe0f2743f86e129628813660d4b903b4",
+        "disc_m": "4c2fa0babfc6a4e2fd97461f92f5aa48f16d54bc8adf66188d0528c5a8e29fa6",
+        "full": "ee81a09c60d9ac9f6c2431cd123cbbdc6bff5b4a5496a7e921f87a9d1a05d33a",
+        "key": "8353087deeb510af9511569deb4857da70566398b8c930da85809b81b1f3ebaa"
+      },
+      "sha256": "548f8dbe65f1dd33737737c0c9f86bdf6c8c3094ec6d5b3f9214dfaf87a55120"
+    }
+  },
+  "projected_images_sha256": null,
+  "result": {
+    "chosen": null,
+    "modes": {
+      "balanced": {
+        "coarse": [
+          {
+            "bias_px": -36.0,
+            "height_m": -7856.0,
+            "score": 0.18564552068710327
+          },
+          {
+            "bias_px": 15.0,
+            "height_m": -6672.0,
+            "score": 0.18561514218648276
+          },
+          {
+            "bias_px": -6.0,
+            "height_m": -2000.0,
+            "score": 0.18243131538232168
+          },
+          {
+            "bias_px": -27.0,
+            "height_m": -1312.0,
+            "score": 0.1821672022342682
+          },
+          {
+            "bias_px": -21.0,
+            "height_m": -160.0,
+            "score": 0.17803430557250977
+          }
+        ],
+        "edge_m": 2904.348759114475,
+        "first_m": -9584.0,
+        "gap": 0.020097951094309507,
+        "last_m": 1296.0,
+        "n_evaluated": 17025,
+        "n_heights": 681,
+        "refined": [
+          {
+            "bias_px": 19.0,
+            "height_m": -6679.651240885525,
+            "score": 0.172567551334699
+          },
+          {
+            "bias_px": -24.250932548048926,
+            "height_m": -1313.6621791362613,
+            "score": 0.1524696002403895
+          },
+          {
+            "bias_px": -4.437469104221895,
+            "height_m": -2018.2569512678272,
+            "score": 0.15064634134372076
+          },
+          {
+            "bias_px": -32.0,
+            "height_m": -7851.756439764614,
+            "score": 0.09996361782153447
+          },
+          {
+            "bias_px": -20.5354189435173,
+            "height_m": -178.6756186401794,
+            "score": 0.09619363645712535
+          }
+        ],
+        "status": "weak"
+      },
+      "intensity": {
+        "coarse": [
+          {
+            "bias_px": -36.0,
+            "height_m": -7856.0,
+            "score": 0.1968926638364792
+          },
+          {
+            "bias_px": -6.0,
+            "height_m": -2000.0,
+            "score": 0.18908056616783142
+          },
+          {
+            "bias_px": -12.0,
+            "height_m": -2816.0,
+            "score": 0.1858525425195694
+          },
+          {
+            "bias_px": -3.0,
+            "height_m": -4928.0,
+            "score": 0.18265579640865326
+          },
+          {
+            "bias_px": 3.0,
+            "height_m": -592.0,
+            "score": 0.1816282719373703
+          }
+        ],
+        "edge_m": 3314.317055839155,
+        "first_m": -9584.0,
+        "gap": 0.008713901042938232,
+        "last_m": 1296.0,
+        "n_evaluated": 17025,
+        "n_heights": 681,
+        "refined": [
+          {
+            "bias_px": -4.5229511236429145,
+            "height_m": -2018.3170558391548,
+            "score": 0.16724422574043274
+          },
+          {
+            "bias_px": -6.747236252895958,
+            "height_m": -4918.098084269462,
+            "score": 0.1585303246974945
+          },
+          {
+            "bias_px": -1.0,
+            "height_m": -621.2651488974535,
+            "score": 0.1539495438337326
+          },
+          {
+            "bias_px": -32.0,
+            "height_m": -7853.076409070398,
+            "score": 0.1414010375738144
+          },
+          {
+            "bias_px": -9.062005524218845,
+            "height_m": -2776.0,
+            "score": 0.12090236693620682
+          }
+        ],
+        "status": "weak"
+      }
+    },
+    "sparse": {
+      "bias_px": -3.9093535134991195,
+      "comparison": "unavailable",
+      "diagnostics": {
+        "angle_med_deg": 39.13749568772155,
+        "fits": [
+          {
+            "n": 0,
+            "radius_m": 80,
+            "status": "few_neighbors",
+            "supported": false
+          },
+          {
+            "n": 2,
+            "radius_m": 140,
+            "status": "few_neighbors",
+            "supported": false
+          },
+          {
+            "n": 7,
+            "radius_m": 220,
+            "status": "few_neighbors",
+            "supported": false
+          },
+          {
+            "gradient_en": [
+              0.10823732189947367,
+              -0.4609681286854182
+            ],
+            "height_span_m": 174.54154166788794,
+            "line_med_px": -0.020664970326624593,
+            "line_nmad_px": 0.41812146406871975,
+            "median_abs_m": 2.01917582330816,
+            "n": 16,
+            "nearest_m": 104.1275070992762,
+            "nmad_m": 2.693111445916164,
+            "p75_abs_m": 3.341797194801984,
+            "quadrants": 4,
+            "radius_m": 340,
+            "relief_p90_p10_m": 166.24489728803746,
+            "residual_gap_m": 0.8105498896302379,
+            "status": "ok",
+            "supported": true
+          },
+          {
+            "gradient_en": [
+              0.10539486104609776,
+              -0.4615908628975048
+            ],
+            "height_span_m": 174.54154166788794,
+            "line_med_px": -0.06616649681806488,
+            "line_nmad_px": 0.3830467253369867,
+            "median_abs_m": 2.2269702147484622,
+            "n": 23,
+            "nearest_m": 104.1275070992762,
+            "nmad_m": 3.1985235554388693,
+            "p75_abs_m": 4.2021195555958,
+            "quadrants": 4,
+            "radius_m": 500,
+            "relief_p90_p10_m": 163.9044395440726,
+            "residual_gap_m": 1.008882904011216,
+            "status": "ok",
+            "supported": true
+          }
+        ],
+        "gap_med_m": 0.35123961469786863,
+        "half_diff_px": 0.0850564392053137,
+        "inliers": 509,
+        "line_abs_p90_px": 0.7553240037445161,
+        "line_nmad_px": 0.4078045643731704,
+        "merged_n": 523,
+        "native_n": 248,
+        "native_status": "ok",
+        "nearest_m": 104.1275070992762,
+        "next_radius_difference_m": 0.4962441987947841,
+        "oriented_n": 444,
+        "oriented_status": "ok",
+        "raw_gap_med_m": 4.994294977189402,
+        "selected_radius_m": 340
+      },
+      "height_m": -2029.6315886251184,
+      "interval_index": 0,
+      "plane_fit": {
+        "gradient_en": [
+          0.10823732189947367,
+          -0.4609681286854182
+        ],
+        "height_span_m": 174.54154166788794,
+        "line_med_px": -0.020664970326624593,
+        "line_nmad_px": 0.41812146406871975,
+        "median_abs_m": 2.01917582330816,
+        "n": 16,
+        "nearest_m": 104.1275070992762,
+        "nmad_m": 2.693111445916164,
+        "p75_abs_m": 3.341797194801984,
+        "plane_intercept_m": -2029.6315886251184,
+        "quadrants": 4,
+        "radius_m": 340,
+        "relief_p90_p10_m": 166.24489728803746,
+        "residual_gap_m": 0.8105498896302379,
+        "status": "ok",
+        "supported": true
+      },
+      "row_bias_px": -3.9093535134991195,
+      "status": "ok",
+      "strip_xy": [
+        [
+          4368.98073170556,
+          197.49164834286057
+        ],
+        [
+          3725.148640244117,
+          195.94890316621672
+        ]
+      ],
+      "support": 16
+    },
+    "status": "weak"
+  },
+  "same_edges": [
+    {
+      "baseline_m": 32.697315014981825,
+      "bin15": 1,
+      "inv_weight": 672,
+      "key_a": "1723/13305/3",
+      "key_b": "1723/13305/4"
+    },
+    {
+      "baseline_m": 32.717166800000136,
+      "bin15": 1,
+      "inv_weight": 672,
+      "key_a": "1723/13306/3",
+      "key_b": "1723/13306/4"
+    },
+    {
+      "baseline_m": 32.738171126854525,
+      "bin15": 1,
+      "inv_weight": 672,
+      "key_a": "1723/13307/3",
+      "key_b": "1723/13307/4"
+    }
+  ],
+  "sensor": {
+    "actual_line0": [
+      27907,
+      28255
+    ],
+    "finite": [
+      2000000,
+      2000000
+    ],
+    "line0": [
+      27907,
+      28255
+    ],
+    "strip_sha256": [
+      "d30dd884a5493062911fddacd411086777f3c13ee78fa3c0c0316d4a726902de",
+      "505379dc435215dad17c94e4d2539d07f7cd85afa67b6423fc812d00f0a7a61b"
+    ],
+    "zero_height": {
+      "M1113965174RC": {
+        "inside": true,
+        "line": 28107.23461708259,
+        "reason": "ok",
+        "sample": 4205.1995419886025
+      },
+      "M1113986482RC": {
+        "inside": true,
+        "line": 28454.933406881213,
+        "reason": "ok",
+        "sample": 4464.343763775734
+      }
+    }
+  },
+  "signature": "0a682cc26e9ce3201098fc05692f3bcb9f3368c20c43a5eddc7c3e2e7a5d1314",
+  "spots": [
+    {
+      "common": {
+        "clearance_m": null,
+        "disc_full": false,
+        "disc_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "point_full": false,
+        "point_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "reason": "empty"
+      },
+      "es_m": [
+        -4.400270920756624,
+        73.43254155471053
+      ],
+      "fixed": {
+        "clearance_m": null,
+        "disc_full": false,
+        "disc_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "point_full": false,
+        "point_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "reason": "empty"
+      },
+      "key": "1723/13305/3",
+      "lat_N": 25.666185,
+      "lon_E": 30.9777337,
+      "pressure": {
+        "3": {
+          "box_full": false,
+          "circle_full": false,
+          "circle_margin_m": null,
+          "interpolation_m": null,
+          "nodes_full": 0,
+          "numerical_m": null,
+          "slice": [
+            4,
+            13
+          ]
+        },
+        "6": {
+          "box_full": false,
+          "circle_full": false,
+          "circle_margin_m": null,
+          "interpolation_m": null,
+          "nodes_full": 0,
+          "numerical_m": null,
+          "slice": [
+            0,
+            17
+          ]
+        }
+      },
+      "record": 13305,
+      "spot": 3
+    },
+    {
+      "common": {
+        "clearance_m": null,
+        "disc_full": false,
+        "disc_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "point_full": false,
+        "point_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "reason": "empty"
+      },
+      "es_m": [
+        5.917134499164964,
+        42.405689400650026
+      ],
+      "fixed": {
+        "clearance_m": null,
+        "disc_full": false,
+        "disc_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "point_full": false,
+        "point_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "reason": "empty"
+      },
+      "key": "1723/13305/4",
+      "lat_N": 25.6672082,
+      "lon_E": 30.9781112,
+      "pressure": {
+        "3": {
+          "box_full": false,
+          "circle_full": false,
+          "circle_margin_m": null,
+          "interpolation_m": null,
+          "nodes_full": 0,
+          "numerical_m": null,
+          "slice": [
+            4,
+            13
+          ]
+        },
+        "6": {
+          "box_full": false,
+          "circle_full": false,
+          "circle_margin_m": null,
+          "interpolation_m": null,
+          "nodes_full": 0,
+          "numerical_m": null,
+          "slice": [
+            0,
+            17
+          ]
+        }
+      },
+      "record": 13305,
+      "spot": 4
+    },
+    {
+      "common": {
+        "clearance_m": null,
+        "disc_full": false,
+        "disc_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "point_full": false,
+        "point_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "reason": "empty"
+      },
+      "es_m": [
+        -5.149136904178718,
+        15.53313625476696
+      ],
+      "fixed": {
+        "clearance_m": null,
+        "disc_full": false,
+        "disc_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "point_full": false,
+        "point_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "reason": "empty"
+      },
+      "key": "1723/13306/3",
+      "lat_N": 25.6680944,
+      "lon_E": 30.9777063,
+      "pressure": {
+        "3": {
+          "box_full": false,
+          "circle_full": false,
+          "circle_margin_m": null,
+          "interpolation_m": null,
+          "nodes_full": 0,
+          "numerical_m": null,
+          "slice": [
+            4,
+            13
+          ]
+        },
+        "6": {
+          "box_full": false,
+          "circle_full": false,
+          "circle_margin_m": null,
+          "interpolation_m": null,
+          "nodes_full": 0,
+          "numerical_m": null,
+          "slice": [
+            0,
+            17
+          ]
+        }
+      },
+      "record": 13306,
+      "spot": 3
+    },
+    {
+      "common": {
+        "clearance_m": null,
+        "disc_full": false,
+        "disc_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "point_full": false,
+        "point_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "reason": "empty"
+      },
+      "es_m": [
+        5.176467779395374,
+        -15.511909909437462
+      ],
+      "fixed": {
+        "clearance_m": null,
+        "disc_full": false,
+        "disc_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "point_full": false,
+        "point_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "reason": "empty"
+      },
+      "key": "1723/13306/4",
+      "lat_N": 25.6691182,
+      "lon_E": 30.9780841,
+      "pressure": {
+        "3": {
+          "box_full": false,
+          "circle_full": false,
+          "circle_margin_m": null,
+          "interpolation_m": null,
+          "nodes_full": 0,
+          "numerical_m": null,
+          "slice": [
+            4,
+            13
+          ]
+        },
+        "6": {
+          "box_full": false,
+          "circle_full": false,
+          "circle_margin_m": null,
+          "interpolation_m": null,
+          "nodes_full": 0,
+          "numerical_m": null,
+          "slice": [
+            0,
+            17
+          ]
+        }
+      },
+      "record": 13306,
+      "spot": 4
+    },
+    {
+      "common": {
+        "clearance_m": null,
+        "disc_full": false,
+        "disc_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "point_full": false,
+        "point_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "reason": "empty"
+      },
+      "es_m": [
+        -5.917134499164964,
+        -42.36626904506888
+      ],
+      "fixed": {
+        "clearance_m": null,
+        "disc_full": false,
+        "disc_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "point_full": false,
+        "point_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "reason": "empty"
+      },
+      "key": "1723/13307/3",
+      "lat_N": 25.6700038,
+      "lon_E": 30.9776782,
+      "pressure": {
+        "3": {
+          "box_full": false,
+          "circle_full": false,
+          "circle_margin_m": null,
+          "interpolation_m": null,
+          "nodes_full": 0,
+          "numerical_m": null,
+          "slice": [
+            4,
+            13
+          ]
+        },
+        "6": {
+          "box_full": false,
+          "circle_full": false,
+          "circle_margin_m": null,
+          "interpolation_m": null,
+          "nodes_full": 0,
+          "numerical_m": null,
+          "slice": [
+            0,
+            17
+          ]
+        }
+      },
+      "record": 13307,
+      "spot": 3
+    },
+    {
+      "common": {
+        "clearance_m": null,
+        "disc_full": false,
+        "disc_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "point_full": false,
+        "point_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "reason": "empty"
+      },
+      "es_m": [
+        4.411203270998644,
+        -73.4325415546028
+      ],
+      "fixed": {
+        "clearance_m": null,
+        "disc_full": false,
+        "disc_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "point_full": false,
+        "point_m": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "reason": "empty"
+      },
+      "key": "1723/13307/4",
+      "lat_N": 25.6710283,
+      "lon_E": 30.9780561,
+      "pressure": {
+        "3": {
+          "box_full": false,
+          "circle_full": false,
+          "circle_margin_m": null,
+          "interpolation_m": null,
+          "nodes_full": 0,
+          "numerical_m": null,
+          "slice": [
+            4,
+            13
+          ]
+        },
+        "6": {
+          "box_full": false,
+          "circle_full": false,
+          "circle_margin_m": null,
+          "interpolation_m": null,
+          "nodes_full": 0,
+          "numerical_m": null,
+          "slice": [
+            0,
+            17
+          ]
+        }
+      },
+      "record": 13307,
+      "spot": 4
+    }
+  ]
+}

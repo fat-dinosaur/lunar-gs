@@ -1,0 +1,54 @@
+{
+  "id": "E000",
+  "version": 1,
+  "kind": "simulation",
+  "question": "已知场景两假设下，同一垂直外观能否仅靠视角变化区分？",
+  "roles": {
+    "development": [
+      "texture-3",
+      "texture-9"
+    ],
+    "evaluation": [
+      "texture-17",
+      "texture-44",
+      "texture-87",
+      "texture-139",
+      "texture-205",
+      "texture-312",
+      "texture-419",
+      "texture-521"
+    ],
+    "control": []
+  },
+  "camera": "local_orthographic",
+  "n": 64,
+  "gsd_m": 0.5,
+  "diameter_m": [
+    4,
+    8,
+    16
+  ],
+  "half_angles_deg": [
+    0,
+    0.25,
+    0.5,
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "depth_ratio": 0.13,
+  "noise_sd": 0.015,
+  "sun_elevation_deg": 42,
+  "subpixels": 3,
+  "detector_sigma_px": 0.65,
+  "texture_sd": 0.12,
+  "primary": "paired_optimal_error",
+  "auxiliary": [
+    "nadir_max_abs_difference",
+    "paired_depth_risk_bound_m",
+    "monte_carlo_error"
+  ],
+  "n_monte_carlo": 20000
+}

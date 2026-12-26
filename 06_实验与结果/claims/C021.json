@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "atol": 0,
+      "path": [
+        "outcomes",
+        "strong",
+        "gs",
+        "n"
+      ],
+      "run": "E016",
+      "value": 256
+    },
+    {
+      "atol": 0,
+      "path": [
+        "outcomes",
+        "strong",
+        "gs",
+        "mae_m"
+      ],
+      "run": "E016",
+      "value": 0.10011751735119766
+    },
+    {
+      "atol": 0,
+      "path": [
+        "outcomes",
+        "strong",
+        "gs",
+        "slope_violations"
+      ],
+      "run": "E016",
+      "value": 4934
+    },
+    {
+      "atol": 0,
+      "path": [
+        "outcomes",
+        "strong",
+        "proposed",
+        "mae_m"
+      ],
+      "run": "E016",
+      "value": 0.21472387230546489
+    },
+    {
+      "atol": 0,
+      "path": [
+        "outcomes",
+        "strong",
+        "risk",
+        "mae_m"
+      ],
+      "run": "E016",
+      "value": 0.21260048381991076
+    },
+    {
+      "atol": 0,
+      "path": [
+        "comparisons",
+        "risk",
+        "height",
+        "losses"
+      ],
+      "run": "E016",
+      "value": 64
+    },
+    {
+      "atol": 0,
+      "path": [
+        "comparisons",
+        "risk",
+        "height",
+        "mean_m"
+      ],
+      "run": "E016",
+      "value": -0.0021233884855541268
+    }
+  ],
+  "id": "C021",
+  "kind": "simulation",
+  "limitations": "平均值不保证逐点。只在该平面初值、已知有界连续积分相机和固定的候选集合内比较。",
+  "statement": "E016 的 256 幅强纹理场景中，未保护的 GS 平均高度绝对误差 0.10012 m，出现 4934 条沿行超坡边。二倍保护后的 GS 平均误差 0.21472 m，逐组均高于无 GS 最坏盒风险解。"
+}

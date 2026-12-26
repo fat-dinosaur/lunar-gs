@@ -1,0 +1,22 @@
+{
+  "trial": "E020 EIMMARTA dual-right artificial software gate",
+  "source": "160d60a3c6e91cd8f9c3d805e95fd478dbb6d812",
+  "centers_commit": "b7c22a4f4682b3cec7603544239b3305ad25b180",
+  "camera": ["M1098408548RC", "M1098422839RC"],
+  "development_site": "9686-279-3",
+  "camera_midpoint_deg": [65.7525, 24.125],
+  "stations": {
+    "sha256": "592e08df1cb39a1a1a31487e7901b7d8d4d0624aac31e0ff59b6e6bc2b95bfc7",
+    "n": 364,
+    "orbits": 13,
+    "latitude_edges_deg": [23.59, 23.8, 24.01, 24.22, 24.43, 24.64],
+    "height_interval_m": [-4300, 3450],
+    "inset_px": 64
+  },
+  "held_count": 5,
+  "seed_sha256": null,
+  "inherit": "next_sim/plan.json fields development except site, roughness, truth, images, checks, frame",
+  "draw": "next_sim/recipes.py draw + population; E020 station census and owner commitment only",
+  "eligibility": "one stable inset interval strictly covering [-4300,3450] m; all stations checked in fixed order; fail if missing, invalid or insufficient",
+  "release": "Owner only after freeze of sources, cameras, support table and independently committed seed. Never use prior seeds."
+}

@@ -1,0 +1,97 @@
+{
+  "id": "C009",
+  "kind": "observation",
+  "statement": "按 Apollo 11 预先登记的全高度包络，西带 17 个地址中 0 个可取得中心块。南带 617 个光斑中有 496 个几何通过，剔除有历史暴露的整轨后剩 250 个光斑、51 帧、1 轨。两带均未通过最低准入条件。",
+  "limitations": "仅判断中心块输入资格。旧候选清单曾使用部分实测信息。未读取新的保留高程或像元，不包含高程误差评价，不能推及采用不同隔离设计的测区。",
+  "checks": [
+    {
+      "run": "E005",
+      "path": [
+        "west",
+        "n"
+      ],
+      "value": 17
+    },
+    {
+      "run": "E005",
+      "path": [
+        "west",
+        "prior"
+      ],
+      "value": 9
+    },
+    {
+      "run": "E005",
+      "path": [
+        "west",
+        "eligible"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E005",
+      "path": [
+        "west_minimum"
+      ],
+      "value": false
+    },
+    {
+      "run": "E005",
+      "path": [
+        "south",
+        "n"
+      ],
+      "value": 617
+    },
+    {
+      "run": "E005",
+      "path": [
+        "south",
+        "eligible"
+      ],
+      "value": 496
+    },
+    {
+      "run": "E005",
+      "path": [
+        "south",
+        "frames"
+      ],
+      "value": 101
+    },
+    {
+      "run": "E005",
+      "path": [
+        "orbits",
+        "5729",
+        "eligible"
+      ],
+      "value": 250
+    },
+    {
+      "run": "E005",
+      "path": [
+        "orbits",
+        "5729",
+        "frames"
+      ],
+      "value": 51
+    },
+    {
+      "run": "E005",
+      "path": [
+        "orbits",
+        "10942",
+        "eligible"
+      ],
+      "value": 246
+    },
+    {
+      "run": "E005",
+      "path": [
+        "south_after_audit"
+      ],
+      "value": false
+    }
+  ]
+}

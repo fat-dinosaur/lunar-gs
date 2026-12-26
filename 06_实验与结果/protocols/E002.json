@@ -1,0 +1,59 @@
+{
+  "id": "E002",
+  "kind": "observation",
+  "version": 1,
+  "question": "能否仅从两条原始几何 NAC 条带生成局部高程，并区分形态一致性、偏置与匹配残差？",
+  "roles": {
+    "evaluation": [
+      "A11-2011-RC-shared-imagery-and-product-A"
+    ]
+  },
+  "independent": false,
+  "year": "2011",
+  "pids": [
+    "M150361817RC",
+    "M150368601RC"
+  ],
+  "anchor": "LRRR",
+  "reference": "NAC_DTM_APOLLO11",
+  "radius_m": 1737400,
+  "n": 64,
+  "gsd_m": 0.6,
+  "margin_px": 12,
+  "radiometry": {
+    "percentiles": [
+      2,
+      98
+    ],
+    "range": [
+      0.1,
+      0.9
+    ]
+  },
+  "stereo": {
+    "max_abs_m": 12,
+    "increment_m": 0.1,
+    "window": 5
+  },
+  "fit": {
+    "steps": 100,
+    "seed": 11,
+    "chunk_rows": 32,
+    "smooth_weight": 0.002
+  },
+  "opacity_threshold": 0.5,
+  "affine_limits": {
+    "max_px": 0.1,
+    "max_dz_m": 0.1,
+    "guard": 1.25
+  },
+  "quality": [
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "min_cells": 30,
+  "min_edges": 30
+}

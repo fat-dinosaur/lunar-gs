@@ -1,6 +1,24 @@
 # 算法复现与代码开发
 
-准备阶段。当前没有安装算法环境、引入第三方代码或完成模型复现。
+从项目仓库根目录执行。Python 3.12 的轻量依赖见 [CPU 清单](environments/cpu.txt)，地理数据和绘图依赖见 [研究清单](environments/research.txt)。高斯基线在 PyTorch 2.2.2 CPU 上通过测试，默认无需 GPU。现有项目为本地正交、固定格点的可微高斯基线，不能代替完整的上游 3DGS、ASP 或 LNEM。
+
+```powershell
+conda run -n py312 python tools/lunar.py doctor
+conda run -n py312 python tools/lunar.py check --light
+conda run -n py312 python tools/lunar.py reproduce E000
+conda run -n py312 python tools/lunar.py report
+conda run -n py312 python tools/lunar.py resume
+```
+
+完整测试去掉 `--light` 并安装与设备适配的 PyTorch。运行 `run E001` 会按场景写入本地拟合缓存，重复运行用配置、输入、模型和设备签名检查缓存。指向新目录的 `--out local/new-E001` 可强制独立重算。对别处取得的数组和代码先核验来源。原始数据下载与复算按 [月球数据](../04_月球数据/README.md) 中各产品的说明进行。
+
+核心入口包括[配对模拟](src/lunargs/scene.py)、[理想判别](src/lunargs/oracle.py)、[高斯训练](src/lunargs/splat.py)、[传统平面扫描](src/lunargs/sweep.py)及[评价器](src/lunargs/metrics.py)。
+
+## 大实验复算
+
+- [E003](../06_实验与结果/records/E003/README.md) 可用 CPU 分片复训。[E004](../06_实验与结果/records/E004/README.md) 需要本地测绘数据和轨道内核。
+- [E005](../06_实验与结果/records/E005/README.md) 仅复算几何资格。输出的本地几何任务表包含历史暴露轨，禁止直接用于新试验。
+- [E006](../06_实验与结果/protocols/E006_实施.md) 的正式运行需要带 CUDA 的 PyTorch 2.5.1。运行 `python tools/lunar.py run E006` 进行整批生成和评分。若从零重新训练，选用全新的忽略目录，按 `python tools/lunar.py reproduce E006 --out local/replica-E006` 执行。保留设备、驱动和缓存签名。不同硬件的数值相等性待检验。轻量 CI 不训练该模型。
 
 ## 第一项复现的交付标准
 

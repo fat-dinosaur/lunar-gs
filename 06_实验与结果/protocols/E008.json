@@ -1,0 +1,75 @@
+{
+  "id": "E008",
+  "kind": "observation",
+  "version": 1,
+  "question": "同一激光发射下约二十至百米的相对起伏，能否用双右推扫影像及高斯更新更一致地预测？",
+  "roles": {
+    "evaluation": [
+      "M1113965174RC",
+      "M1113986482RC",
+      "LOLARDR_092601715_DAT",
+      "LOLARDR_093150824_DAT",
+      "LOLARDR_100181635_DAT",
+      "LOLARDR_102231042_DAT",
+      "LOLARDR_103050825_DAT",
+      "LOLARDR_110352142_DAT",
+      "LOLARDR_110901145_DAT",
+      "LOLARDR_111450136_DAT"
+    ]
+  },
+  "independent": false,
+  "location": "LUNOKHOD2_2",
+  "orbits": [
+    1028,
+    1723,
+    2593,
+    5200,
+    6243,
+    7460,
+    8155,
+    8850
+  ],
+  "exclusion_m": 97000,
+  "sites": 219,
+  "frames": 612,
+  "beams": 1266,
+  "same": 696,
+  "cross": 1883,
+  "nominal_disk_m": 5,
+  "grid": [
+    129,
+    129
+  ],
+  "step_m": 1.5,
+  "axes": [
+    "south",
+    "east"
+  ],
+  "camera": "R/R ES04 GRAIL v02 PDS3",
+  "frame": "MOON_ME_DE421",
+  "radius_m": 1737400,
+  "methods": [
+    "plane",
+    "stereo",
+    "prior",
+    "gs",
+    "inverse",
+    "joint"
+  ],
+  "primary": "common D5 same-frame weighted MAE(inverse)-MAE(gs)",
+  "requires_all_same": true,
+  "cap_m": [
+    1,
+    5,
+    20
+  ],
+  "channel_m": [
+    0.5,
+    1
+  ],
+  "pressure_radius_m": [
+    3,
+    6
+  ],
+  "selection_plan": "04_月球数据/lunokhod_sites/plan.md"
+}

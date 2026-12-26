@@ -1,0 +1,5 @@
+{
+  "status": "Exploratory after first comparison. Original renderer, thresholds and results unchanged.",
+  "counterexample": "Flat surface, unit lattice, s=.75, H=30, g=1. Nine pixel centres -4 to 4, exposed widths .8 with gaps. Let p be the projection of x on the reference plane only. c=0.5 +/- 0.1 sin(pi*p/.8) times window on sine term. Window 1 through |p|=.4 and 0 beyond .6, quintic transition. Prove identical full grid and baseline observed means, but opposite centre derivatives. Compare closed form to independent oracle. Fail if observation mismatch >1e-12 or rate mismatch >1e-9.",
+  "sign": "Use every stored smooth S1 test. With externally guaranteed analytic smoothness bounds and physical visibility, accept sign only if |predicted derivative| > analytic error bound + 1e-9. Count accepted, wrong, and unclassified. Any accepted error invalidates this demonstration. No such bound is claimed from the samples themselves."
+}

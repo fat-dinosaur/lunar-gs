@@ -1,0 +1,7154 @@
+{
+  "environment": {
+    "numpy": "1.26.4",
+    "platform": "Windows",
+    "python": "3.12.13",
+    "scipy": "1.17.1",
+    "torch": "2.2.2"
+  },
+  "job": {
+    "assets": {
+      "local/lalt_images/M1115627847LC.IMG": "4cfc4b7439b26780fac7f5a2cd48b1e064d02aa4f3dfc42bfcb66ce20254a2d8",
+      "local/lalt_images/M1115656261LC.IMG": "31077a3744f99472a2005c0d7a015243533a3929a3e23bfb7a9b3a0efd2db96d",
+      "local/lalt_orbit/M1115627847LC.lbl": "a2a0abe1b172092517f70ed793cb88499baed1454aabd7498655246680a6bfcf",
+      "local/lalt_orbit/M1115627847LC.xml": "0aa7e9899d0ce4bd321b0344609bd314ff9f8197be9cfe5bc294e4d72283ce8a",
+      "local/lalt_orbit/M1115656261LC.lbl": "c3d65545ef9aa1c79cbaea24440f546ca12741dd091a40ce63d6bf6dc8e2a856",
+      "local/lalt_orbit/M1115656261LC.xml": "1624daa75a2fec0a3a550eb2d588fbad7b7c1e8cab7eadc9d8054eeb5c712f61",
+      "local/lalt_orbit/lro_es_05_grgm900c_l600.bsp": "d0213d0292e987627cb300e45b572332d56528e1edcb28f6df7fc6fddac0bfc5",
+      "local/lalt_orbit/lrolc_2013031_2013060_v08.bc": "54d8ef868e822767a37a04c7759c6f1636051c22eecd28f4e971c8626c32f2b4",
+      "local/lalt_orbit/lrosc_2013042_2013052_v02.bc": "166f45d5b1e21b202922408c833f2ecdc9bfd8f7a8acc80385d82cd1652af2b0",
+      "local/orbit/de421.bsp": "7b69803b2001ad4790f819f988e1df877e81ad3373b1f2d1def98b58891424fe",
+      "local/orbit/lro_clkcor_2026259_v00.tsc": "396e46f4438008b7ecf80d63d1d8a77f0872853c993e106cb8521bbcbd7bfbad",
+      "local/orbit/lro_frames_2014049_v01.tf": "b1241c67aec2eb2ef0ddeec22a5de44c6e6bf20381a5508d5494fbf98ad0ed2c",
+      "local/orbit/lro_instrumentAddendum_v05.ti": "9d5e8052c0c43d2a7c1df84938dd94b9c33b4e98c55eac150a3b4d3deead2b66",
+      "local/orbit/lro_lroc_v20.ti": "1edef38e52f232efa84ec3b74bd49bac7d41b25ec8808d41fcf2c1c113d8eefe",
+      "local/orbit/moon_080317.tf": "93d7de9f32b7775bae705c9820b645b1d4dc35f82a452b3f008bf997b4fd2df9",
+      "local/orbit/moon_assoc_me.tf": "070c21704c5efa5701321bf270ea680dc44ff45f50511ec6d949694f6d18b426",
+      "local/orbit/moon_pa_de421_1900_2050.bpc": "35157dd052a40449498d046cb246aaaa9f2205d3e8c2c4eb970add85f94dad9e",
+      "local/orbit/naif0012.tls": "89ca987f0a09a20515dca2d23043e39208f583337d69691149556ba01806a1a0",
+      "local/orbit/pck00010.tpc": "cfe705897e4230c5aeb157e0eb81bddab2a039b8f9106aa3ff02219bf95ca38b"
+    },
+    "freeze_sha256": "700088dd453e4056fa4a161cab425883f6e661087037d22631382387236104e1",
+    "prediction": {
+      "04_月球数据/lalt_images/products.json": "f9766835882be721589f2f26bea21e0db41b7f22efdd0a80a3740526ba98f91e",
+      "04_月球数据/lalt_orbit/acquire.py": "5215cb908d6b568c365ca652b488cc027d229d1d9adfe89c702ee143b8674518",
+      "04_月球数据/lalt_orbit/inputs.csv": "fc85670c36d5d654e28f90d75f7303a4e0ee0077ae12184dad5f9482cdddd0ff",
+      "04_月球数据/lalt_orbit/plan.json": "46ebe720c8394e81142398444d6779bbbf8670d432f215eb0580e896f44cc689",
+      "04_月球数据/lalt_orbit/runtime.py": "c1da213297739a6b4cefc096fd7e6e436005c70bcc2c79c9bdeef7bfd5602b94",
+      "04_月球数据/lalt_orbit/track_windows.csv": "f16b15aecea0ec26d6bba1ae89506db544d64200007f96ea3db3ed733292ae1f",
+      "04_月球数据/laser_support/laser_kernels.py": "909f4120cd066d0a1312b33035ad9cfbeefed3e8828db07e787af7bb243f789e",
+      "04_月球数据/laser_support/laser_support.py": "5f7f10001f3354749efe30ccdef95c13ea13e84b69afe7853d73df6f9a8557f9",
+      "04_月球数据/orbit/pushbroom.py": "fae6d99e6a6b0a9e9ee0164fae3f5a961eb9d5eba661104160a09eed0ab00fbb",
+      "04_月球数据/orbit/scenes.csv": "c2d73732b0d5177f92581ce4cb3d293cc3813bce13c409add50a1cbb11d1172e",
+      "04_月球数据/wide_ties/wide_match.py": "2e1aef3532aed36a083800d2ed8d1379a65052158660061a3917142f17960d28",
+      "04_月球数据/wide_ties/wide_rays.py": "704a101e0929ac8afb953e7a090f22fef67929977fe96cabbec4f309026363c7",
+      "04_月球数据/wide_transfer/plan.json": "219333231a1619e3a7feb021debe0bc253c1f01373c05c1937c026fbf96ff290",
+      "04_月球数据/wide_transfer/wide_coarse.py": "2ae3d382dd49a481f640218109f237d3a7f2f403bcc06c8855446b3cf12b1eef",
+      "05_算法代码/external/footprints.py": "f27734ea9895f7bad3a34a14d35d7dd5b857ad87df638c7f0c19d0b9d4dbd9f9",
+      "05_算法代码/external/guarded.py": "463a8b04694da419015bd0e5079f9c8ada6b1c53f84753e34a9f829fdd35c1d6",
+      "05_算法代码/external/model.py": "3f30eee97e3c5cbdb9e142a49dd1d1096c69799619429ec1d7efed5d44bb4b4f",
+      "05_算法代码/external/predict_track.py": "ac74e3572a0423d5d402f8e15fada85c6b6318c04aeebab04d9ff6370ba8ee81",
+      "05_算法代码/external/prediction_stage.py": "30664b3199a4eab88a63063d3c1bd2d10b8dfd6fd5b8eefe0bb661e0e020bb2c",
+      "05_算法代码/external/sensor.py": "451fce5937fc971744e28ad11ef8d0dbbf90aa05fb8f17eb5336f7bf3e23ae32",
+      "05_算法代码/external/storage.py": "613256bab6a86dd9d6dd8e90a9f42c36d63cdbff7556b4d38eba4afb43a640d8",
+      "05_算法代码/external/support_checks.py": "320cff8b8c8201eb4a1e0774de270cdb72cec6a8257f34ee9ff12931e13b0d96",
+      "05_算法代码/external/witness.py": "827f39cf970a68c14956ed77c335e88c0d93a234ea2e24fa50fc2a37a7abcc46",
+      "05_算法代码/relief_inverse/__init__.py": "5986bb8899aa44a6487557a7510294992f451862c416a5b8d86ec972a6f7f8d2",
+      "05_算法代码/relief_inverse/relief_inverse.py": "ec2bac29df0c8f33d997828af423d3ae2c8e2ab067edf10e8b0f630bc76988fd",
+      "05_算法代码/relief_update/__init__.py": "3e6875836ecc6bc64cf041368dc5149a7a499c9ddf345ab3d227a38e76174bf6",
+      "05_算法代码/relief_update/relief_update.py": "5dc45bcc6fbae63a81c7f3c417507070b4195fa50b019481b20afeed04e99fc0",
+      "05_算法代码/wide_stereo/dense.py": "e270d8d731782b59bbabb9c8341265fa3df3c7b184d78de46f09d78b024748ae",
+      "05_算法代码/wide_stereo/directions.py": "6150b0f3d7fac6260b64017b16a3c8712c041da536b919bbd41895dfb9450f99",
+      "05_算法代码/wide_stereo/geometry.py": "daf62ba87983e95623e6e32711411f96439f871494599a84ada3dd2d03096963",
+      "05_算法代码/wide_stereo/strips.py": "48278247645938125e2fc3089e4a4c5ba408d92e7bd536c8c7a574b3917b9c08",
+      "05_算法代码/wide_stereo/sweep.py": "632182c5380c9563b6750a55436a0ee3d2401f334caf574d227f98eefbe53a7b",
+      "06_实验与结果/protocols/E007.json": "d938830ad922c9092f9c86a72456615924045c8c31d0f54caf6629aba99f4f9c"
+    }
+  },
+  "records": [
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "54.26738",
+          "lon_E": "136.848801",
+          "row": "47475",
+          "utc": "2008-03-12T14:28:59.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 1,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "64f71c74831cdf4757ea0c97a2d7233ac39abfaa09bb9b1ac4a2839544cafce6",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "54.215807",
+          "lon_E": "136.848157",
+          "row": "47476",
+          "utc": "2008-03-12T14:29:00.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 2,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "19db51c8b00a8126b59ce47cab9a7f69b3b62a4afd742f09d7bc9934bcdf645f",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "54.164232",
+          "lon_E": "136.847489",
+          "row": "47477",
+          "utc": "2008-03-12T14:29:01.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 3,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "a9aeed3141b691e36ec1ac337f7ccbe3936c6311c63f9e260bed8a1f7e11d1dc",
+        "fixed": "a9aeed3141b691e36ec1ac337f7ccbe3936c6311c63f9e260bed8a1f7e11d1dc"
+      },
+      "receipt_sha256": "55fb4255ed7c945317d7591e8815735de8307926e10695518f4bc5ba723e168d",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "54.112652",
+          "lon_E": "136.846821",
+          "row": "47478",
+          "utc": "2008-03-12T14:29:02.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 4,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "e012ee1d92628413d428c57c59786a795221990da71a4743dc11e4d5f75c015b",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "54.061126",
+          "lon_E": "136.846127",
+          "row": "47479",
+          "utc": "2008-03-12T14:29:03.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 5,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "2dd9d6cd4f9d8654e0437b8d0fbb4113e4f13642b4f03ed96adce4c09a5340b3",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "54.009598",
+          "lon_E": "136.845433",
+          "row": "47480",
+          "utc": "2008-03-12T14:29:04.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 6,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "8292f826ad4c0a73b2c01d7c2f418b55ce85c4984936ee10686b340afc3ca527",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.958067",
+          "lon_E": "136.844731",
+          "row": "47481",
+          "utc": "2008-03-12T14:29:05.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 7,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "4897364c2c6d73d745c0cdde4b84667221eb596d2fe973fea75f8150c8624903",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.906524",
+          "lon_E": "136.844031",
+          "row": "47482",
+          "utc": "2008-03-12T14:29:06.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 8,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "d5f9cc333a3d9f25ed49571e95814eaef997353a7a8d486e47c27b75186c5d17",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.854989",
+          "lon_E": "136.843309",
+          "row": "47483",
+          "utc": "2008-03-12T14:29:07.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 9,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "2e535cd6fdd60c870198751d06555b1bd4e5f363af0cb5d4b910ebbbe9823113",
+        "fixed": "2e535cd6fdd60c870198751d06555b1bd4e5f363af0cb5d4b910ebbbe9823113"
+      },
+      "receipt_sha256": "e2ca02c20c6b62b9b7dd60b27fd9b042f2f33f8f9ad94e2ad86bb28e6d99341c",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.803434",
+          "lon_E": "136.842587",
+          "row": "47484",
+          "utc": "2008-03-12T14:29:08.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 10,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "23dba4ee04fc92cae619e1b48d9d1ea9549ea00d2314f665658270b2783c5672",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.75193",
+          "lon_E": "136.841893",
+          "row": "47485",
+          "utc": "2008-03-12T14:29:09.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 11,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "a55b37bd73abbf186d9ac841d4a8129bc0750fcd76539319d44e2effb6fc43de",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.700449",
+          "lon_E": "136.841202",
+          "row": "47486",
+          "utc": "2008-03-12T14:29:10.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 12,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "88d9d7e74698532adbcf5ef85ddd171e6b344bbf929d8414955759d4b645a1a3",
+        "fixed": "88d9d7e74698532adbcf5ef85ddd171e6b344bbf929d8414955759d4b645a1a3"
+      },
+      "receipt_sha256": "f5dccab2ffded4826a602a5951598fb7b3452ef373cb0fc47574889de3aeb6a3",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.648825",
+          "lon_E": "136.8405",
+          "row": "47487",
+          "utc": "2008-03-12T14:29:11.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 13,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "2b172b100b7db98aaa996933a6836f4bbac2aef013cf14c62c0d99fe6635b426",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.597153",
+          "lon_E": "136.839797",
+          "row": "47488",
+          "utc": "2008-03-12T14:29:12.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 14,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "d9c650f11043f372b63418a0534fca6d4021756d81d6d22d536d99707d5d74b0",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.545618",
+          "lon_E": "136.839133",
+          "row": "47489",
+          "utc": "2008-03-12T14:29:13.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 15,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "843cc8286dd17445e1cb7d7ad0c1ef002df51f3fbf7ed6c2c60da52cb7b7612c",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.494096",
+          "lon_E": "136.838473",
+          "row": "47490",
+          "utc": "2008-03-12T14:29:14.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 16,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "d0f4666801d57ff90b6517e1900405cb52a77586e5d40bca277e5bc76345e6c1",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.442517",
+          "lon_E": "136.837822",
+          "row": "47491",
+          "utc": "2008-03-12T14:29:15.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 17,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "f5baab633d76bd70e8153e0a46bc8a7f055874e8d9cb0da720b6e33d2de3bccf",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.390959",
+          "lon_E": "136.837174",
+          "row": "47492",
+          "utc": "2008-03-12T14:29:16.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 18,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "af9a29f66278dc918fadfc019de10adf7bc492a5ceec78f7e1c2e7722fb0d42c",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.339361",
+          "lon_E": "136.836542",
+          "row": "47493",
+          "utc": "2008-03-12T14:29:17.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 19,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "2202a24fd8d914037930289b2e5df43bcdef3513fdead3fbf234766be424a24b",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.287839",
+          "lon_E": "136.835916",
+          "row": "47494",
+          "utc": "2008-03-12T14:29:18.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 20,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "c63f8f388c67b1fe407bb11933fe195734ce56d97bdb805edbc1636e7ac03f25",
+        "fixed": "c63f8f388c67b1fe407bb11933fe195734ce56d97bdb805edbc1636e7ac03f25"
+      },
+      "receipt_sha256": "d19da88d632a58ac3d97f8e8d24d41601c06d60ad38d106a0cf1121707ffec0b",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.236337",
+          "lon_E": "136.835319",
+          "row": "47495",
+          "utc": "2008-03-12T14:29:19.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 21,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "5f1df5debf5e9b3bfe2cfa259da3cb45c923bb77cb227eccabb70874caacf2de",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.184893",
+          "lon_E": "136.834727",
+          "row": "47496",
+          "utc": "2008-03-12T14:29:20.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 22,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "17b8bf7336c35fbc2d96472471fcf6847f72a7c1a7f151fafc42c749e5d167c8",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.133461",
+          "lon_E": "136.834113",
+          "row": "47497",
+          "utc": "2008-03-12T14:29:21.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 23,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "98263f2f00d4f4d567a6f045283340e3f952f539cfe933d2cd4e9291f4ccc992",
+        "fixed": "98263f2f00d4f4d567a6f045283340e3f952f539cfe933d2cd4e9291f4ccc992"
+      },
+      "receipt_sha256": "abab304a12e1acde1154d945a7897673ddb8229d6eeefff776cdf5890f69ea67",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "53.081985",
+          "lon_E": "136.833497",
+          "row": "47498",
+          "utc": "2008-03-12T14:29:22.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 24,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "28eeeefebee7fdb25905b1f072e456ea42a14180b282260ad545b92308ff2ad4",
+        "fixed": "28eeeefebee7fdb25905b1f072e456ea42a14180b282260ad545b92308ff2ad4"
+      },
+      "receipt_sha256": "672a975ef672854d196ce705daa490469e76846ea31dc79ac8a37d5ce57afafa",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.978264",
+          "lon_E": "136.832259",
+          "row": "47499",
+          "utc": "2008-03-12T14:29:24.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 25,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": null,
+        "fixed": null
+      },
+      "receipt_sha256": "2dd32457feaedc8b0a140a7339825589d5357cb54025c1335180123860921f0a",
+      "status": "weak"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.926416",
+          "lon_E": "136.831607",
+          "row": "47500",
+          "utc": "2008-03-12T14:29:25.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 26,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": null,
+        "fixed": null
+      },
+      "receipt_sha256": "2c99b394dc2b559200bfcdf6ae9fc303c989dafe599be8dadac8756b34e0fe53",
+      "status": "weak"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.874623",
+          "lon_E": "136.830957",
+          "row": "47501",
+          "utc": "2008-03-12T14:29:26.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 27,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": null,
+        "fixed": null
+      },
+      "receipt_sha256": "7c796fd5b54795a958cadb7ab11c556592a23db5f577b17f706464d522a0d867",
+      "status": "weak"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.822981",
+          "lon_E": "136.830298",
+          "row": "47502",
+          "utc": "2008-03-12T14:29:27.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 28,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": null,
+        "fixed": null
+      },
+      "receipt_sha256": "74ba6319c2012c6e3c6fce3440d0aef6a3a9f3d5dd59c7e009b21af572e30e08",
+      "status": "weak"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.771429",
+          "lon_E": "136.829643",
+          "row": "47503",
+          "utc": "2008-03-12T14:29:28.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 29,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": null,
+        "fixed": null
+      },
+      "receipt_sha256": "118bcad2f2277dc848f1bef14723354d139b52bab105886f079b221599884319",
+      "status": "weak"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.719958",
+          "lon_E": "136.82897",
+          "row": "47504",
+          "utc": "2008-03-12T14:29:29.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 30,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": null,
+        "fixed": null
+      },
+      "receipt_sha256": "3856b136e3e9ae24f7888ec55f10c75d4f3035ef4c5776141ec6c71ff4f11e3b",
+      "status": "weak"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.668566",
+          "lon_E": "136.8283",
+          "row": "47505",
+          "utc": "2008-03-12T14:29:30.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 31,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": null,
+        "fixed": null
+      },
+      "receipt_sha256": "52b42664d4f24579dfd77ed91e8dcedccea9eaf8f502617015de91e3048644de",
+      "status": "weak"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.617281",
+          "lon_E": "136.827635",
+          "row": "47506",
+          "utc": "2008-03-12T14:29:31.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 32,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "f534cf3066e7016d4efc99038a385fba25c4e0563de313636e2e0c7fcb7f2936",
+        "fixed": "0830b741156dde73d81e0aa9b6bb92da6af5a04c44680d516e8c47e08bd21513"
+      },
+      "receipt_sha256": "e33db38295ad6166d18fedac7b7b5ae6846f0421736f6e4f0ea83d8054529bc6",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.566046",
+          "lon_E": "136.826974",
+          "row": "47507",
+          "utc": "2008-03-12T14:29:32.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 33,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "4b46a5fc7a0c44532ac8072817a8d055220214723cb8df261ed6435a74b0389f",
+        "fixed": "dea47465c9fcf458ea979b86ebfb57af0adce09143f992d07e89e8bafea15261"
+      },
+      "receipt_sha256": "dee2a4e459212775661fd2743391ba077c8934a23e2036304ee79df8ac7e5fd8",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.514727",
+          "lon_E": "136.826299",
+          "row": "47508",
+          "utc": "2008-03-12T14:29:33.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 34,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "2cbe7c6e987dd3f7b2ee5bb4e42bc255db36124cb5ee35feb682bddd415616f4",
+        "fixed": "2cbe7c6e987dd3f7b2ee5bb4e42bc255db36124cb5ee35feb682bddd415616f4"
+      },
+      "receipt_sha256": "6eb1e9b54f474d6a2863af5fc0f821032966ddfab91bacd4d195a8a80d787e09",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.463153",
+          "lon_E": "136.825613",
+          "row": "47509",
+          "utc": "2008-03-12T14:29:34.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 35,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "88d9d7e74698532adbcf5ef85ddd171e6b344bbf929d8414955759d4b645a1a3",
+        "fixed": "88d9d7e74698532adbcf5ef85ddd171e6b344bbf929d8414955759d4b645a1a3"
+      },
+      "receipt_sha256": "e787ab5fd616e469b6789fca389eb8ee85e85702599788dff0cdcb02b3816976",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.411539",
+          "lon_E": "136.824954",
+          "row": "47510",
+          "utc": "2008-03-12T14:29:35.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 36,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "3a668feda4239807f9e29f78fb29bf75be8bb12ef6fee3903f2590b74a7a6a24",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.360037",
+          "lon_E": "136.824304",
+          "row": "47511",
+          "utc": "2008-03-12T14:29:36.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 37,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "fbcb7f063219af7abdbc8ce5c8028694e5367ce4df8c1ffdc6b47275d1be8087",
+        "fixed": "fbcb7f063219af7abdbc8ce5c8028694e5367ce4df8c1ffdc6b47275d1be8087"
+      },
+      "receipt_sha256": "897f7f9a3fdde61b7ebea56abfe30ee86db1c40edb91000dd800e18e09c54228",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.308619",
+          "lon_E": "136.823652",
+          "row": "47512",
+          "utc": "2008-03-12T14:29:37.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 38,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "9b5364b141632d5dbcee0d1928e1294bf74aaa63b4c36d04709c768d0ee6c8cb",
+        "fixed": "9b5364b141632d5dbcee0d1928e1294bf74aaa63b4c36d04709c768d0ee6c8cb"
+      },
+      "receipt_sha256": "a77ea6e34a74b58eccfb6398388979a25b7abb822bfb1718aad15835725260f6",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.257066",
+          "lon_E": "136.822994",
+          "row": "47513",
+          "utc": "2008-03-12T14:29:38.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 39,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "2318c709909446969f094f06cbea460be7128b642555bd00322cb27ade00bc68",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.205531",
+          "lon_E": "136.822384",
+          "row": "47514",
+          "utc": "2008-03-12T14:29:39.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 40,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "734740a3906e4856547a7018cf0cd42c7eaaad4459cf1c9137b8fef7b006f377",
+        "fixed": "734740a3906e4856547a7018cf0cd42c7eaaad4459cf1c9137b8fef7b006f377"
+      },
+      "receipt_sha256": "1acc9f8336d25a4fbf32ae47a53c2a9a86414a893be6d55cff55e5795f16b12d",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.153997",
+          "lon_E": "136.821777",
+          "row": "47515",
+          "utc": "2008-03-12T14:29:40.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 41,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "84a04447fbd44af641e7fc8bf59ab9eeb8930862a8db6868232b64a84458e1bd",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.102457",
+          "lon_E": "136.821176",
+          "row": "47516",
+          "utc": "2008-03-12T14:29:41.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 42,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "5be814fae72268a777fb69aa4256b0430db51f4c3e4baa5d23aecdb38d5ac7fc",
+        "fixed": "5be814fae72268a777fb69aa4256b0430db51f4c3e4baa5d23aecdb38d5ac7fc"
+      },
+      "receipt_sha256": "4a53f07071e90e461b426d73018be6ed9653f61e3b5c2a733ad772711304220e",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "52.050943",
+          "lon_E": "136.820577",
+          "row": "47517",
+          "utc": "2008-03-12T14:29:42.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 43,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "328be885bbf964bb7dafa3811845d4ee0e755438e014d1570ea4ef9a7a79d598",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "51.999425",
+          "lon_E": "136.819997",
+          "row": "47518",
+          "utc": "2008-03-12T14:29:43.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 44,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "c94bab4844fe60cce948cc251c2af5e12d321c0698ef28b3f09e2bb017c4c34a",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "51.9479",
+          "lon_E": "136.819417",
+          "row": "47519",
+          "utc": "2008-03-12T14:29:44.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 45,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "bc12300959c222eee10083c8079345f0411af7fdb27926f9571efb30823e3932",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "51.896314",
+          "lon_E": "136.818829",
+          "row": "47520",
+          "utc": "2008-03-12T14:29:45.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 46,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "61dd08734704297572367170f5e6e34e3f04c61ed860aeb77698168ec5ee9fae",
+        "fixed": "61dd08734704297572367170f5e6e34e3f04c61ed860aeb77698168ec5ee9fae"
+      },
+      "receipt_sha256": "357e9d2b0d0a3826a17c04b54e1c0a61fe2e72fc6f75186f51517c84e4b9e5aa",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "51.844714",
+          "lon_E": "136.818242",
+          "row": "47521",
+          "utc": "2008-03-12T14:29:46.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 47,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "ab83eb4eb231a7095d7766beb68a10e60c00d273cc5456fe8619c63a6afd7e12",
+        "fixed": "ab83eb4eb231a7095d7766beb68a10e60c00d273cc5456fe8619c63a6afd7e12"
+      },
+      "receipt_sha256": "0932b8ce40586327c589b4c13326a7f45edcf19822e2b00ddf8c9bd059a1c4cc",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "51.793162",
+          "lon_E": "136.817654",
+          "row": "47522",
+          "utc": "2008-03-12T14:29:47.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 48,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "d5c7e0078e0508851618adbfaf288c27e1174224b68d409b68137f37c8cf0df3",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "51.741638",
+          "lon_E": "136.817069",
+          "row": "47523",
+          "utc": "2008-03-12T14:29:48.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 49,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "8102a2e9c1c2bf9fb56fdb5a0cdcf6321708bab1938878fdaaea5bc0c4375b32",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "51.690099",
+          "lon_E": "136.816461",
+          "row": "47524",
+          "utc": "2008-03-12T14:29:49.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 50,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "6b0c7fa30f9974902bc82d1493b5f746886ad1a3ea012f732b8170014098f346",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "51.638581",
+          "lon_E": "136.815854",
+          "row": "47525",
+          "utc": "2008-03-12T14:29:50.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 51,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "dba4dbc51c1a29eb6d7d3a197f0a5057f201042c82518b17c44a893cb286682f",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "51.587097",
+          "lon_E": "136.815234",
+          "row": "47526",
+          "utc": "2008-03-12T14:29:51.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 52,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "8b528bedd244b386c4767e18b4b4f5f1b7692afe411000752fc779fec0c362a7",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080312",
+          "lat_N": "51.535647",
+          "lon_E": "136.814615",
+          "row": "47527",
+          "utc": "2008-03-12T14:29:52.940"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 53,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "abd54a2a82905fc5159fdc91e4d0341b6f4cc190e524ca743e9bbb59043e3d6c",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "54.279962",
+          "lon_E": "136.913397",
+          "row": "70366",
+          "utc": "2008-06-29T21:29:34.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 54,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "338126440635f8d166546df80f9b2f618873e3e618f956a7bf5f38972c096344",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "54.229245",
+          "lon_E": "136.911787",
+          "row": "70367",
+          "utc": "2008-06-29T21:29:35.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 55,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "ecfc84a422cc1184a0722c439d85afb23ba00260b1451430d7cca494bce2275a",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "54.178528",
+          "lon_E": "136.910173",
+          "row": "70368",
+          "utc": "2008-06-29T21:29:36.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 56,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "973349f44c599504e4424c469fc912dc99c9def9a0217f2232a4dc8655a8a969",
+        "fixed": "973349f44c599504e4424c469fc912dc99c9def9a0217f2232a4dc8655a8a969"
+      },
+      "receipt_sha256": "05087c818992a4b46eebf1932824051db3666c0098e2a63e204974406bad8d31",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "54.127684",
+          "lon_E": "136.908491",
+          "row": "70369",
+          "utc": "2008-06-29T21:29:37.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 57,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "f51631a36f32f897a0d50fecb487fb9fa918ced283917b067a14c6f9af6ca9d2",
+        "fixed": "f51631a36f32f897a0d50fecb487fb9fa918ced283917b067a14c6f9af6ca9d2"
+      },
+      "receipt_sha256": "9e293a4c4934854d9dfc1f29f5548145449d9c66eb08b19bda1d42de0db5556e",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "54.076835",
+          "lon_E": "136.906811",
+          "row": "70370",
+          "utc": "2008-06-29T21:29:38.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 58,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "13c3b129a73bade211f593bb32b72642257e179e689f7b3b1c8af7aea79f5f25",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "54.025777",
+          "lon_E": "136.905288",
+          "row": "70371",
+          "utc": "2008-06-29T21:29:39.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 59,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "71f5fdabdb13da17fda36214094dfd5892178308b451ce3623e95331eb6d16c2",
+        "fixed": "71f5fdabdb13da17fda36214094dfd5892178308b451ce3623e95331eb6d16c2"
+      },
+      "receipt_sha256": "d764364adc27dee5231f34c15c8d06bd35d4bf831bb40bc0ad7014ae28f56140",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.974711",
+          "lon_E": "136.903778",
+          "row": "70372",
+          "utc": "2008-06-29T21:29:40.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 60,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "d58584719ede2721d858813e979ca24da14ec92b250aeb54881ff7efaec7b618",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.923415",
+          "lon_E": "136.902515",
+          "row": "70373",
+          "utc": "2008-06-29T21:29:41.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 61,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "7e77e326e3487b43c3a3549b0424928d9221b8b9de787643b3320e0be02d9361",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.872108",
+          "lon_E": "136.901268",
+          "row": "70374",
+          "utc": "2008-06-29T21:29:42.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 62,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "923c0a00d2c231e1b3f406e39b7ed713c9baf8f724595ab6e650869e73a24a86",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.820597",
+          "lon_E": "136.900335",
+          "row": "70375",
+          "utc": "2008-06-29T21:29:43.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 63,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "5da21c6c0f110b9c44261e5337a9f7cf616d487b4541555f8d40a9c727d83488",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.769075",
+          "lon_E": "136.899419",
+          "row": "70376",
+          "utc": "2008-06-29T21:29:44.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 64,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "e752c77cd2726e5ee6eda1da66880fb44f5ccc713632d1eb46ac30c03819a19e",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.717456",
+          "lon_E": "136.898808",
+          "row": "70377",
+          "utc": "2008-06-29T21:29:45.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 65,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "7164a41cb0da32753c02615a8d85b2c85c785287e988677cca1ced633c521a8e",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.665834",
+          "lon_E": "136.898213",
+          "row": "70378",
+          "utc": "2008-06-29T21:29:46.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 66,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "c76e9e088a4dbec2470ce303cf7fe39a8c6921cd67022f96f19990ca9f7e57ad",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.614218",
+          "lon_E": "136.897823",
+          "row": "70379",
+          "utc": "2008-06-29T21:29:47.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 67,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "416870802c3646670064463bcccca6e2eb432bc43db26e8da73b8091aa84fbb4",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.5626",
+          "lon_E": "136.897446",
+          "row": "70380",
+          "utc": "2008-06-29T21:29:48.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 68,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "739bdec49be31036adac9be022ed2fba6879a0a4d111942c93df8a354f0749d5",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.511103",
+          "lon_E": "136.897094",
+          "row": "70381",
+          "utc": "2008-06-29T21:29:49.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 69,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "9b2fcb3af0ea4703b2db6939cb7b76fe7c8919c7116b8967bde2422d6060365b",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.45961",
+          "lon_E": "136.896748",
+          "row": "70382",
+          "utc": "2008-06-29T21:29:50.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 70,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "f16f062e5e01eab16c0929ab2aa2637c1aa356da8297f1b3babeef8c3bbfd44b",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.408313",
+          "lon_E": "136.896287",
+          "row": "70383",
+          "utc": "2008-06-29T21:29:51.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 71,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "621a8fd0d8ea4376433612051feca84aa41435ae1a2b90f288136d86275bd5bb",
+        "fixed": "621a8fd0d8ea4376433612051feca84aa41435ae1a2b90f288136d86275bd5bb"
+      },
+      "receipt_sha256": "acb109fd38673f759132e4c71d4ecf3b0c922a381a9712ac609e12d851cd71a9",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.357029",
+          "lon_E": "136.895815",
+          "row": "70384",
+          "utc": "2008-06-29T21:29:52.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 72,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "4bb4d5bc7a84052a63392dd5685c9e44330ed6d9e3f0845bc1cb63e7627cf9b5",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.305974",
+          "lon_E": "136.895112",
+          "row": "70385",
+          "utc": "2008-06-29T21:29:53.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 73,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "50568d0a8e282e609b6ded39abebb04b9d3ed735a865cfc825972faff66be268",
+        "fixed": "50568d0a8e282e609b6ded39abebb04b9d3ed735a865cfc825972faff66be268"
+      },
+      "receipt_sha256": "cea21a26c51bffdd24ae254994bf7c047c480332fd43f4c1de14a4588fffe25d",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.254931",
+          "lon_E": "136.894397",
+          "row": "70386",
+          "utc": "2008-06-29T21:29:54.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 74,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "b743e8f83e987de7336f2c6f28b9f7700b50e501dd44c3a141ec11ef2820c55b",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.204092",
+          "lon_E": "136.893363",
+          "row": "70387",
+          "utc": "2008-06-29T21:29:55.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 75,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "cadb371c8cae146a4c9120c55aeea74f74efe1f49413515bb69cbfda854404c3",
+        "fixed": "cadb371c8cae146a4c9120c55aeea74f74efe1f49413515bb69cbfda854404c3"
+      },
+      "receipt_sha256": "705226b754564c842929bea87bf0f521c6942ed2122c516a641da77c82b11482",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.153265",
+          "lon_E": "136.892307",
+          "row": "70388",
+          "utc": "2008-06-29T21:29:56.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 76,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "54862009ddae09202835671f6467b4d189d256824f673b28961b9c4173a5edba",
+        "fixed": "54862009ddae09202835671f6467b4d189d256824f673b28961b9c4173a5edba"
+      },
+      "receipt_sha256": "a725e9ca030cd7ecf584d6ba101153d172b82927bec085dca029bd2f05366414",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.102559",
+          "lon_E": "136.890981",
+          "row": "70389",
+          "utc": "2008-06-29T21:29:57.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 77,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "d35290e25c6923b98b87cdaedacd9bcae9fbcd025a694a6905fd4334164b304b",
+        "fixed": "d35290e25c6923b98b87cdaedacd9bcae9fbcd025a694a6905fd4334164b304b"
+      },
+      "receipt_sha256": "c684b6694c5c8d11b823b29ab0ce397e9d39f604fdd0eaf5e06d008cbe6a937a",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.051857",
+          "lon_E": "136.889685",
+          "row": "70390",
+          "utc": "2008-06-29T21:29:58.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 78,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "25bd455fef5892a1c31edcfef52c093f3c74861c4fdb9b0bad88e8e6224cdc2c",
+        "fixed": "25bd455fef5892a1c31edcfef52c093f3c74861c4fdb9b0bad88e8e6224cdc2c"
+      },
+      "receipt_sha256": "51b294e20ce2a7e5b0e031414f1745073e82e07a4fe7c8891d5135a93226481f",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "53.00116",
+          "lon_E": "136.888187",
+          "row": "70391",
+          "utc": "2008-06-29T21:29:59.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 79,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "046e0878f92c71e5216e7535bed4b201aad7efb84fcecb0f45d219b711fefb4c",
+        "fixed": "046e0878f92c71e5216e7535bed4b201aad7efb84fcecb0f45d219b711fefb4c"
+      },
+      "receipt_sha256": "b06ad903a4c583a609178e68a619531730468d22a9675debfe9c57610fc418f4",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.950471",
+          "lon_E": "136.886668",
+          "row": "70392",
+          "utc": "2008-06-29T21:30:00.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 80,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": null,
+        "fixed": null
+      },
+      "receipt_sha256": "ce38e3a74c6efa3b4cc465b41ab4ec473210f04bf13dd40c893219daa00c5d60",
+      "status": "weak"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.899673",
+          "lon_E": "136.885079",
+          "row": "70393",
+          "utc": "2008-06-29T21:30:01.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 81,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "8c75af403e2b5d7b3130ded4ecbdf47920758d34bf48ed3833a1469e94208ef9",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.84887",
+          "lon_E": "136.883476",
+          "row": "70394",
+          "utc": "2008-06-29T21:30:02.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 82,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "74e7641756278ceb7bb8ade5552fc83198b64b4ef304e00479c485c4c00ea345",
+        "fixed": "74e7641756278ceb7bb8ade5552fc83198b64b4ef304e00479c485c4c00ea345"
+      },
+      "receipt_sha256": "b37db3a7e17c40e763fd026b85df2490f57e739bbde2d92f212e171446a5d506",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.797861",
+          "lon_E": "136.881981",
+          "row": "70395",
+          "utc": "2008-06-29T21:30:03.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 83,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "57412f693607b3a14c6f6c3c44dfedc97eee5958d1343f2c479e6f295ca6afc2",
+        "fixed": "57412f693607b3a14c6f6c3c44dfedc97eee5958d1343f2c479e6f295ca6afc2"
+      },
+      "receipt_sha256": "cd033f52a42d8c9ac98aa1dfb7ecf5bac1d92183af0d2d5578aef7ab2bde0522",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.695562",
+          "lon_E": "136.879255",
+          "row": "70396",
+          "utc": "2008-06-29T21:30:05.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 84,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "6f1e82322a781b6f854d400f5bb7631c3ad3782d47a7d032df11bff1069cb669",
+        "fixed": "6f1e82322a781b6f854d400f5bb7631c3ad3782d47a7d032df11bff1069cb669"
+      },
+      "receipt_sha256": "e81cc7ffd7a745ea9873c1c4d00c4fd813d0d5e87fd35fa497e4040007430a20",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.644268",
+          "lon_E": "136.878036",
+          "row": "70397",
+          "utc": "2008-06-29T21:30:06.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 85,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "392001eb27577e26b3159bae9ae421dacdda94aea291b149e7bf2c24c59e05ab",
+        "fixed": "c6bc91d32e52bd5830058ead6220e604bebbb504b3b19794190371fc044b8393"
+      },
+      "receipt_sha256": "b179738d5e501c02fecb09ec7991f8dee820cce70f299b5eab0084895ad821ad",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.592758",
+          "lon_E": "136.877101",
+          "row": "70398",
+          "utc": "2008-06-29T21:30:07.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 86,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "293ec7ab430ba362dc1f8422a4cd05c1dad24dde5172d86e9ef32b4e9b8d77cf",
+        "fixed": "72a8ec59e40785dfc7a3140d9f7be570e61a8a21e270369c1ff95f867c43d9a6"
+      },
+      "receipt_sha256": "145f3f830ad43706d8cb9809b426be5167ff14c2f755b1571a4ff9c73a8516e5",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.541241",
+          "lon_E": "136.876183",
+          "row": "70399",
+          "utc": "2008-06-29T21:30:08.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 87,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": null,
+        "fixed": null
+      },
+      "receipt_sha256": "2db852023d461c5dfb9dd40fae9edcab8a34cdda2ed20896d1cb8e453146c490",
+      "status": "weak"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.489614",
+          "lon_E": "136.875587",
+          "row": "70400",
+          "utc": "2008-06-29T21:30:09.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 88,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "4f49a217ff6a17ca6c2572be47afa986a3c83b4caea01c5f1e4b23acf0efef5b",
+        "fixed": "4f49a217ff6a17ca6c2572be47afa986a3c83b4caea01c5f1e4b23acf0efef5b"
+      },
+      "receipt_sha256": "b992d568a62352476851dd68e8db22a852e3828d48eb92ce2516d53d875fefe3",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.43799",
+          "lon_E": "136.875011",
+          "row": "70401",
+          "utc": "2008-06-29T21:30:10.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 89,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "44000417d36f4b35cde78ff224d71e2fd34c66fa8eb07ceb9ae693db5ed33a90",
+        "fixed": "44000417d36f4b35cde78ff224d71e2fd34c66fa8eb07ceb9ae693db5ed33a90"
+      },
+      "receipt_sha256": "5902d3e2bc950959bd050b1c554f523107e895468c31f2575dfe908d9cd5fb3a",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.386352",
+          "lon_E": "136.874609",
+          "row": "70402",
+          "utc": "2008-06-29T21:30:11.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 90,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "6e8204cc1a68f483abe80bbc328c86d6e8d163893717b5bcae9df7f30b0b8d00",
+        "fixed": "6e8204cc1a68f483abe80bbc328c86d6e8d163893717b5bcae9df7f30b0b8d00"
+      },
+      "receipt_sha256": "8f20cfa961ccdb09f4be316751a51c4cdfdbe40a8045b889f4037763914de3d7",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.334715",
+          "lon_E": "136.874211",
+          "row": "70403",
+          "utc": "2008-06-29T21:30:12.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 91,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "eebf6a4b613d1e1ac72a07d4170a8afd8ddfb932686e9e986cd9e76c48b3230b",
+        "fixed": "eebf6a4b613d1e1ac72a07d4170a8afd8ddfb932686e9e986cd9e76c48b3230b"
+      },
+      "receipt_sha256": "91a23d306b73ad3564e1b33a3a3e01cba52dc71fc1df27f14d90a2c49eb48d01",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.283182",
+          "lon_E": "136.873889",
+          "row": "70404",
+          "utc": "2008-06-29T21:30:13.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 92,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "dadfc17cdb9278282af63d52c5b8269ff4096f4cf0ee2ff2fbdf64261bbd59ad",
+        "fixed": "dadfc17cdb9278282af63d52c5b8269ff4096f4cf0ee2ff2fbdf64261bbd59ad"
+      },
+      "receipt_sha256": "f06347a9bd2cac32f8f47079d943b68d200c969f65f1f1c08d888a73aac7b1da",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.231654",
+          "lon_E": "136.873574",
+          "row": "70405",
+          "utc": "2008-06-29T21:30:14.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 93,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "b5ba177cf7907150c3ae1e7412224bcac24247a51c26a53cfc87c87b33694ffa",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.180317",
+          "lon_E": "136.873157",
+          "row": "70406",
+          "utc": "2008-06-29T21:30:15.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 94,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "a0f0cf8aca580b583964c602ba5e7312adc241c55eb3f42d519c3bccf17b837c",
+        "fixed": "a0f0cf8aca580b583964c602ba5e7312adc241c55eb3f42d519c3bccf17b837c"
+      },
+      "receipt_sha256": "f631df747073d836175c82c6c1c0839c594a90623b3e561ca7664ee85a5eaa2e",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.12899",
+          "lon_E": "136.872736",
+          "row": "70407",
+          "utc": "2008-06-29T21:30:16.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 95,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "ccf07df53849f84a2a2c216f05e198c293b215391fcf379b2c23ad5df0178629",
+        "fixed": "ccf07df53849f84a2a2c216f05e198c293b215391fcf379b2c23ad5df0178629"
+      },
+      "receipt_sha256": "b5630bc045dc3d75e5a3b468965e75a4b7016f1913103ca9ee8c5c09cb23d863",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.077891",
+          "lon_E": "136.872077",
+          "row": "70408",
+          "utc": "2008-06-29T21:30:17.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 96,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "11704773485b34f84fedc3c91e40ccc9ba1cd0c74af8c2eb7a5069d9414a051c",
+        "fixed": "11704773485b34f84fedc3c91e40ccc9ba1cd0c74af8c2eb7a5069d9414a051c"
+      },
+      "receipt_sha256": "eee20703f669df5d92b283eba8924bf758586efd7af59c411768cd6280ec303e",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "52.026804",
+          "lon_E": "136.871405",
+          "row": "70409",
+          "utc": "2008-06-29T21:30:18.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 97,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "a847eb5878fb4dd6991b9bd8461f960f5970fdce96f7082c7a17512ad9bec71d",
+        "fixed": "a847eb5878fb4dd6991b9bd8461f960f5970fdce96f7082c7a17512ad9bec71d"
+      },
+      "receipt_sha256": "a096368bd08c28daefd33b5bdaf939a3585ce080f2b7cd1e738c6a65a7b0ccc9",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "51.975931",
+          "lon_E": "136.870477",
+          "row": "70410",
+          "utc": "2008-06-29T21:30:19.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 98,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "7dfab87fd89bf6fc2ecde6e6d689e6440a33b3ba147072c6ab06e837fce2a417",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "51.925068",
+          "lon_E": "136.869542",
+          "row": "70411",
+          "utc": "2008-06-29T21:30:20.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 99,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "3d4436659424f5f8dcfee05914806ddfc0cd7344f9d0d738d3e45663ef8de69e",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "51.874342",
+          "lon_E": "136.868305",
+          "row": "70412",
+          "utc": "2008-06-29T21:30:21.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 100,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "355449d8f68612f56920c28045846423ebc91e8bed5a88b2f02a2979408dc6cf",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "51.823624",
+          "lon_E": "136.867047",
+          "row": "70413",
+          "utc": "2008-06-29T21:30:22.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 101,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "80d1c8665b35fa8f99bef247a022bc3d8b2b364334c03581a061298b990fc2c5",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "51.772932",
+          "lon_E": "136.865605",
+          "row": "70414",
+          "utc": "2008-06-29T21:30:23.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 102,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "611c53ad3a26c9dfcbd85f2584cbbed698482dc94f7e999c4e209ba05249ac4d",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "51.722241",
+          "lon_E": "136.864149",
+          "row": "70415",
+          "utc": "2008-06-29T21:30:24.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 103,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "553de3671669a47383d6b65f99ac0b8194542eeac7058304b81b07112bbea9d9",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "51.671451",
+          "lon_E": "136.862616",
+          "row": "70416",
+          "utc": "2008-06-29T21:30:25.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 104,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "b765e0bf67c0e9d7850bc877a8560d34fde99e944f578c5d52a563668995d0d1",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "51.620655",
+          "lon_E": "136.86108",
+          "row": "70417",
+          "utc": "2008-06-29T21:30:26.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 105,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "339855ec6de7cdbe428b3231e9f4bf0db5572a5b7e6f31a9ae7d4c66a9c1cbcc",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080629",
+          "lat_N": "51.569666",
+          "lon_E": "136.859649",
+          "row": "70418",
+          "utc": "2008-06-29T21:30:27.921"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 106,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "97f324cb81ffb822768d16ad2a2d70f1dcc0a617f7074799d0b2f1a8c08b2b31",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "51.547712",
+          "lon_E": "136.768295",
+          "row": "16923",
+          "utc": "2008-03-26T05:34:07.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 107,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "98263f2f00d4f4d567a6f045283340e3f952f539cfe933d2cd4e9291f4ccc992",
+        "fixed": "98263f2f00d4f4d567a6f045283340e3f952f539cfe933d2cd4e9291f4ccc992"
+      },
+      "receipt_sha256": "ff7c944aa264782b1e576f05b3646ed8cbb33fb31b4073875824e181548559f4",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "51.59881",
+          "lon_E": "136.76773",
+          "row": "16924",
+          "utc": "2008-03-26T05:34:08.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 108,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "a0dfbe27f7c9b4bb2b5a58e78edb49bb580102ca148d6e5034a578439916df19",
+        "fixed": "a0dfbe27f7c9b4bb2b5a58e78edb49bb580102ca148d6e5034a578439916df19"
+      },
+      "receipt_sha256": "25e784b18fe97773695b55045483c3a7e9981060480d4b4ecdab3f9df455c63d",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "51.649847",
+          "lon_E": "136.767165",
+          "row": "16925",
+          "utc": "2008-03-26T05:34:09.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 109,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "5441e4c401ba787610dfc82d6e49ab299290932bee7a10659ddc9e437eb81e22",
+        "fixed": "5441e4c401ba787610dfc82d6e49ab299290932bee7a10659ddc9e437eb81e22"
+      },
+      "receipt_sha256": "6075416eceb585078a1dbb74ce138ac481f0d6c4779d63aeb240d16ae02c3db7",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "51.700909",
+          "lon_E": "136.766604",
+          "row": "16926",
+          "utc": "2008-03-26T05:34:10.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 110,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "ef2370d8955e0c40c67d90d176aa88ef0b1205d7211d6192cc4dd2e6125c43be",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "51.751956",
+          "lon_E": "136.766042",
+          "row": "16927",
+          "utc": "2008-03-26T05:34:11.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 111,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "5fcb599f6a9aad9b32097bf00d288473ccba2a5c9ae1f7f83dff0d8d7728d6d1",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "51.803019",
+          "lon_E": "136.765477",
+          "row": "16928",
+          "utc": "2008-03-26T05:34:12.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 112,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "e62b20d242a9f584fdf3726c339efc0d2e4ce382a4801518995afff2867bea07",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "51.854047",
+          "lon_E": "136.764909",
+          "row": "16929",
+          "utc": "2008-03-26T05:34:13.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 113,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "5ffb7e37b2ab21c20eb5b36585531255b20c96ca60d9a543f6a7ad32ed9ecb90",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "51.905033",
+          "lon_E": "136.764344",
+          "row": "16930",
+          "utc": "2008-03-26T05:34:14.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 114,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "593a1f920364f5aea7cfda2feecb7eae097ca7e7a01b424a02489f8ffe4b7a45",
+        "fixed": "593a1f920364f5aea7cfda2feecb7eae097ca7e7a01b424a02489f8ffe4b7a45"
+      },
+      "receipt_sha256": "42f94860ea5e8331e74e6e4605bae9ba693be8eb3f2fca7bfc8ed9578c4ac7cd",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "51.956046",
+          "lon_E": "136.763778",
+          "row": "16931",
+          "utc": "2008-03-26T05:34:15.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 115,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "9ac272a782b383ce7890aaed9a0a4b4ca82dd035fae5c482444e76ffee717d1e",
+        "fixed": "9ac272a782b383ce7890aaed9a0a4b4ca82dd035fae5c482444e76ffee717d1e"
+      },
+      "receipt_sha256": "f7920e1aa38b36131e21febbcd68a70ba78056bc1eecd2f373ae5ecd881e33cc",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.00714",
+          "lon_E": "136.763177",
+          "row": "16932",
+          "utc": "2008-03-26T05:34:16.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 116,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "e0d9eabc41132551204643591b657e22d394d0064c0046718cd342a4aa919944",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.058234",
+          "lon_E": "136.762574",
+          "row": "16933",
+          "utc": "2008-03-26T05:34:17.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 117,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "92ef260a7859a445729afb1e57ddae377313f0c35767dcc3b6a1b13f5fb95021",
+        "fixed": "92ef260a7859a445729afb1e57ddae377313f0c35767dcc3b6a1b13f5fb95021"
+      },
+      "receipt_sha256": "d4c4ae86238781ae660f9d97cd4ac4f3838e65a9e1e7d5e05eced7475a645bd5",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.109287",
+          "lon_E": "136.76195",
+          "row": "16934",
+          "utc": "2008-03-26T05:34:18.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 118,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "1ad752c89827cd00d6ed1aff218508a2c582fe858d8c8e3300e3ecbe972c6c9a",
+        "fixed": "1ad752c89827cd00d6ed1aff218508a2c582fe858d8c8e3300e3ecbe972c6c9a"
+      },
+      "receipt_sha256": "2c919aab4f590eca2c26a5f8aee25704e217ef2805efc9bd9c1991dcd4126d4a",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.16029",
+          "lon_E": "136.761324",
+          "row": "16935",
+          "utc": "2008-03-26T05:34:19.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 119,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "e18e0b6f8876af2f4dd75d544504599d6007e760c5313882467add08d3908c3b",
+        "fixed": "e18e0b6f8876af2f4dd75d544504599d6007e760c5313882467add08d3908c3b"
+      },
+      "receipt_sha256": "4f163287992992b53dbc92c3b6e43b8cbbb25998a0927d57e9ecbc68a652daff",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.211299",
+          "lon_E": "136.760679",
+          "row": "16936",
+          "utc": "2008-03-26T05:34:20.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 120,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "563f114b5d27e470d55eb09f7e92a2f6e34ca97c47389dab19789cd1a6c922a7",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.262337",
+          "lon_E": "136.760033",
+          "row": "16937",
+          "utc": "2008-03-26T05:34:21.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 121,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "52218cd8f9c384bfe23a2d45001c74e2205faf7573cf17eaf773c475a25ad220",
+        "fixed": "52218cd8f9c384bfe23a2d45001c74e2205faf7573cf17eaf773c475a25ad220"
+      },
+      "receipt_sha256": "dad151723fd74dbdb803920e1bcf4959fd51da45d309d540ef96c4b3c435c528",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.313409",
+          "lon_E": "136.75938",
+          "row": "16938",
+          "utc": "2008-03-26T05:34:22.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 122,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "233b8f308bbddd9f883ec9a6707737045cd99cc75eb9d5889918cb1e7b2e5ac4",
+        "fixed": "233b8f308bbddd9f883ec9a6707737045cd99cc75eb9d5889918cb1e7b2e5ac4"
+      },
+      "receipt_sha256": "4ecf0da14911ba5e926e25c11227157f2e7117bb35c718c99e093524ad94bac8",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.364589",
+          "lon_E": "136.758726",
+          "row": "16939",
+          "utc": "2008-03-26T05:34:23.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 123,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "734740a3906e4856547a7018cf0cd42c7eaaad4459cf1c9137b8fef7b006f377",
+        "fixed": "734740a3906e4856547a7018cf0cd42c7eaaad4459cf1c9137b8fef7b006f377"
+      },
+      "receipt_sha256": "6764d2c602c1d7f0961b177e360485c8b27c9a8247d6e639c6eb195b0cc3aab3",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.415626",
+          "lon_E": "136.758067",
+          "row": "16940",
+          "utc": "2008-03-26T05:34:24.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 124,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "583e0062c0d9243836532ff2ddcf7eec1b13bfef3a8f291694ee81ce3d3c5ccf",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.466629",
+          "lon_E": "136.757406",
+          "row": "16941",
+          "utc": "2008-03-26T05:34:25.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 125,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "6e1416502beb83a9a0326a61474903cdc08f58d097879bda0d2da1a132930164",
+        "fixed": "6e1416502beb83a9a0326a61474903cdc08f58d097879bda0d2da1a132930164"
+      },
+      "receipt_sha256": "419e66ad16330866b649f4c11dfd195c75f0864311e703e8dfb193d0424dc9bc",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.517606",
+          "lon_E": "136.75676",
+          "row": "16942",
+          "utc": "2008-03-26T05:34:26.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 126,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "2dff99d0c4215ba1b816016df0e93a202b670e7cc665a2529d48a4356d40125f",
+        "fixed": "2dff99d0c4215ba1b816016df0e93a202b670e7cc665a2529d48a4356d40125f"
+      },
+      "receipt_sha256": "67615d37b3a155e8c1998fa962cce9728bfb7dfdc23435cc55e7afa797b507c1",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.67104",
+          "lon_E": "136.754839",
+          "row": "16943",
+          "utc": "2008-03-26T05:34:29.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 127,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b7e4a0144caf2a27532dbbfa700640912212d8a3b21145c0c3ffed5f7891372d",
+        "fixed": "b7e4a0144caf2a27532dbbfa700640912212d8a3b21145c0c3ffed5f7891372d"
+      },
+      "receipt_sha256": "2b4783040212fa3deaf7494e093f5089806bffee3f5ae6fcf7950153c463135f",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.722167",
+          "lon_E": "136.754243",
+          "row": "16944",
+          "utc": "2008-03-26T05:34:30.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 128,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": null,
+        "fixed": null
+      },
+      "receipt_sha256": "ebd0c7ef4d7d60779ff80904e3b3f0d655bccef3df852c25bdf32a9fbb00f893",
+      "status": "weak"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.773238",
+          "lon_E": "136.753648",
+          "row": "16945",
+          "utc": "2008-03-26T05:34:31.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 129,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": null,
+        "fixed": null
+      },
+      "receipt_sha256": "e6ddebbf82ec9192abf277319acebc4d2724d5a8a894ced440f76b8b68f34208",
+      "status": "weak"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.824259",
+          "lon_E": "136.753055",
+          "row": "16946",
+          "utc": "2008-03-26T05:34:32.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 130,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "de6eac1c3bc66b4f5d65277ea16ea66b2da93b3f8e9602ca1af4c2db0c1aa0b8",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.875212",
+          "lon_E": "136.75246",
+          "row": "16947",
+          "utc": "2008-03-26T05:34:33.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 131,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "25c3bd7ab6d51baba2bcf653b791440d48d7d520527d94b7ffbdc15d44977c72",
+        "fixed": "25c3bd7ab6d51baba2bcf653b791440d48d7d520527d94b7ffbdc15d44977c72"
+      },
+      "receipt_sha256": "5687c15253112363b072c53c0bf271cc578aab266ad730655ff4a02a9bceb5f4",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.926106",
+          "lon_E": "136.75188",
+          "row": "16948",
+          "utc": "2008-03-26T05:34:34.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 132,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "92941336029411b9c696b8362f00343b28512be7c50b040d95ea06dfbfdc6156",
+        "fixed": "92941336029411b9c696b8362f00343b28512be7c50b040d95ea06dfbfdc6156"
+      },
+      "receipt_sha256": "f717dd18a57858b137364a09ba04858db2bd47fb07adf9f82582bb310f82f254",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "52.976948",
+          "lon_E": "136.751299",
+          "row": "16949",
+          "utc": "2008-03-26T05:34:35.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 133,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": null,
+        "fixed": null
+      },
+      "receipt_sha256": "b745643bc8d86239b42347f0ab6b66592588b34706aa614709c91da9958e47b5",
+      "status": "weak"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.078711",
+          "lon_E": "136.750126",
+          "row": "16950",
+          "utc": "2008-03-26T05:34:37.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 134,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "bad487a9966efece9fb1f1ace698c847dd6a01e715b08a08d8441c804b053da3",
+        "fixed": "bad487a9966efece9fb1f1ace698c847dd6a01e715b08a08d8441c804b053da3"
+      },
+      "receipt_sha256": "95bed179a070f51f337f560a350440d94466f7755eb944cbffc3a8ed87694b0d",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.12987",
+          "lon_E": "136.749528",
+          "row": "16951",
+          "utc": "2008-03-26T05:34:38.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 135,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "8249538f17355aa0273f25690695923a63d146ac54b90a578c290f9984e9740c",
+        "fixed": "8249538f17355aa0273f25690695923a63d146ac54b90a578c290f9984e9740c"
+      },
+      "receipt_sha256": "2c73c2066f00002f687a6ec88aa2aea3cd963127308ba5cbdf9d988c8f5ac769",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.180984",
+          "lon_E": "136.748928",
+          "row": "16952",
+          "utc": "2008-03-26T05:34:39.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 136,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "6b48eace4c191baba60bd4b2d95213f47cfa543ba5ad3a18ae5355c3d1892fb7",
+        "fixed": "6b48eace4c191baba60bd4b2d95213f47cfa543ba5ad3a18ae5355c3d1892fb7"
+      },
+      "receipt_sha256": "9ad6bc0c2910ad10db06418f64f8afda0cb3d26ddaf4b98d55689af7f960ca05",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.232081",
+          "lon_E": "136.748315",
+          "row": "16953",
+          "utc": "2008-03-26T05:34:40.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 137,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "2142c9c15d36c41ee0bc38365383762f6b6db0c377769c0bb2f1d12b170f114c",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.283165",
+          "lon_E": "136.747701",
+          "row": "16954",
+          "utc": "2008-03-26T05:34:41.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 138,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "e941a96860c0d2e6f2515fc6af72c942bc5e9749685c6f2e4474f502085e63b5",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.334205",
+          "lon_E": "136.747048",
+          "row": "16955",
+          "utc": "2008-03-26T05:34:42.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 139,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "f7a12fea507df78754333a002c74c20b944cb75367202a1d2a406a45a185bfe8",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.385228",
+          "lon_E": "136.746392",
+          "row": "16956",
+          "utc": "2008-03-26T05:34:43.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 140,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "4ec1a36714461bc6cc33384e12391e2a253842c90161c47986b20d266f0a9c7c",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.436225",
+          "lon_E": "136.745731",
+          "row": "16957",
+          "utc": "2008-03-26T05:34:44.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 141,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "7b619fce38976c8267b24fe34eaaf2a6888f9c899d1262ad5b06a576c0bd3412",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.487202",
+          "lon_E": "136.745068",
+          "row": "16958",
+          "utc": "2008-03-26T05:34:45.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 142,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "98cca3f1c6ed04f2e599ef64b5eb40cc165b594048deeb20577c621cafa06588",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.538227",
+          "lon_E": "136.744375",
+          "row": "16959",
+          "utc": "2008-03-26T05:34:46.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 143,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "ac50eb1fd5cc2f28d438549475739166faf11a088c7538618ac741aa28df6db7",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.589229",
+          "lon_E": "136.743679",
+          "row": "16960",
+          "utc": "2008-03-26T05:34:47.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 144,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "4219ff3105de1771fae23e23e5718adaa5d76de42db35f04c5696c7603a371a9",
+        "fixed": "4219ff3105de1771fae23e23e5718adaa5d76de42db35f04c5696c7603a371a9"
+      },
+      "receipt_sha256": "252945218a575a5376469f3a38f7bc4a8da1b11388759a7307f9972fd8c3f173",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.640197",
+          "lon_E": "136.742989",
+          "row": "16961",
+          "utc": "2008-03-26T05:34:48.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 145,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "7c47b73ea05139052fe7fe6773b6da1fe557d1b629610a9e535983e0b0dc6bee",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.691214",
+          "lon_E": "136.7423",
+          "row": "16962",
+          "utc": "2008-03-26T05:34:49.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 146,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "16ce38e8cdd6cc41ca9fe6bb6b6f6ac809fb307f1f0cee5bef27e95160b40c01",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.742339",
+          "lon_E": "136.741629",
+          "row": "16963",
+          "utc": "2008-03-26T05:34:50.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 147,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "621a8fd0d8ea4376433612051feca84aa41435ae1a2b90f288136d86275bd5bb",
+        "fixed": "621a8fd0d8ea4376433612051feca84aa41435ae1a2b90f288136d86275bd5bb"
+      },
+      "receipt_sha256": "173c6b08df3ea7b335894b3523dfe70c1db74b453536a098abe319e05e523bf4",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.793394",
+          "lon_E": "136.740958",
+          "row": "16964",
+          "utc": "2008-03-26T05:34:51.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 148,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "e60859b312d94120ed33976802594c429281077f83d36fe2ff6045ff78782fb4",
+        "fixed": "e60859b312d94120ed33976802594c429281077f83d36fe2ff6045ff78782fb4"
+      },
+      "receipt_sha256": "f59fa5fc3e768311026871ef583ca22f62354c93c93bbcbe3fdc8b17eb2d89f2",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.844355",
+          "lon_E": "136.740287",
+          "row": "16965",
+          "utc": "2008-03-26T05:34:52.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 149,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "eb4ada22d9f9bd8fb764091782151880f895abc8b1b4d75cc263279d896c258d",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.895378",
+          "lon_E": "136.739616",
+          "row": "16966",
+          "utc": "2008-03-26T05:34:53.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 150,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "73890c614174d27fce38c6736eaab73ff2737e62b8007dad3d15d5f08699f837",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.946407",
+          "lon_E": "136.738991",
+          "row": "16967",
+          "utc": "2008-03-26T05:34:54.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 151,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "be61e5c0015b9460b60e7c343aa294ce84cb4b1db267c8a7dfe798c0c58e9cb5",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "53.997465",
+          "lon_E": "136.738367",
+          "row": "16968",
+          "utc": "2008-03-26T05:34:55.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 152,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e",
+        "fixed": "b273a0c5b2a11458f8e7a3c429e9343173838036840a02420e803bb2632b281e"
+      },
+      "receipt_sha256": "961a500a3caa77aad4d5e138c5051addfd0920181ca0c995204e33fc280f6c2e",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "54.048486",
+          "lon_E": "136.737742",
+          "row": "16969",
+          "utc": "2008-03-26T05:34:56.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 153,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "722b6e4dc5d3624a4ef6c381ebac1d48eed06e4abf58649d3ddce3d1776c0103",
+        "fixed": "722b6e4dc5d3624a4ef6c381ebac1d48eed06e4abf58649d3ddce3d1776c0103"
+      },
+      "receipt_sha256": "fd3151e0a8daf8968e1f63fbfe736ae5f68b55d4b4b2ec643aa0e10231daae76",
+      "status": "ok"
+    },
+    {
+      "binding": {
+        "axes": [
+          "south",
+          "east"
+        ],
+        "frame": "MOON_ME_DE421",
+        "height_unit": "m",
+        "id": "E007",
+        "job_sha256": "cd4a32a3b0f02adcfe44f73d4a4c4189f26a6a41b2218ea342387d6fb193ae49",
+        "masks": [
+          "common",
+          "fixed"
+        ],
+        "methods": [
+          "plane",
+          "stereo",
+          "prior",
+          "gs",
+          "inverse",
+          "joint"
+        ],
+        "position": {
+          "date": "20080326",
+          "lat_N": "54.099527",
+          "lon_E": "136.737117",
+          "row": "16970",
+          "utc": "2008-03-26T05:34:57.109"
+        },
+        "reference_radius_m": 1737400,
+        "role": "evaluation",
+        "sequence": 154,
+        "shape": [
+          97,
+          97
+        ],
+        "stage": "image-only",
+        "step_m": 2
+      },
+      "masks": {
+        "common": "96ba33cfd36afdcb4d4b0bfd2fe5868e0ff0a4f322ff607969057a86753c0d75",
+        "fixed": "96ba33cfd36afdcb4d4b0bfd2fe5868e0ff0a4f322ff607969057a86753c0d75"
+      },
+      "receipt_sha256": "ee792d51ba6df70f1be0636274225a3656579bd307bc06d6c74c323a3395232a",
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "atol": 0,
+      "path": [
+        "steps",
+        "sample",
+        "full",
+        "n"
+      ],
+      "run": "E017",
+      "value": 90
+    },
+    {
+      "atol": 0,
+      "path": [
+        "steps",
+        "sample",
+        "full",
+        "wrong_or_zero"
+      ],
+      "run": "E017",
+      "value": 6
+    },
+    {
+      "atol": 0,
+      "path": [
+        "steps",
+        "sample",
+        "full",
+        "worst"
+      ],
+      "run": "E017",
+      "value": 2.483721067554514
+    },
+    {
+      "atol": 0,
+      "path": [
+        "steps",
+        "sample",
+        "true_value",
+        "worst"
+      ],
+      "run": "E017",
+      "value": 0.02411065240602809
+    },
+    {
+      "atol": 0,
+      "path": [
+        "steps",
+        "sample",
+        "true_value",
+        "wrong_or_zero"
+      ],
+      "run": "E017",
+      "value": 0
+    }
+  ],
+  "id": "C023",
+  "kind": "simulation",
+  "limitations": "同一人工网格的机制消融。真实初值亮度来自神谕，不能作可部署算法。",
+  "statement": "E017 的直接采样归一泼溅在 90 组升降中有 6 组方向错误或停步。只换成真初值亮度，最坏步长相对误差从 248% 降至 2.41%。"
+}

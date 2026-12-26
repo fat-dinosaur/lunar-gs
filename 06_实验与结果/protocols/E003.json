@@ -1,0 +1,214 @@
+{
+  "id": "E003",
+  "kind": "simulation",
+  "version": 1,
+  "question": "对粗糙背景上天底同貌的成对地形，固定立体初值和读出规则后，高斯优化能否恢复更多真实坑深变化且控制额外伪起伏？",
+  "roles": {
+    "development": [
+      "texture-3",
+      "texture-9"
+    ],
+    "evaluation": [
+      "texture-913001",
+      "texture-913098",
+      "texture-913195",
+      "texture-913292",
+      "texture-913389",
+      "texture-913486",
+      "texture-913583",
+      "texture-913680",
+      "texture-913777",
+      "texture-913874",
+      "texture-913971",
+      "texture-914068",
+      "texture-914165",
+      "texture-914262",
+      "texture-914359",
+      "texture-914456",
+      "texture-914553",
+      "texture-914650",
+      "texture-914747",
+      "texture-914844",
+      "texture-914941",
+      "texture-915038",
+      "texture-915135",
+      "texture-915232",
+      "texture-915329",
+      "texture-915426",
+      "texture-915523",
+      "texture-915620",
+      "texture-915717",
+      "texture-915814",
+      "texture-915911",
+      "texture-916008"
+    ]
+  },
+  "n": 64,
+  "gsd_m": 0.5,
+  "diameter_m": [
+    8,
+    12
+  ],
+  "kinds": [
+    "P",
+    "M",
+    "F"
+  ],
+  "require_region_fraction": 0.75,
+  "margin_px": 8,
+  "opacity_min": 0.5,
+  "methods": [
+    "zero",
+    "sweep",
+    "robust",
+    "splat",
+    "init",
+    "init_mean",
+    "centers",
+    "refined"
+  ],
+  "conditions": [
+    {
+      "key": "main",
+      "angles": [
+        -16,
+        16
+      ],
+      "noise_sd": 0.015,
+      "shift_px": 0,
+      "delta_light_deg": [
+        0,
+        0
+      ],
+      "seed_count": 32,
+      "diameters": [
+        8,
+        12
+      ]
+    },
+    {
+      "key": "weak",
+      "angles": [
+        -4,
+        4
+      ],
+      "noise_sd": 0.015,
+      "shift_px": 0,
+      "delta_light_deg": [
+        0,
+        0
+      ],
+      "seed_count": 16,
+      "diameters": [
+        12
+      ]
+    },
+    {
+      "key": "quiet",
+      "angles": [
+        -16,
+        16
+      ],
+      "noise_sd": 0.005,
+      "shift_px": 0,
+      "delta_light_deg": [
+        0,
+        0
+      ],
+      "seed_count": 16,
+      "diameters": [
+        12
+      ]
+    },
+    {
+      "key": "light",
+      "angles": [
+        -16,
+        16
+      ],
+      "noise_sd": 0.015,
+      "shift_px": 0,
+      "delta_light_deg": [
+        4,
+        8
+      ],
+      "seed_count": 16,
+      "diameters": [
+        12
+      ]
+    },
+    {
+      "key": "shift",
+      "angles": [
+        -16,
+        16
+      ],
+      "noise_sd": 0.015,
+      "shift_px": 0.35,
+      "delta_light_deg": [
+        0,
+        0
+      ],
+      "seed_count": 16,
+      "diameters": [
+        12
+      ]
+    }
+  ],
+  "sensor": {
+    "subpixels": 3,
+    "detector_sigma_px": 0.65
+  },
+  "fit": {
+    "steps": 100,
+    "seed": 11,
+    "chunk_rows": 32
+  },
+  "stereo": {
+    "window": 5,
+    "max_abs_m": 3,
+    "increment_m": 0.1
+  },
+  "primary": {
+    "baseline": "init_mean",
+    "candidate": "refined",
+    "required_mean_gain_m": 0.05,
+    "max_added_error_m": 0.025,
+    "alpha": 0.05,
+    "null_rate": 0.5,
+    "bootstrap_draws": 20000,
+    "bootstrap_seed": 31279
+  },
+  "checks": [
+    [
+      "init_mean",
+      "refined"
+    ],
+    [
+      "robust",
+      "refined"
+    ],
+    [
+      "init",
+      "centers"
+    ],
+    [
+      "sweep",
+      "refined"
+    ],
+    [
+      "splat",
+      "refined"
+    ],
+    [
+      "zero",
+      "refined"
+    ],
+    [
+      "init",
+      "init_mean"
+    ]
+  ],
+  "noise_counter": "(seed << 8) + diameter_m",
+  "numerical_device": "cpu"
+}

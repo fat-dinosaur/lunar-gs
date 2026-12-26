@@ -1,0 +1,92 @@
+{
+  "id": "C008",
+  "kind": "observation",
+  "statement": "在相同可采样位置，故意颠倒第二景行序的错误配对有 10/25 处原生归一亮度 MAE 低于正常的高斯优化结果。错误配对在 25/25 处的同源产品高差分歧更大。",
+  "limitations": "仅比较错误配对自己的错误观测关系与正常高斯优化的正确关系，两个方法算法也不同。动用正确行序重投同一错误表面时，这 10 处优势全部消失。开发地块没有独立真值。",
+  "checks": [
+    {
+      "run": "E004",
+      "path": [
+        "independent"
+      ],
+      "value": false
+    },
+    {
+      "run": "E004",
+      "path": [
+        "all",
+        "pairs",
+        "wrong_rows_to_refined",
+        "sampleable_native_mae_vs_increment",
+        "n"
+      ],
+      "value": 25
+    },
+    {
+      "run": "E004",
+      "path": [
+        "all",
+        "pairs",
+        "wrong_rows_to_refined",
+        "sampleable_native_mae_vs_increment",
+        "base_lower_im_higher_diff"
+      ],
+      "value": 10
+    },
+    {
+      "run": "E004",
+      "path": [
+        "all",
+        "pairs",
+        "wrong_rows_to_refined",
+        "increment_mae_m",
+        "down"
+      ],
+      "value": 25
+    },
+    {
+      "run": "E004",
+      "path": [
+        "all",
+        "pairs",
+        "wrong_rows_to_refined",
+        "sampleable_native_mae",
+        "base_mean"
+      ],
+      "value": 0.07381025459313881
+    },
+    {
+      "run": "E004",
+      "path": [
+        "all",
+        "pairs",
+        "wrong_rows_to_refined",
+        "sampleable_native_mae",
+        "candidate_mean"
+      ],
+      "value": 0.06938983199861122
+    },
+    {
+      "run": "E004",
+      "path": [
+        "all",
+        "pairs",
+        "wrong_rows_to_refined",
+        "sampleable_true_mae",
+        "down"
+      ],
+      "value": 25
+    },
+    {
+      "run": "E004",
+      "path": [
+        "all",
+        "pairs",
+        "wrong_rows_to_refined",
+        "sampleable_true_mae",
+        "base_mean"
+      ],
+      "value": 0.12857676479960023
+    }
+  ]
+}

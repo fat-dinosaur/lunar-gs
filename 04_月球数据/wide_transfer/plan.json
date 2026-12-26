@@ -1,0 +1,24 @@
+{
+  "version": "E007-wide-transfer-d1",
+  "parent": "b232e3e72ba411e63cbf283bfc0d298dd592384a",
+  "roles": "Development 1,2,3 only. Freeze predictions and source SHA-256 before reading corresponding truth. No other imagery, no laser data, no held-out data, no direction-correlation outputs.",
+  "cpu": 1,
+  "pids": [
+    "M1115627847LC",
+    "M1115656261LC"
+  ],
+  "runtime_sha256": "c1da213297739a6b4cefc096fd7e6e436005c70bcc2c79c9bdeef7bfd5602b94",
+  "match_sha256": "2e1aef3532aed36a083800d2ed8d1379a65052158660061a3917142f17960d28",
+  "rays_sha256": "704a101e0929ac8afb953e7a090f22fef67929977fe96cabbec4f309026363c7",
+  "images": [
+    "6aefb60be1dca03e63bf70a111ee58c55bba93dee1cd04924570881f85be6483",
+    "5ceada377dcf9af946d8930986cd33957203ce1fe6c83f98550c0596a086eb0c",
+    "a9b26f656631af7b84c5de1bbb75ca080c0596d48b99a6f8c5f3ed6dfa417b10"
+  ],
+  "geometry": "MOON_ME_DE421, 1737400 m, grail/pds3. Native floating I/F 2 x 400 x 5064, science columns 40..5039. Anchor first camera. delta = observed second line minus predicted, so cast ray 1 at observed line minus delta. No prior height.",
+  "ties": "Reuse wide_ties on native pair and on a second pass with the second view locally oriented by reference-sphere Jacobians (4 m central differences). No height or location alignment. Convert back, deduplicate greedily within 5 px in either view by confidence. No height sweep or target patch lookup.",
+  "global": "Twice linearize signed ray gap at 0 and median first roots (central +/-1 px). Retain thresholds of wide_ties for count, span, depth, angle, |delta|<=32, x-half consistency <=2 px, residual <=1.5 px and >=60% support. Use first-camera anchor even during iteration.",
+  "local": "East/north gnomonic offsets about requested lon/lat. Coarse radial height from closest supported local plane at [80,140,220,340,500] m. No out-of-hull estimate. Require >=8 points, nearest <=160 m, at least three occupied quadrants. Huber IRLS x5, radial Gaussian weights sigma=radius/2. Report all fits. Reject if closest fit fails quality rather than retrying more distant radii.",
+  "guard": "Reject for NMAD >12 m, median abs residual >12 m, P75 nearest-rank >24 m, or sorted residual gap >20 m with >=max(2,20%) on each side. Reject |slope|>1, |local median line residual|>0.75 px, or >25 m difference to next supported fit when that fit passes quality. Require valid projected center in both observed strips and positive visibility.",
+  "evaluation": "One issued candidate at most. Keep failures. Compare to dev truth central height and line (target abs errors <=20 m and <=1 px), plus local diagnostics if available. No changes after truth. Flag disagreement with a future independent solution over 30 m or 1.5 px, neither decides truth."
+}

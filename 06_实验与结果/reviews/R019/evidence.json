@@ -1,0 +1,182 @@
+{
+  "scope": "source review and synthetic validation only; no formal scores",
+  "snapshot": {
+    "revision": "312f58fccab628f1dfa6ee13353a74e0f61ac755",
+    "freeze": "771457a17cf3542c9c4f72f55cd066a7b7e149f6e38f4e2ca2eb29c08021bea7",
+    "generator_lf": "3faa4e2ba675040dde1aa27c1ca2da22a8f3f894610e53cdfe4dcfc0a00c999c",
+    "sources": 15,
+    "versions": {
+      "cryptography": "49.0.0",
+      "numpy": "1.26.4",
+      "psutil": "7.2.2",
+      "python": "3.12.13",
+      "scipy": "1.17.1",
+      "torch": "2.2.2"
+    },
+    "public_development_only": true
+  },
+  "reviewer_lf_sha256": {
+    "PLAN.md": "c8d0868d0a95f1ed7b005842c07c23ca08b470359d06d8ceff0aad278723b92b",
+    "accept_public.py": "0e0c1ea2452130e7e11aa594342a19e276a7ba5e3eb56ca94dd2f493343b6bec",
+    "fixtures.py": "970775f9027ec277051e64a9f693f1c2ccff03cd0e8d2b56177d34edbe02eb9c",
+    "inference.py": "530c104691df6c709450517c81bcb70b60fb043a72a807cc4a553acb1cf3808f",
+    "probes.py": "0a113bd3634cbb8fbc22e50c0458c466895c433adf334e7e9db5b4ef543d50be",
+    "snapshot.py": "3ebef10d208ccd38c59f4c9bac49513f8e3ddc6bd60782201501dc75ee795070",
+    "run.py": "bb3ca0877f55caeb12f76dc46af820ad4496d4f452041309c9a26521c92a5428"
+  },
+  "generator_bounds": {
+    "wave_gradient": 0.18,
+    "rock_gradient": 0.20607602480638065,
+    "crater_inner_gradient": 0.4732353488372093,
+    "crater_outer_gradient": 0.2828571428571428,
+    "combined_gradient": 0.85931137364359,
+    "absolute_elevation_cap_m": 2.0408451336700706,
+    "minimum_projection_derivative": 0.7244033810837264,
+    "minimum_sun_cosine": 0.19641091996769564,
+    "maximum_painted_albedo": 0.8570552535314443,
+    "ring_extent_m": 8.200000000000001,
+    "scoring_window_half_m": 11.75
+  },
+  "analytic": {
+    "4": {
+      "flat_max_abs_gray": 2.220446049250313e-16,
+      "first_order_min_gray_per_grid": 0.022875986067216542,
+      "first_order_mean_gray_per_grid": 0.02349807131157092,
+      "first_order_mean_gray_per_m": 0.04699614262314184,
+      "finite_difference_max_error": 9.174976750569996e-12,
+      "amplitude_m": 0.0625,
+      "mean_absorption_change_gray": 0.002938915168388909,
+      "detector_shift_per_view_max_bound_px": 0.008719559218015663,
+      "detector_shift_per_pair_max_bound_px": 0.017439118436031326,
+      "z_1m_per_view_px": 0.1395129474882506,
+      "z_1m_disparity_px": 0.2790258949765012,
+      "z_1m_inverse_grid_per_view": 0.13985362388702083
+    },
+    "16": {
+      "flat_max_abs_gray": 2.220446049250313e-16,
+      "first_order_min_gray_per_grid": 0.022290462001163455,
+      "first_order_mean_gray_per_grid": 0.02318215394051694,
+      "first_order_mean_gray_per_m": 0.04636430788103388,
+      "finite_difference_max_error": 9.235640030524905e-12,
+      "amplitude_m": 0.0625,
+      "mean_absorption_change_gray": 0.0028994120948590083,
+      "detector_shift_per_view_max_bound_px": 0.034454669477124895,
+      "detector_shift_per_pair_max_bound_px": 0.06890933895424979,
+      "z_1m_per_view_px": 0.5512747116339983,
+      "z_1m_disparity_px": 1.1025494232679967,
+      "z_1m_inverse_grid_per_view": 0.5734907715176158
+    },
+    "averaged_adverse_cell": {
+      "delta_L": 0.03125,
+      "delta_J": 0.010416666666666666,
+      "wins": 7,
+      "worst_single_world_delta_m": -0.8
+    }
+  },
+  "frozen_camera": {
+    "4": {
+      "independent_peak_difference": 1.2881902022865432e-07,
+      "flat_difference": 8.940696716308594e-08,
+      "gs_change_mean": 0.0029389089128623405,
+      "pull_change_peak": 5.960464477539063e-08
+    },
+    "16": {
+      "independent_peak_difference": 1.705520891182033e-07,
+      "flat_difference": 1.1920928955078125e-07,
+      "gs_change_mean": 0.0028994211461395025,
+      "pull_change_peak": 5.960464477539063e-08
+    }
+  },
+  "synthetic_order": {
+    "4": {
+      "reverse_order_max_m": 0.0,
+      "detached_vs_none_max_m": 0.0,
+      "curvature_only_peak_m": 1.4000003337860107
+    },
+    "16": {
+      "reverse_order_max_m": 0.0,
+      "detached_vs_none_max_m": 0.0,
+      "curvature_only_peak_m": 1.4000003337860107
+    }
+  },
+  "inference": {
+    "all_k": 41,
+    "max_iid_ci_disagreement": 3.9668268669856843e-13,
+    "boundary": {
+      "25": {
+        "finite_p": 0.07692992635048847,
+        "finite_interval": [
+          0.4580147888888889,
+          0.7727372444444445
+        ],
+        "iid_reference_p": 0.07692997208141605,
+        "iid_reference_interval": [
+          0.45801475223261096,
+          0.7727372775181741
+        ],
+        "reject": false
+      },
+      "26": {
+        "finite_p": 0.04034520033998636,
+        "finite_interval": [
+          0.4831555888888889,
+          0.7937174777777778
+        ],
+        "iid_reference_p": 0.0403452338759962,
+        "iid_reference_interval": [
+          0.48315554635100944,
+          0.7937175091292331
+        ],
+        "reject": true
+      },
+      "27": {
+        "finite_p": 0.01923863280100581,
+        "finite_interval": [
+          0.5087051666666667,
+          0.814271
+        ],
+        "iid_reference_p": 0.01923865414210013,
+        "iid_reference_interval": [
+          0.5087051245215516,
+          0.8142710332366502
+        ],
+        "reject": true
+      }
+    }
+  },
+  "gate_cases": [
+    "equal",
+    "strict",
+    "five",
+    "just_below"
+  ],
+  "synthetic_exports": {
+    "scope": "synthetic fixtures only",
+    "accepted_complete_k": 26,
+    "accepted_incomplete_k": 25,
+    "negative_mutations": {
+      "summary_digest": "summary mismatch",
+      "receipt_root": "receipt not reproduced from tables and commitments",
+      "file_digest": "table commitments",
+      "duplicate_job_id": "duplicate or malformed job digest",
+      "shard": "order or shard",
+      "duplicate_cell": "cell identity",
+      "cell_truth": "inconsistent within-block truth",
+      "nonfinite": "non-finite measurement",
+      "incorrect_sign": "derived field mismatch: e_P",
+      "mismatched_checkpoint_time": "checkpoint conflict",
+      "H0_control": "H=0 control changed",
+      "false_common_coverage": "derived field mismatch: rim",
+      "infeasible_rms": "RMS infeasible",
+      "contrast_reversal": "derived field mismatch: L",
+      "wrong_default": "derived field mismatch: default_L",
+      "wrong_interaction": "derived field mismatch: interaction_H_MAE",
+      "forged_success": "block gate mismatch",
+      "twice_fit_time": "receipt not reproduced from tables and commitments",
+      "finite_replaced_by_iid": "finite_p",
+      "wrong_resampling": "paired quantile default_J",
+      "missing_block": "table commitments",
+      "silent_complete_cases": "complete-case reporting"
+    }
+  }
+}

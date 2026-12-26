@@ -1,0 +1,62 @@
+{
+  "id": "RC-two-pair-pilot-v1",
+  "question": "在同一优化器中，原层序相对冻结反查的粗糙度交互，在行内合成后才做纵向滤波时保留多少？分离层序、纵向混合时点、材质学习和计算成本。",
+  "parent": "c314a6fd9fad06e261c13f6b96b45b8846b0ed3b",
+  "source": "3af72a89980529a5624d38d516d17c945f597bcf",
+  "blobs": {
+    "factorial/solver.py": "8512416f9693ab920e7aa79313abbcc257144e72",
+    "fair_ablation/control.py": "9bb4ab61702ba6ace47459ff4f833f2a1691ad02",
+    "renderer_nullspace/row_splat.py": "8bb71f49343d5d0899aaff9aa23df25b8dd70835"
+  },
+  "scope": "先登记后运行。只用指定 Git 对象和本目录独立合成数据，CPU 单线程累计运行预算 3600 s 内。无既有实验、未提交外部代码、外部场景或真实资料。不做推断统计和模型选择。",
+  "scenes": {
+    "dev": [
+      317731,
+      510053
+    ],
+    "mini": [
+      684239,
+      927413
+    ],
+    "n": 48,
+    "gsd_m": 0.5,
+    "angles_deg": [
+      -20,
+      20
+    ],
+    "noise_sd": 0.015,
+    "psf_px": 0.65,
+    "rough_rms_m": 0.17,
+    "shape": [
+      "real",
+      "paint"
+    ],
+    "roughness": [
+      "smooth",
+      "rough"
+    ],
+    "phase": [
+      "common",
+      "split"
+    ],
+    "description": "每个独立种子固定同一个缓坡、随机二维椭圆真坑模板（约 1 m 深，4 m 半径）及同貌伪坑，粗糙底面加独立频率的二维起伏。真与伪共用地面辐亮度表达式、光照和传感器噪声，伪坑无几何坑。共相位及左右不同照明相位两档，几何不变。独立于拟合器的高密度连续地形求交、2x2 像素积分及卷积。"
+  },
+  "methods": [
+    "pull",
+    "layers",
+    "post",
+    "prototype",
+    "mass",
+    "mass_post"
+  ],
+  "meaning": "冻结原 Pull、原 Layers、单行层序合成后再归一纵滤、既有 RowSplat 原型（材质先纵滤）、不分层二维质量归一、不分层行内归一后纵滤。六者统一最后的原探测器 PSF。禁止按条件换核、换优化器或重拟合。主消融为 layers 到 post，另列 prototype。",
+  "material": [
+    "learn",
+    "fixed"
+  ],
+  "optimizer": "沿用 Scene 的 scan 初值与 c0、伪 Huber 光度、掩膜、锚、曲率、预条件、动量及夹取。target=weight=precision=0，固定材质仅清零材质更新，保留运算。每一份双景的 12 次起点逐字节相同。共同初始化耗时另列。原 pull、layers 必须与未改的 Scene.fit 的学习材质对照一致。",
+  "budget": "每次 100 步。主读数为每幅双景 12 个组合的最短 100 步单线程计时预算，按每次已完整运行的最后一步读取，余量闲置。另报固定 25、100 步、0 步。使用 perf_counter_ns 实测墙时并另记 CPU 时间。每步存档开销一致，热身独立固定图案。按种子置换各渲染器顺序。存步数供复核，复算不因重计时而改读出。若零步则读初始化，不删失败。",
+  "holdout": "先在 dev 两个种子检查程序。小留出两种子首次生成前冻结代码并提交，不调参，只执行一次评估和原样核验。留出不参与开发预算、选步、方案或阈值选择。",
+  "metrics": "共同固定中心 [10:38,10:38]。主量逐图绝对高程 MAE m，次量高程梯度误差 RMS m/m、坑深偏差（距模板中心归一半径 <=0.4 的均值与 1.2..1.6 环带均值之差）、伪坑超额凹陷、地形粗糙度误差。单列初始化。按种子先配对，再等权报告，分开发/留出，分材质、相位、真伪与预算。",
+  "contrast": "同一场景 G=MAE_pull−MAE_method，正表示该方法更好。I=G_rough−G_smooth。报告 I_layers、I_post、I_prototype 及变化量，原交互绝对值至少 5 mm 才报保留比例。分解相同预算下 post/layers 与 mass_post/mass 的差中之差。逐一报告相对 pull 的损害和负结果，不借用原输出数值。"
+}

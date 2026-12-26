@@ -1,0 +1,31 @@
+{
+  "id": "E008.same.B-minus-A.mm.v1",
+  "stage": "proposed_only_not_authorized_for_release",
+  "dataset": "LRO-L-LOLA-3-RDR-V1.0",
+  "doi": "10.17189/1520652",
+  "product_version": "V1.04",
+  "plan_sha256": "df8d7d59e89c2bce20a97cea517de515536792e6ae92dd0ea6b7bd20d9434f78",
+  "join": {
+    "source": "../lunokhod_sites/edges.csv",
+    "sha256_lf": "e053ec847e5f4020cac2e14a908eab03b7b14456de7690a44c6bbac2ad3970df",
+    "filter": "kind == same",
+    "order": "original filtered order, one-based",
+    "row_count": 696,
+    "weight": "1/inv_weight"
+  },
+  "format": "UTF-8 JSON Lines, LF",
+  "only_columns": {
+    "same_id": "integer 1..696, strictly consecutive",
+    "delta_mm": "integer RADIUS_B minus RADIUS_A in mm, or null",
+    "flags_a": "array of reason strings from endpoint A",
+    "flags_b": "array of reason strings from endpoint B"
+  },
+  "rules": [
+    "Batch stop prohibits release. Keep all failure rows privately.",
+    "Include every frozen same-frame edge including both endpoint flags.",
+    "delta_mm is null iff either flags array is nonempty. Zero is a valid delta.",
+    "No absolute endpoints, cross-frame edges, coordinates, raw words or predictions.",
+    "One external approval for any publication, separately from reading.",
+    "Retain dataset citation, PRODUCT_ID list, methods, plan and file digests alongside."
+  ]
+}

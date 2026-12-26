@@ -1,0 +1,152 @@
+{
+  "id": "C006",
+  "kind": "simulation",
+  "statement": "真坑的格网高程 MAE 从 0.250 m 降到 0.126 m，缘底高差的绝对误差却从 0.209 m 升至 0.394 m。常零面在整幅高程上仅差 0.084 m。",
+  "limitations": "这是主条件 64 张有坑表面的描述统计。覆盖区固定为内部 48×48，形态评价使用已知位置。单面平均偏向占地更大的小起伏背景。",
+  "checks": [
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "methods",
+        "zero",
+        "P",
+        "measured"
+      ],
+      "value": 64
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "methods",
+        "zero",
+        "P",
+        "coverage"
+      ],
+      "value": 1.0
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "methods",
+        "zero",
+        "P",
+        "mae_m"
+      ],
+      "value": 0.08425228976028028
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "methods",
+        "zero",
+        "P",
+        "depth_ae_m"
+      ],
+      "value": 0.8511102101877117
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "methods",
+        "init_mean",
+        "P",
+        "measured"
+      ],
+      "value": 64
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "methods",
+        "init_mean",
+        "P",
+        "coverage"
+      ],
+      "value": 1.0
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "methods",
+        "init_mean",
+        "P",
+        "mae_m"
+      ],
+      "value": 0.25021542499042326
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "methods",
+        "init_mean",
+        "P",
+        "depth_ae_m"
+      ],
+      "value": 0.2086509092335992
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "methods",
+        "refined",
+        "P",
+        "measured"
+      ],
+      "value": 64
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "methods",
+        "refined",
+        "P",
+        "coverage"
+      ],
+      "value": 1.0
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "methods",
+        "refined",
+        "P",
+        "mae_m"
+      ],
+      "value": 0.12606882444207412
+    },
+    {
+      "run": "E003",
+      "path": [
+        "conditions",
+        "main",
+        "methods",
+        "refined",
+        "P",
+        "depth_ae_m"
+      ],
+      "value": 0.39377365968714134
+    }
+  ]
+}
