@@ -76,6 +76,11 @@ class Gate(unittest.TestCase):
             windows.coverage(spans)
 
     def test_angles_and_grid(self):
+        from eimmart_sim import physics, checks
+        self.assertIs(checks.inspect, sim.inspect)
+        self.assertIs(physics.world, sim.base.world)
+        self.assertIs(physics.radiance, sim.base.radiance)
+        self.assertEqual(physics.R, sim.R)
         surf = sim.Surface(self.case)
         self.assertTrue(0 < surf.lon0 < np.pi)
         truth = surf.truth()
