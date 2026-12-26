@@ -38,10 +38,10 @@ def identity_dev():
     return verify
 
 
-def evaluate(g,scene,setting,verify):
+def evaluate(g,scene,setting,verify,predictor=compare):
     regime = scene["regime"]
     noise = "calibrated" if setting=="calibrated" else regime
-    outputs = compare(scene["y"],noise=noise)
+    outputs = predictor(scene["y"],noise=noise)
     x = scene["x"]
     ref = outputs["det","full"][1]
     old = np.asarray(ref["upper"])[:,:7]
@@ -49,7 +49,11 @@ def evaluate(g,scene,setting,verify):
     values = np.stack([base]+[result[0]["update"] for result in outputs.values()])
     losses = metrics(values-x)
     rows = []
-    for (key,(images,info)),trial in zip(outputs.items(),losses[1:],strict=True):
+    post = scene.get("released",False)
+    if post:
+        from disclosed import local_scores
+        core,shape,strict = local_scores(x,values)
+    for i,((key,(images,info)),trial) in enumerate(zip(outputs.items(),losses[1:],strict=True)):
         method,variant = key
         delta = losses[0]-trial
         lb = np.array(info["lb"])
@@ -74,6 +78,9 @@ def evaluate(g,scene,setting,verify):
                                 upper),"no refund")
         flags = dict(action=int(moved),useful=int(useful),worse=int(worse),gap=int(gap),
                      miss=int(not lo<=TRUE_T[regime]<=hi))
+        if post:
+            flags.update(central=int(useful and core[i]),shape=int(useful and shape[i]),
+                         strict=int(strict[i]),lossy=int(useful and strict[i]))
         error = verify(g,scene,method,variant,noise,info,[losses[0],trial],delta,flags)
         if error is not None:
             need(error<2e-11,("public mismatch",g,scene["family"],regime,error))
@@ -104,13 +111,13 @@ def summarize(rows):
                 cheaper=int(np.sum(fees< -1e-12)),dearer=int(np.sum(fees>1e-12)))
 
 
-def assemble(rows,batch):
+def assemble(rows,batch,n_methods=len(METHODS)):
     blocks = defaultdict(list)
     for s in rows:
         blocks[s["setting"],s["regime"],s["method"],s["variant"]].append(s)
     result = {}
     count = 4 if batch=="dev" else 64
-    need(len(blocks)==len(METHODS)*2*(4 if batch=="dev" else 3),"strata")
+    need(len(blocks)==n_methods*2*(4 if batch=="dev" else 3),"strata")
     for (setting,regime,method,variant),part in blocks.items():
         need(len(part)==len({(x["group"],x["family"]) for x in part})==4*count,"stratum")
         report = summarize(part)
@@ -134,8 +141,8 @@ def pin_matrices():
     return out
 
 
-def run(batch):
-    numerical = test()
+def run(batch,predictor=compare,n_methods=len(METHODS),checks=None):
+    numerical = test() if checks is None else checks
     mat = pin_matrices()
     from relief_fission import generate
     if batch=="dev":
@@ -149,11 +156,13 @@ def run(batch):
     for group,scenes in cases:
         need(len(scenes)==(8 if batch=="dev" else 12),"case set")
         for scene in scenes:
+            if batch=="disclosed":
+                scene["released"] = True
             for setting in settings:
-                rows.extend(evaluate(group,scene,setting,verify))
+                rows.extend(evaluate(group,scene,setting,verify,predictor))
         if group<4 or (group+1)%8==0:
             print(batch,group+1,"groups",len(rows),"rows",flush=True)
-    report = assemble(rows,batch)
+    report = assemble(rows,batch,n_methods)
     report.update(tests=numerical,matrices=mat)
     if batch!="dev":
         from disclosed import vote

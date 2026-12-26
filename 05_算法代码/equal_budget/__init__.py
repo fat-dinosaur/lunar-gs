@@ -13,12 +13,16 @@ def compare(y, *, noise="calibrated"):
 
     Each key has its own coverage, never choose a winner using its score.
     """
+    return _compare(y,noise,margins)
+
+
+def _compare(y,noise,margin_function):
     need(noise in engine.MODES, "noise")
     data = engine.terms(y,bank.ACTIVE)
     b,d,c,v,_,_ = data
     ref,doc = engine.apply(y,bank.ACTIVE,data,noise)
     lo,hi = doc["interval"]
-    fee = margins(v,noise=="calibrated",lo,hi)
+    fee = margin_function(v,noise=="calibrated",lo,hi)
     need(np.array_equal(fee["det"],np.array(doc["upper"])[:,:7]),"reference margins")
     extra,charge,ids = waves.pooled(y,b,lo,hi,.008)
     need(ids==doc["waves"],"phase set")
@@ -27,7 +31,7 @@ def compare(y, *, noise="calibrated"):
     columns = np.concatenate([d,extra[None]])
     score = np.column_stack((c,(dual(extra)*(y-b)).sum(axis=(-1,-2))))
     result = {}
-    for name in METHODS:
+    for name in fee:
         full = np.column_stack((fee[name],charge))
         for variant,n in (("full",8),("no_phase",7)):
             upper = full[:,:n]
