@@ -1,0 +1,556 @@
+\section{Derivative recovery from a finite integer window}
+\label{sc:section}
+
+Fix \(0<B<\pi\). Let \(X_B\) consist of the real functions in
+\(L^\infty(\mathbb R)\) with distributional Fourier support in
+\([-B,B]\), equipped with the supremum norm. We use the inverse Fourier phase \(e^{ix\xi}\).
+We take the smooth representative, obtained by convolving with the inverse
+transform of a smooth compactly supported multiplier equal to one near
+\([-B,B]\). In particular, point evaluation and differentiation at a point
+are bounded functionals.
+
+For an integer \(R\ge1\), write \(\mathsf{S}_Rg=(g(j))_{j=-R}^R\). The minimax
+radius for recovering the derivative at the origin is
+\[
+ D_R(\epsilon)=\inf_{\mathcal E}
+ \sup_{\substack{g\in X_B,\ \|g\|_\infty\le1\\
+                 e\in\mathbb R^{2R+1},\ \|e\|_\infty\le\epsilon}}
+ \bigl|g'(0)-\mathcal E(\mathsf{S}_Rg+e)\bigr|,
+\]
+where the infimum includes all maps from \(\mathbb R^{2R+1}\) to
+\(\mathbb R\). The error bound applies separately to each sample.
+All logarithms are natural. Set \(\log_+s=\max(0,\log s)\) for \(s>0\)
+and \(\log_+0=0\). Define
+\begin{equation}
+\label{sc:parameters}
+\begin{aligned}
+ q&=\tan^2(B/4), & \ell&=\log_+(\epsilon/q^R),\\
+ W&=\log\bigl(1+R/(1+\ell)\bigr),&
+ \Phi&=W+\log\bigl(1+\min\{\ell,W\}\bigr).
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Uniform noise increment]
+\label{sc:main}
+For \(R\ge1\) and \(\epsilon>0\),
+\begin{equation}
+\label{sc:increment}
+ \left|\frac{D_R(\epsilon)-D_R(0)}{\epsilon}-\Phi\right|
+ \le C_B .
+\end{equation}
+The zero-noise radius satisfies \(D_R(0)\le C_B q^R\).
+The constants may be chosen uniformly for \(B\) in any compact
+subinterval of \((0,\pi)\).
+\end{theorem}
+
+For example, if \(\epsilon=q^R\exp(R^\beta)\) with fixed
+\(0<\beta<1\), the normalized increment is
+\((1-\beta)\log R+\log\log R+O_{B,\beta}(1)\).
+Subtracting \(D_R(0)\) in \eqref{sc:increment} permits arbitrarily
+small positive budgets. When \(\Phi\) stays bounded the estimate gives
+only a bounded normalized increment.
+
+We use an equivalent scale throughout the proof. Put
+\begin{equation}
+\label{sc:scale}
+ a=\min(R,\ell),\quad
+ D=1+\log_+\frac R{1+a},\quad
+ L=1+\frac aD,\quad V=\log(1+R/L).
+\end{equation}
+Then \(V=\Phi+O(1)\) with an absolute constant. If \(\ell\ge R\),
+both quantities are bounded. Otherwise \(x=R/(1+\ell)\ge1/2\),
+\(D\asymp1+W\), and
+\[
+ \frac RL=x\frac{D(1+\ell)}{D+\ell},\qquad
+ \frac12\min(D,1+\ell)\le\frac{D(1+\ell)}{D+\ell}
+ \le\min(D,1+\ell).
+\]
+The assertion follows by taking logarithms. In this section, constants
+denoted by \(C,c>0\) may change between occurrences. Unless otherwise
+indicated they depend only on \(B\), locally uniformly in \(0<B<\pi\).
+
+\subsection{Reduction to a weighted approximation problem}
+
+For a trigonometric polynomial \(p\), let \(\|p\|_{\mathcal A}\) denote
+the sum of the absolute values of its complex exponential coefficients.
+For \(p(\xi)=\sum_{j=1}^R b_j\sin(j\xi)\) with real coefficients, this
+is \(\sum_j|b_j|\). Define
+\[
+ \mathcal R_B(p)=
+ \sup_{\substack{g\in X_B\\ \|g\|_\infty\le1}}
+ \left|g'(0)-\sum_{j=1}^R b_j\,\frac{g(j)-g(-j)}2\right|.
+\]
+Then
+\begin{equation}
+\label{sc:dual}
+\begin{aligned}
+ D_R(\epsilon)
+ &=\sup_{\substack{\|g\|_\infty\le1,\ g\in X_B\\
+                    \|\mathsf{S}_Rg\|_\infty\le\epsilon}}|g'(0)|\\
+ &=\min_p\bigl(\mathcal R_B(p)+\epsilon\|p\|_{\mathcal A}\bigr),
+ \qquad
+ \mathcal R_B(p)\ge\sup_{|\xi|\le B}|\xi-p(\xi)| .
+\end{aligned}
+\end{equation}
+Here and below the minimum runs over real sine polynomials of degree
+at most \(R\). For the first equality, data equal to zero admit \(g\)
+and \(-g\) from the displayed set. For arbitrary feasible data, half the
+difference of any two compatible inputs lies in the same set. The midpoint
+of the extreme possible derivative values, using the supremum and infimum,
+therefore attains the radius.
+
+For \(\epsilon>0\), extend the derivative functional from the graph
+\((g,\mathsf{S}_Rg)\) by Hahn--Banach with ambient norm
+\(\max(\|g\|_\infty,\|y\|_\infty/\epsilon)\) on \((g,y)\).
+If the second component has weights \(a_j\), the first component
+acts as \(g'(0)-\sum_j a_jg(j)\). The extension norm equals the norm
+of this residual plus \(\epsilon\sum_j|a_j|\).
+For \(\epsilon=0\), extend from \(\ker \mathsf{S}_R\) instead. The difference
+between the derivative functional and this extension factors through
+\(\mathsf{S}_R\). Antisymmetrizing the weights cannot increase either term, by
+reflection of the inputs. This proves the minimum formula, since every
+such linear rule also gives an upper bound. Testing on
+\(g(x)=\sin(x\xi)\) proves the last inequality.
+
+\subsection{A differentiator with controlled coefficient sum}
+
+The construction spreads the transition of a periodic approximation
+to \(\xi\) over an interval of length comparable to \(\sqrt{L/R}\)
+near the ends of a period. The cost of this change in the passband
+determines the scale in \eqref{sc:scale}.
+
+\begin{lemma}[Differentiation kernel]
+\label{sc:filter}
+For each \(R\ge1\) and \(\epsilon\ge0\) there is a real sine polynomial
+\(p\) of degree at most \(R\) such that
+\begin{equation}
+\label{sc:filtercost}
+ \|p\|_{\mathcal A}\le V+C,\qquad
+ \|p\|_\infty+\operatorname{Var}_{[-\pi,\pi]}p\le C.
+\end{equation}
+The multiplier \(i(\xi-p(\xi))\) on \([-B,B]\) extends to the Fourier
+transform of an \(L^1(\mathbb R)\) kernel of norm at most
+\(C(q^R+\epsilon)\). In particular,
+\(\mathcal R_B(p)\le C(q^R+\epsilon)\), also for spectra meeting the
+endpoints. For \(\epsilon=0\) the same construction gives
+\begin{equation}
+\label{sc:comparison}
+\begin{aligned}
+ \sup_{|\xi|\le B}|\xi-p(\xi)|&\le Cq^R/\sqrt R,\\
+ |p(\pi-u)-(\pi-u)|&\le C e^{-cRu^2}
+ \quad(0\le u\le\pi-B).
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+It suffices to treat large \(R\). For the finitely many smaller radii,
+one can use \(p=0\) and a fixed smooth cutoff for the multiplier.
+Let \(b_0=\cos B\), \(z=1+\cos\xi\), \(\gamma=-\log q\), and
+\[
+ y(z)=\frac{3+b_0-2z}{1-b_0},\qquad
+ F(z)=\gamma-\operatorname{arcosh}y(z)\quad(0\le z\le1+b_0).
+\]
+Thus \(F(0)=0\) and \(F'(z)=[(1+b_0-z)(2-z)]^{-1/2}\).
+In particular \(F\) has nonnegative Taylor coefficients at zero.
+Write \(\mathcal T_n\) for the Chebyshev polynomial of the first kind.
+For a constant \(\alpha\in(0,1/4)\) to be fixed, set
+\begin{equation}
+\label{sc:construction}
+\begin{aligned}
+ K&=\lfloor\alpha a/D\rfloor,\qquad n=R-K,\qquad
+ \sigma=\sqrt{(K+1)/n},\\
+ P_K(z)&=\sum_{j=0}^K \bigl([s^j]\exp(nF(s))\bigr)z^j,\qquad
+ h(\xi)=q^n \mathcal T_n(y(z))P_K(z).
+\end{aligned}
+\end{equation}
+Here \([s^j]\) extracts a Taylor coefficient. The even polynomial
+\(h\) has trigonometric degree at most \(R\) and
+\(\sigma^2\asymp L/R\) once \(\alpha\) is fixed.
+
+\emph{Passband cost.}
+On \(|\xi|\le B\), we have \(|h|\le U=q^nP_K(2)\).
+We claim that \(\alpha\) can be chosen to ensure
+\begin{equation}
+\label{sc:pass}
+ U\le q^R e^{\delta a}\le\min(q^R+\epsilon,e^{-\gamma R/2}),
+ \qquad \delta=\tfrac12\min(1,\gamma).
+\end{equation}
+For \(K=0\) this is immediate. Otherwise choose a fixed small
+\(b>0\) so that \(s=bK/n\le(1+b_0)/2\). Positivity gives
+\(P_K(2)\le(2/s)^K e^{nF(s)}\le(C n/K)^K\), since \(F(s)\le Cs\).
+Enlarge \(C\) so that \(K\log(CR/K)\) increases on \((0,R]\).
+Using \(a\ge D/\alpha>1\) and \(\log(R/a)\le D-1+\log2\), we obtain
+\[
+ \log(U/q^R)
+ \le K\log(CR/K)
+ \le\frac{\alpha a}{D}\log(CRD/(\alpha a))
+ \le\alpha a\bigl(2+\log(2C/\alpha)\bigr).
+\]
+This proves \eqref{sc:pass} upon decreasing \(\alpha\).
+
+\emph{Normalization.}
+For \(B\le|\xi|\le\pi\) the hyperbolic representation of \(\mathcal T_n\)
+gives
+\[
+ \tfrac12 e^{-nF(z)}P_K(z)\le h(\xi)\le e^{-nF(z)}P_K(z)\le1 .
+\]
+Indeed the last product is the mass of indices \(0,\ldots,K\)
+when the nonnegative terms of the series for \(e^{nF(z)}\) are
+normalized to sum to one. At \(z=1+b_0\) use continuity. The mean index is \(nzF'(z)\) for
+\(0\le z<1+b_0\). If \(z\le c(K+1)/n\) with \(c>0\) small enough,
+this mean is at most \((K+1)/2\). Markov's inequality then gives
+\(h\ge1/4\) on an interval of length at least \(c'\sigma\) next to
+\(\pi\), since \(z=1-\cos(\pi-\xi)\) there. The negative part of \(h\)
+is supported in the passband and bounded by \(U\). Thus
+\(\mu=(2\pi)^{-1}\int_{-\pi}^\pi h\ge c'\sigma\), with a possibly
+smaller \(c'>0\). For \(H=h/\mu\), with periodic Fourier coefficients
+\(\widehat H_j\), this yields
+\begin{equation}
+\label{sc:mass}
+ \widehat H_0=1,\qquad
+ \sup_j|\widehat H_j|\le\frac1{2\pi}\int_{-\pi}^\pi|H|
+ \le1+2U/\mu,\qquad
+ \sum_j|\widehat H_j|^2\le C/\sigma .
+\end{equation}
+The last bound follows from Parseval and \(\|H\|_\infty\le C/\sigma\).
+
+Set \(p(\xi)=\int_0^\xi(1-H(s))\,ds\). This is a sine polynomial
+with \(b_j=-2\widehat H_j/j\). The variation and supremum bounds
+follow from \eqref{sc:mass}. With \(J=\lceil1/\sigma\rceil\),
+\[
+ \|p\|_{\mathcal A}
+ \le 2(1+2U/\mu)\sum_{j=1}^J\frac1j
+ +2\left(\sum_j|\widehat H_j|^2\sum_{j>J}j^{-2}\right)^{1/2}
+ \le 2\log J+C\le V+C .
+\]
+The exponentially small negative mass in \eqref{sc:pass} gives
+\((U/\mu)\log(J+1)=O(1)\). This preserves the coefficient of the
+logarithm.
+
+\emph{Operator residual.}
+On the passband \(|1-p'|\le CU/\sigma\).
+To estimate its primitive on \(0\le\xi\le B\), put
+\(\xi=2\arcsin(\sin(B/2)\sin(\theta/2))\).
+Then \(y=-\cos\theta\), and both \(d\xi/d\theta\) and
+\(P_K(1+\cos\xi)\) are nonnegative and nonincreasing on
+\(0\le\theta\le\pi\). Integrating the factor
+\((-1)^n\cos(n\theta)\) against their product gives a bound
+\(C P_K(2)/n\) on every initial subinterval. Consequently
+\[
+ \sup_{|\xi|\le B}|\xi-p(\xi)|\le CU/(n\sigma).
+\]
+Extend \(i(\xi-p(\xi))\) linearly to zero over an interval of
+length \(1/n\) at each end of the band, then by zero elsewhere.
+Call the extension \(m\). By Plancherel and Cauchy--Schwarz with
+weight \(1+(x/n)^2\),
+\[
+ \|\check m\|_1\le C\sqrt n\bigl(\|m\|_2+n^{-1}\|m'\|_2\bigr)
+ \le CU/(\sqrt n\,\sigma)\le C(q^R+\epsilon).
+\]
+For \(g_\lambda(x)=g(\lambda x)\), \(0<\lambda<1\), insert a smooth
+cutoff supported inside the band and equal to one near the spectrum
+of \(g_\lambda\). This identifies convolution by \(\check m\)
+with the derivative residual on \(g_\lambda\). Let \(\lambda\uparrow1\)
+and use dominated convergence in the convolution. This argument
+avoids multiplying a spectral distribution by a nonsmooth extension.
+
+When \(\epsilon=0\), we have \(K=0\), \(n=R\) and \(U=q^R\).
+The first estimate in \eqref{sc:comparison} follows. Outside the band
+\(F(z)\ge cz\), so
+\(|H(\pi-r)|\le C\sqrt R\,e^{-cRr^2}\) for \(0\le r\le\pi-B\).
+Integrating from \(B\) to \(\pi-u\) and using the endpoint estimate
+gives the second bound after decreasing \(c\).
+\end{proof}
+
+\subsection{Extrapolation and coefficient bounds}
+
+The lower bound uses two estimates for the same polynomial. Accuracy on
+the frequency band bounds an analytic function on a fixed complex disk.
+A bound on a short real interval near the end of a period then gives
+an improved estimate there. We allow the band to shrink quadratically
+with the distance to the endpoint.
+
+\begin{lemma}[Extrapolation on a slice]
+\label{sc:extrap}
+Fix \(A\ge1\). There exist \(u_0\in(0,e^{-1})\) and \(c,C>0\),
+depending only on \(A,B\), with the following property.
+Suppose \(0<u\le u_0\), \(B-Au^2\le b\le B\),
+\(|w|\le A\), and \(Q\) is a real sine polynomial of degree at most
+\(R\) satisfying
+\[
+ \sup_{|x|\le b}|Q(x)-wx|\le\epsilon Z,\qquad
+ \sup_{|s|\le u}|Q(\pi-s)|\le M
+\]
+for \(Z,M\ge0\). Then
+\begin{equation}
+\label{sc:propagation}
+ |Q(\pi-u)-w(\pi-u)|
+ \le C(1+M)e^{-cRu^2}
+    +C(1+Z)e^{\ell-cRu^2\log(1/u)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(q_b=\tan^2(b/4)\), \(\gamma_b=-\log q_b\),
+\(\gamma=-\log q\), and \(l_b=\sin^2(b/2)\). Let \(p_*\) be the
+zero-noise polynomial of Lemma~\ref{sc:filter} for bandwidth \(b\).
+Its bounds hold uniformly after reducing \(u_0\) so that \(b\)
+ranges in a compact subinterval of \((0,\pi)\) and \(\pi-u>b\).
+Choose the analytic branch
+\[
+ g_b(s)=\operatorname{arcosh}\frac{\cos s+1-l_b}{l_b},
+ \qquad g_b(0)=\gamma_b,
+\]
+with positive real part on a fixed disk \(|s|\le r_0\).
+The second derivative at zero is \(-1/(2\cos(b/2))\).
+After decreasing \(r_0\), there exist \(a_0,d_0,d_1>0\) such that
+\begin{equation}
+\label{sc:quadratic}
+ a_0s^2\le\gamma_b-g_b(s)\le d_0s^2
+ \quad(s\in[-r_0,r_0]),\qquad
+ 0\le\gamma_b-\gamma\le d_1u^2.
+\end{equation}
+
+Let \(N=R+1\) and define
+\[
+ f(s)=\bigl[Q(\pi-s)-wp_*(\pi-s)\bigr]\sin s\,e^{-Ng_b(s)} .
+\]
+We have
+\begin{equation}
+\label{sc:disk}
+ \sup_{|s|\le r_0}|f(s)|\le Cq^R(1+Z)e^\ell.
+\end{equation}
+Indeed, \((Q(x)-wp_*(x))\sin x\) is a polynomial \(G\) of degree
+at most \(N\) in \(y=(\cos x-1+l_b)/l_b\). On \([-1,1]\)
+its modulus is at most \(\epsilon Z+Cq_b^R\). The polynomial
+\(\zeta^N G(-(\zeta+\zeta^{-1})/2)\) has the same bound on the unit
+circle. Apply the maximum modulus principle at
+\(\zeta=e^{-g_b(s)}\). On the real interval
+\(|s|\le\theta u\) with \(0<\theta<1\),
+\begin{equation}
+\label{sc:real}
+ |f(s)|\le Cu(1+M)\exp(-N\gamma_b+Nd_0\theta^2u^2).
+\end{equation}
+
+Choose \(\theta\) so that \(d_0\theta^2<a_0/4\).
+Set \(J=2/\theta\) and choose \(\lambda>0\) with
+\(\lambda\log J<a_0/4\). Truncate the Taylor series of \(f\)
+at zero to degree \(k=\lceil\lambda Nu^2\rceil\). By
+\eqref{sc:disk}, the remainder on \(|s|\le u\le r_0/2\) is at most
+\[
+ Cq^R(1+Z)e^\ell (u/r_0)^{k+1}.
+\]
+By the rescaled unit disk argument, the value of this polynomial
+at \(u\) is at most \(J^k\) times its maximum modulus on the real
+segment \([-\theta u,\theta u]\). Using \eqref{sc:real} and dividing by
+\(\sin u\,e^{-Ng_b(u)}\), the real-interval contribution is at most
+\(C(1+M)e^{-a_0 Nu^2/2}\). The two remainder terms together give at most
+\[
+ C(1+Z)\exp\bigl\{\ell+Nu^2[d_1-\lambda\log(r_0/(Ju))]\bigr\}.
+\]
+Here the extra power of \(u\) cancels the division by \(\sin u\),
+and \(q^R e^{N\gamma_b}\le C e^{d_1Nu^2}\).
+Decreasing \(u_0\) gives
+\[
+ d_1-\lambda\log(r_0/(Ju))\le-(\lambda/2)\log(1/u).
+\]
+Adding back the comparison error
+from \eqref{sc:comparison} proves \eqref{sc:propagation}.
+\end{proof}
+
+The logarithm multiplying \(Ru^2\) in \eqref{sc:propagation}
+determines the second term in \(\Phi\). The next lemma records
+the choice of the lower limit for the integration in \(u\).
+
+\begin{lemma}[Cutoff scale]
+\label{sc:cutoff}
+Fix \(0<u_0<e^{-1}\) and \(c>0\). Take \(K_0\) sufficiently large
+in terms of \(c,u_0\), and put \(h^2=K_0 L/R\).
+If \(h>u_0/2\), then \(V\le\log(1+4K_0/u_0^2)\).
+Otherwise \(2\log(1/h)=V+O_{K_0}(1)\) and
+\begin{equation}
+\label{sc:cutoffbound}
+ \ell\le(c/2)Ru^2\log(1/u)\qquad(h\le u\le u_0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first claim follows from \eqref{sc:scale}.
+If \(h\le u_0/2\), then \(L<R\), so \(\ell=a<R\).
+Since \(L\le1+a\),
+\[
+ \ell\le LD\le L[1+\log(R/L)]
+     =L[1+\log K_0+2\log(1/h)].
+\]
+As \(\log(1/h)\ge1\), take \(K_0\) so large that
+\(3+\log K_0\le cK_0/2\). This gives \eqref{sc:cutoffbound} at \(h\).
+The function \(u^2\log(1/u)\) increases up to \(u_0\).
+The comparison with \(V\) follows from \(R/L=K_0/h^2\).
+\end{proof}
+
+\begin{lemma}[A tapered sine integral]
+\label{sc:tent}
+For \(0<h\le u_0/2\) put
+\[
+ T_h(k)=\frac2\pi\int_h^{u_0}(1-u/u_0)\sin(ku)\,\frac{du}{u}.
+\]
+For every real \(k\), with \(\operatorname{sgn}(0)=0\),
+\begin{equation}
+\label{sc:tentbounds}
+\begin{aligned}
+ 1-|T_h(k)|&\ge c\bigl[(1+u_0|k|)^{-1}+\min(1,h|k|)\bigr],\\
+ |T_h(k)-\operatorname{sgn}(k)|&\le
+ C\bigl[(1+u_0|k|)^{-1}+h|k|\bigr]
+\end{aligned}
+\end{equation}
+for absolute \(c,C>0\).
+\end{lemma}
+
+\begin{proof}
+It suffices to consider \(k>0\).
+The limit of \(T_0(k)\) as \(k\to\infty\) is one by the Dirichlet
+integral. Indeed, inserting \(e^{-s x}\) in the integral of
+\((\sin x)/x\) over the positive axis gives \(\arctan(1/s)\)
+by differentiation in \(s>0\). The tail beyond \(b>0\) is
+bounded by \(2/b\) uniformly down to \(s=0\) by monotonicity.
+Differentiating \(T_0\) and integrating back from infinity gives
+\[
+ 1-T_0(k)=\frac2\pi\int_{ku_0}^\infty
+             \frac{1-\cos x}{x^2}\,dx
+ \asymp (1+ku_0)^{-1}.
+\]
+For the lower estimate, integrate over \([b,2b]\) with \(b=4+ku_0\).
+The integral of \(1-\cos x\) there is at least \(b-2\).
+The upper estimate and \(|T_h(k)-T_0(k)|\le2kh/\pi\)
+give the second inequality. When \(kh\le\pi/2\), the deleted part
+is at least \(2kh/\pi^2\) and at most
+\((2/\pi)\int_0^{\pi/2}(\sin x)/x\,dx<1\).
+Since \(0\le T_0(k)\le1\), this proves the first inequality
+when \(T_h(k)\ge0\) and leaves a fixed positive gap when it is
+negative. For \(kh>\pi/2\), the weight is decreasing, so
+\(|T_h(k)|\le4/(\pi kh)\le8/\pi^2<1\).
+\end{proof}
+
+\begin{proposition}[Coefficient cost]
+\label{sc:cost}
+For every fixed \(\delta>0\), every \(\epsilon>0\) and every real
+sine polynomial \(p\) of degree at most \(R\),
+\begin{equation}
+\label{sc:lower}
+ \|p\|_{\mathcal A}+
+ \frac{\delta}{\epsilon}\sup_{|\xi|\le B}|\xi-p(\xi)|
+ \ge V-C_{B,\delta}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let \(b_j\) denote the sine coefficients of \(p\).
+Set \(Z=\epsilon^{-1}\sup_{|x|\le B}|x-p(x)|\).
+Use Lemma~\ref{sc:extrap} with \(b=B\), \(w=1\), and choose
+\(h\) by Lemma~\ref{sc:cutoff} for the resulting \(u_0,c\).
+We may assume \(h\le u_0/2\), since otherwise \(V\) is bounded.
+Set
+\[
+ S=\sum_{j=1}^R |b_j|(1-|T_h(j)|),\qquad
+ I=\frac2\pi\int_h^{u_0}(1-u/u_0)p(\pi-u)\,\frac{du}{u}.
+\]
+Then \(\|p\|_{\mathcal A}\ge S+I\) by expansion of the integrand.
+For \(h\le u\le u_0\) and real \(|s|\le u\), Lemma~\ref{sc:tent}
+also gives
+\[
+ |p(\pi-s)|\le\sum_j|b_j|\min(1,ju)\le C(u/h)S .
+\]
+Thus the same \(S\) that is left over in the integral bound controls
+the local amplitude needed for extrapolation. Equations
+\eqref{sc:propagation} and \eqref{sc:cutoffbound} imply
+\[
+ |p(\pi-u)-(\pi-u)|\le C[1+Z+(u/h)S]e^{-c'Ru^2}.
+\]
+Replacing \(p(\pi-u)\) by \(\pi-u\) in \(I\) gives
+\(2\log(1/h)+O_B(1)\). By \(s=u/h\) the error is at most
+\[
+ C\int_1^\infty (1+Z+sS)e^{-c'K_0 Ls^2}\frac{ds}{s}
+ \le 1+\tfrac12\delta Z+\tfrac12 S,
+\]
+provided \(K_0\) was chosen sufficiently large, since \(L\ge1\).
+Combining the bounds gives \eqref{sc:lower}.
+\end{proof}
+
+\subsection{Removing the zero-noise radius}
+
+For a budget below \(q^R\), an additive error of order \(q^R\)
+would obscure the noise increment. We control the coefficient sum
+of a rule that is optimal at zero noise.
+
+\begin{lemma}
+\label{sc:bandcost}
+Every real sine polynomial \(r\) of degree at most \(R\) satisfies
+\[
+ \|r\|_{\mathcal A}\le C q^{-R}\sup_{|\xi|\le B}|r(\xi)|.
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(l=\sin^2(B/2)\), \(s=(\cos\xi-1+l)/l\) and
+\(W_k(s)=1+2\sum_{j=1}^k\mathcal T_j(s)\), where \(\mathcal T_j\)
+is the Chebyshev polynomial of the first kind. By degree,
+\[
+ r(\xi)=\sin\xi\sum_{k=0}^{R-1}d_k W_k(s).
+\]
+For \(s=\cos\theta\), \(0\le\theta\le\pi\), take
+\(\xi=2\arcsin(\sqrt l\sin(\theta/2))\). Then
+\[
+ \sin\xi\,W_k(s)=
+ 2\sqrt l\,\sqrt{1-l\sin^2(\theta/2)}\sin((k+1/2)\theta).
+\]
+The factor preceding the sine is bounded away from zero.
+Orthogonality of the half-integer sines gives
+\(|d_k|\le C\sup_{|\xi|\le B}|r(\xi)|\).
+
+To estimate the full-period coefficients, put \(y=\pi-\xi\).
+Then \(-s=\cos y+(l^{-1}-1)(1+\cos y)\).
+The expansion of \(\mathcal T_j(-s)\) in cosines of \(y\) has
+nonnegative coefficients. Indeed, expand at \(\cos y\) by the
+finite Taylor formula. Differentiation preserves nonnegative
+Chebyshev combinations, since
+\(\mathcal T_m'(\cos y)=m\sin(my)/\sin y\) for \(m\ge1\)
+is a nonnegative cosine combination by the geometric sum.
+Products preserve the same property by the addition formula.
+Thus
+\[
+ \|\mathcal T_j(s)\|_{\mathcal A}
+ =\mathcal T_j(2/l-1)=\cosh(j\gamma)\le q^{-j},
+ \qquad \gamma=-\log q.
+\]
+Since \(\|\sin\xi\|_{\mathcal A}=1\), summing the two geometric
+progressions over \(j\) and \(k\) proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sc:main}]
+Lemma~\ref{sc:filter} gives \(D_R(0)\le Cq^R\).
+For \(\epsilon\ge q^R\), combine \eqref{sc:dual},
+Lemma~\ref{sc:filter}, and Proposition~\ref{sc:cost} with \(\delta=1\).
+The result is \(D_R(\epsilon)/\epsilon=V+O_B(1)\), and subtracting
+\(D_R(0)/\epsilon\) changes this by at most a constant.
+
+Now take \(0<\epsilon<q^R\), so \(V=\Phi=\log(1+R)\).
+By \eqref{sc:dual} the radius is concave in the budget. Therefore
+\[
+ \frac{D_R(\epsilon)-D_R(0)}{\epsilon}
+ \ge\frac{D_R(q^R)-D_R(0)}{q^R}\ge\log(1+R)-C.
+\]
+For the other direction let \(p_0\) attain the minimum in
+\eqref{sc:dual} at zero noise and let \(p_*\) be the zero-noise
+comparison polynomial from Lemma~\ref{sc:filter}.
+Testing on sines gives
+\[
+ \sup_{|\xi|\le B}|p_0(\xi)-p_*(\xi)|
+ \le D_R(0)+Cq^R/\sqrt R\le Cq^R .
+\]
+By Lemma~\ref{sc:bandcost},
+\(\|p_0\|_{\mathcal A}\le\|p_*\|_{\mathcal A}+C
+ \le\log(1+R)+C\).
+Using this particular rule in \eqref{sc:dual} proves the upper
+bound on the increment.
+\end{proof}

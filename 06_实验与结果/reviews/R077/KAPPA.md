@@ -15,7 +15,7 @@ $$
 $$
  D_R(y)=\sin y\sum_{k\ge R}c_k\cosh(k\gamma(y)).
 $$
-频带外延拓后级数在 $0<y<\pi$ 成立，理由同 [SPLIT 第 3 节](SPLIT.md)。$c_k=q^k\sqrt{\pi/(hk)}(1+O_B(k^{-1}))$。故对固定 $u>0$，置 $a_R=2\sqrt{h/R}$，由 Riemann 和
+将 $\cosh(k\gamma)$ 写回 $T_k((1-L+\cos y)/L)$ 后，级数在 $0<y<\pi$ 成立，理由同 [SPLIT 第 3 节](SPLIT.md)。$c_k=q^k\sqrt{\pi/(hk)}(1+O_B(k^{-1}))$。故对固定 $u>0$，置 $a_R=2\sqrt{h/R}$，由 Riemann 和
 $$
  \lim_{R\to\infty}D_R(a_Ru)
  =\sqrt\pi u\int_1^\infty z^{-1/2}e^{-u^2z}dz

@@ -148,10 +148,11 @@ def _regenerate(master, a, original):
 
 
 def _audit(files, archive, lock, *, dev, groups):
+    # The controller imported by _bindings installs the frozen package roots.
+    master,a,entries = _bindings(files,dev,groups)
     import predict21 as p
     import score21 as s
     from common21 import encode, sha
-    master,a,entries = _bindings(files,dev,groups)
     truth = _regenerate(master,a,files["input"])
     rows,seen = [],{}
     for key,raw in zip(entries,_lines(archive,lock,len(entries)),strict=True):
