@@ -8,7 +8,7 @@ from math import factorial
 from pathlib import Path
 import sys
 
-M, N, S = 96, 8192, 10**12
+S = 10**12
 Q, ERR = 10**24, 1000
 DIR = Path(__file__).resolve().parent
 
@@ -55,7 +55,7 @@ def sin_scaled(x):
 
 
 @cache
-def grid():
+def grid(N):
     return tuple(sin_scaled(j*P//N) for j in range(2*N))
 
 
@@ -63,8 +63,8 @@ def dot_sum(vec, phase):
     return sum(b*phase[k] for k, b in enumerate(vec, 1))
 
 
-def peak(vec):
-    sin = grid()
+def peak(vec, N):
+    sin = grid(N)
     # Odd periodic, so the nonnegative half-cycle suffices.
     mx = max(abs(sum(b*sin[j*k % (2*N)] for k, b in enumerate(vec, 1)))
              for j in range(N+1))
@@ -82,6 +82,7 @@ def enclose(row):
     r, c, j = (row[k] for k in ("R", "C", "tau2"))
     check(all(type(t) is int for t in (r, c, j)) and r in (8, 16) and
           c in (1, 2) and j in (0, 1, 3), "case")
+    M, N = 12*r, 1024*r
     band = P-c*Q//r
     check(Q % r == 0 and (P+1)*r < band*(r+1), "correction bandwidth")
     el = F(j*Q, 2*(r.bit_length()-1)*(L+1))
@@ -96,7 +97,7 @@ def enclose(row):
     bmat = [tuple(sin_scaled(i*k*band//M) for k in range(M+1))
             for i in range(1, r+1)]
     # Lower: clip EXACT sample values; charge the unknown correction norm.
-    amplitude, between = peak(vec)
+    amplitude, between = peak(vec, N)
     mag = sum(map(abs, vec))
     cost = 2*sum(max(0, F(abs(dot_sum(vec, ph))+mag*ERR, Q*S)-el)
                  for ph in bmat)
@@ -108,7 +109,7 @@ def enclose(row):
     price = sum(F(abs(a), S)*(1-eu)*F(i*(band+1), 2*M*Q)**2/3
                 for i, a in enumerate(alpha, 1))
     rhs = eu*F(sum(map(abs, alpha)), S) + F(sum(abs(w) for i, w in beta), S)
-    sin = grid()
+    sin = grid(N)
     defect = 0
     for k in range(1, M+1):
         approx = sum(a*ph[k] for a, ph in zip(alpha, bmat))
@@ -135,7 +136,7 @@ def fmt(x, upper=True, places=7):
 
 
 def verify(data):
-    check((data["degree"], data["half"], data["scale"]) == (M, N, S), "parameters")
+    check((data["degree_per_R"], data["half_per_R"], data["scale"]) == (12, 1024, S), "parameters")
     wanted = [(r, c, j) for j in (0, 1, 3) for r in (8, 16) for c in (1, 2)]
     check([(a["R"], a["C"], a["tau2"]) for a in data["rows"]] == wanted, "cases")
     out = StringIO()
@@ -146,7 +147,7 @@ def verify(data):
         lo, hi, cap, gap, corr, loss, err = enclose(row)
         t0, t1 = limit(c, j)
         table.writerow([r, c, {0:"0", 1:"0.5", 3:"1.5"}[j],
-                        fmt(lo, False), fmt(hi), fmt(hi-lo), fmt(t0, False), fmt(t1),
+                        fmt(lo, False), fmt(hi), fmt(F(fmt(hi))-F(fmt(lo, False))), fmt(t0, False), fmt(t1),
                         fmt(lo-t1, False), fmt(hi-t0), fmt(cap), fmt(gap),
                         fmt(corr, places=13), fmt(loss), fmt(err, places=13)])
     return out.getvalue()

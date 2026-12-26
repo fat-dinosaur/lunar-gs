@@ -5,15 +5,17 @@ for key in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS",
     os.environ[key] = "1"
 
 import json
+import sys
 import warnings
 from pathlib import Path
 import numpy as np
 from scipy.optimize import linprog, OptimizeWarning
 
-M, N, S = 96, 8192, 10**12
+S = 10**12
 
 
 def solve(r, c, tau2):
+    M, N = 12*r, 1024*r
     band = np.pi - c/r
     eps = tau2/(2*np.log(r))
     freq = band*np.arange(1, M+1)/M
@@ -56,6 +58,11 @@ def solve(r, c, tau2):
 
 if __name__ == "__main__":
     rows = [solve(r, c, j) for j in (0, 1, 3) for r in (8, 16) for c in (1, 2)]
-    out = {"degree": M, "half": N, "scale": S, "rows": rows}
-    Path(__file__).resolve().with_name("cert.json").write_text(
-        json.dumps(out, separators=(",", ":"))+"\n", encoding="utf8", newline="\n")
+    out = {"degree_per_R": 12, "half_per_R": 1024, "scale": S, "rows": rows}
+    path = Path(__file__).resolve().with_name("cert.json")
+    if sys.argv[1:] == ["--write"]:
+        path.write_text(json.dumps(out, separators=(",", ":"))+"\n", encoding="utf8", newline="\n")
+    elif sys.argv[1:] or json.loads(path.read_text(encoding="utf8")) != out:
+        raise ValueError("search differs or unknown option; verify frozen arrays separately")
+    else:
+        print("candidate arrays reproduced")
