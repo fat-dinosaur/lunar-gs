@@ -1,0 +1,722 @@
+\section{Opposite translations in two frames}\label{fr:section}
+
+Let $d\ge 1$ be fixed and let $\mathcal B$ be the closed Euclidean ball of
+radius $0<B<\pi$ about zero in $\mathbb R^d$. The material intensity $f$
+takes values in $[0,1]$ on the whole space and has distributional Fourier
+support in $\mathcal B$. We use the continuous representative. The optical
+image is $F=K*f$, where $K$ is the convolution of the centred Gaussian
+of covariance $(3/4)^2 I_d$ with the indicator of the centred, axis-aligned
+unit cube. Thus, with synthesis phases $e^{ix\cdot\xi}$,
+\[
+ \widehat K(\xi)=e^{-9|\xi|^2/32}\prod_{j=1}^d
+ \frac{\sin(\xi_j/2)}{\xi_j/2},\qquad
+ k_B:=\min_{\xi\in\mathcal B}\widehat K(\xi)>0 .
+\]
+We compare a displacement $tv$ in image $F$ with $-tv$ in image $G$,
+where $|v|=1$ and $0<t\le 1/2$. The two material intensities may differ.
+Each interpretation uses its own fixed intensity for both frames. The
+window is $\mathcal I_R=\{n\in\mathbb Z^d:\|n\|_\infty\le R\}$, with
+$R\ge1$ an integer. An error of modulus at most $\epsilon$ is allowed
+in each reading under each interpretation. The two interpretations
+admit identical data precisely when
+\begin{equation}\label{fr:data}
+ |F(n)-G(n)|\le 2\epsilon,\qquad
+ |F(n+tv)-G(n-tv)|\le 2\epsilon \quad(n\in\mathcal I_R).
+\end{equation}
+Indeed one can take the midpoint in each coordinate of the data vector.
+
+Write $M_R(\epsilon)$ for the supremum of $|\partial_v F(0)|$ subject to
+\eqref{fr:data}, with $B,d,t,v$ implicit. Write $D_*(v)$ for the supremum
+over a single image without data constraints. The latter also bounds
+$|\partial_v F|$ globally by translation invariance. A half-amplitude
+sine of frequency $Bv/2$ about the level $1/2$ gives
+\begin{equation}\label{fr:limits}
+ 0< B k_B/4\le D_*(v)\le \sup_{|e|=1}\|\partial_e K\|_1<\infty .
+\end{equation}
+Use the scalar scales from \eqref{sc:scale}. In particular,
+\begin{align*}
+ q&=\tan^2(B/4), & W&=\log\left(1+\frac{R}{1+\ell}\right),\\
+ \Phi&=W+\log(1+\min\{\ell,W\}), & V&=\Phi+O(1).
+\end{align*}
+
+\begin{theorem}\label{fr:main}
+Set $r=2\epsilon/t$ and $w=\|v\|_1$. Uniformly in $R,v,t$ and
+$\epsilon\ge0$,
+\begin{equation}\label{fr:global}
+ \min\{D_*(v),r\}\le M_R(\epsilon)
+ \le\min\{D_*(v),\,r+\epsilon w\Phi+C_{B,d}(q^R+\epsilon)\}.
+\end{equation}
+For each fixed $0<\delta<1$, on $r\le(1-\delta)D_*(v)$ one also has
+\begin{equation}\label{fr:lower}
+ M_R(\epsilon)\ge r+\epsilon w\Phi-C_{B,d,\delta}\epsilon .
+\end{equation}
+\end{theorem}
+
+In particular, $r\ge D_*(v)$ suffices for exact saturation. In the
+region of \eqref{fr:lower}, if $\epsilon\ge q^R$ then
+\[
+ \frac{M_R(\epsilon)}{\epsilon}
+ =\frac{2}{t}+w\Phi+O_{B,d,\delta}(1).
+\]
+At $\epsilon=q^R$ this gives $w\log R+2/t+O_{B,d,\delta}(1)$. For
+$\ell=R^\alpha$, $0<\alpha<1$ fixed, the direction term becomes
+$w[(1-\alpha)\log R+\log\log R]+O_{d,\alpha}(1)$. The estimate below
+$q^R$ retains the absolute remainder in \eqref{fr:global}. Uniformity
+as $\delta$ decreases to zero is not asserted.
+
+\subsection{Reduction to a bound for even multipliers}
+
+Put $U=F-G$, $Y=(F(\cdot+tv)-G(\cdot-tv)-U)/t$ and $s=v\cdot\xi$.
+For a multiplier $m(\xi)$ write $m[\cdot]$ for its action. A direct
+calculation gives
+\begin{equation}\label{fr:split}
+ \partial_v F
+ = \tfrac12\partial_v U+\tfrac12 Y
+  +\left(\tfrac s2\tan(ts/2)\right)[U]
+  +\tfrac12\left(\tfrac{ts}{\sin(ts)}-1\right)[Y].
+\end{equation}
+The removable values at $s=0$ are understood. Both $U$ and $Y$ are
+bounded on all of $\mathbb R^d$ by a constant depending only on $d$,
+by the integrability of the first derivatives of $K$. On $\mathcal I_R$
+their moduli are at most $2\epsilon$ and $4\epsilon/t$, respectively.
+
+\begin{lemma}\label{fr:even}
+Let $X$ have Fourier support in $\mathcal B$, with $\|X\|_\infty\le1$
+and $|X(n)|\le\eta$ on $\mathcal I_R$. For either
+$m=ts\cot(ts)-1$ or $m=ts/\sin(ts)-1$,
+\[
+ |m[X](0)|\le C_{B,d}\,t^2(q^R+\eta).
+\]
+\end{lemma}
+
+Given this lemma, $\tan(z/2)=\csc z-\cot z$ bounds the last two terms
+of \eqref{fr:split} at zero by $C_{B,d}(q^R+\epsilon)$. The centre
+sample $Y(0)/2$ costs at most $r$. Apply Lemma~\ref{sc:filter} to
+each coordinate line through the origin for the first term. Restriction
+to a line projects the compact spectrum into $[-B,B]$. The coefficient
+sum costs at most $\epsilon w(V+C_B)$, and the approximation error
+is $O_{B,d}(q^R+\epsilon)$. This proves the upper bound in
+\eqref{fr:global}.
+
+In proving Lemma~\ref{fr:even}, one might try to continue the
+multipliers across the entire real frequency cube $[-\pi,\pi]^d$.
+For $t\|v\|_1\ge 1$ that cube meets a pole. We instead estimate
+the symmetric translates
+\[
+ g(z)=\tfrac12\{X(zv)+X(-zv)\},\qquad \tau=q^R+\eta .
+\]
+Compact Fourier support defines their entire continuation. We first
+give a bound for real arguments with a specific quadratic growth
+constant, then use it to reach the imaginary axis.
+
+\subsection{Approximation of real translates}
+
+The cost of a trigonometric polynomial is the sum of the moduli of
+its exponential coefficients. We write $\|\cdot\|_{\mathcal A}$ for
+the same norm on absolutely convergent periodic Fourier series.
+An error has measure bound $A$ on a compact frequency set if it agrees
+in some open neighbourhood of the set with
+$\int e^{ip\cdot\xi}\,d\mu(p)$ for a finite complex measure of total
+variation at most $A$. Such an error acts on a bounded signal with
+spectrum in the set with norm at most $A$. Indeed, first insert a
+smooth compactly supported frequency cutoff in the neighbourhood
+that is one near the spectrum. Its inverse transform is integrable
+and acts as the identity on the signal. Associativity of convolution
+then gives the claim, even for distributional spectra. These bounds
+multiply under products, and a finite coefficient sum gives a
+measure bound on the whole space.
+
+In the estimates below $C$ may change from line to line and depends
+only on $B,d$ unless otherwise indicated. We write $C(1+|a|)^C$ for
+a polynomial bound with fixed constants.
+
+\begin{lemma}\label{fr:regular}
+Let $\rho=9/10$, $A=2\log 2$, $|a|\le\rho R$, and set
+\[
+ E_a(x)=\cos(ax),\qquad
+ O_a(x)=\sin(ax)-\frac{\sin(\pi a)}{\pi}x .
+\]
+Each function admits a trigonometric approximation of degree at most
+$R$, of the same parity, with cost and total variation on $[-\pi,\pi]$
+at most $C(1+|a|)^C e^{Aa^2/R}$. Its error on $[-B,B]$ has measure
+bound $C(1+|a|)^C q^R e^{Aa^2/R}$. The constants are uniform on compact
+subintervals of $0<B<\pi$.
+\end{lemma}
+
+\begin{proof}
+Write $b=\sin(B/2)$, $u=(\cos x-1+b^2)/b^2$. Expand $E_a$ and
+$O_a/\sin x$ in the Chebyshev polynomials $T_k(u)$. For either expansion
+we claim that whenever $k\ge1$ and $|a|\le\rho k$,
+\begin{equation}\label{fr:coef}
+ |c_k|\le C(1+|a|)^4q^k k^{-3/2} e^{Aa^2/k}.
+\end{equation}
+Use $u=(\zeta+\zeta^{-1})/2$. In the exterior of the unit circle
+the negative real cut begins at $-1/q$. Parametrize it by
+\[
+ \zeta=-e^{\gamma(y)},\quad x=\pi\pm iy,\qquad
+ \gamma(y)=2\operatorname{arcosh}\!\left(\frac{\cosh(y/2)}{b}\right),
+ \quad y\ge0.
+\]
+The apparent cut at $\cos x\ge1$ disappears by evenness, with removable
+values at $x=0$. In deforming the positive Laurent coefficient integral
+to the negative cut, the outer circle contributes zero in the limit
+since the functions grow at most as
+$O_a((1+|\zeta|^{|a|})(1+\log|\zeta|))$ and $k>|a|$.
+The jump moduli are
+\[
+ 2|\sin(\pi a)\sinh(ay)|,\qquad
+ 2|\sin(\pi a)|\,\frac{\cosh(ay)-1}{\sinh y}.
+\]
+The subtraction in $O_a$ removes the inverse square root singularity.
+Since $\gamma(0)=-\log q$ and $\gamma'(y)\le C\min(y,1)$, both
+coefficients are bounded by
+\[
+ C(1+|a|)^2 q^k
+ \int_0^\infty y^2 e^{|a|y-k(\gamma(y)-\gamma(0))}\,dy .
+\]
+Now $\gamma'(y)=\sinh(y/2)/\sqrt{\cosh^2(y/2)-b^2}\ge\tanh(y/2)$.
+For $p=|a|/k$,
+\[
+ \max_{y\ge0}\{py-2\log\cosh(y/2)\}
+ =(1+p)\log(1+p)+(1-p)\log(1-p)\le A p^2 .
+\]
+The last bound follows from the nonnegative even power series, by
+summing the coefficients at $p=1$. The maximizer is
+$y_*=2\operatorname{artanh}p\le Cp$. Up to
+$2\operatorname{artanh}\rho+1$ the second derivative is bounded above
+by a strictly negative constant. Beyond this point the first derivative
+is bounded above by a strictly negative constant. The integral is thus
+at most $C e^{k A p^2}(k^{-3/2}+y_*^2 k^{-1/2})$, giving
+\eqref{fr:coef}.
+
+Retain the even series through $R$ and the divided odd series through
+$R-1$, restoring the sine factor. The cost of $T_k(u)$ is at most
+$q^{-k}$. Indeed at $x=\pi-y$, $-u=z+(b^{-2}-1)(1+z)$ for $z=\cos y$.
+Taylor expansion of $T_k$ at $z$ has nonnegative cosine coefficients
+after this substitution. To see this, use
+$T'_j(\cos y)=j\sin(jy)/\sin y$, a nonnegative cosine combination,
+and iterate. The sum is $T_k(2/b^2-1)\le q^{-k}$. Also $T_k(u)$
+has variation $O(k+q^{-k})$ on a full period by monotonicity outside
+the band. Thus \eqref{fr:coef} bounds the cost and variation of
+the tails, including the restored sine. The series represent the
+original functions for $|x|<\pi$ by analytic continuation and at
+the endpoints by continuity. The continuous periodic extensions of
+$E_a,O_a$ themselves have cost $O(1+|a|)$ by Parseval applied to
+their first weak derivatives. This proves the first assertion.
+
+To ensure a common open band, perform the construction at
+$B'=B+c_0/R<\pi$, with $c_0>0$ fixed and small. Then
+$q_{B'}^R\le Cq^R$, where $q_{B'}=\tan^2(B'/4)$. Each Chebyshev
+term for $B'$ can be extended from $[-B',B']$ by a smooth cutoff
+in an additional width $c/k^2$. On this extension its modulus is
+bounded and its derivative is $O(k^2)$ by the hyperbolic cosine formula.
+For an extended term $H$, Plancherel and Cauchy--Schwarz give
+$\|\check H\|_1\le C\sqrt{\|H\|_2\|H'\|_2}=O(k)$.
+All extensions agree with their terms on $(-B',B')$.
+Summing \eqref{fr:coef} proves the measure bound there.
+\end{proof}
+
+The linear term removed from the sine requires a separate argument.
+In a product of even total parity it can be paired with another odd
+factor. The following construction uses the two-dimensional projection
+of the ball associated with that pair.
+
+\begin{lemma}\label{fr:warp}
+Set $N=\lfloor2R/3\rfloor$. On the disk $x^2+y^2\le B^2$ there
+is a trigonometric polynomial $T(x,y)$ of degrees at most $R,R-N$
+whose error for $x$ has measure bound $Cq^R$. For every trigonometric
+polynomial $S(y)$ with $S(0)=0$,
+\[
+ \|T(x,y)S(y)\|_{\mathcal A}\le C\|S'\|_\infty .
+\]
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{sc:filter} at zero noise and at $B'=B+c_0/R$.
+Its polynomial $p_R$ has coefficients bounded by $C/(1+|k|)$ by
+bounded variation. On $|x|<B'$ write
+$x-p_R(x)=\int e^{ipx}\,d\mu(p)$ with
+$\|\mu\|_{\rm TV}\le Cq^R$. Choose a nonnegative even smooth density
+$\varphi$ compactly supported in $(-1,1)$ and put
+\[
+ \Delta(y)=c(1-\cos y),\qquad
+ \widetilde T(x,y)=\int\varphi(z)p_R(x+z\Delta(y))\,dz .
+\]
+For $0<c<1/B$ and $x^2+y^2\le B^2$,
+$|x|+\Delta(y)\le B$ since
+$B-\sqrt{B^2-y^2}\ge y^2/(2B)$. Hence on an open neighbourhood
+of the disk, evenness of $\varphi$ gives
+\[
+ x-\widetilde T(x,y)=\int e^{ipx} b_p(y)\,d\mu(p),
+ \qquad b_p(y)=\int\varphi(z)e^{ipz\Delta(y)}\,dz.
+\]
+For arbitrary real $p$ put $\sigma=1+c|p|$. Fourier decay of
+$\varphi$ and $z\varphi(z)$ gives, for $|y|\le\pi$,
+\[
+ |b_p(y)|+\frac{|b_p'(y)|}{1+\sigma|y|}
+ \le C(1+\sigma y^2)^{-4}.
+\]
+Consequently $\|b_p\|_2\le C\sigma^{-1/4}$ and
+$\|b_p'\|_2\le C\sigma^{1/4}$. For $Sb_p$ the two bounds are
+$C\|S'\|_\infty$ times $\sigma^{-3/4},\sigma^{-1/4}$, respectively,
+since $|S(y)|\le |y|\|S'\|_\infty$. Using Parseval with the weights
+$1+k^2/\sigma$ gives
+\[
+ \|H\|_{\mathcal A}\le C\sigma^{1/4}
+       (\|H\|_2+\sigma^{-1/2}\|H'\|_2).
+\]
+Thus $\|b_p\|_{\mathcal A}\le C$ and
+$\|Sb_p\|_{\mathcal A}\le C\sigma^{-1/2}\|S'\|_\infty$.
+Inserting the Fourier series of $b_p$ into the integral against
+$\mu$ gives a measure of variation at most $Cq^R$ as required.
+All coefficients are continuous in $p$. Applied to the finite
+series for $p_R$, the second bound gives
+\[
+ \|\widetilde T S\|_{\mathcal A}\le
+ C\|S'\|_\infty\sum_{k\in\mathbb Z}
+ \frac{(1+c|k|)^{-1/2}}{1+|k|}\le C_c\|S'\|_\infty .
+\]
+
+Finally choose a fixed $H>0$ with $H/3>2-\log q$, then shrink
+$c$ so that $c(1+\cosh H)<1$. On $|\Im y|\le H$, each $b_k$
+for $|k|\le R$ has modulus at most $e^R$. Moving the Fourier
+contour shows that truncating $\widetilde T$ in $y$ at $R-N$
+discards cost at most $C(2R+1)e^{R-H(R-N)}\le Cq^R$.
+Use $\|S\|_{\mathcal A}\le C\|S'\|_\infty$ for the discarded part.
+This proves both statements for the truncated polynomial $T$.
+\end{proof}
+
+\begin{lemma}\label{fr:real}
+With $\rho,A$ as in Lemma~\ref{fr:regular},
+\begin{equation}\label{fr:realbound}
+ |g(z)|\le C\tau(1+|z|)^C e^{Az^2/R}
+ \qquad (z\in\mathbb R,\ |z|\le\rho R).
+\end{equation}
+For complex $|z|\le2$ one also has $|g(z)|\le C\tau$.
+\end{lemma}
+
+\begin{proof}
+For real $z$ put $a_j=zv_j$. Expand $\cos(zv\cdot\xi)$ into products
+of sines and cosines. Each product contains an even number of odd
+factors. Split every sine into $O_{a_j}$ and a multiple of the
+coordinate function. Denote a resulting product by $\prod_j f_j(\xi_j)$,
+keeping the bounded scalar multipliers outside it.
+
+For $R^{1/4}\le|z|\le\rho R$ approximate every regular factor
+by Lemma~\ref{fr:regular} and every linear factor by
+Lemma~\ref{sc:filter} at zero noise. The logarithmic cost of the
+latter is bounded by a polynomial in $1+|z|$. Each original factor
+also admits a measure representation on the band with at most
+polynomial cost, by multiplying it by a fixed smooth cutoff.
+Replace the factors one at a time. The cost of the product and the
+measure bound of its error are at most
+$C(1+|z|)^C e^{Az^2/R}$ times $1$ and $q^R$, respectively, since
+$\sum a_j^2=z^2$. Applying the polynomial to the samples and the
+error to the whole signal proves \eqref{fr:realbound} in this range.
+
+Suppose $|z|<R^{1/4}$. We construct for each factor a polynomial
+$S_j$ of degree $N=\lfloor2R/3\rfloor$ of the same parity, such that
+\begin{equation}\label{fr:slow}
+ \|S_j\|_{\mathcal A}+\|S_j'\|_\infty\le C(1+|z|)^C
+\end{equation}
+and $f_j-S_j$ has measure bound $C(1+|z|)^C r_0^R$ for some fixed
+$r_0<\sqrt q$. Choose a small $\beta>0$ with
+$B+\beta<\pi$ and $q_{B+\beta}^{2/3}<\sqrt q$. For $|h|\le\beta$,
+write $f_j(x-h)$ in terms of $1,x,E_{a_j}(x),O_{a_j}(x)$.
+The scalar coefficients and their first two derivatives in $h$
+are polynomially bounded in $1+|z|$. Use the preceding one-variable
+approximations at degree $N$ and bandwidth $B+\beta$, retaining
+the constant exactly. This is valid for all sufficiently large $R$,
+and $e^{Aa_j^2/N}$ is bounded. Translate the resulting polynomial
+back by $h$ and average against a fixed smooth even probability
+density supported in $(-\beta,\beta)$. A shift of the frequency
+argument only modulates the error measure, preserving its variation.
+The measure representations apply on a common neighbourhood of
+$[-B,B]$ by the extra width in Lemma~\ref{fr:regular}, or by taking
+the density supported strictly inside the shift interval.
+Before translating back the $k$-th coefficient and its first two
+derivatives in $h$ are bounded by $C(1+|z|)^C/(1+|k|)$ by bounded
+variation. Integrate by parts twice against the returning phase
+$e^{ikh}$ to obtain decay $(1+|k|)^{-3}$. This proves
+\eqref{fr:slow}, including parity by the even averaging density.
+
+For each regular $f_i$ take its degree $R$ approximation $T_i$ as in
+Lemma~\ref{fr:regular}. For each linear $f_i$, choose one other odd
+factor $f_j$ and take $T_i=T(\xi_i,\xi_j)$ from Lemma~\ref{fr:warp}.
+Such a $j$ exists by total parity. Each coordinate pair of a frequency
+in $\mathcal B$ belongs to the required disk. Use the polynomial
+\begin{equation}\label{fr:sparse}
+ \prod_i S_i+\sum_i (T_i-S_i)\prod_{j\ne i} S_j.
+\end{equation}
+Its frequencies belong to $\mathcal I_R$ since the transverse degree
+$R-N$ is added to at most $N$. Its cost is polynomially bounded in
+$1+|z|$ by \eqref{fr:slow} and Lemma~\ref{fr:warp}, using
+$S_j(0)=0$ for the chosen odd partner. In the expansion of
+$\prod_i(S_i+(f_i-S_i))$, terms with at least two differences
+have measure bound $C(1+|z|)^C r_0^{2R}$. Comparing the remaining
+terms with \eqref{fr:sparse} costs at most $C(1+|z|)^C q^R$ in
+measure, as each difference now contains $f_i-T_i$. This proves
+\eqref{fr:realbound}. The finitely many small $R$ can be covered
+by increasing $C$ since $\tau\ge q^R$.
+
+For $|z|\le2$ complex, the proof for the near range applies with
+bounded coefficients. In detail, the two jumps in the proof of
+Lemma~\ref{fr:regular} are bounded by $C y e^{2y}$ for $|a|\le2$,
+so that \eqref{fr:coef} holds with an absolute polynomial factor for
+all $k\ge4$ and with $2$ in place of $|a|$ in the exponent.
+The translating coefficients and their first two derivatives remain
+bounded. This proves the complex disk assertion.
+\end{proof}
+
+\subsection{Continuation to imaginary translates}
+
+\begin{proof}[Proof of Lemma~\ref{fr:even}]
+The projected support along $v$ lies in $[-B,B]$, so
+$|g(x+iy)|\le e^{B|y|}$. For completeness, a smooth frequency cutoff
+on a slightly larger interval first gives
+$C_\alpha(1+|y|)^C e^{(B+\alpha)|y|}$, uniformly in $x$,
+by estimating the inverse transform of the cutoff times the
+translation multiplier. In the upper half-plane apply the bounded
+analytic maximum principle to $g(z)e^{i(B+2\alpha)z}$ and take
+$\alpha\downarrow0$. The lower half-plane follows by symmetry.
+
+Put $a=\rho R$, $\gamma=-\log q$, $U_0=1+\gamma/2$, and
+$z=a(\zeta+\zeta^{-1})/2$. On the annulus $1\le|\zeta|\le e^{U_0}$
+consider
+\[
+ G_0(\zeta)=
+ \frac{g(z)}{(1+a+a\zeta^{-2})^m}
+ \exp\left(-\frac{Aa^2}{2R}(1+\zeta^{-2})\right).
+\]
+Here $m$ is a fixed integer large enough for \eqref{fr:realbound}.
+The denominator base has modulus at least one throughout. On the
+inner circle its squared modulus is $1+4a(1+a)\cos^2\theta$ for
+$\zeta=e^{i\theta}$, and the real part of the exponent is
+$-Az^2/R$. The inner and outer bounds for $|G_0|$ are therefore
+$C\tau$ and $e^{Ba\sinh U_0}$, respectively.
+
+Take $\zeta=i e^u$ so that $z=iy$ with $y=a\sinh u$.
+For $0\le u\le U_0$, the three-circles inequality,
+$\tau\ge e^{-\gamma R}$, and $1-e^{-2u}\le2u\le2y/a$ give
+\begin{equation}\label{fr:imag}
+ |g(iy)|\le C\tau(1+2y)^m e^{\Lambda y},
+ \qquad
+ \Lambda=A\rho+\frac{\gamma/\rho+B\sinh U_0}{U_0}.
+\end{equation}
+For $u\ge U_0$ this follows from $|g(iy)|\le e^{By}$,
+$y\ge a U_0$ and $\sinh U_0\ge U_0$.
+Crucially $\Lambda<2\pi$ with an absolute margin. In fact put
+$x=\gamma/2$. Then $B=4\arctan(e^{-x})\le4e^{-x}$, whence
+\[
+ B\sinh U_0\le 2e(1-e^{-2-2x})\le4\sinh 1+4x/e .
+\]
+It follows that $\Lambda\le A\rho+\max(4\sinh 1,2/\rho+4/e)<6$.
+Also, by evenness and the complex disk bound in Lemma~\ref{fr:real},
+\begin{equation}\label{fr:zero}
+ |g(iy)-g(0)|\le C\tau y^2\qquad(0\le y\le1).
+\end{equation}
+
+Use the partial fraction expansions, with $a_n=\pi n/t\ge 2\pi n$,
+\[
+ ts\cot(ts)-1=-2\sum_{n\ge1}\frac{s^2}{a_n^2-s^2},
+ \qquad
+ \frac{ts}{\sin(ts)}-1=2\sum_{n\ge1}(-1)^{n+1}
+       \frac{s^2}{a_n^2-s^2}.
+\]
+They follow from the logarithmic derivative of the sine product
+and $\csc z=\cot(z/2)-\cot z$. Each basic fraction acts on $X$
+at the origin by
+\[
+ \int_0^\infty a_n e^{-a_n y}\bigl(g(iy)-g(0)\bigr)\,dy
+\]
+since the symmetric translation symbol is $\cosh(sy)$.
+The exchanges with a compactly supported distribution hold because
+on a fixed slightly larger ball the integrand
+$\cosh(sy)-1$ and each fixed frequency derivative are $O(y^2)$
+near zero, with exponential rate strictly below $2\pi$ at infinity.
+Thus the series of integrals converges with all those derivatives.
+By \eqref{fr:imag} and \eqref{fr:zero} each integral has modulus
+at most $C\tau/a_n^2$. Indeed integrate the quadratic bound up
+to one, and use $a_n\ge2\pi>6$ on the remaining interval.
+Summation proves Lemma~\ref{fr:even}.
+\end{proof}
+
+\subsection{A weighted lower bound on the spectral ball}
+
+The lower bound requires a single family of data satisfying the
+constraints on all lattice points simultaneously. In particular,
+we must reserve part of the error budget near the origin for a
+second construction. For $n\in\mathcal I_R\setminus\{0\}$ suppose
+the reserved fractions obey
+\begin{equation}\label{fr:reserve}
+ 0\le \theta_n\le\min\{1-\delta_0,C_0(1+\|n\|_\infty)^{-2}\},
+ \qquad \theta_{-n}=\theta_n ,
+\end{equation}
+with $\delta_0>0$. Constants in this subsection may also depend on
+$\delta_0,C_0$ and a fixed positive measure budget $\lambda$.
+
+\begin{proposition}\label{fr:weighted}
+For every $\epsilon>0$ there is a real signed measure $\mu$ on
+$\mathcal B$, of total variation at most $\lambda$, for which
+\[
+ J(x)=\int_{\mathcal B}\sin(x\cdot\xi)\,d\mu(\xi)
+\]
+satisfies $|J(n)|\le\epsilon(1-\theta_n)$ at all nonzero points of
+$\mathcal I_R$ and $\partial_v J(0)\ge\epsilon(wV-C)$.
+\end{proposition}
+
+\begin{proof}
+Reflect coordinates to make $v_j\ge0$, reflecting the weights with
+them. Take one index from each nonzero pair $\{n,-n\}$ of the window.
+For real coefficients $a_n$ write $P(\xi)=\sum_n a_n\sin(n\cdot\xi)$
+and put
+\[
+ A_0=\sum_n(1-\theta_n)|a_n|,\qquad
+ Z=\epsilon^{-1}\|v\cdot\xi-P(\xi)\|_{L^\infty(\mathcal B)}.
+\]
+The maximum of $\partial_v J(0)/\epsilon$
+under the constraints equals $\inf_P(A_0+\lambda Z)$. Indeed,
+use the real direct sum of $C(\mathcal B)$ and the coefficient
+space with norm $\lambda\|f\|_\infty+\epsilon\sum(1-\theta_n)|a_n|$.
+The distance of $(v\cdot\xi,0)$ to the subspace $(P,-a)$ equals
+$\epsilon$ times that infimum. By Hahn--Banach and the measure
+representation of the dual of $C(\mathcal B)$, a norm-one
+annihilator attaining the distance has first component $\mu$ and
+second component given by its sine moments. The dual bounds are
+exactly the stated constraints. The converse follows by pairing.
+The centre coordinate vanishes identically and is omitted.
+
+\paragraph{A shared bound for the coordinate slices.}
+Let $0<h\le u_0/2$ and $0<u_0\le1$. Set
+\[
+ T_h(k)=\frac2\pi\int_h^{u_0}
+        (1-u/u_0)\sin(ku)\,\frac{du}{u}\qquad(k\in\mathbb R).
+\]
+We will use the two estimates of Lemma~\ref{sc:tent},
+\begin{align}
+ |T_h(k)|&\le 1-c_*
+ \big[(1+u_0|k|)^{-1}+\min(1,h|k|)\big],\label{fr:tent}\\
+ |T_h(k)-\operatorname{sgn}k|&\le
+ C\big[(1+u_0|k|)^{-1}+h|k|\big].\label{fr:sign}
+\end{align}
+Put $N_n=\|n\|_\infty$ and
+$\mathcal D_h=\sum_n |a_n|\min(1,hN_n)$.
+For coordinate $j$ let
+\[
+ P_j(\xi)=\sum_n a_n\sin(n_j\xi_j)\prod_{i\ne j}\cos(n_i\xi_i).
+\]
+Averaging over reflections in the other coordinates shows that
+$|P_j(\xi)-v_j\xi_j|\le\epsilon Z$ on $\mathcal B$.
+
+Let $Y_1,\ldots,Y_d$ be independent with a common smooth even
+probability density supported in $1\le |y|\le2$. All expectations
+below are integrals with respect to this fixed law. For a large
+constant $M$ depending only on $d$ and the chosen density, write
+$Q_{j,u}(x)$ for $P_j$ at $\xi_j=x$, $\xi_i=M u Y_i$ for $i\ne j$.
+Define
+\[
+ I=\frac2\pi\sum_{j=1}^d\int_h^{u_0}
+        (1-u/u_0)\,\mathbb E Q_{j,u}(\pi-u)\,\frac{du}{u}.
+\]
+We claim that for some fixed $\kappa>0$, for all sufficiently
+small $u_0$ and all $h\le u_0/2$,
+\begin{equation}\label{fr:deficit}
+ I\le A_0-\kappa\mathcal D_h .
+\end{equation}
+By independence and symmetry, the coefficient of $a_n$ in $I$
+is $\sum_j(-1)^{n_j+1}B_j$, with
+\[
+ B_j=\mathbb E\,T_h\!\left(n_j+M\sum_{i\ne j} n_iY_i\right).
+\]
+We bound the sum of their moduli. In dimension one
+\eqref{fr:tent} already gives the unweighted bound
+\eqref{fr:unweighted} below. Suppose $d\ge2$ and order the coordinates
+for this fixed $n$ so that $|n_1|=N_n=:N$ and
+$\max_{i>1}|n_i|=bN$ with $0\le b\le1$.
+
+If $N'_j=\max_{i\ne j}|n_i|>0$, then
+\begin{equation}\label{fr:trans}
+ |B_j|\le C |n_j|/(M N'_j).
+\end{equation}
+Indeed use $|\sin(n_j u)|\le |n_j|u$ under the integral, retaining
+only the transverse factor $\psi(MN'_j u)$, where
+$\psi(s)=\mathbb E e^{isY_1}$ is integrable. For $b\ge b_0>0$ the
+sum is thus at most $1/2$ if $M$ is sufficiently large in terms
+of $b_0,d$.
+
+Suppose now $b<b_0\le1/(8d)$ and $M\ge4$. For the first coordinate
+the symmetric transverse shift increases the modulus of the argument
+to at least $N$ with probability at least $1/2$. Its modulus never
+exceeds $(1+2dMb)N$. Thus
+\begin{equation}\label{fr:largest}
+ |B_1|\le1-c_*
+ \left[\frac{1}{1+u_0(1+2dMb)N}+\tfrac12\min(1,hN)\right].
+\end{equation}
+For $j>1$, set $X_j=M\sum_{i\ne j}n_iY_i$. Since $|Y_1|\ge1$,
+we have $|X_j|\ge MN(1-2db)\ge3MN/4$. Hence $|X_j+n_j|\ge MN/2$
+and its sign equals that of $X_j$, of mean zero. Applying
+\eqref{fr:sign} at $h=0$ by continuity bounds the uncut average
+by $C/(1+u_0 MN)$. In the removed integral over $[0,h]$,
+average first. Symmetry leaves the factor $\sin(n_j u)$, so this
+part costs at most $ChbN$. Together with \eqref{fr:trans} this yields
+\begin{align*}
+ |B_j|
+ &\le C\min\{b/M,(1+u_0 MN)^{-1}+hbN\}\\
+ &\le C\left[
+ \frac{M^{-1}+(1+2d)b}{1+u_0(1+2dMb)N}
+ + b\min(1,hN)\right].
+\end{align*}
+For the last step use
+$\min(b/M,(1+x)^{-1})(1+(M^{-1}+2db)x)\le b/M+M^{-1}+2db$
+with $x=u_0 MN$. Choose $b_0$ small, then $M$ large, so the sum
+over $j>1$ consumes at most half of each deficit in \eqref{fr:largest}.
+Together the cases give a fixed $c>0$ with
+\begin{equation}\label{fr:unweighted}
+ \sum_j|B_j|\le1-c\big[(1+u_0 N)^{-1}+\min(1,hN)\big].
+\end{equation}
+The constant may depend on the fixed $M$.
+
+By \eqref{fr:reserve}, for all sufficiently large $N$ the first
+deficit in \eqref{fr:unweighted} absorbs $\theta_n$, uniformly
+for $u_0\le1$. For the remaining finite set use
+$|B_j|\le2|n_j|u_0/\pi$, obtained by averaging before estimating
+the sine. Shrink $u_0$ to make the sum at most $\delta_0/2$
+on this set. This proves \eqref{fr:deficit}.
+
+\paragraph{Extrapolation and absorption.}
+For each $j$ and each fixed transverse vector the available
+one-dimensional bandwidth is
+\[
+ B_u=\left(B^2-M^2u^2\sum_{i\ne j}Y_i^2\right)^{1/2}.
+\]
+By shrinking $u_0$ after choosing $M$, we have $B_u\ge B/2$ and
+$0\le B-B_u\le C u^2$ uniformly. The slice $Q_{j,u}$ is a real
+sine polynomial of degree at most $R$ with
+\[
+ \|Q_{j,u}(x)-v_j x\|_{[-B_u,B_u]}\le\epsilon Z,\qquad
+ |Q_{j,u}(\pi-s)|\le (u/h)\mathcal D_h\quad (|s|\le u,\ h\le u).
+\]
+The second estimate uses
+$|\sin(n_j(\pi-s))|\le\min(1,N_n u)$. By Lemma~\ref{sc:extrap},
+for $Ru^2\ge1$,
+\begin{align*}
+ |Q_{j,u}(\pi-u)-v_j(\pi-u)|
+ &\le C[1+(u/h)\mathcal D_h]e^{-cRu^2}\\
+ &\quad+C(1+Z)\exp\{\ell-cRu^2\log(1/u)\}.
+\end{align*}
+All constants are uniform in the transverse variables.
+Choose $Rh^2=K_0L$ as in Lemma~\ref{sc:cutoff}, with $K_0$
+sufficiently large and fixed. If $\ell\ge R$ or $h>u_0/2$ then
+$V$ is bounded and we may take $\mu=0$. Otherwise the second
+term is at most $C(1+Z)e^{-c'Ru^2}$. Averaging, summing over the
+fixed number of axes and substituting $s=u/h$, the total error
+in $I$ is at most
+\[
+ C\int_1^\infty(1+Z+s\mathcal D_h)e^{-c'K_0Ls^2}\frac{ds}{s}
+ \le 1+\lambda Z/2+\kappa\mathcal D_h/2
+\]
+after increasing $K_0$. The linear targets give
+$2w\log(1/h)+O(1)=wV+O(1)$ in $I$. With \eqref{fr:deficit}
+we obtain $A_0+\lambda Z\ge wV-C$. The distance formula proves
+the proposition.
+\end{proof}
+
+\subsection{Brightness and simultaneous use of both frames}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{fr:main}]
+First take an image with positive centre derivative arbitrarily
+close to $D_*(v)$, using intensity complementation if necessary.
+Scale the material about $1/2$ by $\min(1,r/D_*)$, call the resulting
+image $F$, and set $G=F(\cdot+tv)$. The frame differences are
+opposite and have modulus at most $t\min(D_*,r)\le2\epsilon$.
+Passing to the supremum proves the first inequality in
+\eqref{fr:global}.
+
+Fix $0<\delta<1$ and $0<r\le(1-\delta)D_*$. The case $\epsilon=0$
+in \eqref{fr:lower} is immediate. We construct a signed material
+$f_0$ with $\|f_0\|_\infty\le1/2$ and spectrum in $\mathcal B$
+such that $A=K*f_0$ satisfies
+\begin{equation}\label{fr:peak}
+ \begin{split}
+ d_0:=\partial_v A(0)&\ge (1-\delta/4)D_*,\\
+ |\partial_v A(x)|/d_0&\le
+ \min\{\rho_0,C(1+|x|)^{-2}\}\quad (|x|\ge 1/2)
+ \end{split}
+\end{equation}
+for some $\rho_0<1$ uniformly in $v$. Here and below constants
+may depend on $\delta$. The construction does not require a unique
+maximizer or attainment of $D_*$.
+
+Choose a nonnegative radial smooth probability density $\chi$
+compactly supported in $|\xi|<B/2$ and set
+\[
+ f_v(x)=c_0\int\sin(x\cdot\xi)
+           \frac{(v\cdot\xi)\chi(\xi)}{\widehat K(\xi)}\,d\xi .
+\]
+A fixed $c_0>0$ makes its supremum norm at most $1/2$. The directional
+derivative of its optical image is the cosine transform of
+$c_0(v\cdot\xi)^2\chi(\xi)$. Its centre value $d_h>0$ is independent
+of $v$. At every other point the modulus is strictly smaller
+since the cosine cannot be constantly $1$ or $-1$ on an open set.
+Uniform rapid decay and compactness in $v$ give a gap $\Delta>0$
+from $d_h$ for $|x|\ge1/2$.
+
+Set $\rho_1=\delta/8$ and choose a fixed
+$0<\zeta\le\min(\rho_1\Delta/4,\delta B k_B/32)$.
+Take a material $f$ with half the brightness subtracted, whose
+optical centre derivative is at least $D_*-\zeta/2$.
+For a small fixed $\alpha>0$, localize it by
+\[
+ f_{\rm loc}(x)=f((1-\alpha)x)c(\alpha x),\qquad
+ c(x)=\int e^{ix\cdot\xi}\chi(\xi)\,d\xi.
+\]
+This preserves the amplitude bound and gives spectral radius at
+most $(1-\alpha)B+\alpha B/2$. Its centre derivative loses at most
+$\zeta/2$ for $\alpha$ small, uniformly in $f,v$. Indeed the kernel
+acting on $f$ after the change of variables is
+\[
+ (1-\alpha)^{-d}(\partial_v K)(-y/(1-\alpha))\,
+                 c(\alpha y/(1-\alpha)).
+\]
+It converges to $(\partial_v K)(-y)$ in $L^1$, uniformly by
+estimating the coordinate derivatives separately. Now take
+$f_0=(1-\rho_1)f_{\rm loc}+\rho_1 f_v$. By \eqref{fr:limits},
+$d_0\ge(1-\rho_1)(D_*-\zeta)+\rho_1 d_h\ge(1-\delta/4)D_*$.
+Away from $|x|<1/2$ the modulus of the derivative is at most
+$(1-\rho_1)D_*+\rho_1(d_h-\Delta)\le d_0-\rho_1\Delta/2$.
+Both summands decay rapidly with uniform constants once $\alpha$
+is fixed. Convolution with $\partial_v K$ preserves this decay.
+This proves \eqref{fr:peak}.
+
+Put $C_2=\sup_{|e|=1}\|\partial_e^2 K\|_1$ and
+$\beta=r/(d_0+C_2t)\le(1-\delta)/(1-\delta/4)\le1-3\delta/4$.
+Start with the two signed materials $\beta f_0$ and its translate
+by $+tv$. Their two frame differences are negatives of one another.
+At the origin their moduli are at most $t\beta(d_0+C_2t)=2\epsilon$,
+and the first centre derivative is
+\[
+ \beta d_0\ge r-2\epsilon C_2/d_0\ge r-C\epsilon .
+\]
+For $n\ne0$ every point on the segment from $n$ to $n+tv$ has
+norm at least $|n|/2\ge1/2$. Thus \eqref{fr:peak} bounds both
+differences by $2\epsilon\theta_n$ for some fractions satisfying
+\eqref{fr:reserve}, with constants independent of $R,t,v$.
+We may choose $\theta_n$ to depend only on $|n|$.
+
+Apply Proposition~\ref{fr:weighted} with
+$\lambda=(3\delta/8)k_B/(1+\tan(B/4))$. Add to the two optical
+images respectively $C_{\rm ev}+J$ and $C_{\rm ev}-J$, where the common even field is
+\[
+ C_{\rm ev}(x)=-\int_{\mathcal B}\tan(tv\cdot\xi/2)\cos(x\cdot\xi)\,d\mu(\xi).
+\]
+The additional difference in each frame is $2J$, by
+$\cos u+\sin u\tan(u/2)=1$. Since $J(0)=0$, the total differences
+meet \eqref{fr:data} at every lattice point. Dividing each integrand
+by $\widehat K$ gives material perturbations bounded in modulus by
+$3\delta/8$. With the initial signed materials of amplitude
+$\beta/2$ or less, adding the background $1/2$ therefore gives
+admissible intensities. The common even field contributes zero to
+the centre derivative, which now reaches at least
+$r+\epsilon wV-C\epsilon$. Since $V=\Phi+O(1)$ and $w\le\sqrt d$,
+this proves \eqref{fr:lower}.
+\end{proof}
