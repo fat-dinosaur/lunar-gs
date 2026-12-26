@@ -1,0 +1,268 @@
+\section{Synthesis with a prescribed transfer}
+\label{sec:construction}
+
+We now construct admissible objects. Assume $\log a\in L^1$.
+The proof keeps two regularization parameters fixed while $R$
+grows. One controls the zeros of the transfer, the other the
+endpoints of the angular coordinate.
+
+\subsection{Division near a possibly infinite zero set}
+
+For fixed $\delta>0$ put
+\begin{equation}\label{eq:damping}
+ w_\delta^{\rm opt}=\log a+24\log\frac{a}{a+\delta},
+ \qquad B_\delta^{\rm opt}=\calO[w_\delta^{\rm opt}].
+\end{equation}
+The input logarithm is integrable and bounded above. Off the
+zero set the boundary modulus is $a(a/(a+\delta))^{24}$.
+At $z_0$ we have $B_\delta^{\rm opt}(z_0)\to\exp\av{\log a}$
+as $\delta\downarrow0$ by integrability.
+
+\begin{lemma}\label{lem:division}
+On $[0,\pi]$ both boundary quotients
+\[
+ \frac{B_\delta^{\rm opt}(e^{i\theta})}{H(\omega(\theta))},
+ \qquad
+ \frac{\overline{B_\delta^{\rm opt}(e^{i\theta})}}{H(\omega(\theta))}
+\]
+extend by zero across the zero set as $C^6$ functions, with
+one-sided derivatives at the endpoints. Their bounds may depend
+on $B,H,\delta$.
+\end{lemma}
+\begin{proof}
+At a point $\theta_0$ with $a_0=a(\theta_0)>0$, the Lipschitz
+bound for $a$ gives $a\asymp a_0$ on an arc of radius $ca_0$
+with a fixed small $c>0$. Near zero use the signed smooth
+extension of $\omega$ and Hermitian symmetry of $H$ to compute
+the even modulus. At $\pi$ the frequency itself extends evenly.
+On this arc the $j$th derivative of $a$ is $O_j(a_0^{1-j})$
+for $j\ge1$, by homogeneity of the derivatives of the complex
+modulus away from zero and smoothness of $H(\omega)$. Thus
+$w_\delta^{\rm opt}$ is $O_\delta(1+|\log a_0|)$, and its
+$j$th derivative is $O_{\delta,j}(a_0^{-j})$ for $j\ge1$.
+
+To bound the phase, split the logarithm with a smooth cutoff
+scaled to this arc and equal to one on the concentric half arc.
+For the local part, the imaginary boundary value of the Schwarz
+integral is convolution with the principal value cotangent kernel
+$\cot(\theta/2)$ with measure $d\theta/(2\pi)$. This follows
+from the imaginary part of the radial kernel by subtracting
+the value at its singularity. Differentiate the smooth input
+$j$ times first, then subtract its value at the center. The
+integral is bounded by a constant times the supremum of the
+$(j+1)$st derivative of the localized input, hence by
+$C_{\delta,j}a_0^{-j-1}(1+|\log a_0|)$. On the remaining part
+the kernel can be differentiated directly at a cost of at most
+$C_j a_0^{-j-1}\|w_\delta^{\rm opt}\|_1$.
+
+It follows that derivatives of the complex boundary logarithm
+of order $1\le j\le6$ are bounded by $C_{\delta,j}a_0^{-j-2}$
+at $\theta_0$. Exponentiation costs at most $3j$ powers of
+$a_0^{-1}$, since every product of derivatives of total order
+$j$ has at most $j$ factors. Now
+$|B_\delta^{\rm opt}|\le\delta^{-24}a_0^{25}$ and the order $i$
+derivative of $1/H(\omega)$ is $O_i(a_0^{-1-i})$. Thus either
+quotient has order $j$ derivative bounded by
+$C_{\delta,j}a_0^{24-3j}$ for $0\le j\le6$. At any zero
+$\theta_*$ we have $a_0\le C|\theta_0-\theta_*|$. All six
+derivatives extend continuously by zero, and successive
+difference quotients verify differentiability there. This also
+handles accumulation points and zeros of infinite order.
+\end{proof}
+
+\subsection{Freezing the limiting profiles}
+
+Take any sequence $t_R\to t_*$ as above for the two-frame problem.
+The unweighted maximizing profiles used in the construction are
+\[
+ \begin{array}{lll}
+ A_*=O, & &\text{one frame},\\
+ A_*=O,\quad Y_*=0, &&\text{two frames},\ t_*=0,\\
+ A_*=O_{\lambda_*},\quad Y_*=(\lambda_*-1)A_*/t_*,
+     &&\text{two frames},\ t_*>0,
+ \end{array}
+\]
+where the last line uses the optimizer for $B,t_*$. For
+$0<\rho<1$ set
+\[
+ D_\rho(z)=\left(\frac{1+\rho}{2}
+                       \frac{1-z^2}{1-\rho z^2}\right)^8.
+\]
+It has modulus at most one and tends pointwise to one in the
+disk as $\rho\uparrow1$. In the single-frame case let $c_R=1$.
+In the two-frame case set
+\begin{equation}\label{eq:rescale}
+ c_R=\max\left\{1,\ \sup_{0<\theta<\pi,\ \pm}
+  \frac{|D_\rho|\,|L_{t_R}^\pm(\omega)A_*-Y_*|}
+       {m_{t_R} k}\right\}.
+\end{equation}
+The quotients, extended by zero at both ends, are continuous
+jointly in $\theta$ and the current step in $[0,1/2]$.
+Indeed $m_t k$ is comparable to $\theta^{5/2}$ at zero and
+$(\pi-\theta)^{-1/2}$ at $\pi$, uniformly in the step by
+$\sigma_t(\omega)\asymp\omega$. The endpoint powers in
+\eqref{eq:baseouter} and \eqref{eq:outerpowers} together with
+$D_\rho$ give the claimed vanishing. Thus $c_R\to1$ by feasibility
+at the limiting step. The rescaling avoids division by $a$ and
+needs no uniform smoothness of $O_\lambda$ as $\lambda\uparrow1$.
+
+Use these analytic functions and real angular densities
+\begin{equation}\label{eq:profilesynthesis}
+ \begin{aligned}
+ (A_R,Y_R)&=c_R^{-1}D_\rho B_\delta^{\rm opt}(A_*,Y_*),\\
+ (U_R,V_R)&=\frac{2\sqrt R}{\pi}
+       \re\left(e^{iR\theta}(A_R,Y_R)\right),
+ \end{aligned}
+\end{equation}
+where only the first component is needed for one frame. The
+analytic functions are bounded and have real Taylor coefficients
+and almost everywhere radial limits. By bounded convergence their
+boundary Fourier coefficients equal the Taylor coefficients at
+nonnegative indices, with all negative coefficients zero.
+Consequently
+\begin{equation}\label{eq:orthogonality}
+ \int_0^\pi U_R(\theta)\cos(j\theta)\,d\theta =
+ \begin{cases}
+  0&0\le j<R,\\
+  \sqrt R\,[z^{j-R}]A_R&j\ge R.
+ \end{cases}
+\end{equation}
+This follows by even reflection and the shift of frequencies by
+$R$. The identical formula holds for $V_R,Y_R$.
+
+\subsection{Exact observations for every window}
+
+In the following formulas integrate over $0<\theta<\pi$, extending
+the quotients as in Lemma~\ref{lem:division}. For one frame put
+\[
+ Z_R=\frac{U_R}{i\sin\omega},\qquad
+ f_R(x)=\re\int_0^\pi e^{ix\omega}\frac{Z_R}{H(\omega)}\,d\theta .
+\]
+The image is odd, with $u_j(F_R)$ given by
+\eqref{eq:orthogonality}. Hence the image vanishes at all window
+samples. Oddness is a choice for this lower bound.
+
+For two frames use $t=t_R$ and set
+\begin{equation}\label{eq:inverse}
+ \begin{aligned}
+ Z_R&=\frac{L_t^-(\omega)U_R-V_R}{m_t},\\
+ f_R(x)&=\re\int_0^\pi e^{ix\omega}\frac{Z_R}{H(\omega)}\,d\theta,
+ &g_R(x)&=\re\int_0^\pi e^{ix\omega}
+                          \frac{\overline{Z_R}}{H(\omega)}\,d\theta .
+ \end{aligned}
+\end{equation}
+The denominators in these two inverse filters are identical.
+Using $f_R(-x)$ for the second object would conjugate its
+denominator as well, which can change its image. All the integrals
+are absolutely convergent by the endpoint powers and
+Lemma~\ref{lem:division}. For each fixed $R$ they yield real
+bounded functions with finite measure spectra on the closed band.
+Hermitian symmetry gives images
+\[
+ P_R(x)=\re\int_0^\pi e^{ix\omega} Z_R\,d\theta,\qquad P_R(-x).
+\]
+Since $\im L_t^\pm=\pm\sigma_t$ and $L_t^+L_t^-$ is real,
+\[
+ \re(i\sin\omega Z_R)=U_R,\qquad
+ \re(i\sin\omega L_t^+ Z_R)=V_R .
+\]
+Thus the $u_j,y_j$ of $P_R$ are precisely the cosine integrals in
+\eqref{eq:orthogonality} and its second-component counterpart.
+Equation~\eqref{eq:reflected} follows exactly. Together with the
+choice of the second image it gives both sets of equalities in
+\eqref{eq:pair}.
+
+\subsection{Uniform control on the whole real axis}
+
+Each constructed object has the form
+\begin{equation}\label{eq:oscillator}
+ \frac{\sqrt R}{\pi}\re\int_0^\pi e^{ix\omega}
+         \left(e^{iR\theta}a_{R,+}+e^{-iR\theta}a_{R,-}\right)d\theta .
+\end{equation}
+For one frame the amplitudes are $A_R,\overline A_R$ divided
+by $iH(\omega)\sin\omega$. For the first object in two frames
+they are
+\[
+ \frac{L_t^- A_R-Y_R}{m_t H(\omega)},\qquad
+ \frac{L_t^-\overline A_R-\overline Y_R}{m_t H(\omega)}.
+\]
+For the second object change $L_t^-$ to $L_t^+$. In all cases
+$|a_{R,\pm}|\le k$ by \eqref{eq:rescale},
+$|B_\delta^{\rm opt}|\le a$ and conjugation. On compact interior
+arcs we have uniform bounds through six derivatives. On dyadic
+intervals at distance comparable to $d$ from an endpoint,
+\begin{equation}\label{eq:endpointamplitude}
+ |a_{R,\pm}|+d|\partial_\theta a_{R,\pm}|\le C_{\rho,\delta,B,H,t_*}
+ \begin{cases} d^6 &\text{near }0,\\ d^{15/2}&\text{near }\pi.\end{cases}
+\end{equation}
+Indeed $m_t\asymp\theta^2$ at zero and is bounded below near
+$\pi$, while $D_\rho$ vanishes to order eight at each end.
+The weakest possible powers of $A_*,Y_*$ are $3/2$ and $-1/2$.
+Differentiating costs at most one power of the distance by the
+explicit factorizations and Lemma~\ref{lem:division}.
+
+Choose a smooth cutoff between zero and one equal to one on
+$[2\epsilon,\pi-2\epsilon]$ and supported in
+$[\epsilon,\pi-\epsilon]$. On this support at most one of the
+phases $x\omega\pm R\theta$ can be stationary. If a stationary
+point lies on the slightly larger interval
+$[\epsilon/2,\pi-\epsilon/2]$, then $|x|/R=\ell(\theta)$ there,
+in a fixed compact subinterval of $(1/b,\infty)$. The quadratic
+change of variable in the proof of \eqref{eq:stationary}, now
+applied in $\theta$ with either sign of curvature, bounds the
+cutoff contribution from \eqref{eq:oscillator} by
+\[
+ \frac{\sqrt{2\pi}\,k}{\pi\sqrt{\ell|\omega''|}}+o(1)
+       =\frac12+o(1),
+\]
+since $\ell|\omega''|=\ell'\omega'$. The error is uniform in
+the moving stationary point, even as it crosses the cutoff. Four
+bounded amplitude derivatives suffice for the Fourier integral
+remainder since $\zeta^2(1+|\zeta|)^{-4}$ is integrable. For
+a phase without a stationary point on the larger interval the
+first derivative has modulus at least $c_\epsilon(R+|x|)$ on
+the support. One integration by parts then suffices.
+
+For the omitted ends use a smooth dyadic partition with derivatives
+$O(1/d)$ on the respective pieces. If $|x|\le R/2$, the phase
+derivative is monotone with modulus at least $R/2$. Integration
+by parts and \eqref{eq:endpointamplitude} give a total
+$O(R^{-1/2})$ after the prefactor. For $|x|>R/2$ the second
+derivative has modulus bounded below by $cRd$ at zero and $cR$
+at $\pi$ on these pieces. For a second derivative lower bound
+$\Lambda$, the portion where the first derivative has modulus
+at most $\sqrt{\Lambda}$ has length at most $2/\sqrt{\Lambda}$.
+On each remaining portion integrate by parts with monotone first
+derivative. This gives a bound by a constant times
+$\Lambda^{-1/2}$ times the sum of the amplitude supremum and its
+total variation. With the prefactor, the respective costs are
+$O(d^{11/2})$ and $O(d^{15/2})$. Their sums for $d\lesssim\epsilon$
+tend to zero as $\epsilon\downarrow0$, uniformly in $x$ and $R$.
+This covers stationary points escaping toward either endpoint.
+We conclude that
+\[
+ \limsup_R\max\{\|f_R\|_\infty,\|g_R\|_\infty\}\le1/2
+\]
+with $g_R$ omitted for one frame.
+
+\subsection{Taking the limits}
+Divide both objects by $\max(1,2\|f_R\|_\infty,2\|g_R\|_\infty)$,
+again omitting $g_R$ when appropriate. This common factor tends
+to one and preserves the centered observations. Adding $1/2$
+restores the original amplitude constraint. By the exact moments,
+\eqref{eq:evaluation} now gives, along the whole chosen sequence,
+\[
+ \liminf_{R\to\infty}\frac{\mathcal R_R}{q^R}\ge
+ \sqrt{\frac{\pi}{h}}\,D_\rho(z_0)B_\delta^{\rm opt}(z_0)A_*(z_0),
+ \qquad \mathcal R_R=S_R\ \text{or}\ M_R(t_R).
+\]
+First let $\rho\uparrow1$ and then $\delta\downarrow0$. This
+matches \eqref{eq:upper} after removal of its regularization.
+The argument works along every converging sequence of positive
+steps, including those tending to zero. The continuity of $Q$
+with $Q(B,0)=1$ is verified at the beginning of the next section.
+If uniformity failed, a sequence with discrepancy bounded away
+from zero would have a convergent subsequence in $[0,1/2]$,
+contradicting the matching bounds. Finally $N_H>0$ allows
+division by $S_R/q^R$ for all sufficiently large $R$. This proves
+the asymptotics in Theorem~\ref{thm:optics}.
