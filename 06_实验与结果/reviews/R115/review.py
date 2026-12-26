@@ -51,6 +51,13 @@ def stream(folder):
         check(not f.read(1), "trailing truth bytes")
 
 
+def ordered(rows, header):
+    """Restore the registered order after loading canonical JSON with sorted keys."""
+    names = header.split()
+    check(all(set(r) == set(names) for r in rows), "CSV columns")
+    return table([{k: row[k] for k in names} for row in rows])
+
+
 def evidence(folder, own, extra, support, endpoint, save):
     s = own["summary"]
     check(sha(canonical(own)) == extra["independent_sha256"], "independent receipt")
@@ -60,8 +67,11 @@ def evidence(folder, own, extra, support, endpoint, save):
     scenes = [{k: r[k] for k in ("case", "group", "family", "regime", "action", "useful", "central",
                                   "shape", "worse", "gap", "strict", "lossy", "lo", "hi")}
               for r in own["scenes"] if r["method"] == "full"]
-    for name, b in (("result.json", pretty(brief)), ("support.csv", table(support)),
-                    ("endpoints.csv", table(endpoint)), ("full.csv", table(scenes))):
+    groups = ordered(support, "group useful central shape joint n_joint same_group lossy "
+                     "useful_families central_families shape_families")
+    ends = ordered(endpoint, "method regime n action worse useful protected_gap unprotected_excess")
+    for name, b in (("result.json", pretty(brief)), ("support.csv", groups),
+                    ("endpoints.csv", ends), ("full.csv", table(scenes))):
         emit(HERE/name, b, save)
     print("independent", extra, s["sign"], s["passed"], flush=True)
 
