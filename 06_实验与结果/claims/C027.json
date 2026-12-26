@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "atol": 0,
+      "path": [
+        "h1"
+      ],
+      "run": "E019",
+      "value": false
+    },
+    {
+      "atol": 0,
+      "path": [
+        "h2"
+      ],
+      "run": "E019",
+      "value": true
+    },
+    {
+      "atol": 0,
+      "path": [
+        "hard_gate"
+      ],
+      "run": "E019",
+      "value": true
+    },
+    {
+      "atol": 0,
+      "path": [
+        "n"
+      ],
+      "run": "E019",
+      "value": 64
+    },
+    {
+      "atol": 0,
+      "path": [
+        "scenes"
+      ],
+      "run": "E019",
+      "value": 512
+    },
+    {
+      "atol": 0,
+      "path": [
+        "counts",
+        "soft"
+      ],
+      "run": "E019",
+      "value": {
+        "actual": 56,
+        "certified": 43,
+        "contrast": 61,
+        "height": 64,
+        "joint": 43,
+        "motion": 64,
+        "recovered": 56
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "counts",
+        "trend"
+      ],
+      "run": "E019",
+      "value": {
+        "actual": 54,
+        "certified": 31,
+        "contrast": 60,
+        "height": 64,
+        "joint": 31,
+        "motion": 64,
+        "recovered": 54
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "counts",
+        "registered"
+      ],
+      "run": "E019",
+      "value": {
+        "actual": 64,
+        "certified": 64,
+        "contrast": 64,
+        "height": 64,
+        "joint": 64,
+        "motion": 64,
+        "recovered": 64
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "soft_minus_trend"
+      ],
+      "run": "E019",
+      "value": {
+        "actual": {
+          "losses": 0,
+          "net": 2,
+          "ties": 62,
+          "wins": 2
+        },
+        "certified": {
+          "losses": 0,
+          "net": 12,
+          "ties": 52,
+          "wins": 12
+        },
+        "joint": {
+          "losses": 0,
+          "net": 12,
+          "ties": 52,
+          "wins": 12
+        }
+      }
+    }
+  ],
+  "id": "C027",
+  "kind": "simulation",
+  "limitations": "每组要求两种强材质的坑、丘四景全过。同生成模型中的条件性保证。没有高斯方法比较、地形家族外泛化或实拍精度证据。",
+  "statement": "E019 在 64 组中有 56 组实际恢复达标，其中 43 组同时获得软对称性保证，未达到 48 组。相对宽松约束，证书净增 12 组超过预定 8 组，实际只净增 2 组。"
+}
