@@ -21,9 +21,9 @@ def run():
     info=json.loads(pin.read_bytes())
     for name,expected in info["sources"].items():
         check(sha(SOURCE/name)==expected,name)
-    check(sha(HERE/"raw/tables.json")==info["errors_archive"],"table directory")
+    check(sha(HERE/"raw_tables/tables.json")==info["errors_archive"],"table directory")
     hashes=info["outputs"]
-    contents=restore(HERE/"raw",{"errors.csv":hashes["errors.csv"]})["errors.csv"]
+    contents=restore(HERE/"raw_tables",{"errors.csv":hashes["errors.csv"]})["errors.csv"]
     rows=list(csv.DictReader(io.StringIO(contents.decode("ascii"))))
     check(len(rows)==info["rows"]==31104 and not any(x["failure"] for x in rows),"failed trials")
     summary,tail=group(rows)
