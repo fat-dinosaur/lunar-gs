@@ -1,0 +1,113 @@
+\section{Dependence on bandwidth and displacement}
+\label{sec:ratio}
+
+\subsection{Continuity and strict decrease}
+For $t>0$ write $c=\cos\tau$ and $\Delta=1-2\lambda c+\lambda^2$.
+We have $\Delta=\sin^2\tau+(c-\lambda)^2$, so the integrand defining
+$\log Q_\lambda$ is nonpositive and is strictly negative almost
+everywhere. On compact subsets of the positive $(B,t)$ domain it
+is bounded below by $\log\sin\tau-\log2\ge\log\theta-C$ for
+$0<\theta\le\pi$, uniformly in $\lambda\in[0,1]$. The Poisson
+weights are bounded there. Dominated convergence gives joint
+continuity, and maximization on the compact parameter interval
+preserves continuity. Using $\lambda=1$ gives
+\begin{equation}\label{eq:coslower}
+ \cos(tB/2)< \exp\av{\log\cos(\tau/2)}\le Q(B,t)<1.
+\end{equation}
+In particular $Q(B,0)=1$ gives the continuous extension.
+
+When $tb\le h$, \eqref{eq:threshold} and strict convexity give
+$Q=Q_1$, strictly decreasing with $t$. On the interior branch the
+root is simple by \eqref{eq:convex}, so the derivative of the
+optimum equals the partial derivative for fixed
+$\lambda=\lambda_*$. Indeed the $\lambda$ derivative vanishes.
+Differentiation gives
+\[
+ \frac{d}{dt}\log Q=
+    \av{\frac{c-\lambda}{\Delta}
+         \frac{\omega(1-\lambda c)}{\sin\tau}},\qquad
+ \av{\frac{c-\lambda}{\Delta}}=0.
+\]
+The second factor is $(\tau/\sin\tau)(1-\lambda\cos\tau)/t$,
+strictly increasing as a function of $\tau$ in $(0,\pi/2)$.
+The first factor changes sign from positive to negative at
+$\tau=\arccos\lambda$ inside the angular range, by its zero
+average. Subtracting the value of the second factor there
+leaves the average unchanged and makes the product strictly
+negative almost everywhere. Continuity gives strict decrease
+across the transition. Therefore the minimum over steps is
+always at $t=1/2$.
+
+\subsection{A uniform angular measure}
+Set $\tan\psi=h\tan(\theta/2)$ and define the normalized integral
+\[
+ \E W=\frac2\pi\int_0^{\pi/2}W(\psi)\,d\psi,\qquad
+ u=\arctan\bigl(\tan(B/2)\sin\psi\bigr).
+\]
+Differentiating the substitution in \eqref{eq:mean} gives
+$\av{\cdot}=\E(\cdot)$ after transformation and
+$\omega=2u$. In particular, for fixed $B$ at small positive steps,
+$\log Q=-t^2\E u^2/2+O_B(t^4)$ by the $\lambda=1$ formula.
+For fixed positive $t$, $Q\to1$ as $B\downarrow0$ by
+\eqref{eq:coslower}. As $B\uparrow\pi$, take
+$\lambda=\cos(t\pi)$. Then $u\to\pi/2$ almost everywhere, so
+the integrand of $\log Q_\lambda$ tends to zero. For $B\ge\pi/2$
+we have $u\ge\arctan(\sin\psi)\ge(\sin\psi)/2$, giving a majorant
+$C_t+|\log\sin\psi|$ for its absolute value. Hence $Q\to1$ at
+this end as well. In particular a minimum for $t=1/2$ occurs at
+an interior bandwidth. We make no uniqueness claim for that bandwidth.
+
+\subsection{A half-step product and an elementary bound}
+For the remainder of this section fix $t=1/2$ and let
+\[
+ p=\cot(B/2)=h/\sqrt{1-h^2},\qquad s=\sin^2\psi .
+\]
+Then $\sin\tau=\sqrt{s}/\sqrt{p^2+s}$,
+$\cos\tau=p/\sqrt{p^2+s}$, and
+\begin{equation}\label{eq:halfstep}
+ \begin{aligned}
+ D_\lambda(p,s)&=s+(p-\lambda\sqrt{p^2+s})^2\\
+               &=(1+\lambda^2)(p^2+s)-2\lambda p\sqrt{p^2+s},\\
+ Q_\lambda(B,1/2)&=\tfrac12\exp\left(-\tfrac12\E\log D_\lambda(p,s)\right).
+ \end{aligned}
+\end{equation}
+Here $\E\log\sin\psi=-\log2$, obtained by reflection and the
+double-angle identity. More generally,
+\begin{equation}\label{eq:affine}
+ \E\log\big((1-s)A+sC\big)=
+                 2\log\frac{\sqrt A+\sqrt C}{2}
+ \qquad(A,C\ge0,\ A+C>0).
+\end{equation}
+For $0<A<C$ factor out $C-A$ and use
+$r=\sqrt{A/(C-A)}$. Differentiating $\E\log(r^2+s)$ in $r$ and
+substituting $\tan\psi$ gives $2/\sqrt{1+r^2}$, with the constant
+of integration fixed at infinity by $2\log r+o(1)$. Reflection,
+continuity and the endpoint logarithm give the remaining cases.
+
+Here is a lower bound that uses no computation. Put $r=1/h$ and
+$z=\tan(B/2)=\sqrt{r^2-1}$. By concavity,
+$\sqrt{1+z^2s}\ge 1+(r-1)s$, strictly inside. Consequently
+\[
+ z^2 D_\lambda\le (1-s)(1-\lambda)^2
+                   +s\big[z^2+(1-\lambda r)^2\big].
+\]
+Using \eqref{eq:affine} gives, for $\lambda>0$,
+\[
+ Q_\lambda>\frac{z}{1-\lambda+\sqrt{z^2+(1-\lambda r)^2}} .
+\]
+Choose $\lambda=\min(1,2h)$. For $h\ge1/2$ the lower bound is
+$\sqrt{(1+h)/2}\ge\sqrt3/2$. For $h<1/2$ it is
+$\sqrt{(1+h)/(1-h)}/(1+2h)$, with logarithmic derivative
+$(1-h^2)^{-1}-2/(1+2h)$ and minimum at $h=(\sqrt3-1)/2$.
+Thus $Q(B,t)>\sqrt{3+2\sqrt3}/3$ throughout the domain.
+
+For the sharper bound in \eqref{eq:certified}, the ends can be
+excluded directly. When $h\le1/10$, \eqref{eq:halfstep} with
+$\lambda=0$ and \eqref{eq:affine} give
+\[
+ Q\ge Q_0=\frac1{p+\sqrt{1+p^2}}=\tan(B/4)\ge\sqrt{9/11}.
+\]
+When $h\ge3/5$, \eqref{eq:coslower} gives
+$Q>\cos(B/4)\ge\sqrt{4/5}$. Appendix~\ref{sec:certificate}
+handles the remaining interval and supplies the upper witness,
+completing Theorem~\ref{thm:ratio}.
