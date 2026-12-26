@@ -56,7 +56,7 @@ def examine(files,m,source,stations,job,prediction,*,synthetic):
                   legacy_verifier_sha256=report.pop("verifier_sha256"),
                   verifier_sha256={name:sha((HERE/name).read_bytes()) for name in
                      ("PLAN.md","pins.json","release.json","frozen.py","layout.py","declarations.py",
-                      "published.py","review.py","preflight.py","gate.py")})
+                      "published.py","review.py","preflight.py","gate.py","connections.py","preflight.json")})
     return report
 
 
@@ -84,6 +84,7 @@ def main():
     args = parser.parse_args()
     from preflight import inventory
     files,pins,audit = inventory()
+    require(encode(audit)==(HERE/"preflight.json").read_bytes(),"unregistered release")
     with portable(files) as m:
         configure(files,m,pins)
         m.identity.pin(args.job)

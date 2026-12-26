@@ -1,6 +1,9 @@
 """End-to-end test of the unapproved review, exclusively on ephemeral in-memory drawings."""
+from contextlib import contextmanager
 from copy import deepcopy
 import json
+import sys
+from types import SimpleNamespace
 
 from declarations import WINDOW, rows
 from frozen import HERE, IDS, VIEWS, compare, encode, portable, require, sha
@@ -8,6 +11,52 @@ from gate import checker
 from layout import roster
 from rehearsal import artificial
 from review import configure, examine, save
+
+
+def fake_pool(files):
+    from connections import definitions
+    from preflight import STAGE, literal
+    raw = files[STAGE+"sensor.py"]
+    pids = literal(raw,"PIDS")
+    require(pids==tuple(VIEWS),"unexpected stage cameras")
+    wrapper = definitions(raw,"main_pair",contextmanager=contextmanager,PIDS=pids).main_pair
+
+    class Pair(dict):
+        solution,timing,bus,head,engine = "grail","pds3","v02","v07","cspice"
+
+    cases = {"ok":None,"abort":RuntimeError,"dirty":ValueError,"short":ValueError,
+             "reverse":ValueError,"wrong_head":ValueError,"leak":ValueError}
+    for state,error in cases.items():
+        events = []
+        pool = SimpleNamespace(count=int(state=="dirty"))
+        def total(name):
+            require(name=="ALL","pool type")
+            events.append(pool.count)
+            return pool.count
+        pool.ktotal = total
+
+        @contextmanager
+        def pair():
+            pool.count = 11 if state=="short" else 12
+            fake = Pair.fromkeys(pids[::-1] if state=="reverse" else pids)
+            if state=="wrong_head":
+                fake.head = "v06"
+            try:
+                yield fake
+            finally:
+                pool.count = int(state=="leak")
+
+        try:
+            with wrapper(SimpleNamespace(PIDS=pids,pair=pair),pool):
+                if state=="abort":
+                    raise RuntimeError("synthetic interruption")
+        except (ValueError,RuntimeError) as exc:
+            require(type(exc) is error,"unexpected exception "+state)
+        else:
+            require(error is None,"missing failure "+state)
+        expected = [1] if state=="dirty" else [0,11 if state=="short" else 12,int(state=="leak")]
+        require(events==expected,"pool transitions "+state)
+    return len(cases)
 
 
 def toy_sensor(src,windows):
@@ -111,9 +160,20 @@ def test(files,pins,schema):
 
 
 if __name__=="__main__":
-    from declarations import fixed, instruments
-    from published import sources
-    files = sources()
-    fixed(files)
-    pins = dict(image="R056.local-fixture",files={k:sha(v) for k,v in files.items()},inputs=instruments(files))
-    compare("dry_run.json",test(files,pins,"E020.review.toy"))
+    if sys.argv[1:]==["--preliminary"]:
+        from declarations import fixed, instruments
+        from published import sources
+        files = sources()
+        fixed(files)
+        pins = dict(image="R056.local-fixture",files={k:sha(v) for k,v in files.items()},inputs=instruments(files))
+        compare("dry_run.json",test(files,pins,"E020.review.toy"))
+    else:
+        require(not sys.argv[1:],"unexpected arguments")
+        from preflight import inventory
+        files,pins,record = inventory()
+        require(encode(record)==(HERE/"preflight.json").read_bytes(),"release changed")
+        count = fake_pool(files)
+        report = test(files,pins,record["gate_schema"])
+        require(report["all_source_and_asset_faults_rejected"]==321,"not all mutations checked")
+        compare("review_test.json",dict(**report,synthetic_pool_tests=count,
+                                      preflight_sha256=sha(encode(record))))

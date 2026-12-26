@@ -25,7 +25,11 @@ EXPECTED = dict(SCHEMA=SCHEMA, ARTIFICIAL="E020.double-right.synthetic.1",
                 MAP_FILES={"receipt.json","maps.npz","pressure.npz"})
 
 
-def sources():
+TRACK_PATCH = "ee27f7f63f65ee79f65889987aaaa735d2901818"
+TRACK_SHA = "df6389c1299fca646cc17e19f5cf5cd4906940371e3e2fe2d5e5d2f7cb5cbb16"
+
+
+def sources(*,latest=False):
     files = snapshot()
     raw = (HERE/"release.json").read_bytes()
     require(sha(raw)==RELEASE,"unregistered source release")
@@ -33,8 +37,18 @@ def sources():
         for name,digest in paths.items():
             body = subprocess.check_output(["git","--no-replace-objects","--no-lazy-fetch",
                                              "cat-file","blob",rev+":"+name],cwd=ROOT)
-            require(sha(body)==digest and body==(ROOT/name).read_bytes()==files.setdefault(name,body),
-                    "version drift "+name)
+            require(sha(body)==digest,"unexpected published source "+name)
+            if name==IMAGE+"predict_track.py":
+                patched = subprocess.check_output(["git","--no-replace-objects","--no-lazy-fetch",
+                                                  "cat-file","blob",TRACK_PATCH+":"+name],cwd=ROOT)
+                intended = body.replace(b"with model.rt.pair() as cams:",
+                                        b"with sensor.main_pair(model.rt, spiceypy) as cams:").replace(
+                    b'    c.require(spiceypy.ktotal("ALL") == 0, "camera context was not closed")\n',b"")
+                require(sha(patched)==TRACK_SHA and intended==patched==(ROOT/name).read_bytes(),
+                        "unregistered change to camera context")
+                files[name] = patched if latest else body
+            else:
+                require(body==(ROOT/name).read_bytes()==files.setdefault(name,body),"version drift "+name)
     return files
 
 
