@@ -11,6 +11,8 @@ from official import fmt, validate_label, scan_line
 # Concrete source locks are added only after authorized Git handoff.
 SOURCE = ("0264d104793ae91ac2267c49bc2efc3d77757b03","04_月球数据/eimmart_clock/")
 PRECEDING = {
+    "metadata":("5eca1963632fbfc2b37b5424eb32c4ddfdac427d","metadata_lock.json",
+             "ecffe45b8ba60a3deb2e103d10cf7ea1bd067e06c8140279f7150234b202dfd5"),
     "bind":("15e09fcdd2c2b41cd0e548f1c4826ddb4f2039aa","binding.json",
              "b946e10ad5d6563bd61a83dd3e55199d96bb421b7dbb1961b6ccc11781ad8ccd"),
 }
