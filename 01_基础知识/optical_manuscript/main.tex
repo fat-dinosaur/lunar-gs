@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\artanh}{artanh}
+\title{Finite-window differentiation and opposite shifts\\
+of optically filtered bandlimited signals}
+\author{Working manuscript}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How large a central derivative can remain compatible with either
+sign of a prescribed displacement? We compare this two-frame
+ambiguity with the minimax error of differentiating one sampled
+image. For real one-dimensional objects taking values in $[0,1]$,
+we compute both leading constants as the noiseless sampling window
+grows. A common smooth Hermitian transfer function contributes
+the same weighted geometric mean to both constants. When this mean
+is positive, the limiting ratio depends only on bandwidth and shift.
+It decreases strictly with the shift up to half a sample. We enclose
+its global minimum between $0.88817795$ and $0.88817797$ by an
+integer calculation. The asymptotics allow arbitrarily small positive
+shifts. Two examples delimit the result when the transfer has zeros.
+\end{abstract}
+
+\input{problem}
+\input{moments}
+\input{carriers}
+\input{disk}
+\input{construction}
+\input{ratio}
+\input{limits}
+\appendix
+\input{certificate}
+\end{document}
