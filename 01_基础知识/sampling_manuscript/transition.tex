@@ -55,7 +55,7 @@ If \(0\le\tau<T_B\), the sharper formulas are
   \frac{2q}{(1-q^2)R}\bigl(1-q-\tau/T_B\bigr)+o(R^{-1}),
 \end{aligned}
 \end{equation}
-where \(A_R\) is the coefficient sum in \eqref{ka:weights}.
+where \(A_R\) is the coefficient sum in Proposition~\ref{ka:weights}.
 The weight formula in \eqref{tr:second} also holds for zero budgets.
 \end{theorem}
 
@@ -75,7 +75,7 @@ Write
  a_{R,n}=(-1)^{n-1}[P_R]_n.
 \]
 Thus \(a_{R,n}\ge0\) and \(\sum_n a_{R,n}=A_R\)
-by \eqref{ka:weights}. Two properties of \(P_R\) will be useful.
+by Proposition~\ref{ka:weights}. Two properties of \(P_R\) will be useful.
 First, for every odd input of norm at most one,
 \begin{equation}
 \label{tr:tail}
@@ -541,7 +541,7 @@ It follows that \(\sigma_*\) minimizes the loss, with value
  2\int_{u_\tau}^\infty f(x)\,dx=2E_1(y_\tau).
 \]
 This also proves uniqueness up to null sets. By \eqref{tr:min},
-\eqref{ka:weights} and \(D_R(0)/\epsilon_R=O_B(1/R)\), the
+\eqref{ka:exp} and \(D_R(0)/\epsilon_R=O_B(1/R)\), the
 first line of \eqref{tr:loss} follows.
 
 For the second line, consider the concave functions
@@ -671,6 +671,6 @@ Finally \(C_*/T_B=q/(1-q^2)=(1-h^2)/(4h)\), and
  =\frac{q}{1-q^2}\bigl(2(1-q)-\tau/T_B\bigr),
 \]
 with the continuous value at zero. Substituting the expansion of
-\(A_R\) from \eqref{ka:weights} proves \eqref{tr:second} and
+\(A_R\) from \eqref{ka:exp} proves \eqref{tr:second} and
 completes \eqref{tr:loss} at \(\tau=0\).
 \end{proof}

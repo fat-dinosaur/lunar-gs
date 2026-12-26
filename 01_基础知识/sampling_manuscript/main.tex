@@ -1,0 +1,30 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,bm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\title{Local differentiation of bounded bandlimited signals\\[5pt]
+\large Finite windows, noise amplification and two-frame ambiguity}
+\author{Working proofs for E023}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Internal draft.} These sections collect the present proofs
+and their assumptions for verification. Literature comparison and external
+review are incomplete. The single-signal calculation and the optical
+two-frame model have different constraints. Neither gives a measured
+accuracy for lunar elevations.
+\tableofcontents
+\input{scalar}
+\input{baseline}
+\input{precision}
+\input{kappa}
+\input{transition}
+\input{frames}
+\end{document}
