@@ -1,0 +1,119 @@
+\begin{abstract}
+How large can the error in a finite set of samples become before a
+minimax differentiator has to reduce its noise amplification? We study
+the derivative at zero of a real function bounded by one on the real
+line with spectrum in $[-B,B]$, $0<B<\pi$. Each integer sample from
+$-R$ to $R$ may have error at most $\epsilon$. Put $q=\tan^2(B/4)$.
+We obtain a noiseless minimax error asymptotic to $\pi\sqrt q\,q^R$.
+The added error first matches this scale for noise of order
+$q^R/\log R$. A second change occurs much later. In units of $Rq^R$,
+the noise at which the optimal absolute weight sum loses a nonzero
+constant has threshold $T=\pi(1-q^2)/\sqrt q$. We give the loss on
+both sides of $T$. The largest cube of odd sample data compatible with
+the peak bound has rescaled radius $T+\Theta_B(R^{-1/3})$.
+A further excess of order $(\log R)/R$ above that moving radius changes
+the first inverse-power correction to the normalized error increment.
+\end{abstract}
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+
+Suppose a signal is oversampled and the instrument reports only a
+finite sequence of values. A slope estimate can exploit cancellations
+between nearby readings. The same coefficients can amplify errors
+whose signs align with those cancellations. Two questions arise. At
+what precision does measurement error become as important as
+truncation? When do optimal coefficients start to give up some of
+their sensitivity to the data? In this model the two scales differ by
+a factor of order $R\log R$.
+
+Let $D_R(\epsilon)$ be the minimax error defined in
+Section~\ref{sc:section}. Giving the estimator freedom to be nonlinear
+leads to the same radius as an optimal antisymmetric linear rule,
+by \eqref{sc:dual}. Compare the secant
+\[
+ I=\frac{D_R(\epsilon)-D_R(0)}{\epsilon}
+\]
+with the sum $N$ of the absolute weights of an optimal linear rule.
+The latter is a supporting slope of the concave radius. Subtracting
+the exact value $D_R(0)$ matters for very small budgets, as an
+asymptotic error in the baseline may exceed the entire noise penalty.
+
+\paragraph{Main results.}
+Fix $B$, put $h=\cos(B/2)$ and $\kappa_B=\gamma_{\rm E}-\log h$.
+Theorems~\ref{sc:main} and~\ref{ba:main} give a uniform additive
+estimate for $I$ and a sharp equivalent for the baseline. In particular,
+for any fixed $a>0$,
+\[
+ \frac{D_R(aq^R/\log R)}{D_R(0)}
+        \longrightarrow 1+\frac{a}{\pi\sqrt q}.
+\]
+For the second question, let $\epsilon/(Rq^R)\to\tau<\infty$.
+Theorem~\ref{tr:main} gives
+\[
+ I=\log R+\kappa_B-\Delta(\tau)+o(1),\qquad
+ N=I-\tau\Delta'(\tau)+o(1).
+\]
+The function $\Delta$ vanishes up to and including $T$. It then
+increases according to an exponential integral. The correction to $N$
+has a geometric origin. The cube of possible sample errors first
+protrudes from the body of feasible odd data at a radius asymptotic
+to $T Rq^R$ (Corollary~\ref{tr:radius}).
+
+For a finite window write $t_R$ for that cube radius divided by $Rq^R$.
+An alternating sample vector locates $t_R$ up to errors smaller than
+any inverse power of $R$. Theorems~\ref{ep:main} and~\ref{th:critical}
+put $t_R$ above $T$ by order $R^{-1/3}$. At $\epsilon=T Rq^R$ we find
+$I=\log R+\kappa_B+1/(2R)+o(R^{-1})$. Even knowing the order of the
+shift does not suffice to predict when this coefficient changes.
+For $x_R=\epsilon/(Rq^R)\to T$, Corollary~\ref{th:counter} and
+Lemma~\ref{th:columns} give the equivalence
+\[
+ R(I-\log R-\kappa_B)\longrightarrow \tfrac12-z/T
+ \quad\Longleftrightarrow\quad
+ \frac{R(x_R-t_R)_+}{\log R}\longrightarrow z
+ \qquad(0\le z<\infty).
+\]
+
+\paragraph{Relation to prior work.}
+Optimal recovery with bounded observational error has a general
+duality theory \cite[Theorem 4]{ettehad}. Our use of linear rules rests
+on that principle. Sampling in Bernstein spaces also has an established
+theory \cite{olevskii}. Here the band stays strictly inside the
+Nyquist interval while the length of the observation window increases.
+The same geometric factor appears in Fourier extensions
+\cite{adcock}, where $\cot^2(\pi/(4T'))=q^{-1}$ for $T'=\pi/B$.
+Prolate concentration and the conditioning of consecutive Fourier
+blocks give related spectral estimates \cite{slepian,barnett}.
+
+A close comparison is localized oversampling in a Paley--Wiener
+energy ball. Huang and Zhang \cite[Theorem 2.5]{huang} obtain the sharp
+order $n^{-1/2}\tan^{2n+1/2}(B/4)$ for recovery of function values
+on a unit interval from $2n$ samples. Here the class allows bounded
+signals of infinite energy, the target is a derivative at a sampled
+point, and the error budget applies separately to each sample.
+Alternating prescribed values and derivative constraints also occur
+in superoscillation problems \cite{kempf,lee}. Their energy costs do
+not determine a peak-norm interpolation radius. We focus on the
+constants and coupled transitions for the particular class and loss
+above. The shared exponential factor by itself is no claim of novelty.
+
+\paragraph{Proof strategy.}
+The finite data impose moment constraints on the spectrum. For the
+baseline we use a boundary estimate and a matching construction on
+the real line. We then separate the cost of an explicit polynomial
+from that of an optimal rule. A prescribed sample profile contributes
+one limiting moment. Above the threshold, minimizing the discarded
+weight at fixed moment removes the tail of a Gaussian profile. This
+produces the exponential integral. At equality the limiting analytic
+function has exhausted its modulus bound. A finite correction near
+the cubic stationary point supplies extra room. Localized tests give
+the matching order in the opposite direction. The last step compares
+the columns of the interpolation map with a single direction at the
+precision needed for the moving threshold.
+
+Section~\ref{nu:section} provides finite arithmetic checks.
+Appendix~\ref{fr:section} treats a separate optical ambiguity model.
+Its use of differentiation estimates requires additional assumptions
+on the image and does not yield terrain accuracy from sampling density.

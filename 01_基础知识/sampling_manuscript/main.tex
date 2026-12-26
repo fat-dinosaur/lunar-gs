@@ -1,7 +1,12 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,bm,booktabs}
+\usepackage[a4paper,hmargin=32mm,vmargin=30mm]{geometry}
+\usepackage{graphicx,microtype}
+\setlength{\emergencystretch}{2em}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A noise threshold for differentiating bounded bandlimited functions from finite samples}}
+\setcounter{tocdepth}{1}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -9,22 +14,26 @@
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
-\title{Local differentiation of bounded bandlimited signals\\[5pt]
-\large Finite windows, noise amplification and two-frame ambiguity}
-\author{Working proofs for E023}
+\title{A noise threshold for differentiating bounded\\
+bandlimited functions from finite samples}
+\author{Research manuscript \enspace$\cdot$\enspace Internal review}
 \date{26 December 2026}
 \begin{document}
 \maketitle
-\noindent\textbf{Internal draft.} These sections collect the present proofs
-and their assumptions for verification. Literature comparison and external
-review are incomplete. The single-signal calculation and the optical
-two-frame model have different constraints. Neither gives a measured
-accuracy for lunar elevations.
-\tableofcontents
+\input{introduction}
 \input{scalar}
 \input{baseline}
 \input{precision}
 \input{kappa}
 \input{transition}
+\input{endpoint}
+\input{threshold}
+\clearpage
+\input{numerics}
+\clearpage
+\appendix
 \input{frames}
+\clearpage
+\input{airy}
+\input{references}
 \end{document}

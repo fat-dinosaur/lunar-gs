@@ -1,0 +1,96 @@
+\section{Finite windows and limits of the estimates}\label{nu:section}
+
+\paragraph{The explicit truncation.}
+We computed $A_R$ from Section~\ref{ka:section} at three bandwidths and
+$R=2^j$ for $0\le j\le12$. The script \texttt{enclose.py} uses directed
+fixed-point arithmetic with 176 fractional bits and includes the
+series tails. The archived interval widths are at most
+$2\cdot10^{-27}$. For instance, at $B=7\pi/8$ the scaled remainder
+in Figure~\ref{nu:fig} changes from $0.3903462$ at $R=64$ to
+$0.3713342$ at $R=4096$ (rounded). This checks a specific polynomial.
+Replacing $A_R$ by the optimal coefficient sum would change even the
+coefficient of $R^{-1}$ in general.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{threshold.png}
+\caption{\textbf{Finite sums and asymptotic predictions.}
+\textbf{a}, The points show $R^2(A_R-\log R-\kappa_B-\alpha_B/R)$ for
+$R\ge4$. Interval widths are smaller than the markers. Dashed lines
+give $\beta_B$ from \eqref{ka:exp}.
+\textbf{b}, The two losses $\Delta(\tau)$ and
+$\Delta(\tau)+\tau\Delta'(\tau)$ in \eqref{tr:loss} are analytic
+predictions, plotted against $\tau/T$. Both vanish up to the dashed
+line. Immediately above it the second rises continuously with a
+logarithmic onset. The plot does not locate any finite-window radius.}
+\label{nu:fig}
+\end{figure}
+
+\paragraph{The most expensive sample pattern.}
+The superpolynomial estimate in \eqref{th:super} leaves open whether
+$t_R=T_R$ holds exactly. There is a useful finite certificate. Write
+$S=S_R$ as in Section~\ref{th:section} and choose weights $w_n>0$ with
+sum one. Suppose $T_R\le U$ and
+\[
+ \|S(e_n)-w_n S(\mathbf1)\|\le E_n,\qquad
+ \eta=U\max_n E_n/w_n < 1 .
+\]
+Then the only vectors in the unit cube maximizing $\|S(d)\|$ are
+$d=\pm\mathbf1$, so $t_R=T_R$. Indeed, change the overall sign so
+$\alpha=w\cdot d\ge0$. The residual columns sum to zero, which gives
+\[
+ T_R\|S(d)\|
+ \le\alpha+T_R\sum_n(1-d_n)E_n
+ \le\alpha+\eta(1-\alpha).
+\]
+The bound is strictly below one unless $\alpha=1$. Positivity of every
+weight then forces every coordinate to equal one. In the original
+samples this means pure alternation up to sign. This proves no
+uniqueness of the interpolating function.
+
+\begin{table}[htbp]
+\centering
+\caption{Certified intervals at $B=\pi/2$. Endpoints and upper bounds
+are rounded outwards. All five intervals lie above $T$.}
+\label{nu:interval}
+\begin{tabular}{rrrr}
+\toprule
+$R$ & $t_R=T_R$ & $R^{1/3}(t_R/T-1)$ & Upper bound on $\eta$\\
+\midrule
+4  & $[8.14151,8.14656]$ & $[0.16826,0.16936]$ & $0.68312$\\
+8  & $[8.21998,8.23480]$ & $[0.23332,0.23735]$ & $0.90744$\\
+16 & $[8.12310,8.15951]$ & $[0.26080,0.27327]$ & $0.58205$\\
+32 & $[7.96673,8.05362]$ & $[0.26115,0.29863]$ & $0.66823$\\
+64 & $[7.77676,8.00702]$ & $[0.22580,0.35093]$ & $0.79793$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The supplementary files in the R102 review directory give the full
+certificate construction (\texttt{FINITE.md}), the integer witnesses
+(\texttt{finite\_witness.json}) and a separate checker
+(\texttt{finite\_check.py}). The weights normalize the last row of
+the moment map in the fourth-kind Chebyshev basis. A periodic sine
+polynomial supplies candidate data. Explicit band-supported functions
+correct residual moments exactly. A dual bound using odd integer
+samples accounts for its infinite tail. Integer and rational arithmetic
+then bounds $T_R$ and every column residual. Searching for candidates
+plays no role in checking a supplied witness.
+
+\paragraph{Limitations and questions.}
+The five windows establish a restricted exact result. The intervals
+for the last three scaled shifts overlap. Neither monotonicity nor a
+value for their limit follows. For general windows one can ask whether
+a support functional at the alternating pattern retains strict signs
+all the way to the last sample. The central Gaussian profile alone
+does not control signs in the extreme tail. A separate question is
+the optimal weight sum at the moving boundary $x_R=T_R$. The secant
+limit there does not determine all supporting slopes.
+
+The model uses a deterministic bound at every point of the real line.
+Random errors, a spatially varying passband and brightness changes
+require other analyses. The following optical application uses explicit
+additional constraints. A separate proposed refinement in
+Appendix~\ref{ai:section} studies the coefficient of the radius shift
+and remains under review. No result in the preceding sections depends
+on that refinement.
