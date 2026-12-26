@@ -92,14 +92,26 @@ class Boundaries(unittest.TestCase):
             s.cohort_check("test", "b", meta, layout, used)
 
 
-def stations():
-    """Two batches share tracks but have disjoint clocks, coordinates and keys."""
+def stations(split="test"):
+    """Batches share tracks but have disjoint clocks, coordinates and keys."""
     sites, spots, edges = [], [], []
-    for index in range(10):
+    size = len(s.order(split))
+    for index in range(size):
         i, shift = index % 5, 10*(index//5)
-        orbit = sorted(s.TRACKS["test"])[i]
-        windows, points, links = markers.layout_data(i+1, tracks=10)
+        orbit = sorted(s.TRACKS[split])[i]
+        windows, points, links = markers.layout_data(i+1, tracks=size)
         key = f"{orbit}-{7+shift}-2"
+        if split == "dev":
+            key = "9686-279-3"
+            shift = 279-7
+            windows[0].update(frames=3, same=3)
+            for p in points[2:]:
+                points.append(dict(p, local_id=p["local_id"].replace("/8/", "/9/"),
+                                   lat_n=p["lat_n"]-np.rad2deg(60/1737400.)))
+            links.append(dict(links[1], a="1/9/1", b="1/9/2"))
+            for link in links:
+                if link["kind"] == "same":
+                    link["weight_denominator"] = 3
 
         def rename(ident):
             _, seq, channel = map(int, ident.split("/"))
@@ -108,7 +120,7 @@ def stations():
         for row in windows:
             row.update(window=key, orbit=orbit, first_seq=7+shift, lon_e=5.+index)
         for row in points:
-            row.update(window=key, local_id=rename(row["local_id"]), lon_e=row["lon_e"]+shift/2)
+            row.update(window=key, local_id=rename(row["local_id"]), lon_e=row["lon_e"]+5*(index//5))
             _, seq, channel = row["local_id"].split("/")
             row["clock_key"] = f"{orbit}/2/{seq}/{channel}"
         for row in links:
@@ -220,6 +232,54 @@ class Contract(unittest.TestCase):
         for ending in (b"", b"\n", b"\r\n"):
             pin.write_bytes(b"b"*64+ending)
             self.assertEqual(s.digest_file(pin), "b"*64)
+
+    def test_diagnostic_delivery(self):
+        # Use the original image loader and generated flat fields. Every row would qualify.
+        fixture, _ = markers.Synthetic.camera_double(self)
+        self.enterContext(patch.object(s, "PROJECT", Path.cwd().resolve()))
+        self.enterContext(patch.object(s, "sources", return_value={"unit": "diagnostics"}))
+        self.enterContext(patch.object(predict, "bind_model", return_value=fixture))
+        image = np.full((2, 400, 5064), np.nan, np.float32)
+        for split in ("dev", "legacy"):
+            tables = stations(split)
+            self.enterContext(patch.object(geo, "catalog", return_value=tables))
+            self.enterContext(patch.object(s.base, "windows", return_value={
+                k: markers.BOUNDS for k in tables[0]}))
+            img, labels, pkg, out, pin = (self.root/split/v for v in
+                                          ("img", "labels", "pkg", "out", "pin.txt"))
+            for i, k in enumerate(s.keys(split), 1):
+                folder = img if split == "dev" else img/k
+                folder.mkdir(parents=True)
+                image[:, :, 24:5024] = np.array([i, i+10])[:, None, None]
+                np.savez_compressed(folder/"image.npz", if_image=image, pid=np.array(s.base.PIDS),
+                                    line0=np.array([0, 51824], np.int32),
+                                    lon_E=4.+i, lat_N=markers.LAT[i-1])
+            for arm in s.ARMS:
+                fixture.solve_pair = lambda cams, lon, lat, strips: marker_pair(arm, int(lon)-4)
+                predict.predict(split, arm, img, pkg/arm)
+            pin.write_bytes(seal.seal(split, pkg).encode())
+            for i, k in enumerate(s.keys(split), 1):
+                folder = labels if split == "dev" else labels/k
+                folder.mkdir(parents=True)
+                np.savez(folder/"truth.npz", height_m=np.full((geo.N, geo.N), i*.125),
+                         spacing_m=1.5, lon_E=4.+i, lat_N=markers.LAT[i-1], row_bias_px=.25)
+            h = score.score(split, pkg, pin, labels, out)
+            summary = s.base.checked_json(out/"summary.json", h)
+            self.assertEqual(summary["qualified10"], len(s.keys(split)))
+            self.assertTrue(summary["diagnostic"])
+            for field in ("proceed", "extension_pass", "paired_pass", "paired_pass10"):
+                self.assertIsNone(summary[field])
+
+    def test_modified_masks_and_chosen(self):
+        for name in ("common6", "common", "fixed", "prior_inside", "stereo_inside"):
+            result, maps = markers.pair()
+            maps[name][0, 0] = False
+            with self.assertRaises(ValueError):
+                s.base.check_maps(maps, result)
+        result, maps = markers.pair()
+        result["chosen"] = dict(result["chosen"], score=np.nextafter(.9, 1.).item())
+        with self.assertRaisesRegex(ValueError, "selected peak"):
+            s.base.check_maps(maps, result)
 
     def test_complete_artificial_replay(self):
         tables = stations()
