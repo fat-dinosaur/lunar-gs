@@ -209,7 +209,7 @@ or rate of approach. Write
 \]
 The loss of the truncated rule on the best feasible sample vector is
 \begin{equation}\label{th:loss}
- M_R(x)=\min\left\{\sum_{n=1}^R a_n l_n:
+ \mathfrak M_R(x)=\min\left\{\sum_{n=1}^R a_n l_n:
  0\le l_n\le2x,\quad \|S_R(x\mathbf1-l)\|\le1\right\}.
 \end{equation}
 The loss is zero when \(x\le T_R\).
@@ -217,7 +217,7 @@ The loss is zero when \(x\le T_R\).
 \begin{theorem}\label{th:layer}
 For every such sequence,
 \begin{align}
- M_R(x)&=\mathcal J_x(d)+o(R^{-1}),\label{th:mloss}\\
+ \mathfrak M_R(x)&=\mathcal J_x(d)+o(R^{-1}),\label{th:mloss}\\
  G_R(x)&=G(T)-R\mathcal J_x(d)+o(1),\label{th:gloss}\\
  R\bigl(I_R(x)-\log R-\kappa_B\bigr)
    &=\tfrac12-\frac R{x}\mathcal J_x(d)+o(1).\label{th:iloss}
@@ -226,7 +226,7 @@ The remainders are absolute even if \(R\mathcal J_x(d)\to\infty\).
 In addition, along any subsequence on which \(d\ge R^{-L}\)
 for some fixed \(L>0\),
 \begin{equation}\label{th:mlossrelative}
- M_R(x)\sim d/Y .
+ \mathfrak M_R(x)\sim d/Y .
 \end{equation}
 One may replace \(T_R\) by \(t_R\) in these asymptotic formulas.
 \end{theorem}
@@ -306,7 +306,7 @@ tail to get \(O_B(R^{-1}(1+U)^{-2})\) on that tail. Then let
 vanishing cost by \eqref{th:scalar}, so the true minimum tends to
 zero as well. Using \eqref{th:smallloss} on both minimizers gives
 \[
- B_R(\eta_-)-o(R^{-1})\le M_R(x)
+ B_R(\eta_-)-o(R^{-1})\le \mathfrak M_R(x)
                \le B_R(\eta_+)+o(R^{-1}).
 \]
 This proves \eqref{th:mloss}.
@@ -327,7 +327,7 @@ then give \(E_R(g)\to G(T)\) along both sequences. Using the
 minimizing data for a lower bound and the derivative maximizer for
 an upper bound proves
 \begin{equation}\label{th:rigid}
- G_R(x)=G(T)-R M_R(x)+o(1).
+ G_R(x)=G(T)-R \mathfrak M_R(x)+o(1).
 \end{equation}
 This proves \eqref{th:gloss}. For \eqref{th:iloss} use
 \(I_R(x)=A_R+(G_R(x)-G_R(0))/(xR)\), \(G_R(0)\to C_*\) and
@@ -387,3 +387,285 @@ The positive margin in \eqref{ep:radius} puts them on the right of
 \(T\) eventually. In contrast, \(x_R=T\) gives \(1/2\).
 No assertion about \(W_R\) follows by differentiating the
 remainders in Theorem~\ref{th:layer}.
+
+\subsection{A quantitative bound on the real first harmonic}
+\label{th:harmonics}
+
+We now prove the estimate needed to locate the moving radius and
+to control the slope at \(T\). The factor \(1/2\) in the real
+first-harmonic constraint in Lemma~\ref{ba:boundary} is essential
+here. Simply integrating the absolute value of the leading sinusoid
+in the inverse transform would give a factor \(4/\pi\) in place
+of \(1\) below.
+
+Let \(g\) be real, odd, in the unit ball of \(X_B\), and assume
+that its samples have the form \eqref{tr:data} with a bounded array.
+Write \(\mathcal P\) for its spectral distribution. We use only
+\begin{equation}\label{th:momentbounds}
+ |u_k|\le C\sqrt{k+1},\qquad
+ |u_{R-j}|/\sqrt R\le C\sqrt{1+j}\,q^j,\quad 1\le j\le R,
+\end{equation}
+by Lemma~\ref{ba:moments} and \eqref{tr:negtail}, in addition to
+the norm and band constraints. Form the circular distribution
+\[
+ \mathcal U_R(\theta)=\frac{(-1)^R}{\sqrt R}e^{-iR\theta}
+         \sum_{k\in\mathbb Z}u_{|k|}e^{ik\theta}.
+\]
+Angle brackets denote mean with respect to \(d\theta/(2\pi)\),
+using distributional pairing when needed. Put \(O=\mathcal O_B\).
+We use \(r,\theta_y,\varphi\) and \(\omega\) from
+Lemma~\ref{ba:boundary}. Constants in this subsection may depend
+on fixed bounds in \eqref{th:momentbounds} and on the fixed
+rescaled supports and smoothness bounds of the cutoffs.
+
+\begin{lemma}[Localized real-axis bound]\label{th:localized}
+Let \(\Phi(-\theta)=\overline{\Phi(\theta)}\). On the positive
+arc suppose \(\Phi=M a\,e^{i\kappa}\), \(M>0\), with \(a\)
+nonnegative and smooth, compactly supported in an interval as in the
+table. After rescaling the interval to fixed length, \(a,\kappa\)
+are real with uniformly bounded derivatives of all fixed orders,
+including order zero. The scale \(u\) is set to one in the interior.
+Here \(V\) is the frequency width, \(Y_0\) the width in \(y=r(\theta)\),
+and \(O_0\) the size of \(|O|\), up to constant factors.
+\[
+\begin{array}{c|cccc}
+ \text{positive arc}& V&Y_0&\lambda=RVY_0&O_0\\ \hline
+ \theta\asymp u&u&u^2&Ru^3&u^{3/2}\\
+ \text{fixed interior arc}&1&1&R&1\\
+ \pi-\theta\asymp u&u^2&1/u&Ru&u^{-1/2}
+\end{array}
+\]
+Put \(D=M u O_0\). For some sufficiently large fixed \(K\),
+\begin{equation}\label{th:local}
+ |\langle\Phi\mathcal U_R\rangle|\le
+ \begin{cases}
+ \langle|\Phi O|\rangle+C D/\lambda,&\lambda\ge K,\\
+ C_K D/\sqrt\lambda,&0<\lambda<K.
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Fourier inversion.}
+By the cosine expansion on the closed band,
+\[
+ \langle\Phi\mathcal U_R\rangle
+ =\frac{(-1)^R}{\sqrt R}\mathcal P
+   [i\sin\xi\,\Re(\Phi(\theta)e^{-iR\theta})],
+       \qquad \theta=\arccos s(\xi).
+\]
+The real part is even in \(\xi\). Extend the odd multiplier by zero
+off the band. The result equals
+\((-1)^R\int_{\mathbb R}g(x)k(x)\,dx\), with a real odd kernel
+\begin{align*}
+ k(x)=\frac1{2\pi\sqrt R}\Im\int_0^B \sin\xi
+ \bigl(&\Phi(\theta)e^{i(x\xi-R\theta)}\\
+       &+\overline{\Phi(\theta)}e^{i(x\xi+R\theta)}\bigr)\,d\xi .
+\end{align*}
+It suffices to integrate over \(x=Ry>0\) and double the result.
+Set \(\xi=\xi_0+Vz\), \(y=y_0+Y_0t\), with \(y_0=1/b\) on the
+first row of the table and zero otherwise. Choose \(\xi_0\) in the
+frequency interval. Apart from a phase independent of \(z\), the
+minus branch has phase \(\lambda(tz-L(z))\) with
+\(L'=(r(\theta)-y_0)/Y_0\). Its second derivative \(L''\)
+is bounded above and below by positive constants, and all higher
+derivatives are uniformly bounded. These statements follow from
+\eqref{ba:geometry}, or by expanding
+\(\omega=b\theta-bh^2\theta^3/24+O_B(\theta^5)\) at zero and
+\(B-\omega\) in powers of \((\pi-\theta)^2\) at the other end.
+The rescaled amplitudes divided by \(M\sup|\sin\xi|\) are uniformly
+smooth on fixed compact supports. The plus branch reduces to
+negative \(y\) by conjugation.
+
+For bounded \(\lambda\), remove the linear modulation and integrate
+twice by parts in the rescaled frequency for large dual variable.
+Each kernel has \(L^1\) norm bounded by
+\(C_K M\sup|\sin\xi|/\sqrt R\le C'_K D/\sqrt\lambda\).
+For \(\lambda\ge K\), stationary phase on a slightly larger compact
+\(t\)-interval has error \(O(\lambda^{-3/2})\), after removing the
+amplitude and frequency-width factors. Indeed the signed square
+root of twice the phase drop has uniformly smooth inverse near the
+critical point, and the Fourier multiplier of the resulting Gaussian,
+after extracting the leading factor, differs from one by at most
+\(|\zeta|^2/(2\lambda)\), as in \eqref{ba:stationary}. Outside this
+interval two integrations by parts give
+\(O(\lambda^{-2}(1+|t|)^{-2})\). The plus branch has no stationary
+point for \(y>0\). Restoring the factors and integrating the errors
+in \(x\) costs \(O(D/\lambda)\), since
+\[
+ RY_0 V M\sup|\sin\xi|/\sqrt R\asymp D\sqrt\lambda .
+\]
+The leading term, including both half-axes, is
+\begin{equation}\label{th:wave}
+ (-1)^R\int_0^\pi g(Rr(\theta))\,
+ 2\sin\bigl(-R\varphi(r(\theta))+\kappa-\pi/4\bigr)\,
+ |\Phi O|\,\frac{d\theta}{\pi}.
+\end{equation}
+Here \(dy=r'(\theta)d\theta\) and
+\(|O|=\sin\omega\sqrt{\pi r'\omega'/2}\).
+
+\emph{Replacing the sinusoid by signed point masses.}
+In \(t\) coordinates the positive weight in \eqref{th:wave}
+becomes \(D a_0(t)\,dt\), where \(a_0\) is uniformly smooth,
+nonnegative and compactly supported. Set
+\(\alpha(t)=-R\varphi(y)+\kappa-\pi/4\). Since
+\(\varphi'=-\omega(\theta_y)\), on the first two rows
+\(\alpha'\asymp\lambda\) and all higher derivatives are
+\(O_j(\lambda)\). At the last endpoint use \(R/u\) instead of
+\(\lambda\) in these bounds, which only improves the estimates.
+It suffices to prove, for each fixed positive integer \(N\),
+\begin{equation}\label{th:alias}
+ \sum_{\substack{m\ge3\\m\ {\rm odd}}}
+ \left|\int a_0(t)g(Ry)e^{-im\alpha(t)}\,dt\right|
+       \le C_N\lambda^{-N}.
+\end{equation}
+Indeed the signed measure
+\((\delta_{\pi/2}-\delta_{3\pi/2})/2\) on the phase circle has
+total variation one. Its density relative to normalized angular
+measure, interpreted distributionally, has first harmonic
+\(2\sin\alpha\), with all other modes odd and coefficients of
+modulus at most one. Convolve with a smooth nonnegative even
+approximate identity. The absolute value of the resulting density
+is bounded by the same convolution of the variation measure.
+The latter has mean one and bounded Fourier coefficients.
+Integrating its nonconstant modes against \(a_0(t)\) costs
+\(O_N(\lambda^{-N})\) by repeated integration by parts and summation.
+Use \(|g|\le1\) for this comparison, and \eqref{th:alias} and
+conjugation to remove the higher odd modes of the signed density.
+Let the smoothing tend to zero. This bounds \eqref{th:wave}
+by \(\langle|\Phi O|\rangle+O_N(D\lambda^{-N})\).
+
+\emph{The last endpoint and the interior in \eqref{th:alias}.}
+Write the integral as \(\mathcal P[J]\) with
+\[
+ J(\xi)=\int a_0(t)e^{iRy\xi-im\alpha(t)}\,dt .
+\]
+At the last endpoint take the interval small enough that
+\(3\omega(\theta_y)>B+c\). On a fixed neighborhood of the band,
+the phase derivative in \(t\) has modulus at least \(c'mR/u\).
+Higher derivatives cost at most \(C_j mR/u\). Integration by parts
+absorbs the powers from two \(\xi\)-derivatives in \eqref{ba:order}
+and gives the required summable estimates. The same argument on
+fixed interior supports covers all sufficiently large \(m\).
+For each remaining \(m\) in the interior the nonpositive and small
+positive frequencies can be discarded with arbitrary power savings
+by integration by parts in \(t\). Insert a smooth cutoff and expand
+\(J(\omega(\theta))/\sin\omega(\theta)\) in cosines as in
+\eqref{ba:reconstruct}, now retaining the known low moments.
+A stationary point in \(t\) requires
+\(\omega(\theta)=m\omega(\theta_y)+O(1/R)\), whence
+\(y\omega'(\theta)\le1-c\) for a fixed \(c>0\) by compactness.
+For \(k\ge (1-c/2)R\) this gives a gradient lower bound \(c'(R+k)\)
+for the joint phases \(Ry\omega(\theta)-m\alpha(t)\pm k\theta\).
+Use even reflection at \(\pi\), then integrate by parts along the
+gradient as in Lemma~\ref{ba:boundary}. The remaining moments
+are exponentially small by \eqref{th:momentbounds}.
+
+\emph{Small angles with \(v=mu\ge v_0\).}
+Fix a sufficiently small \(v_0>0\), then shrink the angular
+neighborhood of zero. We have \(m\lambda=Ru^2v\gtrsim R^{1/3}v\)
+since \(\lambda\ge K\). For \(v\) larger than a fixed constant,
+the phase derivative in \(t\) has modulus \(\gtrsim m\lambda\)
+on a neighborhood of the band. The same integrations by parts
+as at the last endpoint absorb the factor \(O(R^2)\) from
+\eqref{ba:order} and give a summable bound of arbitrary order
+in \(m\lambda\). For bounded \(v\ge v_0\) discard \(\xi<c v_0\)
+by this argument with a smooth cutoff and small fixed \(c>0\).
+On the remaining angular support \(y\omega'(\theta)\le1-c'(v_0)\)
+because \(y=1/b+O(u^2)\). Integrations by parts in \(\theta\)
+alone handle the high cosine coefficients, and the low moments
+are exponentially small. The number of such \(m\) is \(O(R^{1/3})\),
+absorbed by the arbitrary power savings.
+
+\emph{Small angles with \(v=mu<v_0\).}
+We spell out the frequency cutoff, since an estimate losing a fixed
+power of \(R\) would be insufficient when \(Ru^3\) stays bounded.
+By a nonnegative smooth subdivision into a fixed number of intervals
+we may assume \(u\le\theta_y\le1.1u\), with comparable new \(u\).
+The subdivision can be made before choosing the fixed lower bound
+on \(\lambda\). Write \(\alpha(t)=\lambda H(t)\). Then
+\[
+ H'(t)=\omega(\theta_y)/u+O(1/\lambda),\qquad
+ J(\xi)=e^{iR\xi/b}\int a_0(t)e^{im\lambda(t\xi/v-H(t))}\,dt .
+\]
+All positive derivatives of \(H\) are bounded. For sufficiently
+small \(u\) and sufficiently large \(K\) the range of \(H'\)
+lies in \([0.95b,1.15b]\). Choose a smooth cutoff
+\(\chi(\xi/v)\) equal to one on a neighborhood of this interval
+and supported in \((0.9b,1.25b)\) in the scaled coordinate.
+After removal of the linear modulation the discarded part is
+\(O_N((m\lambda)^{-N})\) in any fixed Schwartz seminorm in \(\xi/v\)
+by integration by parts in \(t\). Its inverse transform has \(L^1\)
+norm of the same order, unchanged by scaling and modulation.
+
+Put \(\theta=vz\), \(L=Rv^3=m^3\lambda\). On positive angles the
+retained test divided by \(\sin\xi\) takes the form
+\(v^{-1}e^{iR\theta}U(\theta/v)\), where
+\begin{align*}
+ U(z)&=\int a_0(t)\frac{v\chi(\omega(vz)/v)}{\sin\omega(vz)}
+                         e^{iL\Psi(z,t)}\,dt,\\
+ \Psi(z,t)&=\frac{\omega(vz)/b-vz}{v^3}
+                +\frac{t\omega(vz)/v-H(t)}{m^2}.
+\end{align*}
+The support in \(z\) is a fixed positive compact interval and
+the amplitude and all positive-order phase derivatives are bounded
+uniformly. In fact \(z\ge0.9\) since \(\omega(vz)\le b v z\),
+so \(vz\ge2.7u>2\theta_y\). The identity
+\[
+ \Psi_z=\frac{y\omega'(vz)-1}{v^2}
+\]
+and \(-\omega''(\theta)\asymp\theta\) near zero give
+\(-C_1\le\Psi_z\le-c_1<0\), uniformly on the entire support.
+This strict gap uses \(m\ge3\).
+
+With Fourier kernel \(e^{-ipz}\), split \(U=U_0+U_1\) using a
+multiplier \(\rho(p/L)\) for \(U_0\), where \(\rho\) is smooth,
+supported in \((-2C_1,-c_1/2)\) and one near \([-C_1,-c_1]\).
+On the complementary support,
+\(|L\Psi_z-p|\gtrsim L+|p|\).
+Integration by parts in \(z\), including any fixed number of
+\(p\)-derivatives before integrating, gives
+\begin{equation}\label{th:rescaled}
+ \sup_z(1+|z|)^j|\partial_z^k U_1(z)|\le C_{j,k,N} L^{-N}.
+\end{equation}
+Periodize each \(v^{-1}e^{iR\theta}U_i(\theta/v)\) with period
+\(2\pi\), then add its angular reflection. Their sum is the even
+extension of the retained quotient since the original positive
+support lies strictly inside \((0,\pi)\). Before reflection the
+\(k\)-th coefficient is \(\widehat U_i((k-R)v)/(2\pi)\).
+For \(U_0\) these are bounded and, by reducing \(v_0\) if necessary,
+occur only at
+\[
+ R/2\le k\le R-c_1 Rv^2/2.
+\]
+Consequently pairing after restoration of \(\sin\xi\) costs
+\(O_N(L^{-N})\) by \eqref{th:momentbounds}, since
+\(Rv^2\gtrsim R^{1/3}\) and \(L=O(R)\).
+
+For \(U_1\), near \(\xi=0\) retain the untranslated term and its
+reflection. Use the analytic odd inverse \(\theta=\omega^{-1}(\xi)\)
+on this neighborhood. Restore \(\sin\xi\), remove the respective
+modulations \(e^{\pm iR\xi/b}\), and set \(\eta=\xi/v\).
+With a fixed smooth even cutoff in \(\xi\), every fixed Schwartz
+seminorm in \(\eta\) is \(O_N(L^{-N})\). Indeed
+\(|\sin(v\eta)|/v\le|\eta|\),
+\(|\theta(v\eta)|/v\asymp|\eta|\), and
+\(R(\theta(v\eta)-v\eta/b)\) and any fixed \(\eta\)-derivative
+are bounded by \(C_j L(1+|\eta|)^3\). All losses are absorbed
+by \eqref{th:rescaled}. The inverse-transform \(L^1\) estimate
+therefore gives the desired pairing bound. The other translates,
+and the part away from zero, gain arbitrarily many powers of \(v\)
+from \eqref{th:rescaled}, also after summing the translates.
+This pays for all fixed derivative losses since \(R=L/v^3\).
+At \(\pi\) the even reflection controls three closed-band derivatives
+by six angular derivatives. This follows by iterating
+\(f'(s)/s=\int_0^1 f''(ts)\,dt\) for an even smooth \(f\), using
+\(B-\omega(\theta)\) as a smooth coordinate in \((\pi-\theta)^2\).
+The closed-band extension argument after \eqref{ba:reconstruct}
+now applies. Throughout this conversion oddness gives
+\(2\mathcal P[J]=\mathcal P[J(\xi)-J(-\xi)]\).
+
+The two error bounds \((m\lambda)^{-N}\) and
+\(L^{-N}=(m^3\lambda)^{-N}\) are summable after taking \(N\)
+large enough. This proves \eqref{th:alias} and finishes the lemma.
+\end{proof}
