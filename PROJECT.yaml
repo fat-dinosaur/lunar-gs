@@ -10,6 +10,7 @@ milestones:
   - {id: v0.4, goal: 真实 NAC 推扫与独立测高检查}
   - {id: v0.5, goal: 训练和测试完全隔离的候选改进与消融}
   - {id: v0.6, goal: 异地复核与盲测}
+  - {id: v0.7, goal: 短窗位移与坑丘幅值的可辨性及双右外区复验}
   - {id: v1.0, goal: 经核验的论文和公开研究归档}
 tasks:
   - {id: T07, owner: '00', state: verified, scope: tools, depends: [], check: check, evidence: tools/lunar.py}
@@ -39,6 +40,10 @@ tasks:
   - {id: E011, owner: '00', state: verified, scope: 06_实验与结果, depends: [E006], check: reproduce, evidence: 06_实验与结果/records/E011/manifest.json}
   - {id: E012, owner: '05', state: verified, scope: 05_算法代码, depends: [E003], check: review, evidence: 06_实验与结果/replication/E012/README.md}
   - {id: E013, owner: '01', state: verified, scope: 04_月球数据, depends: [E008], check: review, evidence: 04_月球数据/reiner_sites/summary.json}
-  - {id: E014, owner: '00', state: active, scope: 04_月球数据, depends: [E013], check: review, next: 固定 JACKSONPK01 全 16 轨与 436 窗。先核曝光和人工检验，再锁定影像预测并审查签收}
-  - {id: E015, owner: '00', state: active, scope: 05_算法代码, depends: [E012], check: review, next: 检验有限格距下非负的投影矩修正能否保持值与高度响应的收敛阶}
-  - {id: E016, owner: '00', state: active, scope: 05_算法代码, depends: [E011], check: review, next: 联合保护单格和可观测的多尺度高差，检查保护互相冲突时是否只能拒绝改动}
+  - {id: E014, owner: '00', state: verified, scope: 06_实验与结果, depends: [E013], check: reproduce, evidence: 06_实验与结果/records/E014/manifest.json}
+  - {id: E015, owner: '00', state: verified, scope: 05_算法代码, depends: [E012], check: review, evidence: 06_实验与结果/replication/E015/pressure/README.md}
+  - {id: E016, owner: '00', state: verified, scope: 06_实验与结果, depends: [E011], check: reproduce, evidence: 06_实验与结果/records/E016/manifest.json}
+  - {id: E017, owner: '00', state: verified, scope: 06_实验与结果, depends: [E015], check: reproduce, evidence: 06_实验与结果/records/E017/manifest.json}
+  - {id: E018, owner: '00', state: active, scope: 06_实验与结果, depends: [E017], check: review, next: 从两帧连续模糊观测认证亚格位移。按公开输入承诺封存 9216 个单窗结果后揭盲核分}
+  - {id: E019, owner: '01', state: active, scope: 06_实验与结果, depends: [E016], check: review, next: 在新 64 组人工地形上检验连续形状限制能否给出中心起伏幅值保证}
+  - {id: E020, owner: '00', state: active, scope: 04_月球数据, depends: [E014], check: review, next: 按双右相机预案在 EIMMARTA 检查 13 轨原权服务损失与稳健局部平面对照}
