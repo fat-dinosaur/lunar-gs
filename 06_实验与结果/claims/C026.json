@@ -1,0 +1,98 @@
+{
+  "checks": [
+    {
+      "atol": 0,
+      "path": [
+        "votes",
+        "H3"
+      ],
+      "run": "E018",
+      "value": 0
+    },
+    {
+      "atol": 0,
+      "path": [
+        "passed",
+        "H3"
+      ],
+      "run": "E018",
+      "value": false
+    },
+    {
+      "atol": 0,
+      "path": [
+        "strata",
+        "primary",
+        "estimate",
+        "mid"
+      ],
+      "run": "E018",
+      "value": {
+        "mae": 0.0029778640134736634,
+        "max": 0.018276698858244345,
+        "median": 0.002085320149490144,
+        "opposite": 0,
+        "still": 0,
+        "worse_than_zero": 7
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "strata",
+        "primary",
+        "estimate",
+        "gs_fit_p"
+      ],
+      "run": "E018",
+      "value": {
+        "mae": 0.0034029667185283066,
+        "max": 0.04443359375,
+        "median": 0.0018063293083918266,
+        "opposite": 0,
+        "still": 0,
+        "worse_than_zero": 0
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "strata",
+        "primary",
+        "estimate",
+        "gs_fit_s2"
+      ],
+      "run": "E018",
+      "value": {
+        "mae": 0.005876581270109309,
+        "max": 0.09737443577165872,
+        "median": 0.0028377104288692667,
+        "opposite": 0,
+        "still": 142,
+        "worse_than_zero": 0
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "strata",
+        "primary",
+        "estimate",
+        "bspline_fit_p"
+      ],
+      "run": "E018",
+      "value": {
+        "mae": 0.003673203508345616,
+        "max": 0.04443359375,
+        "median": 0.002044120170627939,
+        "opposite": 0,
+        "still": 0,
+        "worse_than_zero": 0
+      }
+    }
+  ],
+  "id": "C026",
+  "kind": "simulation",
+  "limitations": "此判据比较特定估计器。投影保护原提议，向最近端点截步才以零动作为保护基准。不能把一个人工子集的事后排名推广到所有高斯算法或真实影像。",
+  "statement": "E018 的 64 组中没有一组达到预设的高斯附加收益。已投影的高斯拟合平均误差大于区间中点，后者有 7 个窗口比停在零更差。"
+}
