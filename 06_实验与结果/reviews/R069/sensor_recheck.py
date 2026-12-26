@@ -113,8 +113,11 @@ def header(pid, raw, label, product, original):
     need(len(raw) == W and label == raw and raw.rstrip().endswith(b"\nEND")
          and sha(raw) == product["header_sha256"], "attached/camera header")
     fields = {}
+    unit_token = None
     for key, value in re.findall(r"^[ \t]*([A-Z0-9_:^]+)[ \t]*=[ \t]*([^\r\n]+)", raw.decode("ascii"), re.M):
         need(key not in fields, "duplicate keyword")
+        if key == "UNIT":
+            unit_token = value.strip()
         fields[key] = value.strip().strip('"')
     expected = dict(PDS_VERSION_ID="PDS3", RECORD_TYPE="FIXED_LENGTH", RECORD_BYTES="5064",
                     LABEL_RECORDS="1", FILE_RECORDS=str(1+2*H), PRODUCT_ID=pid, ORIGINAL_PRODUCT_ID=product["original_id"],
@@ -137,9 +140,15 @@ def header(pid, raw, label, product, original):
     for k in ("OFFSET", "VALUE_OFFSET", "LINE_PREFIX_BYTES", "LINE_SUFFIX_BYTES"):
         need(Decimal(fields.get(k, "0")) == 0, "PDS3 nonzero "+k)
     declared = {k: fields[k] for k in ("UNIT", "UNITS", "SAMPLE_UNIT") if k in fields}
-    for unit in declared.values():
-        need(unit.strip().upper() in ("I/F", "DIMENSIONLESS", "RADIANCE FACTOR", "1", "UNITLESS"),
-             "unresolved PDS3 units")
+    # LROC EDR/CDR SIS 2.2 and 3.3. Keep the v1.9 inverse scale. See ERRATUM.md.
+    if unit_token == '"Scaled I/F"':
+        need(declared == {"UNIT": "Scaled I/F"} and
+             Decimal(fields["SCALING_FACTOR"]) == Decimal("3.05185094759972e-05"),
+             "ambiguous Scaled I/F label or scale")
+    else:
+        for unit in declared.values():
+            need(unit.strip().upper() in ("I/F", "DIMENSIONLESS", "RADIANCE FACTOR", "1", "UNITLESS"),
+                 "unresolved PDS3 units")
     original(pid, raw, product["header_sha256"])
     return dict(id=pid, header_sha256=sha(raw), explicit_offset="OFFSET" in fields,
                 explicit_units=declared, bytes_read=W)
