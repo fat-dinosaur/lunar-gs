@@ -83,3 +83,21 @@ $$
  \ \cup\ \big([-\infty,G(T)]\times\{-\infty\}\big).
 $$
 这些移动预算都只用有限窗半径定义。额外假定 R103 的全轴引理时，上面的正超额例确实最终从 T 右侧逼近。
+
+## 5　再分辨发散斜率
+
+独立复核还给出一个有用的区分。令 $Z_R=W_R\log R/R$，允许选择最优规则，则 $(G_R,Z_R)$ 的扩展联合极限集恰为
+$$
+ \big(\{G(T)\}\times[-1,0]\big)
+ \ \cup\ \big([-\infty,G(T)]\times\{-1\}\big)
+ \ \cup\ \big(\{-\infty\}\times[-\infty,-1]\big).
+$$
+确实，$R\delta/\log R$ 有界时 $Z_R\ge-1-o(1)$。否则沿子列 $c\ge(1+\eta)/\log R$，有 $RH(c)\gtrsim R^{\eta/(1+\eta)}/\log^2 R$，远大于 $Rc\delta=O(\log R)$，与 (35) 矛盾。$R\delta/\log R$ 趋有限正数时 $Z_R\to-1$，趋无穷时 $\limsup Z_R\le-1$，均见第 3 节。结合 (12) 得必要性。特别下界 $-1$ 不适用于所有趋近速度。
+
+为证可达，取 $\delta=R^{-\alpha}$，$0<\alpha<1$，得到 $G_R\to-\infty$、$Z_R\to-1/\alpha$。取 $\delta=1/\log R$ 或 $\log^2 R/R$ 给同一值极限，另一个坐标分别趋 $-\infty$ 或 $-1$。有限正超额系数及第 4 节对角例给整条 $Z_R\to-1$ 的边。取 $x=T_R-R^{-1/2}$ 时由 (35) 得 $Z_R\to0$。取 $x=T_R+\log R/R$ 时有 $Z_R\to-1$。其间指定 $z\in(-1,0)$，最大化 $G_R(x)-zxR/\log R$，由 [CHECK 第 3 节](CHECK.md) 的活跃规则论证可实现 $Z_R=z$。这排除 $R\delta/\log R$ 的任意正聚点，故 $G_R\to G(T)$。对应预算均定义于实际带限模型，不要求极值规则唯一。
+
+最后，在 $\liminf R\delta/Y^2>0$ 下，设 $t=1/c-Y=o(1)$。第 3 节的积分式给 $(R\delta/Y^2)t^2=o(1)$，故
+$$
+ W_R=-R/Y+RH(1/Y)+o\big(\sqrt{R/\delta}/Y\big).
+$$
+这是用 $|c-1/Y|=o(1/(Y\sqrt{R\delta}))$ 代入 (33)，其中 $H'$ 有界。一般不能把 $RH(1/Y)$ 也并入这里的余项。
