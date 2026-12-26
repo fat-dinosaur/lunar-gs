@@ -1,4 +1,4 @@
-"""Integer and rational enclosures for R102, independent of the LP code."""
+"""Integer and rational enclosures for R102, independent of witness search."""
 from __future__ import annotations
 import argparse
 from fractions import Fraction as F
@@ -99,8 +99,7 @@ def grid_max(lo,m,k):
     budget=4*n+ceildiv(4*er*n.bit_length()*sum(map(abs,lo)),one)
     return max(abs(y) for _,y in values)+budget
 
-def lower(rec,mat,p,ep,ql,qu):
-    r,m,k,lo=rec["R"],rec["M"],rec["K"],rec["lo"]
+def repair(r,m,k,lo,mat,p,ep,ql,qu,auxiliary=False):
     assert len(lo)==m and m >= r and k>=2
     assert all(isinstance(a,int) for a in lo)
     cos, ec=cosines(m)
@@ -108,13 +107,16 @@ def lower(rec,mat,p,ep,ql,qu):
     delta=[]
     for n in range(1,r+1):
         g=sum(a*cos[(m-n*j)%(4*m)] for j,a in enumerate(lo,1))
-        delta.append(r*ql*(-1)**(n-1)-g//Q)
-    ey=r*(qu-ql)+1+ceildiv(ec*sum(map(abs,lo)),Q)
+        delta.append((0 if auxiliary else r*ql*(-1)**(n-1))-g//Q)
+    ey=(0 if auxiliary else r*(qu-ql))+1+ceildiv(ec*sum(map(abs,lo)),Q)
     b=0
     err=0
     fix=0
     for j,row in enumerate(mat):
         d=sum(v*delta[n]*(-1)**(j+n) for n,v in enumerate(row))
+        if auxiliary:
+            assert r>=3
+            d+=(int(j==r-2)-int(j==r-1))*(S//2)
         mult=1 if j==0 else 2
         b+=mult*d
         err+=mult*sum(row)*ey
@@ -122,20 +124,35 @@ def lower(rec,mat,p,ep,ql,qu):
     correction=F(4*fix,p-ep)
     maxgrid=grid_max(lo,m,k)
     gridbound=F(maxgrid,Q)/(1-F((p+ep)**2,32*S*S*k*k))
-    norm=gridbound+correction
-    total=sum(mat[-1])
+    return gridbound+correction,correction
+
+def lower(rec,mat,p,ep,ql,qu):
+    r,m,k,lo=rec["R"],rec["M"],rec["K"],rec["lo"]
+    norm,correction=repair(r,m,k,lo,mat,p,ep,ql,qu)
+    costs=[F(4*S,p-ep)]*r
+    weights=mat[-1]
+    if rec.get("last_w",False):
+        weights=[sum((2 if j else 1)*(-1)**(r-1+j)*row[n] for j,row in enumerate(mat))
+                 for n in range(r)]
+        if rec.get("aux"):
+            vec=rec["aux"]
+            costs[-2],_=repair(r,len(vec),32,vec,mat,p,ep,ql,qu,auxiliary=True)
+    assert min(weights)>0
+    total=sum(weights)
+    worst=F(0)
     # Each coordinate is a multiple of the alternating witness plus a
     # low-moment correction, whose cost is enclosed independently.
     overhead=F(0)
-    for n,weight in enumerate(mat[-1]):
+    for n,weight in enumerate(weights):
         gamma=0
         cost=0
         for j,row in enumerate(mat):
             gamma+=(-1)**j*(1 if j==0 else 2)*(row[n]*total-weight*sum(row))
-            cost+=abs(gamma)
-        e=F(4*r*qu*cost,(p-ep)*total)
+            cost+=costs[j]*abs(gamma)
+        e=F(r*qu,S*total)*cost
+        worst=max(worst,e*total/weight)
         overhead+=2*max(0,e-F(weight,total)*norm)
-    return 1/(norm+overhead),1/norm,correction,overhead
+    return 1/(norm+overhead),1/norm,correction,overhead,worst,costs[max(0,r-2)]
 
 def upper(rec,mat,p,ep,ql):
     r,N,U,k=rec["R"],rec["N"],rec["U"],rec["K"]
@@ -197,18 +214,22 @@ def check(rec):
     assert 1<=r<=96
     mat=matrix(r)
     p,ep,ql,qu,tlo,thi=params(r)
-    lo,alt,fix,over=lower(rec,mat,p,ep,ql,qu)
+    lo,alt,fix,over,worst,auxnorm=lower(rec,mat,p,ep,ql,qu)
     hi,tail=upper(rec,mat,p,ep,ql)
     assert 0<lo<=alt<=hi
     a,b=lo/thi,hi/tlo
     c,d=root3(r)
-    return dict(R=r,M=rec["M"],N=rec["N"],U=rec["U"],K=rec["K"],
+    result=dict(R=r,M=rec["M"],N=rec["N"],U=rec["U"],K=rec["K"],
              t_lo=render(lo),alt_lo=render(alt),both_hi=render(hi,True),
              ratio_lo=render(a),ratio_hi=render(b,True),
              gain_lo=render((a-1)*(c if a>=1 else d)),
              gain_hi=render((b-1)*(d if b>=1 else c),True),
              repair_norm_hi=render(fix,True,15),all_data_cost_hi=render(over,True,15),
              dual_tail_hi=render(tail,True))
+    if rec.get("last_w",False):
+        result.update(aux_norm_hi=render(auxnorm,True),max_column_ratio_hi=render(worst,True),
+                      dominance_hi=render(worst*hi,True),radii_equal_certified=bool(worst*hi<=1),unique_patterns_certified=bool(worst*hi<1))
+    return result
 
 def main():
     if not __debug__:
