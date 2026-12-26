@@ -1,0 +1,148 @@
+\section{Absolute weight of the truncated rule}\label{ka:section}
+
+The polynomial used for the sharp transition can be specified without
+solving a minimax problem. Use $b,h,s,c_j$ from
+Section~\ref{ba:section} and write $L=b^2=1-h^2$. Set
+\[
+ P_R(\xi)=\sin\xi\sum_{j=0}^{R-1} c_j\mathcal T_j(-s(\xi)),
+ \qquad A_R=\|P_R\|_{\mathcal A}.
+\]
+Write $[p]_n$ for the coefficient of $\sin(n\xi)$.
+This truncation generally differs from the filter $p_*$ in
+Corollary~\ref{pr:stability}.
+
+\begin{proposition}\label{ka:weights}
+For $1\le n\le R$ one has
+$a_{R,n}=(-1)^{n-1}[P_R]_n\ge0$. Uniformly on compact subintervals
+of $0<B<\pi$,
+\begin{equation}\label{ka:exp}
+ A_R=\log R+\kappa_B+\frac{\alpha_B}{R}+
+                \frac{\beta_B}{R^2}+O_B(R^{-3}),
+\end{equation}
+where $\gamma_{\rm E}$ denotes Euler's constant and
+\[
+ \kappa_B=\gamma_{\rm E}-\log h,\qquad
+ \alpha_B=\frac{1-2h+3h^2}{4h},\qquad
+ \beta_B=\frac{1+3h^2}{8h}-\frac{1+h^2}{4}-\frac1{12}.
+\]
+For $0<\epsilon\le c_B Rq^R$ with $c_B$ sufficiently small,
+\[
+ \frac{D_R(\epsilon)-D_R(0)}{\epsilon}
+    = \log R+\kappa_B+O_B(R^{-1}).
+\]
+The coefficients $\alpha_B,\beta_B$ above describe the truncation.
+This last estimate does not identify them with the corrections for
+the optimal rule.
+\end{proposition}
+
+\begin{proof}
+\emph{Signs and a scalar product.}
+Let $y=\pi-\xi$ and $z=(\cos y+1-L)/L$. Expand
+$\mathcal T_j(z)$ about $\cos y$, with increment
+$(L^{-1}-1)(1+\cos y)$. For each positive Taylor order the product
+with $\sin y$ has nonnegative sine coefficients. Indeed,
+$\mathcal T_j'(\cos y)=j\sin(jy)/\sin y$ has a nonnegative
+cosine expansion and the expansion stays nonnegative on further
+differentiation in the polynomial variable. Thus $\sin y$ times
+a positive derivative has nonnegative sine coefficients, by
+differentiating once after the preceding cosine expansion.
+Multiplication by $1+\cos y$ preserves this property.
+At order zero the sum has the same sign property:
+$2c_0>c_2$ and $c_j>c_{j+2}$ for $j\ge1$ by the integral in
+Lemma~\ref{ba:moments}, with missing tail coefficients set to zero.
+Transforming back gives the stated signs. They are needed only for
+the sum, and may fail for an individual summand.
+
+Since $\int_0^\pi\sin(ny)\cot(y/2)\,dy=\pi$ for $n\ge1$,
+\begin{equation}\label{ka:J}
+ A_R=\sum_{j<R}c_jJ_j,\qquad
+ J_j=\frac1\pi\int_0^\pi(1+\cos y)\mathcal T_j(z)\,dy .
+\end{equation}
+Put $\gamma_0=-\log q$, and
+\[
+ V(u)=L[\cosh(\gamma_0+u)-\cosh\gamma_0]
+      =2h\sinh u+(1+h^2)(\cosh u-1).
+\]
+For $j\ge1$, substitution of $u=\gamma(v)-\gamma_0$ in the
+integral for $c_j$ gives
+\[
+ c_j=2q^j\int_0^\infty
+       \frac{e^{-ju}}{\sqrt{V(u)(2+V(u))}}\,du .
+\]
+On the part $z\ge1$ of \eqref{ka:J}, set
+$V(-u)=\cos y-1$. Splitting the hyperbolic cosine in two gives
+\[
+ J_j=\frac{q^{-j}}{2\pi}\int_0^{\gamma_0}e^{-ju}
+       V'(-u)\sqrt{\frac{2+V(-u)}{-V(-u)}}\,du+O_B(1).
+\]
+The decaying exponential and the part $|z|\le1$ are bounded.
+
+\emph{Summable correction.}
+The weights in these integrals are analytic near zero after removal
+of a factor $u^{-1/2}$. Contributions away from zero are exponentially
+small relative to their leading terms. To make the second correction
+explicit, put $a=(1+h^2)/(4h)$ and $d=1/6$, so that
+$V(u)/(2hu)=1+au+du^2+O_B(u^3)$. After division by their leading
+terms $\sqrt{\pi/(hj)}q^j$ and $\sqrt{h/(\pi j)}q^{-j}$ the
+respective expansions are
+\begin{align*}
+ 1&-\frac{a+h}{4j}
+   +\frac1{j^2}\left(\frac{9(a+h)^2}{32}
+                   -\frac{3(d+2ha)}8\right)+O_B(j^{-3}),\\
+ 1&-\frac{3a+h}{4j}
+   +\frac{3}{4j^2}\left(\frac{5d}2-\frac{5a^2}8
+                      +\frac{5ha}4-\frac{h^2}8\right)+O_B(j^{-3}).
+\end{align*}
+These follow by integrating $u^{k-1/2}e^{-ju}$ term by term for
+$k=0,1,2$ and bounding the remainder by $C_B u^{5/2}e^{-ju}$.
+Consequently
+\begin{equation}\label{ka:term}
+ c_jJ_j=\frac1j-\frac{1+3h^2}{4hj^2}
+              +\frac{1+h^2}{2j^3}+O_B(j^{-4}).
+\end{equation}
+
+\emph{The constant.}
+For $r>0$, write $S(r)=\sum_{j\ge0} e^{-rj} c_jJ_j$.
+The integrals and the sum may be exchanged since
+$|\mathcal T_j(z)|\le q^{-j}$ and $c_j=O_B(q^j)$.
+Summing the Chebyshev generating function gives
+\[
+ S(r)=\frac1\pi\int_0^\pi\!\!\int_0^\infty
+ \frac{(1+\cos y)\sinh(\gamma(v)+r)/\sinh\gamma(v)}
+ {\cosh v-\cos y+L[\cosh(\gamma(v)+r)-\cosh\gamma(v)]}
+ \,dv\,dy .
+\]
+The hyperbolic sine ratio is $1+O_B(r)$. As
+$L\sinh\gamma(v)=2h+O_B(\cosh v-1)$, the denominator is
+$(1+O_B(r))(\cosh v-\cos y+2hr)$ uniformly. Integrating in $y$
+therefore yields $S(r)=(1+O_B(r))I(2hr)$, where
+\[
+ I(w)=\int_0^\infty
+     \left(\sqrt{\frac{\cosh v+w+1}{\cosh v+w-1}}-1\right)\,dv .
+\]
+For fixed small $\eta>0$ the integral on $[\eta,\infty)$ tends to
+$-2\log(1-e^{-\eta})$ by domination by the $w=0$ integrand. On
+$[0,\eta]$ the square root is
+$2/\sqrt{v^2+2w}+O(\sqrt{v^2+w})$, giving
+$2\operatorname{arsinh}(\eta/\sqrt{2w})-\eta+
+O(\eta^2+\eta\sqrt w)$ for this part. Sending $w$ and then $\eta$
+to zero gives $I(w)=\log(2/w)+o(1)$. By \eqref{ka:term},
+\[
+ c_0J_0+\sum_{j\ge1}(c_jJ_j-1/j)
+  =\lim_{r\downarrow0}[S(r)+\log(1-e^{-r})]=-\log h.
+\]
+Now sum \eqref{ka:term} with the harmonic term separated.
+The harmonic sum ends at $R-1$ and contributes
+$-1/(2R)-1/(12R^2)$ beyond $\log R+\gamma_{\rm E}$, up to
+$O(R^{-4})$. The tails starting at $R$ of the inverse squares and
+cubes equal $1/R+1/(2R^2)+O(R^{-3})$ and
+$1/(2R^2)+O(R^{-3})$. This proves \eqref{ka:exp}.
+
+Finally Lemma~\ref{ba:moments} gives
+$\mathcal R_B(P_R)\le C_B q^R$ by summing the moment tail
+on odd parts of the inputs. The same residual bound holds for
+$p_*$ by Lemma~\ref{sc:filter}. The second estimate
+in \eqref{pr:ratios} then gives
+$\|P_R-p_*\|_{\mathcal A}=O_B(R^{-1})$. Insert this in
+\eqref{pr:weights}.
+\end{proof}
