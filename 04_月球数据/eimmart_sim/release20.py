@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE.parent) not in sys.path:
     sys.path.insert(0, str(HERE.parent))
 from next_sim import release14 as old
-from eimmart_sim import recipes
+from eimmart_sim import recipes, camera
 from eimmart_sim.recipes import local, CFG, PLAN, CENTERS
 from eimmart_sim.windows import coverage
 
@@ -68,16 +68,15 @@ def binding(args, root):
     reused = [prior/n for n in ("recipes.py", "plan.json", "physics.py", "windows.py", "checks.py",
                                 "simulate.py", "handoff.py", "release14.py")]
     checked = [HERE/n for n in ("recipes.py", "simulate.py", "handoff.py", "windows.py",
-                                "plan.json", "PLAN.md", "release20.py")]
+                                "plan.json", "PLAN.md", "release20.py", "camera.py")]
     checked.extend([*reused, CENTERS, WINDOWS, ORBIT/"runtime.py",
                     root/"06_实验与结果"/"protocols"/"E020.json"])
-    # Collect the frozen camera modules/configs, never raw kernel or image directories.
-    for name in ("reference.py", "direct.py", "gate.py", "inputs.py", "plan.json", "inputs.csv",
-                 "lock.json", "__init__.py"):
-        rel = (ORBIT/name).relative_to(root).as_posix()
-        if git("ls-tree", "--name-only", rev, "--", rel) or (ORBIT/name).exists():
-            checked.append(ORBIT/name)
-    checked.extend(sorted(ORBIT.glob("*.py")))
+    # E020 contract.py delegates to the pinned E014 constructor. No camera index or lock files.
+    need(sha(args.windows_sha) == camera.WINDOWS_SHA, "unexpected E020 station table")
+    camera.selected(read(ORBIT/"inputs.csv"))
+    checked.extend(ORBIT/name for name in ("contract.py", "inputs.csv", "support.py"))
+    checked.extend(HERE.parent/"next_orbit"/name for name in
+                   ("runtime.py", "reference.py", "inputs.py", "plan.json"))
     checked.append(HERE.parent/"reiner_orbit"/"runtime.py")
     sources = {}
     for path in dict.fromkeys(checked):
@@ -140,7 +139,7 @@ def owner(args):
         def render(cams, case):
             sim.native(rt, cams)
             return old.render_native(cams, case, sim)
-        stamp = old.batch(vault, images, bind, cases, rt.pair, render)
+        stamp = old.batch(vault, images, bind, cases, sim.pair, render)
     else:
         need(args.action in ("verify", "disclose") and lock.is_file(), "no prior release")
         bind["recipes_sha256"] = sha(previous["recipes_sha256"])
@@ -175,8 +174,10 @@ def main():
     args = p.parse_args()
     if args.action == "self-test":
         import unittest
-        from eimmart_sim import test_gate
-        result = unittest.TextTestRunner().run(unittest.defaultTestLoader.loadTestsFromModule(test_gate))
+        from eimmart_sim import test_adapter, test_gate
+        suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromModule(module)
+                                   for module in (test_adapter, test_gate))
+        result = unittest.TextTestRunner().run(suite)
         if not result.wasSuccessful():
             raise SystemExit(1)
     else:
