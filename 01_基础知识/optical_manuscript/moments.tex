@@ -1,0 +1,196 @@
+\section{From the window to analytic functions}
+\label{sec:moments}
+
+\subsection{Centering and cosine moments}
+Subtract $1/2$ from each object and $H(0)/2$ from its image.
+We retain the letters $f,g,F,G$ for the centered functions.
+Now $\|f\|_\infty,\|g\|_\infty\le1/2$. This translation preserves
+both errors. In the single-frame problem we have
+\begin{equation}\label{eq:zero}
+ S_R=\sup\bigl\{|F'(0)|: f\in X_B,\ \|f\|_\infty\le1/2,\
+                                \mathsf S_R F=0\bigr\}.
+\end{equation}
+Indeed, opposite centered objects with zero samples give the lower
+bound. Half the difference of any two centered objects producing
+the same samples is feasible on the right. Taking the midpoint of
+the bounded range of compatible derivatives gives the upper bound,
+whether or not its endpoints are attained.
+
+For $X\in X_B$, write $\calP_X[e^{ix\xi}]=X(x)$ for the spectral
+pairing. On tests supported in a fixed compact interval,
+\begin{equation}\label{eq:order}
+ |\calP_X[\eta]|\le C\|X\|_\infty\|\eta\|_{C^2}.
+\end{equation}
+This follows by integrating the inverse transform in absolute
+value and using two integrations by parts outside $[-1,1]$ in
+the space variable. We insert a cutoff equal to one near the
+band as needed. Define
+\begin{equation}\label{eq:mom}
+\begin{aligned}
+ s(\xi)&=\frac{\cos\xi-1+b^2}{b^2},\qquad
+   s(\omega(\theta))=\cos\theta,\qquad
+   \cT_j(\cos\theta)=\cos(j\theta),\\
+ u_j(X)&=\calP_X[i\sin\xi\,\cT_j(s(\xi))],\qquad
+ v_j(X)=\calP_X[\cT_j(s(\xi))] .
+\end{aligned}
+\end{equation}
+The moments are real. The polynomials $\sin(n\xi)/\sin\xi$ in $s$
+for $1\le n\le R$ form a basis in degrees below $R$.
+Consequently $X(n)=X(-n)$ throughout the window if and only if
+$u_j(X)=0$ for $j<R$. To impose $\mathsf S_R X=0$ one adds
+$v_j(X)=0$ for $j\le R$, by the cosine basis.
+
+\begin{lemma}\label{lem:moment}
+If $d$ has bounded $C^1$ norm at most $C_0$ on a fixed neighborhood
+of the band and is smooth there, then
+\[
+ |\calP_X[d(\xi)\cT_j(s(\xi))]|
+       \le C_{B,C_0}\|X\|_\infty\sqrt{j+1},
+\]
+where the neighborhood is fixed in the constant.
+If $u_j(X)=0$ for $j<R$, then
+\begin{equation}\label{eq:derivative}
+ X'(0)=\sum_{j\ge R}(-1)^j c_j u_j(X),\qquad
+ c_j=q^j\sqrt{\frac{\pi}{hj}}\,(1+O_B(j^{-1})).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $j\ge1$, extend the multiplier from a neighborhood of the band
+by cutting it off just outside each endpoint. Use smooth dyadic
+pieces at distances $l$ from either endpoint down to $l\asymp j^{-2}$,
+together with a central piece of fixed size. A piece $d_l$ has
+support of length $O(l)$, amplitude $O(1)$ and derivative
+$O(j/\sqrt l+1/l)$. Indeed, the derivative of
+$\arccos s(\xi)$ has size $O(l^{-1/2})$ near an edge and is bounded
+on either side of zero in the central region. On the final piece
+extend the polynomial a distance $c/j^2$ outside the band and cut
+off over another such interval. There the hyperbolic cosine formula
+for $\cT_j$ gives amplitude $O(1)$ and derivative $O(j^2)$.
+Plancherel and Cauchy--Schwarz with the weight $1+(x/T)^2$,
+optimized in $T$, give
+\[
+ \|\check d_l\|_1\le C(\|d_l\|_2\|d_l'\|_2)^{1/2}
+                  \le C\sqrt j\,l^{1/4}.
+\]
+Sum over the pieces and pair with $X$. A fixed cutoff handles $j=0$.
+
+For the derivative, the substitution $\tanh(v/2)$ and the geometric
+series in $e^{-\gamma(v)}$ give
+\begin{align*}
+ \frac{\xi}{\sin\xi}
+ &=\int_0^\infty\frac{dv}{\cosh v+\cos\xi}
+   =\sum_{j\ge0}c_j\cT_j(-s(\xi)),\\
+ \gamma(v)&=\arcosh\frac{\cosh v+1-b^2}{b^2},\qquad
+ c_j=\frac{2-\mathbf 1_{\{j=0\}}}{b^2}
+        \int_0^\infty\frac{e^{-j\gamma(v)}}{\sinh\gamma(v)}\,dv .
+\end{align*}
+Here $\gamma(v)=-\log q+v^2/(4h)+O_B(v^4)$ and
+$\sinh\gamma(0)=2h/b^2$. Near zero the substitution
+$y=\sqrt{\gamma(v)-\gamma(0)}$ gives $dv/dy=2\sqrt h+O_B(y^2)$.
+The half-line Gaussian integral gives \eqref{eq:derivative}, with
+exponentially smaller contributions away from zero. The pairing
+after multiplication by $i\sin\xi$ is legitimate since the series
+converges on a complex neighborhood of the band. Indeed,
+$2\cT_j(s)=z^j+z^{-j}$ for $2s=z+z^{-1}$, so the exponential
+growth factor can be made arbitrarily close to one.
+\end{proof}
+
+\subsection{Reflection in the image plane}
+For a pair from \eqref{eq:pair} let
+\begin{equation}\label{eq:fields}
+ D=F-G,\quad E=F(\cdot+t)-G(\cdot-t),\quad Z=(E-D)/t,\quad
+ P=(F+G(-\cdot))/2 .
+\end{equation}
+All of $D,E,Z$ vanish on the window, with uniform real-axis bounds
+because $\|Z\|_\infty\le\|F'\|_\infty+\|G'\|_\infty\le\|K'\|_1$.
+Adding the two relevant observations at $n$ and $-n$ gives
+\begin{equation}\label{eq:reflected}
+ P(n)=P(-n),\qquad P(t+n)=P(t-n),\qquad |n|\le R .
+\end{equation}
+These identities concern images. The reflected image $G(-\cdot)$
+is obtained from $g(-\cdot)$ with transfer $\overline H$.
+In particular, the original amplitude constraint gives no direct
+permission to replace $f$ by a reflected average of the objects.
+
+\begin{lemma}\label{lem:reflection}
+Uniformly for $0<t\le1/2$ we have
+\[
+ |F'(0)-P'(0)|\le C_{B,H}\,t q^R/R .
+\]
+\end{lemma}
+\begin{proof}
+Applying the multipliers $d_t=-\xi\cot(t\xi)/2$ to $D$ and
+$e_t=\xi/(2\sin(t\xi))$ to $E$, then adding at zero, gives
+$(F'(0)+G'(0))/2$. This follows by comparing coefficients at each
+frequency, with removable singularities at zero.
+Subtract $d_t(0)$ and $e_t(0)$, since both center samples vanish.
+
+Each subtracted multiplier divided by $t$ is even and analytic in
+$|\re\xi|<\pi+\delta$ for some fixed $\delta>0$, with uniform
+bounds on compact subsets by the expansions at $t=0$.
+Its coefficients in $\cT_j(s)$ are $O_B(q^j j^{-3/2})$ for $j\ge1$.
+To verify this, use $\cos\xi=1-b^2+b^2(z+z^{-1})/2$ in the
+Laurent coefficient integral on $|z|=1$. The branch at $\cos\xi=1$
+is removable by evenness. The first exterior preimage of
+$\cos\xi=-1$ is $-1/q$. On the exterior annulus slit along the
+negative real ray from this point, the principal inverse cosine
+has real part in $[0,\pi]$, with the two signs identified at the
+removable cut. One can push the contour to $|z|=(1+\eta)/q$
+for fixed small $\eta>0$, tracing the two sides of the slit.
+The inverse cosine has bounded imaginary part there.
+Near the slit tip the two branches are $\pi+O(\sqrt{|1+qz|})$.
+The jump is therefore $O(\sqrt{|1+qz|})$, uniformly in $t$.
+The outer circle and the slit contribute at most
+\[
+ C_B q^j\left((1+\eta)^{-j}
+        +\int_0^\eta u^{1/2}(1+u)^{-j-1}\,du\right)
+        =O_B(q^j j^{-3/2}).
+\]
+The Chebyshev coefficient is twice the positive Laurent coefficient.
+As in Lemma~\ref{lem:moment}, the resulting series can be paired
+with the spectra. The $v_j$ vanish through $R$ for $D,E$, so the
+tail costs at most $C_{B,H}t\sum_{j>R}q^j/j$.
+\end{proof}
+
+\subsection{The two lists of moments}
+
+Define, by continuity also at $t=0$,
+\[
+ L_t^\pm(\xi)=\frac{e^{\pm it\xi}-1}{t},\qquad
+ \sigma_t(\xi)=\frac{\sin(t\xi)}t,\qquad
+ m_t(\theta)=\sin\omega\,\sigma_t(\omega).
+\]
+In particular $L_0^\pm=\pm i\xi$ and $\sigma_0=\xi$. All these
+multipliers converge smoothly on compact sets as $t\to0$.
+For the two-frame problem use
+\[
+ u_j=u_j(P),\qquad y_j=\calP_P[i\sin\xi\, L_t^+(\xi)\cT_j(s(\xi))].
+\]
+For $t>0$, \eqref{eq:reflected} is equivalent to $u_j=y_j=0$
+for $j<R$, by taking the moments at zero and at $t$.
+For the single-frame problem use $u_j=u_j(F)$ and $v_j=v_j(F)$
+under \eqref{eq:zero}.
+
+Take any sequence $R\to\infty$ with feasible objects and, in the
+two-frame problem, steps $t_R\to t_*\in[0,1/2]$, all $t_R>0$.
+By Lemma~\ref{lem:moment} each entry of either list is bounded by
+$C_{B,H}\sqrt{j+1}$. Extract a common subsequence on which, for
+every $j\ge0$,
+\begin{equation}\label{eq:profiles}
+ \frac{u_{R+j}}{\sqrt R}\to [z^j]A,\qquad
+ \frac{v_{R+j}}{\sqrt R}\to [z^j]V
+ \quad\text{or}\quad
+ \frac{y_{R+j}}{\sqrt R}\to [z^j]Y .
+\end{equation}
+These equations define analytic functions in $\D$ with bounded
+real coefficients. Initially their boundary values are distributions
+on $\T$. By \eqref{eq:derivative} and Lemma~\ref{lem:reflection},
+in both problems
+\begin{equation}\label{eq:evaluation}
+ \frac{(-1)^R F'(0)}{q^R}\ \longrightarrow\
+                         \sqrt{\frac{\pi}{h}}\,A(z_0).
+\end{equation}
+Indeed, each normalized derivative summand at $R+j$ is bounded by
+$C_{B,H}q^j$. This also proves that both normalized suprema are
+bounded independently of the positive steps.

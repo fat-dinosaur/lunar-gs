@@ -1,0 +1,269 @@
+\section{An extremal problem in the disk}
+\label{sec:disk}
+
+We first remove the optical weight. For even real $w\in L^1(\T)$ let
+\[
+ \calO[w](z)=\exp\left(\int_{-\pi}^\pi
+   \frac{e^{i\theta}+z}{e^{i\theta}-z}\,w(\theta)\frac{d\theta}{2\pi}
+                       \right).
+\]
+This analytic function has real Taylor coefficients, is positive
+on the real diameter, and takes the value $\exp\av{w}$ at $z_0$.
+The real part of its analytic logarithm is the Poisson integral of
+$w$, so an upper bound on $w$ bounds the modulus, and a lower bound
+controls the reciprocal. Where $w$ is locally smooth, the radial
+boundary value has modulus $e^w$. One can split off a smooth local
+part with a rapidly convergent Fourier series, leaving an integral
+analytic across a smaller arc. For Lipschitz $w$ one also obtains
+radial limits directly by subtracting $w(\theta)$ at the evaluation
+angle in the conjugate Poisson kernel. The resulting integrand is
+bounded, as the kernel is bounded by a constant times the inverse
+angular distance.
+
+Set $J_\delta=\calO[\log(a+\delta)]$ for $\delta>0$. Its reciprocal
+is bounded, and $a$ is Lipschitz. Dividing the analytic functions in
+\eqref{eq:oneside} or \eqref{eq:twoside} by $\kappa J_\delta$
+leaves the same inequalities with $\kappa a$ replaced by $1$,
+since $a/(a+\delta)\le1$. The quotients still have radial $L^1$
+convergence by dominated convergence for the bounded factors.
+We use $A,V,Y$ temporarily for variables of these unweighted
+problems.
+
+\subsection{Outer functions and the scalar candidate}
+
+A useful factor with boundary modulus $W_0$ is
+\begin{equation}\label{eq:baseouter}
+ O(z)=\frac{\sqrt\pi\,bh}{4}(1-z)^{3/2}(1+z)^{-1/2},
+ \qquad \sqrt{\frac{\pi}{h}}\,O(z_0)=\frac\pi2\tan(B/4).
+\end{equation}
+Indeed $W_0=(bh\sqrt\pi/2)\sin^{3/2}(\theta/2)/\sqrt{\cos(\theta/2)}$.
+All powers use branches positive on the real diameter. To control
+quotients near $1$, we will use
+\[
+ B_r(z)=\left(\frac{1+r}{2}\frac{1-z}{1-rz}\right)^4,\qquad 0<r<1 .
+\]
+Then $|B_r|\le1$ on the disk, as is seen first on the circle, and
+$B_r(z)\to1$ for each interior $z$. For example, if $|A|\le W_0$
+on the boundary, $B_r A/O$ has radial $L^1$ convergence because
+$B_r/O$ is bounded and continuous up to the circle. By Poisson
+extension it has modulus at most one in the disk. Letting $r$
+increase to one gives $|A(z_0)|\le O(z_0)$. Equality is feasible
+for the single frame with $A=O,V=0$. For $t_*=0$ the auxiliary
+two-frame constraints are $|\pm i\omega A-Y|\le\omega W_0$.
+They have the same maximum with $A=O,Y=0$.
+
+For the rest of this section let $t=t_*>0$ and put $C=A+tY$.
+We have to maximize $|A(z_0)|$ under
+\begin{equation}\label{eq:diskpair}
+      |e^{\pm i\tau} A-C|\le W,\qquad W=W_0\sin\tau ,
+\end{equation}
+with $A,C\in H^1$ having real coefficients. Here $\tau$ is extended
+evenly, so the pair of inequalities is preserved by conjugation.
+For $0\le\lambda\le1$, take
+\[
+ w_\lambda=\frac{W}{|e^{i\tau}-\lambda|},\qquad
+ O_\lambda=\calO[\log w_\lambda],\qquad
+ J_\lambda=O_\lambda(z_0)=O(z_0)Q_\lambda(B,t).
+\]
+Directly at the two endpoints,
+\begin{equation}\label{eq:outerpowers}
+ O_\lambda(z)=(1-z)^\beta(1+z)^{-1/2}\calO[f_\lambda](z),
+ \quad \beta=\begin{cases}5/2&\lambda<1,\\3/2&\lambda=1.\end{cases}
+\end{equation}
+Here $f_\lambda$ is the logarithm of the residual modulus after
+removing the two powers. It is smooth, even and real. To see
+smoothness, $\omega$ is odd and vanishes simply near zero in its
+signed extension, while $\omega$ is even about $\pi$. For
+$\lambda=1$ the extra factor $\sin\tau/|e^{i\tau}-1|$ reduces
+to $\cos(\tau/2)$. For $\lambda<1$ it vanishes simply on the
+positive side at zero, leaving a smooth positive even factor
+after division by $|1-e^{i\theta}|$. The Poisson formulas for
+$\log|1\pm z|$ follow by radial approximation, since the endpoint
+logarithms are integrable. This proves the factorization.
+The smooth factor and its inverse are smooth up to the circle
+by Fourier expansion for each fixed $\lambda$. The remaining
+singularity $|1+z|^{-1/2}$ has an integrable radial majorant
+on the circle. Consequently $(O_\lambda,\lambda O_\lambda)$
+is feasible and attains $J_\lambda$.
+
+\subsection{An analytic multiplier for the two inequalities}
+For $0\le\lambda<1$ define
+\[
+ \Delta=1-2\lambda\cos\tau+\lambda^2,\quad
+ u_\pm=(e^{\pm i\tau}-\lambda)^{-1}=p\mp i d,\quad
+ p=\frac{\cos\tau-\lambda}{\Delta},\quad d=\frac{\sin\tau}{\Delta}.
+\]
+The key is to interpolate between the two complex numbers using
+an analytic function of the disk variable.
+
+\begin{lemma}\label{lem:multiplier}
+For each $0\le\lambda<1$ there is a bounded analytic $U$ with
+real coefficients, smooth up to the circle, such that
+$\re U=p$ and $|\im U|<d$ almost everywhere on the circle.
+In particular $U(z_0)=\av p$.
+\end{lemma}
+
+\begin{proof}
+The affine map $u\mapsto (1-\lambda^2)u-\lambda$ sends $u_\pm$
+to conjugate points of the unit circle. Their common real part
+is $2L(X)-1$ where
+\[
+ X=\tan^2(\theta/2),\quad \eta=\frac{1+\lambda}{1-\lambda},
+ \quad v=\frac{b^2X}{1+X},\quad
+ L(X)=\frac{1}{1+\eta^2\tan^2(t\arcsin\sqrt v)} .
+\]
+We prove a positive integral representation
+\begin{equation}\label{eq:measure}
+ L(X)=L_\infty+\int_{s>0}\frac{s}{s+X}\,d\mu(s),\quad
+ L_\infty=\frac1{1+\eta^2\tan^2(tB/2)},\quad
+ \int d\mu=1-L_\infty .
+\end{equation}
+Here $\mu$ is supported in a compact subset of $(0,\infty)$ for
+these fixed parameters.
+
+For $\im X>0$ also $\im v>0$, and $w=\arcsin\sqrt v$ lies in
+$0<\re w<\pi/2$, $\im w>0$. Indeed $\sin^2 w$ maps this half-strip
+onto the upper half-plane, as follows from
+$1-2v=\cos(2w)$ by solving the quadratic for $e^{2iw}$ with
+modulus less than one. Both real and imaginary parts of
+$\tan(tw)$ are positive. Hence $\im L<0$, and reflection defines
+the lower half-plane branch. The square $\tan^2(t\arcsin\sqrt v)$
+is analytic at $v=0$ and continues across the real axis for $v<1$.
+The cut $v\ge1$ corresponds to $-h^{-2}\le X\le-1$.
+On its interior the upper boundary value has $\re w=\pi/2$
+and $\im w>0$, so the denominator does not vanish there.
+
+For $-1<X<0$ write $v=-\sinh^2 y$. The denominator becomes
+$1-\eta^2\tanh^2(ty)$, with $y$ strictly decreasing from infinity
+to zero and $dy/dX<0$. Precisely when $\lambda>0$ there is one
+simple pole $X=-s_*$, with positive residue $r_*$, where
+\[
+ y_*=\artanh(1/\eta)/t,\qquad
+ s_*=\frac{\sinh^2y_*}{b^2+\sinh^2y_*}.
+\]
+The other real intervals outside the cut have positive denominator.
+
+At infinity $L-L_\infty=O(1/X)$, and $L$ is bounded at $-h^{-2}$.
+Near $-1$ in the upper half-plane,
+$\im w=\tfrac12\log|v|+O(1)$ by
+$|v|=\sin^2(\re w)+\sinh^2(\im w)$. For $\eta>1$ the denominator
+tends to $1-\eta^2$, while for $\eta=1$ we have
+$L=\cos^2(tw)=O(|1+X|^{-t})$. Thus the endpoint circles make
+vanishing contributions to Cauchy's formula. Deforming the contour
+for $L-L_\infty$ around the cut and the possible pole gives
+\eqref{eq:measure} with density $-\im L(-s+i0)/(\pi s)$ on
+$[1,h^{-2}]$ and mass $r_*/s_*$ at $s_*$ when present. Both
+are nonnegative. Evaluation at $X=0$ gives the total mass.
+
+Finally let
+\[
+ \alpha_s=\frac{\sqrt s-1}{\sqrt s+1},\qquad
+ V_s(z)=\frac{z+\alpha_s}{1+\alpha_s z},\qquad
+ V(z)=L_\infty+\int V_s(z)\,d\mu(s).
+\]
+Each $V_s$ is a disk automorphism with boundary real part
+$(s-X)/(s+X)$. The compact support keeps $|\alpha_s|$ away from
+one. Thus $V$ is smooth up to the boundary, where its real part
+is $2L(X)-1$. Since $0<L_\infty<1$ and no $V_s(z)$ equals one
+for $z\ne1$ on the circle, the convex combination has $|V|<1$
+there except at $1$. It follows that $U=(V+\lambda)/(1-\lambda^2)$
+is strictly inside the segment from $u_+$ to $u_-$ almost everywhere.
+Its value at the real point $z_0$ follows by Poisson averaging.
+\end{proof}
+
+\subsection{Strict convexity and the boundary case}
+Write $F_\lambda=\av p$ for $\lambda<1$. Differentiating at fixed
+$B,t$ gives
+\[
+ (\log J_\lambda)'=F_\lambda,\qquad
+ F_\lambda'=\av{p^2-d^2}.
+\]
+The real part of $U^2$ has Poisson average $F_\lambda^2$ at $z_0$.
+Consequently
+\begin{equation}\label{eq:convex}
+ \frac{(J_\lambda^{-1})''}{J_\lambda^{-1}}
+  =F_\lambda^2-F_\lambda'
+  =\av{d^2-(\im U)^2}>0.
+\end{equation}
+This proves strict convexity of the reciprocal, also for
+$1/Q_\lambda$ since the two differ by a positive constant.
+Continuity at $\lambda=1$ follows from
+$\sin\tau\le|e^{i\tau}-\lambda|\le2$ and integrability of
+$\log\sin\tau$. We have $F_0=\av{\cos\tau}>0$, and
+\begin{equation}\label{eq:threshold}
+ 2\lambda F_\lambda+1=
+ \av{\frac{1-\lambda^2}{1-2\lambda\cos\tau+\lambda^2}}
+     \ \longrightarrow\ \frac{h}{tb}\qquad(\lambda\uparrow1).
+\end{equation}
+In the variable $\tau$ the averaging measure near zero has density
+continuous there with value $h/(\pi tb)$. The displayed kernel has
+integral $\pi$ on $[0,\pi]$ in that variable and tends uniformly
+to zero away from zero. Splitting at a small positive angle proves
+the limit even though $\tau$ ranges only up to $tB$. Substitution
+of $\lambda=1$ before integration would miss this concentration.
+
+Thus when $tb>h$ there is a unique interior optimum, given by
+\eqref{eq:root}. It has $F_\lambda'<0$ by \eqref{eq:convex}.
+When $tb\le h$ the reciprocal decreases to its minimum at one,
+including the equality case. At either optimum we need an analytic
+multiplier lying inside the corresponding segments and vanishing
+at $z_0$. The interior case is Lemma~\ref{lem:multiplier}. For
+$\lambda=1$ take instead
+\[
+ U(z)=\frac12\left(\frac{1+z}{h(1-z)}-1\right).
+\]
+This has $U(z_0)=0$, and for positive angles the boundary real part
+is $-1/2$ and the imaginary part is $\cot(\theta/2)/(2h)$.
+The segment has half-length $\cot(\tau/2)/2$. Indeed,
+\[
+ \tan(t\omega/2)\le t\tan(\omega/2)
+       < tb\tan(\theta/2)\le h\tan(\theta/2).
+\]
+The first inequality uses convexity of the tangent and the strict
+one follows from $\sqrt{1-b^2\sin^2(\theta/2)}>\cos(\theta/2)$.
+Negative angles follow by reflection.
+
+\subsection{Optimality for all analytic pairs}
+At the optimal $\lambda=\lambda_*$ set
+\[
+ X_1=A/O_\lambda,\qquad Y_1=(C-\lambda A)/O_\lambda,\qquad
+ Z_1=X_1-UY_1 .
+\]
+The two inequalities \eqref{eq:diskpair} become
+$|X_1-u_\pm Y_1|\le1$ almost everywhere, with the endpoint
+formula for $u_\pm$ interpreted away from $\tau=0$.
+Thus the boundary value of $Z_1$ is a strict convex combination
+of two points in the closed unit disk. To pass to the interior,
+$B_r/O_\lambda$ and $B_rU/O_\lambda$ are bounded and continuous
+up to the circle for fixed $r<1$, by \eqref{eq:outerpowers} and
+the at most simple pole of $U$. The function $B_r Z_1$ therefore
+has integrable boundary values with radial $L^1$ convergence.
+Poisson extension bounds its modulus by one, and then $r\uparrow1$
+gives $|Z_1|\le1$ inside. Evaluating at $z_0$ yields
+\begin{equation}\label{eq:diskmax}
+ \max |A(z_0)|=J_{\lambda_*}=O(z_0)Q(B,t)
+ \qquad\text{under \eqref{eq:diskpair}}.
+\end{equation}
+The candidate already attains this value. In fact attainment
+forces $Z_1$ to be identically $1$ or $-1$ by reality and the
+maximum principle. The two points in its convex combination
+must then coincide almost everywhere. Since $u_+\ne u_-$ there,
+$C=\lambda A$ by boundary uniqueness, and $A=\pm O_\lambda$.
+
+Restoring the optical factor in the original notation, we have
+proved
+\begin{equation}\label{eq:upper}
+ \sqrt{\frac\pi h}\,|A(z_0)|\le
+ \kappa\,\frac{\pi}{2}\tan(B/4)\exp\av{\log(a+\delta)}
+ \begin{cases}
+   1 &\text{for one frame},\\
+   Q(B,t_*) &\text{for two frames},
+ \end{cases}
+\end{equation}
+where $Q(B,0)=1$ by convention. Letting $\delta\downarrow0$
+gives the claimed upper constants, since the factor $\kappa=2$
+occurs only when the geometric mean vanishes. To apply the bound
+to a supremum, choose feasible objects within $q^R/R$ of it on a
+subsequence realizing the upper limit. Extract the further
+subsequence above and use \eqref{eq:evaluation}. In particular,
+when $\av{\log a}=-\infty$ the upper bound alone suffices.
