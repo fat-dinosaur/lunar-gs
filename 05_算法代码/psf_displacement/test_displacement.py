@@ -20,6 +20,19 @@ from psf_displacement.proof import (BEND, Column, D, H, LIMIT, MASS, S, TAIL,
 
 
 class Proof(unittest.TestCase):
+    def test_r050_integer_ratio(self):
+        from psf_displacement.proof import number
+        subtle=Fraction(np.int64(17),np.int64(283))
+        x=number(subtle)
+        self.assertEqual(x,Fraction(17,283))
+        self.assertTrue(all(type(k) is int for k in x.as_integer_ratio()))
+        y=[.375,.5,.625]
+        self.assertEqual(interval(y,y,subtle),(-.5,.5))
+        bad=dict(version=VERSION,status="bounded",interval=[1/2048,.5],
+                 cuts=[dict(column=[-129,0],ticks=[-1024,1])])
+        with self.assertRaisesRegex(ValueError,"unproved cut"):
+            verify([Fraction(np.int64(1))],[1.],0,bad)
+
     def test_independent_kernel(self):
         table = kernel()
         self.assertLess(audit(table), Fraction(1, S))
