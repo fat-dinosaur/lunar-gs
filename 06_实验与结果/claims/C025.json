@@ -1,0 +1,129 @@
+{
+  "checks": [
+    {
+      "atol": 0,
+      "path": [
+        "successful_hard_checks"
+      ],
+      "run": "E018",
+      "value": 9216
+    },
+    {
+      "atol": 0,
+      "path": [
+        "votes"
+      ],
+      "run": "E018",
+      "value": {
+        "H1": 64,
+        "H2": 59,
+        "H3": 0
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "strata",
+        "primary",
+        "n"
+      ],
+      "run": "E018",
+      "value": 1536
+    },
+    {
+      "atol": 0,
+      "path": [
+        "strata",
+        "primary",
+        "intervals"
+      ],
+      "run": "E018",
+      "value": {
+        "chord": {
+          "directions": 447,
+          "max": 1.0,
+          "mean": 0.7738879049493127,
+          "median": 1.0,
+          "whole": 924
+        },
+        "cone": {
+          "directions": 1394,
+          "max": 0.1571736444311682,
+          "mean": 0.047897002254217114,
+          "median": 0.04469155344122555,
+          "whole": 0
+        },
+        "dual": {
+          "directions": 1124,
+          "max": 0.39697265625,
+          "mean": 0.08947594960530598,
+          "median": 0.0537109375,
+          "whole": 0
+        },
+        "joint": {
+          "directions": 1394,
+          "max": 0.1571736444311682,
+          "mean": 0.04590948741565626,
+          "median": 0.04223097188514657,
+          "whole": 0
+        }
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "strata",
+        "primary",
+        "estimate",
+        "near"
+      ],
+      "run": "E018",
+      "value": {
+        "mae": 0.020303877408347642,
+        "max": 0.08024310282780789,
+        "median": 0.015625,
+        "opposite": 0,
+        "still": 142,
+        "worse_than_zero": 0
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "strata",
+        "8-10-weak",
+        "intervals",
+        "joint"
+      ],
+      "run": "E018",
+      "value": {
+        "directions": 0,
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "whole": 384
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "strata",
+        "8-10-flat",
+        "intervals",
+        "joint"
+      ],
+      "run": "E018",
+      "value": {
+        "directions": 0,
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "whole": 384
+      }
+    }
+  ],
+  "id": "C025",
+  "kind": "simulation",
+  "limitations": "仅限一维刚性平移、已知共用成像核和逐点有界误差。并未证实三者各自不可缺，弱纹理与平坦窗在主噪声下完全不定向。",
+  "statement": "E018 的指定强纹理长窗中，方向与安全步长达到要求的有 64/64 组，三种算法交集的平均宽度较最佳单法缩减至少千分之一格的有 59/64 组。"
+}
