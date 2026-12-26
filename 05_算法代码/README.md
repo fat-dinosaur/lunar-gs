@@ -1,5 +1,7 @@
 # 算法复现与代码开发
 
+[E025 模拟复算](../06_实验与结果/records/E025/)使用披露种子从头生成高程及预测，核对五份评分文件。该重演锁定 Windows 及库版本。异机可先用 `tools/lunar.py report` 核对记录与结论。
+
 从项目仓库根目录执行。Python 3.12 的轻量依赖见 [CPU 清单](environments/cpu.txt)，地理数据和绘图依赖见 [研究清单](environments/research.txt)。高斯基线在 PyTorch 2.2.2 CPU 上通过测试，默认无需 GPU。现有项目为本地正交、固定格点的可微高斯基线，不能代替完整的上游 3DGS、ASP 或 LNEM。
 
 ```powershell
