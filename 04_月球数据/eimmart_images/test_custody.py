@@ -61,7 +61,7 @@ def fixture(pid):
     <spacecraft_clock_start_count>1/{sec}:50000</spacecraft_clock_start_count>
     <spacecraft_clock_stop_count>1/{sec+22}:60000</spacecraft_clock_stop_count>
     <line_code>1</line_code><line_exposure_code>2</line_exposure_code>
-    <line_exposure_duration unit="ms">0.422933</line_exposure_duration></P>"""
+    <line_exposure_duration unit="ms">0.42293333333333333</line_exposure_duration></P>"""
     head = f"""PDS_VERSION_ID = PDS3
 PRODUCT_ID = {pid}
 RECORD_TYPE = FIXED_LENGTH
@@ -146,10 +146,11 @@ class Tests(unittest.TestCase):
         self.assertRaises(ValueError, s.archive, s.PIDS[1], ".JPG")
 
     def test_xml_decimal_precision(self):
-        self.assertTrue(a.exposure_matches("0.4229330000000001", "0.422933"))
-        self.assertTrue(a.exposure_matches("0.422933", "0.422933"))
-        self.assertFalse(a.exposure_matches("0.4229330000000002", "0.422933"))
-        self.assertFalse(a.exposure_matches("0.422934", "0.422933"))
+        self.assertTrue(a.exposure_matches("0.42293333333333333", "0.422933"))
+        self.assertFalse(a.exposure_matches("0.42293333333333332", "0.422933"))
+        self.assertFalse(a.exposure_matches("0.42293333333333333", "0.422934"))
+        self.assertFalse(a.exposure_matches("0.42293333333333333", "0.422933", "0.000422933"))
+        self.assertFalse(a.exposure_matches("0.422933", "0.422933"))
 
     def test_budget(self):
         cost = a.RESERVE+a.BLOCK

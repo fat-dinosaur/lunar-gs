@@ -2,7 +2,6 @@
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from decimal import Decimal
-import math
 import hashlib
 import json
 from pathlib import Path
@@ -63,11 +62,11 @@ def bounded(name, limit):
     return data
 
 
-def exposure_matches(xml_ms, camera_ms="0.422933"):
-    # PDS4 serializer tolerance from next_images, in milliseconds.
-    actual, expected = Decimal(xml_ms), Decimal(camera_ms)
-    return (actual.is_finite() and actual.quantize(Decimal("0.000001")) == expected
-            and abs(actual-expected) <= 2*Decimal.from_float(math.ulp(float(expected))))
+def exposure_matches(xml_ms, camera_ms="0.422933", exposure_s="0.00042293333333333333"):
+    # E020 cameras.csv has both full seconds and PDS3's six-place milliseconds.
+    actual = Decimal(xml_ms)
+    return (actual.is_finite() and actual == Decimal(exposure_s)*1000
+            and actual.quantize(Decimal("0.000001")) == Decimal(camera_ms))
 
 
 def clock(value):

@@ -120,7 +120,7 @@ def cameras(data, original):
         fixed = dict(rank="4", frame="RIGHT", orbit=str(ORBITS[pid]), summing="1", bits="16", quality="0",
                      sample_type="LSB_INTEGER", width="5064", lines="52224", version="v1.9",
                      cdr=archive(pid, ".IMG"), flight="-X", sclk=preroll, start=start, stop=stop,
-                     label_ms="0.422933")
+                     label_ms="0.422933", exposure_s="0.00042293333333333333")
         check(all(row[k] == v for k, v in fixed.items()), "camera "+pid)
         for key in ("Upper left", "Upper right", "Lower left", "Lower right"):
             check(inside([float(row[key+"_E"]), float(row[key+"_N"])]), "camera footprint")

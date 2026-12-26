@@ -177,7 +177,8 @@ def agree(info, row):
           and info["url"] == row["cdr"] and info["orbit"] == int(row["orbit"])
           and info["samples"] == int(row["width"]) and info["lines"] == int(row["lines"])
           and t["spacecraft_clock_preroll_count"] == row["sclk"]
-          and exposure_matches(t["line_exposure_duration"], row["label_ms"]), "camera mismatch")
+          and exposure_matches(t["line_exposure_duration"], row["label_ms"], row["exposure_s"]),
+          "camera mismatch")
     for key in ("start", "stop"):
         check(datetime.fromisoformat(t[key+"_date_time"]) == datetime.fromisoformat(row[key]).replace(tzinfo=timezone.utc),
               "camera "+key+" time")
