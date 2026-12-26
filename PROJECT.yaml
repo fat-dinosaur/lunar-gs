@@ -12,6 +12,7 @@ milestones:
   - {id: v0.6, goal: 异地复核与盲测}
   - {id: v0.7, goal: 短窗位移与坑丘幅值的可辨性及双右外区复验}
   - {id: v0.8, goal: 相关噪声下的双指标改善、形态证据与有限窗理论复核}
+  - {id: v0.9, goal: 幅度保护的覆盖代价和近采样上限时的有限窗规律}
   - {id: v1.0, goal: 经核验的论文和公开研究归档}
 tasks:
   - {id: T07, owner: '00', state: verified, scope: tools, depends: [], check: check, evidence: tools/lunar.py}
@@ -50,8 +51,9 @@ tasks:
   - {id: E020, owner: '00', state: verified, scope: 04_月球数据, depends: [E014], check: review, evidence: 06_实验与结果/replication/E020_phantoms/outcome.md}
   - {id: E021, owner: '00', state: verified, scope: 06_实验与结果, depends: [E018], check: reproduce, evidence: 06_实验与结果/records/E021/manifest.json}
   - {id: E022, owner: '00', state: verified, scope: 06_实验与结果, depends: [E020], check: review, evidence: 06_实验与结果/records/E022/manifest.json}
-  - {id: E023, owner: '00', state: active, scope: 01_基础知识, depends: [E018], check: review, next: 交叉审查等号处极限和光学双帧常数}
+  - {id: E023, owner: '00', state: active, scope: 01_基础知识, depends: [E018], check: review, next: 核验移动带宽下的幅度与斜率极限、先例重合及反例}
   - {id: E024, owner: '00', state: verified, scope: 06_实验与结果, depends: [E019], check: reproduce, evidence: 06_实验与结果/records/E024/manifest.json}
   - {id: E025, owner: '00', state: verified, scope: 06_实验与结果, depends: [E022], check: reproduce, evidence: 06_实验与结果/records/E025/manifest.json}
   - {id: E026, owner: '00', state: verified, scope: 06_实验与结果, depends: [E025], check: reproduce, evidence: 06_实验与结果/records/E026/manifest.json}
-  - {id: E027, owner: '09', state: active, scope: 05_算法代码, depends: [E026], check: review, next: 以开发组和独立数学审计检验局部真形幅度可否保护}
+  - {id: E027, owner: '00', state: verified, scope: 06_实验与结果, depends: [E026], check: reproduce, evidence: 06_实验与结果/records/E027/manifest.json}
+  - {id: E028, owner: '04', state: review, scope: 05_算法代码, depends: [E026], check: review, next: 在相同预算下核对倾斜尾界能否独立提高有效覆盖}
