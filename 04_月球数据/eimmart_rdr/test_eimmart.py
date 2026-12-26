@@ -64,6 +64,16 @@ def jobs(n=2):
 
 
 class Check(unittest.TestCase):
+    def test_clock_projection(self):
+        from handoff import _flags
+        spots = [dict(clock_key="1168/200/2147483648/1",utc="t",lon_e="65.0",lat_n="24.1")]
+        row = dict(utc="t",lon="65",lat="24.10",met="200",sub="0.5",spot="1",flag="0",off="1.3")
+        self.assertEqual(_flags(spots,[row])[0]["off"],"1.3")
+        for rows in ([],[row,row],[dict(row,utc="x")],[dict(row,lat="24.1000001")],
+                     [dict(row,sub="0.5000000001")],[dict(row,spot="2")]):
+            with self.assertRaises(ValueError):
+                _flags(spots,rows)
+
     def test_fields(self):
         w,s,raw=sample()
         stream=BytesIO(raw)
