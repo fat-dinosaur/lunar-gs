@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "atol": 0,
+      "path": [
+        "n"
+      ],
+      "run": "E017",
+      "value": 23760
+    },
+    {
+      "atol": 0,
+      "path": [
+        "fd"
+      ],
+      "run": "E017",
+      "value": 330
+    },
+    {
+      "atol": 0,
+      "path": [
+        "main"
+      ],
+      "run": "E017",
+      "value": {
+        "controls": {
+          "inv_cubic4": true,
+          "moment_gauss": true,
+          "positive3": true,
+          "sample": true,
+          "signed5": true,
+          "surface": true
+        },
+        "h1": true,
+        "h2": true,
+        "h3": true
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "methods",
+        "positive5",
+        "layers",
+        "0_1",
+        "rates"
+      ],
+      "run": "E017",
+      "value": {
+        "response": 5.07054785780198,
+        "value": 5.908076928397618
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "steps",
+        "positive5",
+        "full",
+        "n"
+      ],
+      "run": "E017",
+      "value": 90
+    },
+    {
+      "atol": 0,
+      "path": [
+        "steps",
+        "positive5",
+        "full",
+        "worst"
+      ],
+      "run": "E017",
+      "value": 0.06186734207556388
+    },
+    {
+      "atol": 0,
+      "path": [
+        "steps",
+        "positive5",
+        "full",
+        "wrong_or_zero"
+      ],
+      "run": "E017",
+      "value": 0
+    },
+    {
+      "atol": 0,
+      "path": [
+        "steps",
+        "inv_high10",
+        "full",
+        "worst"
+      ],
+      "run": "E017",
+      "value": 0.010041456411295085
+    }
+  ],
+  "id": "C022",
+  "kind": "simulation",
+  "limitations": "固定光滑材质、已知核、无噪声、未遮挡且八个相位不对应实际相邻像元。九次法使用更大支撑，不作等成本或真实高程结论。",
+  "statement": "E017 光滑人工场中，五阶正权求积的主模式末三档亮度和高度响应斜率分别为 5.91 和 5.07。90 组升降未反向，最坏相对步长误差 6.19%，全格九次法为 1.00%。"
+}
