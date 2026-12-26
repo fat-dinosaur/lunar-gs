@@ -1,13 +1,26 @@
-\section{Two questions about the same optical field}
+\section{Introduction}
 \label{sec:problem}
 
-Suppose we sample a blurred signal at the integers from $-R$ to $R$.
-We may want its derivative at zero. Alternatively, a second set of
-samples may arrive after an unknown displacement of known magnitude.
-A large derivative at zero might help distinguish the two signs.
-We ask exactly how large that derivative can be when both signs
-still explain both frames. The two questions impose different
-constraints even in the absence of measurement error.
+Consider two short rows of samples from a translated optical image.
+The displacement magnitude is known, but its sign is missing.
+For a known smooth image $F$, the competing central readings
+differ by $F(t)-F(-t)=2tF'(0)+O(t^3)$. The slope looks informative.
+In a finite window, however, several images can fit the first row.
+An alternative image may explain the second row with the opposite
+shift. How steep can the first image be at the center while this
+ambiguity persists?
+
+We compare this question with estimating the central derivative
+from the first row alone. Each problem takes a worst case over
+objects bounded on the entire real line. With the bandwidth
+strictly below the sampling limit, both quantities decay at least
+exponentially with the window length. We compute the leading
+coefficients and show how the common optical transfer enters
+them. The ratio can
+be evaluated by a scalar optimization even for a filter with
+nonlinear phase and zeros of integrable logarithm.
+
+\input{related}
 
 \subsection{Signal class and observations}
 
@@ -114,7 +127,8 @@ The last enclosure concerns a ratio of asymptotic constants for
 two different tasks. It supplies no finite-window bound for the
 ratio of the suprema and no error guarantee for an individual
 object. The proof gives an elementary lower bound and an
-integer certificate for the narrower enclosure.
+integer certificate for the narrower enclosure. A separate
+calculation is described in Appendix~\ref{sec:refinement}.
 
 \paragraph{Proof strategy.}
 A block of vanishing moments identifies the first missing moments

@@ -1,5 +1,70 @@
-\section{Examples and limits of the comparison}
+\section{Discussion and special cases}
 \label{sec:limits}
+
+\subsection{One object within a hypothesis or across both?}
+\label{sec:shared}
+
+Equation~\eqref{eq:pair} requires the same object for both frames
+of each hypothesis. Suppose in addition that the two hypotheses
+must use the very same object. Denote the resulting supremum by
+$M_R^{=}(t)$. This extra restriction changes the leading order.
+
+\begin{corollary}\label{cor:shared}
+If $H$ is nonzero somewhere on the band, for all $R\ge1$ and
+$0<t\le1/2$,
+\[
+ 0<M_R^{=}(t)\le C_{B,H}\,t q^R/R.
+\]
+In particular, when $\log a$ is integrable, $M_R^{=}(t)/M_R(t)$
+tends to zero uniformly over these steps.
+\end{corollary}
+\begin{proof}
+When $f=g$, the reflected average $P$ is even. Hence $P'(0)=0$
+and Lemma~\ref{lem:reflection} gives the upper bound. For positivity,
+choose an open subinterval of $(0,B)$ on which $H$ never vanishes.
+Consider the linear span of $\sin(x\xi)$ with $\xi$ in that interval
+as candidate images. If their derivative at zero vanished whenever
+the differences $F(n+t)-F(n-t)$ all vanished in the window, it
+would factor through the finite vector of differences. Testing
+each sine would give real constants $c_n$ such that
+\[
+ \xi=2\sin(t\xi)\sum_{|n|\le R}c_n\cos(n\xi)
+\]
+on the interval. Analytic continuation to the real line contradicts
+boundedness of the right side. Thus a finite sum has zero
+differences and nonzero derivative. It is the image of a bounded
+real finite sum obtained by dividing each positive frequency
+coefficient by $H(\xi)$ and imposing conjugate symmetry. Scaling
+this object by a sufficiently small positive constant and adding
+$1/2$ preserves compatibility. Finally, the uniform lower bound
+on $Q$ in \eqref{eq:coslower} and Theorem~\ref{thm:optics} give
+the ratio claim.
+\end{proof}
+
+\subsection{A differentiator on the same grid}
+
+Take $H=1$ and $B=\pi/2$. The first-derivative formula of Boas,
+as stated in \cite[Eq.~(16)]{BSS} with sampling interval two,
+uses precisely the odd integers at the center,
+\[
+ F'(0)=\frac{2}{\pi}\sum_{k\in\mathbb Z}
+             \frac{(-1)^{k+1}}{(2k-1)^2}F(2k-1).
+\]
+The assumed class has the required entire extension of exponential
+type at most $B$. Indeed, convolving with a reproducing cutoff
+supported in $[-B-\epsilon,B+\epsilon]$ gives an entire extension,
+bounded on horizontal lines by $C_\epsilon(1+|y|)^2e^{(B+\epsilon)|y|}$
+at imaginary part $y$ by two integrations by parts in frequency.
+Uniqueness and arbitrary $\epsilon>0$ give the type bound.
+For centered data of modulus at most $1/2$, discarding samples
+outside $[-R,R]$ gives error at most $2/(\pi R)$ by absolute
+summation. On this same class and window, the optimal error satisfies
+\[
+ S_R\sim\frac{\pi}{2}(\sqrt2-1)^{2R+1}
+\]
+by Theorem~\ref{thm:optics}. The algebraic estimate is only a
+tail bound for the displayed rule. It provides no matching lower
+bound on its actual error.
 
 \subsection{What the constants compare}
 
@@ -25,8 +90,13 @@ class the limiting ratio would be $Q/2$. A change to the derivative
 of the unfiltered object also changes the question. For instance,
 an interior positive frequency annihilated by $H$ permits an
 invisible sinusoid with nonzero object derivative. Conversely,
-a pure phase $H(\xi)=e^{i\alpha\xi}$ shifts the whole object class
-onto itself and leaves both errors unchanged even at finite $R$.
+a linear phase factor $e^{i\alpha\xi}$ multiplying any $H$ shifts
+the whole object class onto itself and leaves both quantities
+unchanged even at finite $R$. For example, the same conclusion
+applies to offsetting both sampling grids and the target point
+by a common amount. For general phase changes the theorem concerns
+only the leading coefficients. It gives no phase invariance for
+the samples of a particular object.
 
 The constructed objects may vary with the window. A fixed pair
 compatible for arbitrarily large windows at a fixed positive
@@ -127,3 +197,18 @@ for $S_R$. Since $q(B_R)^R/q(B_0)^R\to1$, the normalized quantities
 have strictly positive lower limits at any fixed positive step.
 Uniformity in the step for fixed $B,H$ therefore cannot in general
 be extended to compact bandwidth intervals.
+
+\subsection{What a derivative threshold can decide}
+
+Given a candidate image explaining the positive shift, a central
+derivative magnitude above the \emph{finite-window} $M_R(t)$
+rules out the negative shift. If one starts with a negative-shift
+candidate, reflection changes $x$ to $-x$ and the transfer to
+$\overline H$, so the relevant threshold is the one for
+$\overline H$. Falling below the threshold gives
+no converse for those particular observations. The asymptotic
+constants alone supply no remainder bound for a selected $R$.
+Moreover, the proof uses exact equality of both records. Even
+small deterministic errors enter the difference quotient in
+\eqref{eq:fields} divided by $t$, so the uniform small-step result
+does not automatically extend to noisy data.
