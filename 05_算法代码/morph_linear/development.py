@@ -14,7 +14,7 @@ import numpy as np
 import relief_fission as rf
 import blind_linear_risk as ref
 from guarded_detail.operators import metrics
-from morph_linear import select,calibrated,gram,inner
+from morph_linear import select,calibrated,gram,inner,predict
 from morph_linear import contrasts
 from shape import summarise
 
@@ -48,7 +48,7 @@ def score(g,case,mode,method,out,info):
                 waves=",".join(map(str,info["waves"])),slopes=json.dumps(info["slopes"],separators=(",",":")))
 
 
-def run(names):
+def run(names,release=False):
     rows=[]
     for g in range(4):
         scenes=rf.generate(bytes(range(32)),g)
@@ -58,17 +58,22 @@ def run(names):
             for mode in ("known","calibrated"):
                 noise=scene["regime"] if mode=="known" else mode
                 baseline=ref.predict(y,noise=noise)
-                data=calibrated(y,noise,names)
-                assert np.array_equal(data[0],baseline[0]["plane"])
+                if not release:
+                    data=calibrated(y,noise,names)
                 actions={"E026":baseline}
                 for goal in ("signed","strict"):
-                    actions[goal]=select(*data,goal)
+                    actions[goal]=(predict(y,noise=noise,goal=goal) if release else select(*data,goal))
+                    assert np.array_equal(actions[goal][0]["plane"],baseline[0]["plane"])
+                    json.dumps(actions[goal][1],allow_nan=False)
                 for key,pair in actions.items():
                     row=score(g,scene,mode,key,*pair)
                     if names==contrasts.ACTIVE:
                         info=pair[1]
                         row.update(lo=info["interval"][0],hi=info["interval"][1],
                                    energy_raw=info.get("energy_raw"))
+                    if release:
+                        for field in ("A_upper_m","B_gain_lb_m","amp_gain_lb_m"):
+                            row[field]=info.get(field)
                     rows.append(row)
         print("group",g,"done",flush=True)
     return rows
@@ -87,10 +92,10 @@ def report(rows):
 
 
 def main():
-    if not __debug__ or len(sys.argv)!=3 or sys.argv[1] not in ("first","second","third","active") or sys.argv[2] not in ("--record","--check"):
-        raise SystemExit("development.py first|second|third|active --record|--check")
+    if not __debug__ or len(sys.argv)!=3 or sys.argv[1] not in ("first","second","third","active","release") or sys.argv[2] not in ("--record","--check"):
+        raise SystemExit("development.py first|second|third|active|release --record|--check")
     name=sys.argv[1]
-    rows=run(getattr(contrasts,name.upper()))
+    rows=run(contrasts.ACTIVE,True) if name=="release" else run(getattr(contrasts,name.upper()))
     report(rows)
     target=HERE/(name+".csv")
     if sys.argv[2]=="--record":

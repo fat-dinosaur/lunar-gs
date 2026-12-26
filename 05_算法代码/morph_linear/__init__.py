@@ -4,6 +4,7 @@ from guarded_detail import bank as rays
 from guarded_detail.operators import check,need,remove
 from .contrasts import calibrated,triple,ACTIVE,THIRD
 from .local_metric import gram,inner
+from . import energy as power
 
 CUT=1.e-8
 TINY=1.e-10
@@ -95,4 +96,16 @@ def select(b,d,slopes,meta,goal):
 
 def predict(y,*,noise="calibrated",goal="strict"):
     """The strict option requires a simultaneous lower bound on both amplitude factors."""
-    return select(*calibrated(y,noise,ACTIVE),goal)
+    b,d,slopes,meta=calibrated(y,noise,ACTIVE)
+    # The preceding development revision spent the entire .01 on the lower endpoint.
+    meta["energy_raw"]-=power.CORRECTION
+    top=power.upper_rms(y,*meta["interval"])
+    need(np.isfinite(top) and top>0,"invalid RMS upper bound")
+    out,info=select(b,d,slopes,meta,goal)
+    alignment=info["alignment_lb"]
+    margin=info["gap_lb"]
+    amp=(min(alignment,2*margin)/top if info["moved"] and goal=="strict" else
+         None if info["moved"] else 0.)
+    info.update(A_upper_m=top,B_gain_lb_m=alignment/top,amp_gain_lb_m=amp,
+                group_delta=.05,energy_delta=power.COST-power.METER,rms_delta=power.METER)
+    return out,info

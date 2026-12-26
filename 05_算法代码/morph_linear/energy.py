@@ -1,7 +1,10 @@
 """Noncentral Gaussian energy lower bound, no random split or post-selection of s."""
 import math
+from functools import lru_cache
 import numpy as np
-from guarded_detail.operators import N,PIXELS,remove
+from scipy.fft import dct
+from scipy.linalg import eigh
+from guarded_detail.operators import N,PIXELS,remove,factor,stress,E,S
 from guarded_detail.segments import BASE,RATIO
 from .local_metric import C,U,gram,inner
 
@@ -43,11 +46,23 @@ def lower(y,lo,hi):
     return float(min(val,val+(lo-hi)*deriv)-1.e-10)
 
 
+METER=.0001
+CORRECTION=math.log(COST/(COST-METER))/LEVEL
+
+
+def upper_rms(y,lo,hi):
+    """Reserve METER from COST for an observable upper bound on the truth RMS."""
+    u=remove(y)
+    norm=math.sqrt(max(0.,float(inner(u,gram(u)))))
+    spectrum=np.maximum(SIG0+lo*DIFF,SIG0+hi*DIFF)
+    # W <= I / PIXELS; trace dominates the squared Frobenius norm divided by op.
+    op=spectrum.max()/PIXELS
+    trace=(spectrum*DIAG).sum()
+    x=math.log(4./METER)
+    return float(norm+math.sqrt(trace+2*math.sqrt(x*op*trace)+2*x*op)+1.e-10)
+
+
 # Further projection onto preassigned subspaces of the stacked detail residuals.
-from functools import lru_cache
-from scipy.fft import dct
-from scipy.linalg import eigh
-from guarded_detail.operators import factor,stress,E,S
 PROJECTED=.003
 SUBS=("ring","core","across","narrow","high")
 
