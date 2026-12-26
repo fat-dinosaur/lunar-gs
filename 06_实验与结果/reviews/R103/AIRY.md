@@ -27,7 +27,7 @@
  \limsup_{R\to\infty}\frac{R^{1/3}}{h^{1/3}}(T_R/T-1)
  \le\liminf_{s\to+\infty}s(H_f(s)-1). \tag{3}
 \]
-因此用右端在 $\mathcal F$ 上的上确界可同时约束所有带宽。下文不假定 $W$ 为函数、测度或零点无原子。此处还未声称反向可达。
+因此用右端在 $\mathcal F$ 上的上确界可同时约束所有带宽。下文不假定 $W$ 为函数、测度或零点无原子。反向可达性见 [LIMIT](LIMIT.md)。
 
 ## 低矩迫使半轴支撑
 
@@ -67,7 +67,7 @@ $D$ 在零处按极限取值，光滑且在 $(-\pi,\pi)$ 紧支。设 $\operator
 \[
  C_N\int_0^{R-ka}(1+|j-v|)^{-N}\,dv,\qquad j\ge0.
 \]
-因此 $j<R-ka/2$ 的系数有界，所配的矩 $u_j$ 按 [R088 式 (7)](../R088/PROFILE.md) 有指数小总和。其余系数至多 $C_N(1+ka/2+j-(R-ka/2))^{1-N}$，乘 $|u_j|\le C_B\sqrt{j+1}$ 后亦有总和趋零。配对合法性同 [英文基线](../../../01_基础知识/sampling_manuscript/baseline.tex) 的闭带余弦重构，固定 R 的角测试光滑且端部为零。故 (5) 趋零。由 (4)，这正给 $\langle W,\varphi\rangle=0$，证明 (1)。
+因此 $j<R-ka/2$ 的系数有界，所配的矩 $u_j$ 按 [R088 式 (7)](../R088/PROFILE.md) 有指数小总和。其余系数至多 $C_N(1+ka/2+j-(R-ka/2))^{1-N}$，乘 $|u_j|\le C_B\sqrt{j+1}$ 后亦有总和趋零。配对合法性同 [英文基线](../../../01_基础知识/sampling_manuscript/baseline.tex) 的闭带余弦重构，固定 R 的角测试光滑，在 $\theta=0$ 偶延拓而在 $\pi$ 附近为零。故 (5) 趋零。由 (4)，这正给 $\langle W,\varphi\rangle=0$，证明 (1)。
 
 ## 一个有限载波均值
 
