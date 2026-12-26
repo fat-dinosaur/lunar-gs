@@ -1,0 +1,189 @@
+\section{Stability of the optimal differentiation weights}\label{pr:section}
+
+We keep the scalar notation of Section~\ref{sc:section}. A sharper
+form of Lemma~\ref{sc:bandcost} is possible if one distinguishes two
+norms of the sampling rule. For a real sine polynomial
+$r(x)=\sum_{j=1}^R b_j\sin(jx)$, set
+\[
+ E_B(r)=\sup_{|x|\le B}|r(x)|,\qquad
+ \mathcal L_r(g)=\sum_{j=1}^R b_j\,\frac{g(j)-g(-j)}{2}.
+\]
+Testing on single frequencies gives $E_B(r)\le\|\mathcal L_r\|_{X_B^*}$.
+The difference between these norms matters for the scale of the
+noise budget. All constants in this section are locally uniform
+in $0<B<\pi$.
+
+\begin{theorem}\label{pr:bandcost}
+For each $R\ge1$, taking both suprema over nonzero real sine
+polynomials of degree at most $R$, we have
+\begin{equation}\label{pr:ratios}
+ \sup_r\frac{\|r\|_{\mathcal A}}{E_B(r)}
+   \asymp_B \frac{q^{-R}}{\sqrt R},
+ \qquad
+ \sup_r\frac{\|r\|_{\mathcal A}}{\|\mathcal L_r\|_{X_B^*}}
+   \asymp_B \frac{q^{-R}}{R}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Write $b=\sin(B/2)$, $s=(\cos x-1+b^2)/b^2$, and, as in
+Lemma~\ref{sc:bandcost}, use the basis
+\[
+ W_k(s)=1+2\sum_{j=1}^k\mathcal T_j(s),\qquad
+ r(x)=\sin x\sum_{k=0}^{R-1}d_k W_k(s).
+\]
+Here $\mathcal T_j$ denotes the Chebyshev polynomial of the first kind.
+
+\paragraph{Coefficient sum of a basis element.}
+We first show
+\begin{equation}\label{pr:basis}
+ \|\sin x\,W_k(s)\|_{\mathcal A}\le C_B q^{-k}/\sqrt{k+1}.
+\end{equation}
+For $j\ge1$ set $r_j(x)=\sin x\,\mathcal T_j(-s)$.
+Near $x=\pi-y$ with $y\ge0$ small, put
+\[
+ \psi(y)=\operatorname{arcosh}\frac{1-b^2+\cos y}{b^2}.
+\]
+Then $\psi(0)=-\log q$, $\psi(0)-\psi(y)\asymp_B y^2$ and
+$|\psi'(y)|\le C_B y$. Differentiating the hyperbolic cosine
+representation gives
+\[
+ |r_j(\pi-y)|\le C_B y q^{-j}e^{-c_B jy^2},\qquad
+ |r_j'(\pi-y)|\le C_B(1+jy^2)q^{-j}e^{-c_B jy^2}.
+\]
+The other endpoint is symmetric. Away from these two neighbourhoods
+the bounds are $O_B((1+j)^2\lambda_B^j)$ for some
+$1\le\lambda_B<1/q$. Indeed $|\mathcal T_j'|\le j^2$ on $[-1,1]$,
+and $|\mathcal T_j'(\cosh u)|\le j^2e^{ju}$ for $u\ge0$.
+The resulting $L^2$ bounds over a period are $C_Bq^{-j}j^{-3/4}$
+and $C_Bq^{-j}j^{-1/4}$, respectively. Parseval and Cauchy--Schwarz
+with weights $1+n^2/j$ yield
+\[
+ \|r_j\|_{\mathcal A}
+ \le C j^{1/4}\big(\|r_j\|_2+j^{-1/2}\|r_j'\|_2\big)
+ \le C_B q^{-j}/\sqrt j .
+\]
+Since $\mathcal T_j(s)=(-1)^j\mathcal T_j(-s)$, summation through
+$k$, including the constant term of $W_k$, gives \eqref{pr:basis}.
+
+\paragraph{Two estimates for the same coordinates.}
+Define
+\[
+ \omega(\theta)=2\arcsin(b\sin(\theta/2)),\qquad
+ d(\theta)=\sqrt{1-b^2\sin^2(\theta/2)},\qquad 0\le\theta\le\pi .
+\]
+At $x=\omega(\theta)$ the basis elements are
+$2b\,d(\theta)\sin((k+1/2)\theta)$. Orthogonality therefore gives
+\begin{equation}\label{pr:coordinate}
+ d_k=\frac1{\pi b}\int_0^\pi r(\omega(\theta))
+                  \frac{\sin((k+1/2)\theta)}{d(\theta)}\,d\theta.
+\end{equation}
+This bounds $|d_k|$ by $C_B E_B(r)$ and proves the first upper
+bound in \eqref{pr:ratios} after summing \eqref{pr:basis}.
+
+For the second bound we can change the test function in
+\eqref{pr:coordinate} without changing $d_k$. Put $N=R+1$ and
+\begin{align*}
+ Z_k(\theta)
+ &=\sin((k+1/2)\theta)-\sin((2R+3/2-k)\theta)\\
+ &=2\cos(N\theta)\sin((k-R-1/2)\theta).
+\end{align*}
+The reflected index $2R+1-k$ is greater than $R-1$, so the second
+sine pairs to zero in \eqref{pr:coordinate}. Consequently
+$d_k=\mathcal L_r(g_k)$, where
+\[
+ g_k(z)=\frac1{\pi b}\int_0^\pi \sin(z\omega(\theta))
+                       \frac{Z_k(\theta)}{d(\theta)}\,d\theta .
+\]
+This is a real odd member of $X_B$. The reflection makes the
+amplitude multiplying $\cos(N\theta)$ vanish at $\theta=0$.
+We claim
+\begin{equation}\label{pr:osc}
+ \|g_k\|_\infty\le C_B (R+1-k)/\sqrt R .
+\end{equation}
+
+To verify the claim, let $a(0)=0$ and $\|a'\|_\infty\le1$. Consider
+the integral of $a(\theta)e^{i(z\omega(\theta)\pm N\theta)}$
+on $[0,\pi]$ for real $z$. If $|z|<N/2$, the phase derivative
+is monotone and has modulus at least $N/2$, since
+$0\le\omega'\le1$. Integration by parts gives $O(1/N)$.
+Otherwise divide $(0,\pi]$ into dyadic intervals $[u,2u]$.
+On each interval
+\[
+ -\omega''(\theta)
+ =\frac{b(1-b^2)\sin(\theta/2)}{2d(\theta)^3}\ge c_B u .
+\]
+Hence the phase derivative has modulus below $\sqrt{Nu}$ on
+an interval of length at most $C_B/\sqrt{Nu}$. On the at most
+two remaining intervals, integration by parts with the monotone
+phase derivative gives the same factor times the supremum and
+variation of the amplitude. Both are at most $2u$. The contribution
+is $O_B(\sqrt{u/N})$ on each dyadic interval and $O_B(N^{-1/2})$
+in total. Applying this bound after rescaling the amplitude
+$\sin((k-R-1/2)\theta)/d(\theta)$, whose derivative is bounded
+by $C_B(R+1-k)$, proves \eqref{pr:osc}. Thus
+\[
+ \|r\|_{\mathcal A}
+ \le\frac{C_B\|\mathcal L_r\|_{X_B^*}}{\sqrt R}
+     \sum_{k<R}\frac{(R+1-k)q^{-k}}{\sqrt{k+1}}
+ \le C'_B\frac{q^{-R}}R\|\mathcal L_r\|_{X_B^*}.
+\]
+The last bound follows by splitting the sum at $R/2$ and using
+geometric decay in $R-k$.
+
+\paragraph{Matching examples.}
+For $j=R-1\ge2$ take
+\[
+ r(x)=\sin x\,[\mathcal T_j(-s)-\mathcal T_{j-2}(-s)] .
+\]
+Then $E_B(r)\le2$. At $x=\pi-j^{-1/2}$, for sufficiently large $j$,
+the bracket equals $2\sinh((j-1)\psi(j^{-1/2}))\sinh(\psi(j^{-1/2}))$,
+so $\|r\|_{\mathcal A}\ge |r(x)|\ge c_Bq^{-j}/\sqrt j$.
+To bound the operator norm, note that the bracket vanishes at
+the endpoints $s=\pm1$ and its derivative in $s$ is bounded by
+$4j$ on $[-1,1]$. This follows by differentiating
+$-2\sin((j-1)\theta)\sin\theta$ with respect to $\cos\theta=-s$.
+Extend $ir(x)$ by zero off $[-B,B]$. The resulting multiplier
+has $L^2$ norm $O_B(1)$ and weak derivative of $L^2$ norm $O_B(j)$.
+Plancherel and Cauchy--Schwarz with weight $1+(z/j)^2$ bound the
+$L^1$ norm of its inverse transform by $C_B\sqrt j$.
+As in Lemma~\ref{sc:filter}, first apply the multiplier to $g(\alpha z)$
+with $0<\alpha<1$, then let $\alpha$ tend to one. This gives
+$\|\mathcal L_r\|_{X_B^*}\le C_B\sqrt j$ for the closed band.
+The same example proves both lower bounds in \eqref{pr:ratios}.
+The finitely many smaller $R$ are covered by $r(x)=\sin x$.
+\end{proof}
+
+\begin{corollary}\label{pr:stability}
+Take $p_*$ from Lemma~\ref{sc:filter} at zero noise. There exists $c_B>0$ such that, for
+$0<\epsilon\le c_B Rq^R$, every optimal rule $p_\epsilon$ in
+\eqref{sc:dual} satisfies
+\begin{equation}\label{pr:weights}
+ \|p_\epsilon-p_*\|_{\mathcal A}\le C_B/R,\qquad
+ \frac{D_R(\epsilon)-D_R(0)}{\epsilon}
+    =\|p_*\|_{\mathcal A}+O_B(R^{-1}).
+\end{equation}
+The weight estimate also holds for every zero-noise optimal rule.
+\end{corollary}
+
+\begin{proof}
+Take any optimal $p_0$ at zero noise and write
+$K_R=C_B q^{-R}/R$ for the second upper bound in \eqref{pr:ratios}.
+Since $\mathcal R_B(p_*)+D_R(0)\le C'_B q^R$, applying
+Theorem~\ref{pr:bandcost} to $p_0-p_*$ gives a cost at most $C''_B/R$.
+Now put $\Delta=\|p_\epsilon-p_0\|_{\mathcal A}$. By the same bound,
+and then optimality at $\epsilon$,
+\[
+ \Delta
+ \le K_R\big(\mathcal R_B(p_\epsilon)+D_R(0)\big)
+ \le K_R\big(2D_R(0)+\epsilon\Delta\big).
+\]
+Choose $c_B$ so that $K_R\epsilon\le1/2$.
+Then $\Delta\le4K_R D_R(0)=O_B(1/R)$. Finally \eqref{sc:dual} gives
+\[
+ \|p_\epsilon\|_{\mathcal A}
+ \le \frac{D_R(\epsilon)-D_R(0)}{\epsilon}
+ \le \|p_0\|_{\mathcal A}.
+\]
+This proves \eqref{pr:weights} without assuming a unique optimal rule.
+\end{proof}
