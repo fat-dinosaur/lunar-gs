@@ -180,22 +180,27 @@ class Contract(unittest.TestCase):
             (protocols, "E022_实施.md")):
             folder.mkdir(parents=True)
             for name in names.split():
-                (folder/name).write_bytes(b"fixture\r\n")
+                src = (s.ALG/"aperture_pair"/name).read_bytes() if folder == new else b"fixture\r\n"
+                (folder/name).write_bytes(src)
         for id_ in ("E020", "E022"):
             (protocols/(id_+".json")).write_bytes(s.encode(dict(id=id_)))
         (alg/old.name).mkdir()
         for name in ("sources.json", "camera_sources.json"):
             (alg/old.name/name).write_bytes((old/name).read_bytes())
-            pin = {"05_算法代码/aperture_pair/solver.py": s.sha(b"fixture\n")}
-            upstream = {"sources.json": frozen["05_算法代码/eimmart_pair/sources.json"]}
-            (new/name).write_bytes(s.encode(dict(sha256_lf=pin, upstream_sha256_lf=upstream)))
+            (new/name).write_bytes((s.ALG/"aperture_pair"/name).read_bytes())
         with patch.object(s.base, "sources", side_effect=frozen.copy), \
              patch.multiple(s, PROJECT=project, ALG=alg, HERE=here, DATA=data):
             inv = s.sources()
             self.assertIn("05_算法代码/aperture_pair/target.py", inv)
             self.assertIn("05_算法代码/eimmart_pair/camera_sources.json", inv)
-            (new/"solver.py").write_bytes(b"drift")
+            lock = json.loads((new/"sources.json").read_bytes())
+            lock["upstream_sha256_lf"].pop("05_算法代码/eimmart_pair/camera_sources.json")
+            (new/"sources.json").write_bytes(s.encode(lock))
             with self.assertRaisesRegex(ValueError, "aperture dependency"):
+                s.sources()
+            (new/"sources.json").write_bytes((geo.HERE.parent/"aperture_pair/sources.json").read_bytes())
+            (new/"solver.py").write_bytes(b"wrong solver")
+            with self.assertRaisesRegex(ValueError, "engine drift"):
                 s.sources()
             (new/"target.py").unlink()
             with self.assertRaises(FileNotFoundError):

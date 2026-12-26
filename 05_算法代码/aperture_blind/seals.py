@@ -34,6 +34,7 @@ GROUPS = {"test": ("a", "b"), "dev": ("dev",), "legacy": ("legacy",)}
 TRACKS = {"test": {1863, 3081, 4124, 4992, 7773, 8296},
           "legacy": {1168, 2038, 6730, 8468, 8991}, "dev": {9686}}
 OLD_LOCK = "c3b5842be1c28f5debc3f3854beca685b41da3b1786ab336210511b1bd0b04a8"
+NEW_LOCK = "1fec6c726e763ee8cb7d94d931dba5051880c047eb3fd458578230f806f16925"
 
 
 def keys(split):
@@ -54,6 +55,12 @@ def role_paths(root, split, filename):
             for g in GROUPS[split]}
 
 
+def protocol_files():
+    folder = PROJECT/"06_实验与结果/protocols"
+    return {p.relative_to(PROJECT).as_posix(): regular(p).read_bytes()
+            for p in (folder/"E022.json", folder/"E022_实施.md")}
+
+
 def sources():
     """Legacy LF inventory plus both engines, E022 protocol and this package."""
     digests = base.sources()
@@ -61,45 +68,39 @@ def sources():
     frozen = {k: h for k, h in digests.items() if k.startswith(
         ("05_算法代码/eimmart_pair/", "05_算法代码/eimmart_blind/"))}
     require(sha(encode(frozen)) == OLD_LOCK, "E020 source drift from c748176")
+    upstream = {}
     for name, n in (("sources.json", 23), ("camera_sources.json", 10)):
         pins = json.loads((old/name).read_bytes())["sha256_lf"]
+        upstream[name] = pins
         require(len(pins) == n and all(digests[k] == h for k, h in pins.items()),
                 "wrong E020 dependency set")
     new = ALG/ARMS["new"]
     files = {new/f for f in ("__init__.py", "bindings.py", "solver.py", "diagnostics.py", "target.py",
                              "sources.json", "camera_sources.json", "INTERFACE.md")}
+    required_new = {p.relative_to(PROJECT).as_posix() for p in files}
     files.update(new.glob("*.py"))
     files.update(HERE/f for f in ("predict.py", "seals.py", "seal.py", "score.py", "gate.py",
                                   "INTERFACE.md"))
-    protocols = PROJECT/"06_实验与结果/protocols"
-    files.update((protocols/"E022_实施.md", protocols/"E022.json"))
-    spec = json.loads(regular(protocols/"E020.json").read_bytes())
-    require(json.loads(regular(protocols/"E022.json").read_bytes()) == dict(spec, id="E022"),
+    protocols = protocol_files()
+    spec = json.loads(regular(PROJECT/"06_实验与结果/protocols/E020.json").read_bytes())
+    require(json.loads(protocols["06_实验与结果/protocols/E022.json"]) == dict(spec, id="E022"),
             "unexpected change to E020 machine protocol")
+    digests.update({k: sha(raw.replace(b"\r\n", b"\n")) for k, raw in protocols.items()})
     alg_lock = json.loads(regular(new/"sources.json").read_bytes())
     cam_lock = json.loads(regular(new/"camera_sources.json").read_bytes())
-    locks = [alg_lock["sha256_lf"], cam_lock["sha256_lf"]]
-    upstream = alg_lock["upstream_sha256_lf"]
-    require(isinstance(upstream, dict) and upstream, "empty upstream source lock")
-    for k, expected in upstream.items():
-        rel = k if "/" in k else "05_算法代码/eimmart_pair/"+k
-        require(frozen.get(rel) == expected and rel.startswith("05_算法代码/eimmart_pair/"),
-                "unrecognized or changed upstream source "+rel)
-    for pins in locks:
-        require(isinstance(pins, dict) and pins, "empty aperture source lock")
-        for k in pins:
-            p = regular(PROJECT/k)
-            require((p.is_relative_to(ALG) or p.is_relative_to(DATA))
-                    and p.relative_to(PROJECT).as_posix() == k and
-                    (p.suffix == ".py" or p.name in {"sources.json", "camera_sources.json"}),
-                    "unexpected aperture source pin")
-            files.add(p)
+    prefix = "05_算法代码/eimmart_pair/"
+    old_py = {prefix+k: frozen[prefix+k] for k in ("__init__.py", "_frozen.py", "target.py",
+                                                  "bindings.py", "solver.py", "diagnostics.py", "sparse.py")}
+    require(alg_lock["sha256_lf"] == upstream["sources.json"] | old_py
+            and cam_lock["sha256_lf"] == upstream["camera_sources.json"]
+            and alg_lock["upstream_sha256_lf"] == {prefix+k: frozen[prefix+k] for k in upstream},
+            "aperture dependency drift")
     for p in files:
         k = p.relative_to(PROJECT).as_posix()
         digest = sha(regular(p).read_bytes().replace(b"\r\n", b"\n"))
         require(digests.setdefault(k, digest) == digest, "conflicting source "+k)
-    require(all(digests[k] == h for pins in locks for k, h in pins.items()),
-            "aperture dependency drift")
+    require(sha(encode({k: digests[k] for k in required_new})) == NEW_LOCK,
+            "E022 engine drift from c216e5e")
     return digests
 
 
