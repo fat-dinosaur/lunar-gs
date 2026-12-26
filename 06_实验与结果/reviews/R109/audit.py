@@ -2,7 +2,7 @@
 
 from cmath import exp, sqrt
 from fractions import Fraction as Q
-from math import cos, fsum, isclose, pi, sin
+from math import acos, cos, fsum, isclose, pi, sin
 
 
 def require(ok, what):
@@ -92,7 +92,6 @@ def spectrum_checks():
         # g(x) = sum weight*sin(freq*x), t a finite Laurent polynomial.
         modes = [(0.1, 0.4), (0.6, -0.21), (1.4, 0.37)]
         h = 0.5
-        from math import acos
         angles = [(a, w, acos((cos(a)-h*h)/(1-h*h))) for a, w in modes]
         poly = {-3: 0.4, 0: -0.21, r: 0.13, r + 2: 0.45, 2*r + 5: -0.08}
 
@@ -110,9 +109,33 @@ def spectrum_checks():
     return errors
 
 
+def range_checks():
+    """Both damped functionals (38). Use A = O*F/I and A = O*polynomial."""
+    n = 4096
+    errors = []
+    for h in (0.125, 0.5, 0.875):
+        q, b = (1 - h) / (1 + h), (1 - h * h)**0.5
+        for tau in (0.2, 0.05, 0.02):
+            rho = 1 - tau
+            expected = ((1 + rho) * (1 + q) / (2 * (1 + rho * q)))**4
+            mean, derivative = [], []
+            for j in range(n):
+                z = exp((j + 0.5) * 2j * pi / n)
+                outer = pi**0.5 * b * h / 2 * (1 - z)**1.5 / sqrt(1 + z)
+                inner = (z + q) / (1 + q*z)
+                damping = (0.5*(1+rho)*(1-z)/(1-rho*z))**4
+                require(abs(damping) <= 1.00000000000001, "damped boundary mass")
+                test = (1 - q*q) / abs(1 + q*z)**2 * damping / outer
+                mean.append(test * inner * (outer * (z-1) / inner))
+                derivative.append(test * (outer * (1 + z*z)))
+            errors.append(abs(sum(mean) / n - expected * (-q - 1)))
+            errors.append(abs(sum(derivative) / n - expected * (1 + q*q)))
+    return errors
+
+
 if __name__ == "__main__":
     print("rational cases", rational_checks())
-    for check in (tangent_checks, reflection_checks, spectrum_checks):
+    for check in (tangent_checks, reflection_checks, spectrum_checks, range_checks):
         errors = check()
         require(all(isclose(e, 0, abs_tol=5e-12) for e in errors), check.__name__)
         print(check.__name__, len(errors), "max abs error", format(max(errors), ".3g"))
