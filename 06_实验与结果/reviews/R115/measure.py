@@ -44,6 +44,8 @@ def geometry(error):
     """Return full h, full d, central h, central d after the same full affine projection."""
     z = grid(error)
     a = z.reshape(-1, 4225)
+    # An exactly represented datum cancels before applying the global QR projection.
+    a = a-a[:, 2112:2113]
     p = a-(a@_Q)@_Q.T
     view = p.reshape(-1, 65, 65)
     edges = np.concatenate([(_D@view@_B.T).reshape(len(p), -1),
