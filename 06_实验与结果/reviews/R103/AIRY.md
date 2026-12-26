@@ -1,6 +1,6 @@
 # R103　从临界窗抽取半轴 Airy 分布
 
-接 [第二阶段登记](BLOWUP_PLAN.md)。本页用 R102 在 `dbfce2d` 的 `HARMONICS.md` 式 (13) 为输入。除该局部估计外，下文给出独立的缩放、半轴支撑与积分极限论证。傅里叶约定为
+接 [第二阶段登记](BLOWUP_PLAN.md)。本页用 R102 在 `a8b9308` 修订的 `HARMONICS.md` 式 (13) 为输入。除该局部估计外，下文给出独立的缩放、半轴支撑与积分极限论证。傅里叶约定为
 \[
  \widehat g(t)=\int_{\mathbb R}e^{-itc}g(c)\,dc,\qquad
  g(c)=\int_{\mathbb R}e^{itc}\widehat g(t)\,\frac{dt}{2\pi}.
@@ -109,11 +109,11 @@ $O_B(u^{1/2}\min(1,(u/\eta)^6))$，每阶导数至多多损一个 $u^{-1}$，$u$
   \bigl([(1-\gamma_R)\Phi_R\mathscr A_R]-[(1-\gamma_R)P]\bigr)
  \le C_B\frac{1+\log L}{L^2}. \tag{9}
 \]
-具体地，取非负光滑二进单位分解。零端 $\theta\asymp u$ 记 $t_0=ku$，大参数 $\lambda=Ru^3\asymp_B t_0^3$，局部界中的 D 至多
+具体地，取非负光滑二进单位分解，各零端片再细分至 $u\le\theta\le1.1u$，满足 R112 `c15e966` 的窄片条件。零端 $\theta\asymp u$ 记 $t_0=ku$，大参数 $\lambda=Ru^3\asymp_B t_0^3$，局部界中的 D 至多
 \[
  C_B u\min(1,t_0^6)\min(1,(t_0/L)^2).
 \]
-这包括截断和相位的一致缩放导数界。因 $|D_R|\le1$，大参数片首项总和由 $[(1-\gamma_R)P]$ 控制。乘 k 后大参数片的余项至多 $C_B t_0^{-2}\min(1,(t_0/L)^2)$，在 $t_0\gtrsim_B1$ 求和得所示界。小参数片用 $D/\sqrt\lambda$，乘 k 后总计 $O_B(L^{-2})$（只需 L 足够大）。另一端 $D\le C_Bu,\lambda=Ru$，余项总计 $O_B(\log R/R)$，固定内段 $O_B(R^{-1})$。这证明 (9)。所有分片可在有限 R 先删极端小角再恢复，因 $\Phi_R$ 的前四阶可积导数给分布配对收敛。
+这包括截断和相位的一致缩放导数界。因 $|D_R|\le1$，大参数片首项总和由 $[(1-\gamma_R)P]$ 控制。乘 k 后大参数片的余项至多 $C_B t_0^{-2}\min(1,(t_0/L)^2)$，在 $t_0\gtrsim_B1$ 求和得所示界。小参数片用 $D/\sqrt\lambda$，乘 k 后总计 $O_B(L^{-2})$（只需 L 足够大）。另一端 $D\le C_Bu,\lambda=Ru$，余项总计 $O_B(\log R/R)$，固定内段 $O_B(R^{-1})$。这证明 (9)。所有分片可在有限 R 先删极端小角再恢复，因固定 R 和 L 时振幅两端分别至少有 $9/2$ 和 $13/2$ 阶消失，去除宽度 $\zeta$ 的端角时，截断误差的 $W^{4,1}$ 范数为 $O_{R,L}(\zeta^{3/2}+\zeta^{7/2})$，故分布配对收敛。
 
 现在证明固定 L 下
 \[

@@ -30,7 +30,7 @@
 
 依赖次序如下。
 
-1. [AIRY](AIRY.md) 以 R102 `dbfce2d` 的 `HARMONICS.md` 式 (13) 为输入，把交替半径上极限压到某个 $f\in\mathcal F$ 的泛函下极限。仅此方向使用该局部载波上界。
+1. [AIRY](AIRY.md) 以 R102 `a8b9308` 修订的 `HARMONICS.md` 式 (13) 为输入，把交替半径上极限压到某个 $f\in\mathcal F$ 的泛函下极限。仅此方向使用该局部载波上界。
 2. [PRODUCT](PRODUCT.md) 给整函数延拓、正轴插值、泛函极限、最大值存在及 $0.49$ 的通用上界。[TRANSFER](TRANSFER.md) 的有理函数对应 $\mathcal F$ 中取到 $1/25$ 的场，见 [REVERSE 第一节](REVERSE.md)。
 3. [REVERSE](REVERSE.md) 给接近任意 $J(f)\in[1/25,0.49)$ 的整函数配平和解析滤波器。以下证明这类滤波器都可代回原有限窗问题。这一步使用 [GLOBAL](GLOBAL.md)、[RADIUS](RADIUS.md)，不需要 R102 局部载波上界。
 

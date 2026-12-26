@@ -1,0 +1,1070 @@
+\section{An Airy extremal problem for the displacement of the radius}
+\label{ai:section}
+
+This section refines \eqref{th:sharp}. It uses the localized real-axis
+bound of Lemma~\ref{th:localized} in the upper estimate only.
+Throughout, \(0<B<\pi\) is fixed and \(t_R,T_R,T=T_B\) have the
+normalization of Section~\ref{th:section}. We use
+\[
+ \widehat f(t)=\int_{\mathbb R}e^{-itc}f(c)\,dc,\qquad
+ f(c)=\int_{\mathbb R}e^{itc}\widehat f(t)\,\frac{dt}{2\pi},
+\]
+also in the sense of tempered distributions. Define \(\mathcal F\)
+to be the class of real \(f\in L^\infty(\mathbb R)\) with
+\(\|f\|_\infty\le1\) such that
+\begin{equation}\label{ai:half}
+ \widehat W(t)=\pi^{-1/2}e^{it^3/3}\widehat f(t),\qquad
+ \operatorname{supp}W\subset[0,\infty).
+\end{equation}
+The cubic multiplier and its inverse act on tempered distributions.
+For \(s>0\) put
+\begin{equation}\label{ai:Laplace}
+ H_f(s)=s^{-1/2}\langle W(u),e^{-su}\rangle .
+\end{equation}
+Here the exponential is extended to a Schwartz test agreeing with
+it on the nonnegative half-line, including all derivatives at zero.
+
+\begin{theorem}[Universal displacement]\label{ai:main}
+Every \(f\in\mathcal F\) has a canonical entire representative and
+the two limits
+\begin{equation}\label{ai:J}
+ \mathcal J(f)=\lim_{s\to+\infty}s(H_f(s)-1)
+   =\lim_{r\to+\infty}\sqrt r
+       \left(2e^{2r^{3/2}/3}f(-r)-1\right)
+\end{equation}
+exist in \([-\infty,\infty)\). With
+\(\Gamma=\max_{f\in\mathcal F}\mathcal J(f)\), one has
+\begin{equation}\label{ai:limit}
+ \lim_{R\to\infty}\frac{R^{1/3}}{h^{1/3}}\left(\frac{t_R}T-1\right)
+ =
+ \lim_{R\to\infty}\frac{R^{1/3}}{h^{1/3}}\left(\frac{T_R}T-1\right)
+ =\Gamma,\qquad \frac1{25}\le\Gamma<0.464 .
+\end{equation}
+\end{theorem}
+
+The maximum in this formula has no bandwidth parameter. We give an
+interpolation series for its objective below. We do not determine the
+numerical value of the maximum or the next order of the displacement.
+
+\subsection{Extraction at the turning point}
+
+Put \(k=(Rh^2/8)^{1/3}\), so \(2k/h=R^{1/3}/h^{1/3}\).
+We first prove that for some \(f\in\mathcal F\),
+\begin{equation}\label{ai:up}
+ \limsup_R\frac{2k}{h}(T_R/T-1)
+ \le\liminf_{s\to+\infty}s(H_f(s)-1).
+\end{equation}
+Compactness of the finite sample image gives odd unit inputs
+\(g_R\) with \(g_R(n)=(-1)^{n-1}Rq^R T_R\). Pass to a subsequence attaining the upper limit
+and then to a further subsequence with
+\begin{equation}\label{ai:scale}
+ f_R(c)=(-1)^{R+1}g_R((R+kc)/b)\ \longrightarrow\ f(c)
+ \quad\text{weak-star in }L^\infty(\mathbb R).
+\end{equation}
+This uses separability of \(L^1\). With the spectral distribution
+\(\mathcal P_R\) of \(g_R\),
+\begin{equation}\label{ai:transfer}
+ \int\widehat f_R(t)m(t)\frac{dt}{2\pi}
+ =(-1)^{R+1}\mathcal P_R[e^{iR\xi/b}m(k\xi/b)].
+\end{equation}
+We repeatedly use the bound of the left side by
+\(\|\mathcal F^{-1}m\|_1\), writing \(\mathcal F^{-1}\) here for
+inverse Fourier transformation. This norm is invariant under
+modulation and frequency dilation. Weighted Cauchy--Schwarz,
+Plancherel and scaling give
+\begin{equation}\label{ai:fourier}
+ \|\mathcal F^{-1}m\|_1
+ \le C\sqrt{\|m\|_2\|m'\|_2}\le C'(\|m\|_2+\|m'\|_2).
+\end{equation}
+
+\emph{The support condition.}
+Let \(\varphi\in C_c^\infty((-\infty,0))\) and use the Schwartz
+test \(m(t)=e^{it^3/3}\widehat\varphi(-t)\).
+Near zero take the signed analytic inverse
+\(\theta=\omega^{-1}(\xi)\). With a smooth even cutoff \(\chi_0\)
+supported there and equal to one near zero, the test inside
+\(\mathcal P_R\) can be replaced, at cost \(o(1)\), by
+\[
+ \chi_0(\theta)e^{iR\theta}\widehat\varphi(-k\theta).
+\]
+Indeed, after demodulation and setting \(\xi=bt/k\),
+\(k\theta\to t\) and \(R(\theta-\xi/b)\to t^3/3\) with their
+first derivatives on compact sets. On the cutoff support
+\(|k\theta|\asymp|t|\), and the latter phase and its derivative
+are bounded by \(C_B(1+|t|)^3\). Thus \eqref{ai:fourier}
+controls the discarded tails as well.
+
+Take the odd part and divide by \(i\sin\xi\). The resulting even
+angular test is
+\[
+ \chi_0(\theta)\frac{\theta}{\sin\omega(\theta)}
+       \int\varphi(u)\int_0^{R+ku}\cos(v\theta)\,dv\,du .
+\]
+The prefactor is smooth and compactly supported in \((-\pi,\pi)\).
+If \(\operatorname{supp}\varphi\subset[-A,-a]\) with \(A>a>0\),
+the coefficient of cosine \(j\ge0\) is bounded for large \(R\) by
+\[
+ C_N\int_0^{R-ka}(1+|j-v|)^{-N}\,dv .
+\]
+Below \(j=R-ka/2\) these coefficients are bounded and the total
+moment contribution is exponentially small in \(k\) by
+\eqref{th:momentbounds}. Above this split the bound is
+\(C_N(1+j-R+ka)^{1-N}\), summable with a total tending to zero
+even after multiplication by \(C_B\sqrt{j+1}\) for large \(N\).
+For fixed \(R\) the angular test is even at zero and vanishes
+near \(\pi\), so the closed-band cosine reconstruction following
+\eqref{ba:reconstruct} applies with all moments included.
+This proves \(\langle W,\varphi\rangle=0\) by \eqref{ai:scale},
+hence \eqref{ai:half}.
+
+\emph{A regularized disk evaluation.}
+Use the carrier \(\mathcal U_R\) and circle average
+\(\langle\cdot\rangle\) of Section~\ref{th:harmonics}.
+Set \(z=e^{i\theta},\ w=B_q(z),\ P=(1-q^2)/|1+qz|^2\),
+\(O=\mathcal O_B\). Define
+\begin{align*}
+ C(z)&=\frac{1-z}{1+z},&
+ J(s)&=\left(\frac{s}{1+s}\right)^6,& \eta&=R^{-1/2},\\
+ D(z)&=\frac{J(2k C(z))}{(1+\eta C(z))^6},&
+ \Phi_R&=-PwD/O .
+\end{align*}
+We have \(P|_{z=1}=h,\ \langle P\rangle=1,\ C(-q)=1/h\) and
+\(|D|\le1\) on the circle. Write
+\(\sigma_R=T_R s_R/T\) with \(s_R=\sum_{n=1}^R\pi_{R,n}\).
+Then
+\begin{equation}\label{ai:eval}
+ \langle\Phi_R\mathcal U_R\rangle
+ =\sigma_R D(-q)+o_B(k^{-1}),\qquad
+ D(-q)=1-\frac{6h}{2k}+o_B(k^{-1}).
+\end{equation}
+Indeed, keep the nonnegative coefficients and replace the negative
+ones at index \(-j\) by \(c_*T\sigma_R(-q)^j\).
+The resulting Laurent series \(A\) has principal part
+\(-q c_* T\sigma_R/(z+q)\). As in \eqref{th:testid}, the mean of
+\(-wDA/O\) in the \(w\)-coordinate is its value at \(w=0\).
+One may first smooth the nonnegative powers radially since \(D/O\)
+is continuous on the closed disk. For \(1\le j\le R\), the total
+coefficient error from \eqref{ep:sum} is \(O_B(R^{-1})\), multiplied
+by at most \(\|\Phi_R\|_1=O_B(k^{1/2})\).
+For \(j>R\) the reflected terms cost at most
+\[
+ C_B(k^{9/2}+\eta^{-5/2})\sum_{j>R}j^{-4}\sqrt{1+j/R}.
+\]
+Here the first factor bounds \(\|\partial_\theta^4\Phi_R\|_1\)
+by the argument of \eqref{th:fourth}. At distance \(u\) from the
+two ends the test sizes are respectively
+\(O_B(u^{-3/2}\min(1,(ku)^6))\) and
+\(O_B(u^{1/2}\min(1,(u/\eta)^6))\), with an extra \(u^{-1}\)
+per derivative. Both errors are \(o_B(k^{-1})\).
+
+\emph{Poisson localization.}
+Fix \(L\ge2\), and set
+\[
+ \chi_L(t)=\frac{L^2}{L^2+t^2},\qquad
+ \gamma_R(\theta)=\chi_L(2k\tan(\theta/2)).
+\]
+By \eqref{th:local},
+\begin{equation}\label{ai:outer}
+ \limsup_R\frac{2k}{h}
+ \left\langle(1-\gamma_R)(\Phi_R\mathcal U_R-P)\right\rangle
+ \le C_B\,\frac{1+\log L}{L^2}.
+\end{equation}
+To check the constants, use a nonnegative smooth dyadic partition,
+subdividing the pieces as in Lemma~\ref{th:localized}. In particular
+we may take \(u\le\theta\le1.1u\) on the positive zero-end pieces.
+At zero write \(t_0=ku\) for \(\theta\asymp u\), so
+\(\lambda=Ru^3\asymp_B t_0^3\). The size parameter in
+Lemma~\ref{th:localized} is bounded by
+\[
+ C_B u\min(1,t_0^6)\min(1,(t_0/L)^2).
+\]
+The corresponding rescaled amplitude and phase derivatives are
+bounded uniformly. Indeed with \(r=\tan(\theta/2)>0\), the rational
+modulus factors keep their respective sizes under powers of
+\(r\partial_r\). Each argument is a sum of smooth angular phases
+and arctangents of constant multiples of \(r\), with bounded derivatives
+of positive order in the logarithmic coordinate. Apply the smooth piece
+cutoffs to the modulus after taking these bounds.
+For large \(\lambda\) the leading term is covered by the mean
+of \((1-\gamma_R)P\), since \(|D|\le1\). After multiplication by
+\(k\) the errors sum as \(C_B t_0^{-2}\min(1,(t_0/L)^2)\)
+over dyadic \(t_0\gtrsim_B1\). For bounded \(\lambda\) division
+of the size parameter by \(\sqrt\lambda\) gives a total
+\(O_B(L^{-2})\) after scaling. At \(\pi\) the size is \(O_B(u)\)
+and \(\lambda=Ru\), giving \(O_B(\log R/R)\) before scaling.
+The interior error is \(O_B(R^{-1})\). At fixed \(R,L\) the test vanishes to orders at least \(9/2\)
+and \(13/2\) at the ends. Cutting out angles within distance
+\(\zeta\) of either end thus costs
+\(O_{R,L}(\zeta^{3/2}+\zeta^{7/2})\) in \(W^{4,1}\), which
+justifies removal of the cutoffs in the distributional pairing.
+
+We next show, for each fixed \(L\), that
+\begin{align}
+ \frac{2k}{h}\langle\gamma_R P\rangle&\longrightarrow L,\notag\\
+ \frac{2k}{h}\langle\gamma_R\Phi_R\mathcal U_R\rangle
+ &\longrightarrow
+ 2\int_{\mathbb R}\widehat W(t)\frac{J(it)}{\sqrt{it}}\chi_L(t)
+                                      \,\frac{dt}{2\pi}.
+ \label{ai:inner}
+\end{align}
+In fact \(P\,d\theta=d\arg w\) gives, by
+\(t=2k\tan(\theta/2)\) and \(a=2k/h\),
+\[
+ a\langle\gamma_RP\rangle=\frac1\pi\int_{\mathbb R}
+ \frac{L^2}{L^2+t^2}\frac{a^2}{a^2+t^2}\,dt
+ =\frac{aL}{a+L}.
+\]
+This proves the first limit for fixed \(L\). For example the
+difference from \(L\) would tend to \(-h/2\) at \(L=\sqrt k\).
+We interpret the second integral by smooth truncation.
+Choose a smooth even cutoff in \(t=2k\tan(\theta/2)\),
+equal to one for \(|t|\le M\) and zero for \(|t|\ge2M\). Write \(\Psi\) for the product of the
+cutoff and \(\gamma_R\Phi_R\). Cosine reconstruction gives
+\[
+ \langle\Psi\mathcal U_R\rangle
+ =\frac{(-1)^R}{\sqrt R}\mathcal P_R
+      [i\sin\xi\,\operatorname{Re}(\Psi(\theta)e^{-iR\theta})].
+\]
+By oddness of the spectrum the real part may be replaced by
+\(\overline{\Psi(\theta)}e^{iR\theta}\) with signed angle.
+This test is confined near zero for large \(R\). To justify cosine
+reconstruction one can first cut out a neighborhood of angular
+width \(\delta_0\) about zero. The fourth angular derivative of the
+discarded part has \(L^1\) norm \(O_{R,L,M}(\delta_0^{3/2})\).
+After multiplication by \(\sin\xi\), two frequency derivatives
+tend uniformly to zero there. Thus both pairings converge.
+
+Use \eqref{ai:transfer} and \(\xi=bt/k\). The demodulated test
+including \(2k/h\) is
+\[
+ -\frac{2k}{h\sqrt R}\,
+ i\sin\xi\,\overline{\Psi(\theta)}e^{iR(\theta-\xi/b)}
+ \ \longrightarrow\
+ \frac{2}{\sqrt\pi}e^{it^3/3}\frac{J(it)}{\sqrt{it}}\chi_L(t)
+\]
+with the same \(M\)-cutoff on the right. Indeed \(B_q(1)=1\) and
+\[
+ O(e^{-i\theta})\sim\frac{\sqrt\pi bh}{2\sqrt2}(i\theta)^{3/2},
+ \qquad C(e^{-i\theta})=i\tan(\theta/2).
+\]
+On the fixed support there is \(L^2\) convergence of the test
+and its first derivative, since \(J\) leaves a factor of order
+\(|t|^{11/2}\) at zero. Equations \eqref{ai:fourier}
+and \eqref{ai:scale} prove the truncated limit.
+
+To remove the cutoff, use \eqref{th:local} for \(ku\gtrsim M\)
+on the zero arc. The total after scaling is bounded by the dyadic
+sum \(C_B\sum_{t_0\gtrsim M} t_0(L/t_0)^2=O_B(L^2/M)\).
+The interior and the opposite end have
+\(\gamma_R=O_B(L^2/k^2)\) with the same rescaled derivative bounds,
+so their contributions vanish. On the limiting side, a dyadic
+test at \(|t|\asymp A\gtrsim M\), including the cubic phase, has
+size \(O(L^2 A^{-5/2})\) and first derivative \(O(L^2 A^{-1/2})\).
+Equation \eqref{ai:fourier} gives \(O(L^2/A)\) per piece,
+also summable. This proves \eqref{ai:inner}.
+
+\emph{The contribution of the half-line.}
+Write \(m(t)=J(it)\chi_L(t)/\sqrt{it}\) and
+\(m_N(t)=m(t)(1+it/N)^{-6}\). The preceding tail bound holds
+uniformly for \(m_N\), so we may first pair with \(m_N\) and then
+let \(N\to\infty\). Put
+\(\psi_N(u)=\int e^{-itu}m_N(t)\,dt/(2\pi)\).
+By \eqref{ai:half} and \eqref{ai:fourier},
+\begin{equation}\label{ai:pair}
+ |\langle W,\psi\rangle|\le C
+    \left(\|\psi\|_2+\|\psi''\|_2+\|u\psi\|_2\right).
+\end{equation}
+The norm on the right is finite for \(\psi_N\). The auxiliary
+factor matters here, since \(|t^2m(t)|^2\sim L^4/|t|\) at
+infinity. With the factor retained, we obtain
+\(\int\widehat W m_N\,dt/(2\pi)=\langle W,\psi_N\rangle\)
+by density. For \(u\ge0\) close the contour in the lower half-plane.
+Then \(\operatorname{Re}(it)\ge0\), and the only pole is at
+\(-iL\). An indentation about zero costs a vanishing amount since
+the test is \(O(|t|^{11/2})\). Consequently
+\[
+ \psi_N(u)=\frac L2\,\frac{J(L)}{\sqrt L}(1+L/N)^{-6} e^{-Lu}
+ \qquad (u\ge0).
+\]
+This restriction suffices for the pairing, including distributions
+at zero. Indeed a function in the space of \eqref{ai:pair} vanishing
+on \([0,\infty)\) can first be translated slightly to the left,
+then truncated and mollified. This approximates it in the indicated
+norm by smooth tests compactly supported in \((-\infty,0)\).
+Thus the limit in \eqref{ai:inner} is \(LJ(L)H_f(L)\).
+Combining \eqref{ai:eval}, \eqref{ai:outer} and \eqref{ai:inner},
+and using \(s_R=1+O_B(R^{-1})\), bounds the left side of
+\eqref{ai:up} by
+\[
+ 6+L(J(L)H_f(L)-1)+O_B((1+\log L)/L^2).
+\]
+Since \(J(L)=1-6/L+O(L^{-2})\), the first two terms equal
+\(J(L)L(H_f(L)-1)+O(L^{-1})\). Let \(L\to\infty\)
+to obtain \eqref{ai:up}.
+
+\subsection{Entire functions and interpolation on the positive axis}
+
+We now work solely with \eqref{ai:half}. In this subsection write
+\[
+ p=2/3,\quad A=(3\pi/2)^{2/3},\quad c_n=A n^p,\quad
+ D=(3/4)^{1/3},
+\]
+\[
+ Z=\lim_{N\to\infty}\left(\sum_{n=1}^N n^{-p}-3N^{1/3}\right).
+\]
+Here \(p\) is an exponent. The canonical product
+\begin{equation}\label{ai:product}
+ \Pi(z)=e^{-Zz/A}\prod_{n\ge1}(1-z/c_n)e^{z/c_n}
+\end{equation}
+converges locally uniformly since \(\sum c_n^{-2}<\infty\).
+
+\begin{proposition}\label{ai:series}
+The limits \eqref{ai:J} exist and equal
+\begin{equation}\label{ai:sum}
+ \mathcal J(f)=2D f(0)+\frac ZA
+       +\sum_{n\ge1}\frac{2D f(c_n)/\Pi'(c_n)-1}{c_n}.
+\end{equation}
+Every summand is nonpositive. The maximum on \(\mathcal F\)
+is attained and is less than \(0.464\).
+\end{proposition}
+
+\begin{proof}
+\emph{Entire extension.}
+Use the vertical integral
+\[
+ \operatorname{Ai}(v)=\int_{\mathbb R}
+      e^{(a+it)^3/3-v(a+it)}\,\frac{dt}{2\pi},\qquad a>0 .
+\]
+The value is independent of \(a\) by Gaussian decay on the
+connecting segments. For real \(v\), \(e^{av}\operatorname{Ai}(v)\)
+is the Fourier transform of \(e^{(a+it)^3/3}\) divided by \(2\pi\).
+Letting \(a\downarrow0\), first against compactly supported tests,
+gives \(\widehat{\operatorname{Ai}}(t)=e^{it^3/3}\).
+Temperedness follows also from the bound
+\begin{equation}\label{ai:Ai}
+ |\operatorname{Ai}^{(j)}(v)|\le C_j(1+|v|)^{N_j}
+              e^{-(2/3)\operatorname{Re}v^{3/2}}
+\end{equation}
+for each fixed \(j\ge0\). Use principal powers, with the same real
+part on the two sides of the cut. On the vertical line the maximum
+real exponent is \(a^3/3-a\operatorname{Re}v+(\operatorname{Im}v)^2/(4a)\),
+with decay \(e^{-a(t-t_0)^2}\) about
+\(t_0=\operatorname{Im}v/(2a)\). Put \(r=\operatorname{Re}\sqrt v\).
+If \(r\ge(1+|v|)^{-1}\), take \(a=r\), giving exactly the exponent
+in \eqref{ai:Ai}. Otherwise take \(a=(1+|v|)^{-1}\).
+Since \(|\operatorname{Im}v|\le2r\sqrt{|v|}\), both exponents are
+then bounded. The Gaussian moments cost only polynomial factors.
+
+Define the entire representative by
+\begin{equation}\label{ai:entire}
+ f(z)=\sqrt\pi\,\langle W(u),\operatorname{Ai}(u-z)\rangle .
+\end{equation}
+Cut off smoothly on the negative half-axis, preserving a neighborhood
+of zero. The positive tail in \eqref{ai:Ai} is rapidly decreasing
+uniformly on compact \(z\)-sets. Testing first in real \(z\) against
+a smooth compactly supported function gives, before cutoff, a
+Schwartz function of \(u\) by the Fourier formula for
+\(\operatorname{Ai}\). Inversion using \eqref{ai:half} recovers the
+original \(f\), so \(|f|\le1\) on the entire real line.
+Weak-star convergence in the unit ball gives convergence of the
+corresponding \(W\)'s on Schwartz tests. Hence \(\mathcal F\) is
+weak-star closed and the entire representatives converge pointwise.
+
+We need the precise exponential bound
+\begin{equation}\label{ai:growth}
+ |f(z)|\le C(1+|z|)^m e^{-(2/3)\operatorname{Re}(-z)^{3/2}} .
+\end{equation}
+For \(u\ge0\), \(\operatorname{Re}(u-z)^{3/2}\) is nondecreasing
+since its derivative is \(\tfrac32\operatorname{Re}\sqrt{u-z}\).
+For \(u\ge4(1+|z|)\) there is additional decay \(e^{-c u^{3/2}}\).
+On the negative side choose the cutoff supported in
+\(u>-(1+|z|)^{-1}\). Its derivatives cost powers of \(1+|z|\)
+and the real exponent changes by at most a constant.
+Apply \eqref{ai:pair} to obtain \eqref{ai:growth}.
+
+For \(s>0\), taking \(a=s\) on the vertical line gives
+\(\int e^{sv}\operatorname{Ai}(v)\,dv=e^{s^3/3}\).
+Multiply \eqref{ai:entire} on the real line by \(e^{-sc}\)
+and integrate to obtain
+\begin{equation}\label{ai:real}
+ H_f(s)=\frac{e^{-s^3/3}}{\sqrt{\pi s}}
+                \int_{\mathbb R}e^{-sc}f(c)\,dc .
+\end{equation}
+Indeed with a fixed negative cutoff the norm in \eqref{ai:pair}
+of the Airy test grows at most polynomially for \(c\to+\infty\)
+and decreases as \(O(e^{-c_0|c|^{3/2}})\) for \(c\to-\infty\).
+
+\emph{A signed remainder for the canonical product.}
+Let \(\beta(t)=\{t\}(1-\{t\})/2\) with fractional parts in braces.
+For \(|\arg\xi|<\pi\) put
+\begin{equation}\label{ai:E}
+ E(\xi)=\int_0^\infty \beta(t)pA t^{p-2}
+       \frac{(1-p)\xi+A t^p}{(\xi+A t^p)^2}\,dt .
+\end{equation}
+We claim that
+\begin{equation}\label{ai:asymp}
+ \Pi(-\xi)=D\,\xi^{-1/2}\exp(-2\xi^{3/2}/3-E(\xi)).
+\end{equation}
+On closed sectors avoiding the cut \(E(\xi)=O(|\xi|^{-1})\)
+since \(\int_0^\infty\beta(t)t^{p-2}\,dt<\infty\).
+For \(\xi>0\), \eqref{ai:product} gives
+\[
+ \partial_\xi\log\Pi(-\xi)=
+ \lim_{N\to\infty}
+ \left(\sum_{n=1}^N\frac1{\xi+A n^p}-\frac{3N^{1/3}}A\right).
+\]
+Replacing the sum by the integral from zero to \(N\) gives the
+limit \(-\sqrt\xi\) by \(u=A t^p,\ dt=\sqrt u\,du/\pi\).
+For \(F(t)=(\xi+A t^p)^{-1}\), the exact trapezoidal error is
+\(\int_0^N\beta F''\), still valid since \(tF'(t)\to0\) at zero.
+Thus
+\[
+ \partial_\xi\log\Pi(-\xi)
+ =-\sqrt\xi-\frac1{2\xi}+\int_0^\infty\beta(t) F''(t)\,dt
+ =-\sqrt\xi-\frac1{2\xi}-E'(\xi),
+\]
+because the integrand of \eqref{ai:E} is
+\(-\beta(t)\partial_t^2\log(\xi+A t^p)\).
+Integration and analytic continuation prove \eqref{ai:asymp}
+up to a positive multiplicative constant.
+
+For \(\nu=e^{2\pi i/3}\), cancellation of the linear exponents and
+the sine product give
+\begin{equation}\label{ai:rotation}
+ \Pi(z)\Pi(\nu z)\Pi(\nu^2 z)
+ =\prod_{n\ge1}(1-z^3/c_n^3)
+ =\frac{\sin(2z^{3/2}/3)}{2z^{3/2}/3}.
+\end{equation}
+The quotient is interpreted by its power series. At \(z=-r\)
+with \(r\to+\infty\), the product of the three leading factors
+in \eqref{ai:asymp} is \(D^3r^{-3/2}e^{2r^{3/2}/3}\).
+The leading constant on the right of \eqref{ai:rotation} is \(3/4\),
+which determines \(D\). At positive real \(c\) we also obtain
+\begin{equation}\label{ai:sin}
+ \Pi(c)=2D c^{-1/2}\sin(2c^{3/2}/3)\,
+             e^{2\operatorname{Re}E(c e^{i\pi/3})}.
+\end{equation}
+In particular
+\(\Pi'(c_n)=(-1)^n 2D e^{2\operatorname{Re}E(c_n e^{i\pi/3})}\).
+For \(y=A t^p/c_n\) the real part of the fraction in \eqref{ai:E}
+at \(\xi=c_ne^{i\pi/3}\), multiplied by \(c_n\), is
+\[
+ Q(y)=\frac{y^3+7y^2/6+y/6+1/6}{(1+y+y^2)^2}.
+\]
+It is positive for \(y\ge0\) and at least \(3/20\) on \([0,4]\),
+since
+\[
+ (Q(y)-3/20)(1+y+y^2)^2
+ =\frac{43y^2-8y+1}{60}+\frac{y^3(14-3y)}{20}.
+\]
+Keep only \(0<t<8\), where \(y\le4\). On the first unit interval
+the integral of \(\beta(t)t^{p-2}\) is \(9/20\).
+On the remaining seven intervals it is bounded below by
+\(\sum_{j=2}^8j^{-4/3}/12\). The seven powers admit the respective lower bounds
+\[
+ 10^{-4}\,(3968,\ 2311,\ 1574,\ 1169,\ 917,\ 746,\ 625),
+\]
+as checked by cubing. Consequently
+\[
+ \operatorname{Re}E(c_n e^{i\pi/3})\ge
+ \frac{3p}{20n^p}\int_0^8\beta(t)t^{p-2}\,dt>\frac{0.054}{n^p}.
+\]
+In particular
+\begin{equation}\label{ai:slope}
+ \frac{2D}{|\Pi'(c_n)|}
+ \le e^{-0.108/n^p}\le1-\frac{0.102}{n^p}.
+\end{equation}
+
+\emph{Interpolation.}
+For \(F=f/\Pi\) and \(r_n=f(c_n)/\Pi'(c_n)\), we claim
+\begin{equation}\label{ai:interpolate}
+ F(z)= f(0)+\sum_{n\ge1} r_n\frac{z}{c_n(z-c_n)} .
+\end{equation}
+The residues are bounded by \eqref{ai:slope} and the series converges
+absolutely on compact sets off the poles. Subtracting the series
+leaves an entire function. To identify it, take circles of radii
+\(R_N=A(N+1/2)^p\). Uniformly there,
+\[
+ |\Pi(z)|\ge c R_N^{-1/2}
+       \exp(-(2/3)\operatorname{Re}(-z)^{3/2}).
+\]
+For \(|\arg z|\ge\pi/6\) this follows from \eqref{ai:asymp}.
+In the remaining sector use \eqref{ai:rotation} and
+\eqref{ai:asymp} for the two rotated factors. Their product has
+modulus comparable to \(R_N^{-1}\) because
+\((-\nu z)^{3/2}+(-\nu^2 z)^{3/2}=0\).
+For \(w=2z^{3/2}/3\), \(|w|=\pi(N+1/2)\).
+If \(|\operatorname{Im}w|\ge1\), then
+\(|\sin w|\gtrsim e^{|\operatorname{Im}w|}\).
+Otherwise \(\operatorname{Re}w=\pi(N+1/2)+O(N^{-1})\) and the
+same bound holds. Here
+\(|\operatorname{Im}w|=-(2/3)\operatorname{Re}(-z)^{3/2}\).
+
+Thus \(F\) has polynomial growth on these circles by
+\eqref{ai:growth}. The sum of the absolute terms of the series
+is \(O(\sqrt{R_N}\log R_N)\) there. For \(c_n<R_N/2\) and
+\(c_n>2R_N\) sum respectively \(C/c_n\) and \(C R_N/c_n^2\).
+In between use \(|z-c_n|\gtrsim R_N^{-1/2}|N+1/2-n|\).
+Cauchy's estimate makes the entire difference a polynomial.
+At \(z=R_N\) we even have \(F(R_N)=O(\sqrt{R_N})\) since
+\(|f|\le1\). Hence the polynomial is constant. Evaluation at zero
+proves \eqref{ai:interpolate}.
+
+For \(r\to+\infty\), the logarithmic derivative of
+\eqref{ai:asymp} yields
+\[
+ \sum_{n\ge1}\frac r{c_n(r+c_n)}
+       =\sqrt r+\frac ZA+O(r^{-1}),
+\]
+using \(E'(r)=O(r^{-2})\). In \eqref{ai:interpolate} at \(z=-r\),
+subtract this sum from \(2D F(-r)\).
+Since \(2D r_n-1\le0\), monotone convergence gives
+\[
+ 2D F(-r)-\sqrt r \longrightarrow
+ J_0=2D f(0)+Z/A+\sum_{n\ge1}\frac{2D r_n-1}{c_n},
+\]
+allowing \(-\infty\). As \(F(-r)=O(1+\sqrt r)\) and
+\(E(r)=O(r^{-1})\), \eqref{ai:asymp} implies
+\begin{equation}\label{ai:tail}
+ \sqrt r\left(2e^{2r^{3/2}/3}f(-r)-1\right)\to J_0 .
+\end{equation}
+
+In \eqref{ai:real} the positive half-axis costs at most
+\(e^{-s^3/3}/(s\sqrt{\pi s})\). The negative half-axis integrates
+\(2e^{2r^{3/2}/3}f(-r)\) for \(r>0\) against
+\[
+ d\mu_s(r)=\frac{1}{2\sqrt{\pi s}}
+            e^{sr-2r^{3/2}/3-s^3/3}\,dr.
+\]
+We have \(\int d\mu_s=1+O(s^{-3/2})\) and
+\(\int_{r\ge r_0}s r^{-1/2}\,d\mu_s\to1\) for fixed \(r_0>0\).
+Indeed, setting \(y=\sqrt s\,(\sqrt r-s)\) gives
+\[
+ d\mu_s=\pi^{-1/2}(1+y/s^{3/2})
+ e^{-y^2(1+2y/(3s^{3/2}))}\,dy,\qquad y>-s^{3/2}.
+\]
+The factor in the exponent is at least \(1/3\).
+The difference from the Gaussian density is bounded there by
+\(C s^{-3/2}(|y|+|y|^3)e^{-y^2/3}\).
+For the second integral the multiplier cancels the prefactor
+\(1+y/s^{3/2}\). Bounded \(r\)-intervals have exponentially small
+mass. Applying \eqref{ai:tail} now gives
+\(s(H_f(s)-1)\to J_0\), with an arbitrary negative upper bound
+when \(J_0=-\infty\). This proves \eqref{ai:J} and \eqref{ai:sum}.
+The partial sums in \eqref{ai:sum} decrease and point evaluations
+are weak-star continuous on \(\mathcal F\) by \eqref{ai:entire}.
+Upper semicontinuity and weak-star compactness give a maximizer.
+
+\emph{An explicit upper bound.}
+Use \(x=A/4\) as a new base point in \eqref{ai:interpolate}.
+Then \(\Pi(x)>0\). By \eqref{ai:slope} and \(f(x)\le1\),
+\begin{align*}
+ \mathcal J(f)
+ &=\frac{2D f(x)}{\Pi(x)}+\frac ZA+
+     \sum_{n\ge1}\left(\frac{2D r_n}{c_n-x}-\frac1{c_n}\right)\\
+ &\le\frac{2D}{\Pi(x)}
+  +\frac1A\left[Z+0.148\sum_{j\ge0}4^{-j}\zeta((2+j)p)\right].
+\end{align*}
+The extra series due to the change of base point converges
+absolutely. Here \(\zeta(v)=\sum_{n\ge1}n^{-v}\) for \(v>1\), and
+\[
+ -\log\Pi(x)=Z/4+\sum_{l\ge2}\zeta(lp)/(l4^l).
+\]
+For \(v=p,2p,3p,4p\), respectively, the trapezoidal error formula
+on \([8,\infty)\) with \(\beta\le1/8\) bounds
+\(Z,\zeta(2p),\zeta(3p),\zeta(4p)\) above by
+\[
+ \sum_{n=1}^8 n^{-v}+\frac{8^{1-v}}{v-1}
+                -\frac{8^{-v}}2+\frac{v}{8}8^{-1-v}.
+\]
+The first eight terms sum to less than \(3.6757,2.1314,1.5275,1.2673\),
+respectively, by rounding each term up to six decimals and checking
+by cubing. Thus the four upper bounds are
+\(-2.446,3.61,1.65,1.30\). Monotonicity gives
+\[
+ -\log\Pi(x)<-2.446/4+3.61/32+1.65/192+1.30/768<-0.488.
+\]
+The first six terms for \(e^{0.488}\) imply \(1/\Pi(x)<0.614\).
+Also \(\sum_{j\ge0}4^{-j}\zeta((2+j)p)<3.61+1.65/4+1.30/12<4.131\).
+Since \(2D<1.818,\ A<2.811\) using \(\pi<3.1416\), this yields
+\[
+ \mathcal J(f)<1.818\cdot0.614+
+ \frac{-2.446+0.148\cdot4.131}{2.811}<0.464 .
+\]
+\end{proof}
+
+\subsection{Approximating the half-line objective by analytic multipliers}
+
+We now prove the reverse inequality. The issue is to approximate
+the optimum while preserving both a real-axis margin on compact
+intervals and a precise loss of modulus at high frequencies.
+The operations below act on entire functions of the real-space
+variable \(c\) before we pass to a multiplier.
+
+Write \(H_0\) for the rational \(H\) in Lemma~\ref{ep:filter} and
+\(f_0=U_{H_0}\) in \eqref{ep:turn}. Combining the positive and
+negative frequencies gives
+\[
+ \widehat f_0(t)=\sqrt\pi\,(it)^{1/2}H_0(it)e^{-it^3/3}.
+\]
+This follows first by truncation in tempered distributions, with
+the oscillatory tail converging uniformly on compact \(c\)-sets
+by the monotone first derivative estimate. The inverse transform
+of \((it)^{1/2}\) is the distributional derivative of
+\(u_+^{-1/2}/\sqrt\pi\), obtained by first damping the latter
+function by \(e^{-\delta u}\). The inverse transform of \(H_0(it)\)
+is a mass at zero plus the four exponential kernels in the proof
+of Lemma~\ref{ep:filter}. Thus \(f_0\in\mathcal F\) and
+\(H_{f_0}(s)=H_0(s)\) for \(s>0\), so \(\mathcal J(f_0)=1/25\).
+This proves the stated lower bound on the half-line maximum.
+
+\begin{lemma}[Approximation with a margin]\label{ai:approx}
+Given \(f\in\mathcal F\) with \(1/25\le\mathcal J(f)<1/2\) and
+any \(\varepsilon>0\), there is a multiplier \(H\), analytic for
+\(\operatorname{Re}s>0\) and real on the positive axis, with
+the following properties.
+\begin{enumerate}
+\item \(H=H_0+B_1/\sqrt s\), where \(B_1\) is bounded in the right
+half-plane and continuous up to its boundary. On compact intervals
+\(t\mapsto B_1(it)\) is \(C^6\).
+\item For a real \(\gamma\) with \(|\gamma-\mathcal J(f)|<\varepsilon\)
+and \(|\gamma|<1/2\),
+\begin{align}
+ H(s)&=1+\gamma/s+o(s^{-1})\qquad(s\to+\infty),\label{ai:gain}\\
+ H(it)&=1-i\gamma/t-0.756/t^2+O(t^{-3})
+                    \qquad(t\to+\infty).\label{ai:symbol}
+\end{align}
+The remainder in \eqref{ai:symbol} has derivatives of order
+\(j\le6\) bounded by \(C_j t^{-3-j}\). In particular
+\(|H(it)|\le1-0.5/t^2\) for all sufficiently large \(t\).
+\item The integral \eqref{ep:turn} satisfies
+\(\sup_{|c|\le K}|U_H(c)|<1\) for each fixed \(K\).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Entire functions with a controlled left tail.}
+We use the growth condition \eqref{ai:growth} for general entire
+functions \(g\), with their own constants \(C,m\).
+It holds for \(f,f_0\), and also for \(\Pi\) by
+\eqref{ai:asymp} off a sector about the positive axis and
+\eqref{ai:rotation} inside that sector. Cauchy's estimate on circles
+of radius \((1+|x|)^{-1/2}\) gives
+\begin{equation}\label{ai:derivatives}
+ |g^{(l)}(x)|\le C_l(1+|x|)^{m+l/2}e^{-(2/3)(-x)_+^{3/2}}
+             \qquad (x\in\mathbb R)
+\end{equation}
+since the real exponent varies by a bounded amount. Refer to
+\(\gamma_g\) as the coefficient of \(g\) when
+\[
+ \sqrt r\left(2e^{2r^{3/2}/3}g(-r)-1\right)\to\gamma_g .
+\]
+Start with \(g=(1-\delta)f+\delta f_0\), for sufficiently small
+\(\delta>0\). It satisfies \eqref{ai:growth}, has coefficient
+arbitrarily close to \(\mathcal J(f)\), and \(|g(c)|<1\)
+at every real point by \eqref{ep:strict}.
+
+\emph{Removing poles while damping the irregular part.}
+For a function \(g\) with these properties and
+\(|\gamma_g|<1/2\), take \(M>0\) and put
+\begin{equation}\label{ai:blend}
+ a_M=\frac{g(-M)-f_0(-M)}{\Pi(-M)},\quad
+ v_M=f_0+a_M\Pi,\quad
+ \widetilde g(z)=\frac{M g(z)+z v_M(z)}{M+z}.
+\end{equation}
+By \eqref{ai:asymp}, \(\Pi(-M)>0\). The pole at \(-M\) is removable.
+Thus \(\widetilde g\) is entire and still satisfies
+\eqref{ai:growth}, with constants allowed to depend on \(M\).
+Moreover
+\begin{equation}\label{ai:update}
+ 2D a_M\longrightarrow\gamma_g-1/25,\qquad
+ \gamma_{\widetilde g}=1/25+2D a_M .
+\end{equation}
+For the identity, fix \(M\) and note that
+\(\widetilde g-v_M=M(g-v_M)/(M+z)\) makes no contribution to
+the coefficient on the negative axis.
+
+We verify strict boundedness on the whole line. Put
+\(\phi(c)=2c^{3/2}/3\) for \(c>0\).
+The right-tail estimate in the proof of Lemma~\ref{ep:filter}
+and the expansion of \(H_0\) give
+\[
+ f_0(c)=\operatorname{Re}
+  \left[e^{i\phi(c)}(1-0.04i/\sqrt c-0.756/c)\right]+O(c^{-3/2}).
+\]
+The phase factor before taking the imaginary part is
+\(e^{3\pi i/4}e^{-i\pi/4}=i\). By \eqref{ai:sin}, \(v_M\)
+has the same expansion with \(0.04\) replaced by
+\(\gamma_{\widetilde g}\), uniformly for large \(M\).
+Its leading amplitude has modulus
+\(1-(0.756-\gamma_{\widetilde g}^2/2)/c+O(c^{-2})\).
+For all large \(M\) we have \(|\gamma_{\widetilde g}|\le1/2\),
+so \(|v_M(c)|\le1-0.5/c\) for \(c\ge c_0\), with \(c_0\)
+independent of \(M\). The expression in \eqref{ai:blend} is a
+convex combination there. On every compact interval
+\(\widetilde g\to g\) uniformly.
+
+On the negative axis write \(c=-r\).
+For \(r\le M/2\) or \(r\ge2M\) one has \(M/|M-r|\le2\).
+The uniform exponential tails of \(g,v_M\) then give
+\(|\widetilde g(-r)|<1/2\) for all sufficiently large \(r\)
+in this range. When \(M/2<r<2M\), cancellation at \(-M\) gives
+\[
+ |\widetilde g(-r)-v_M(-r)|
+ \le M\sup_{M/2\le u\le2M}|g'(-u)-v_M'(-u)|\longrightarrow0
+\]
+by \eqref{ai:derivatives}. Together these estimates prove the
+strict bound for all sufficiently large \(M\).
+
+Choose a fixed integer \(N\) exceeding the exponent \(m\) for the
+initial \(g,f_0\) by more than 50. Apply \eqref{ai:blend} successively
+\(N\) times, fixing each parameter before choosing the next one.
+By \eqref{ai:update} keep all coefficients in \((-1/2,1/2)\) and
+the last coefficient \(\gamma\) within \(\varepsilon\) of
+\(\mathcal J(f)\). Denote the final function by \(g_*\), put
+\(G_*=g_*-f_0\) and write \(a_*=a_{M_N}\).
+For \(c\ge1\) the recursion gives
+\begin{equation}\label{ai:rational}
+ G_*(c)=P_N(c)(g(c)-f_0(c))+Q_N(c)\Pi(c),\qquad
+ P_N(c)=\prod_{j=1}^N\frac{M_j}{M_j+c}.
+\end{equation}
+Here \(g\) is the initial mixture and \(Q_N\) is real rational,
+with no poles for \(c\ge0\) and \(Q_N(c)=a_*+O(c^{-1})\).
+Each derivative of the remainder gains one power of \(c^{-1}\).
+After multiplication by a smooth cutoff zero for \(c\le1\) and
+one for \(c\ge2\), the first term, even after multiplication by
+\(c^j,\ 0\le j\le6\), has absolutely integrable derivatives of
+orders zero through 30 by \eqref{ai:derivatives}. The complementary
+part of \(G_*\) is smooth with exponential decay at the left end.
+All poles on the negative axis were removed in \eqref{ai:blend}.
+
+\emph{Fourier asymptotics with derivatives.}
+The oscillatory part left in \eqref{ai:rational} has the form
+\[
+ b_+(c)e^{i\phi(c)}+b_-(c)e^{-i\phi(c)},\qquad
+ b_-=\overline{b_+},\qquad
+ b_+(c)=-iD a_*c^{-1/2}+O(c^{-3/2}).
+\]
+The cutoff is included in the amplitudes. Each derivative of the
+remainder gains one inverse power of \(c\) by \eqref{ai:sin}
+and Cauchy's estimate for \eqref{ai:E} in closed sectors.
+Its Fourier integral is smooth on compact \(t\)-sets, as follows
+by integration by parts on dyadic pieces \(c\asymp V\).
+For large \(V\) the rescaled phase derivative has modulus at least
+a constant times \(V^{3/2}\). Each \(t\)-derivative costs only a
+factor \(V\). Thus the full \(\widehat G_*\) is at least \(C^6\).
+
+For \(t\to+\infty\) we claim
+\begin{equation}\label{ai:osc}
+ \frac{e^{it^3/3}}{\sqrt{\pi it}}\widehat G_*(t)
+  =2 b_+(t^2)+O(t^{-4})
+  =-\frac{2iD a_*}{t}+O(t^{-3}),
+\end{equation}
+where both remainders gain a factor \(t^{-j}\) after \(j\le6\)
+derivatives. The integrable part of the preceding decomposition and
+its first six Fourier derivatives are \(O(t^{-30})\), which absorbs
+the cost of differentiating the external phase. For the two
+oscillatory branches remove a fixed small neighborhood of \(c/t^2=1\)
+on the positive branch with a smooth cutoff. Elsewhere the
+rescaled phase derivative on \(c\asymp V\) has modulus bounded below
+by a positive constant times \(tV+V^{3/2}\), since \(\phi'=\sqrt c\).
+Higher rescaled derivatives satisfy the corresponding upper bounds.
+Repeated integration by parts gives arbitrary decay after summation,
+also with any fixed number of \(t\)-derivatives.
+
+In the stationary region set \(c=t^2 y\).
+Including the external phase gives \(t^3\Psi(y)\) with
+\(\Psi(y)=2y^{3/2}/3-y+1/3\). Then
+\(\Psi(1)=\Psi'(1)=0\) and \(\Psi''(1)=1/2\).
+The amplitude \(t b_+(t^2y)\) and all fixed \(y\)-derivatives
+and \((t\partial_t)^j\)-derivatives are bounded uniformly on this
+compact region. Use the signed square root of \(2\Psi\) to obtain a
+quadratic phase, with Jacobian \(\sqrt2\) at the critical point.
+The Gaussian Fourier integral gives \(2b_+(t^2)\) as its main term.
+The remaining multiplier \(e^{-i\zeta^2/(2t^3)}-1\) and its
+\((t\partial_t)^j\)-derivatives are bounded by
+\(C_jt^{-3}(1+|\zeta|)^{2j+2}\), integrable against the rapidly
+decreasing transformed amplitude. The overall scale is \(t^{-1}\).
+This proves \eqref{ai:osc}, including the asserted derivative bounds.
+
+\emph{Control in the right half-plane.}
+For \(\operatorname{Re}s>0\) put
+\begin{equation}\label{ai:analytic}
+ B_1(s)=\frac{e^{-s^3/3}}{\sqrt\pi}
+            \int_{\mathbb R}e^{-sc}G_*(c)\,dc,\qquad
+ H(s)=H_0(s)+\frac{B_1(s)}{\sqrt s}.
+\end{equation}
+The integral is absolutely convergent and the boundary values are
+\(B_1(it)=e^{it^3/3}\widehat G_*(t)/\sqrt\pi\).
+Continuity at the boundary follows from the dyadic argument for
+compact \(t\)-sets since \(e^{-ac}\) on \(c\asymp V>0\) has
+uniform rescaled derivative bounds for \(a\ge0\).
+Thus \eqref{ai:osc} gives \eqref{ai:symbol}, in particular a bounded
+boundary value for \(B_1\).
+
+To control the interior write \(s=a+it,\ a>0\).
+In \eqref{ai:analytic} deform the path up to \(t^2\) to
+\(z=-(u+it)^2\), oriented from \(u=+\infty\) to zero.
+Continue along the real ray \([t^2,\infty)\).
+For fixed \(s\), decay in the negative real direction from
+\eqref{ai:growth} dominates the linear exponential on the connecting
+segment at infinity. The entire function \(G_*\) has no poles.
+On the parabola, with principal powers,
+\[
+ \operatorname{Re}\left(-s^3/3-sz-\tfrac23(-z)^{3/2}\right)
+            =-(2u+a)(u-a)^2/3 .
+\]
+The polynomial estimate up to \(2a+1\) and cubic decay afterwards
+bound the integral there by a fixed power of \(1+|s|\).
+
+On the remaining ray the exponential has modulus
+\(e^{-a^3/3-a(c-t^2)}\le1\).
+Use absolute values up to \(4(1+t^2)\).
+Beyond that point the first term of \eqref{ai:rational} is integrable.
+For the other two phases, \(|\pm\sqrt c-t|\ge\sqrt c/2\).
+On dyadic pieces the rescaled derivatives of the exponential weight
+are uniformly bounded since \(c-t^2\gtrsim c\).
+Integration by parts gives a summable bound, also on the first
+piece with a sharp left end, where the monotone first derivative
+estimate costs \(O(c^{-1})\). This proves polynomial growth in
+the whole right half-plane. For a fixed sufficiently large integer
+\(l\) and any \(\delta>0\), the function
+\(B_1(s)/(1+\delta s)^l\) tends uniformly to zero on large right
+semicircles. The maximum principle and then \(\delta\downarrow0\)
+prove boundedness of \(B_1\).
+
+On the positive real axis the concentration calculation following
+\eqref{ai:tail}, applied to the difference of \(g_*\) and \(f_0\),
+gives \(\sqrt s B_1(s)\to\gamma-1/25\). This is \eqref{ai:gain}.
+Finally the boundary formula gives
+\[
+ \sqrt\pi\,(it)^{1/2}H(it)e^{-it^3/3}
+                  =\widehat f_0(t)+\widehat G_*(t).
+\]
+Inversion yields \(U_H=g_*\). The integrand at zero is bounded,
+and at infinity \eqref{ai:symbol} and the first derivative test give
+uniform convergence of the tails on compact \(c\)-sets. The equality
+is pointwise, so strict boundedness on each compact interval follows
+from \eqref{ai:blend} and continuity.
+\end{proof}
+
+\subsection{Returning to a finite window}
+
+\begin{proof}[Proof of Theorem~\ref{ai:main}]
+Proposition~\ref{ai:series} and \eqref{ai:up} prove the upper
+estimate. Fix a maximizing \(f\), then the multiplier \(H\) from
+Lemma~\ref{ai:approx} for a fixed \(\varepsilon>0\).
+In the remainder of the construction implicit constants may depend on
+this fixed multiplier as well as on the fixed bandwidth.
+
+Use \eqref{ep:carrier} with \(H\) in place of \(H_0\), namely
+\[
+ M_R(z)=\frac{H(2k C(z))}{(1+R^{-1/2}C(z))^6},\qquad
+ \mathcal A_R(z)=-\frac{O(z)}{B_q(z)}M_R(z).
+\]
+At \(z=1\), multiplication by the zero of order \(3/2\) of
+\(O\) absorbs the possible singularity of order \(1/2\) of \(H\).
+At \(-1\) the denominator supplies sixth-order decay.
+Thus \((z+q)\mathcal A_R\) is continuous on the closed disk and
+analytic in its interior. Its circle norm in \(L^1\) is uniformly
+bounded. By \eqref{ai:gain},
+\begin{equation}\label{ai:interior}
+ M_R(-q)=1+\frac{h\gamma}{2k}+o(k^{-1}).
+\end{equation}
+
+We claim that the synthesis in Lemma~\ref{ep:synthesis} still gives
+\begin{equation}\label{ai:uniform}
+ \|g_R^*\|_\infty\le1+O(R^{-1/2}).
+\end{equation}
+At the zero end with \(k\theta\gtrsim1\), on interior arcs, and
+at the end near \(\pi\), \eqref{ep:dyadic} holds through order six
+by \eqref{ai:symbol} and compact regularity off zero.
+This suffices for \eqref{ep:ibp} and \eqref{ep:sp}, since four
+amplitude derivatives after the quadratic change suffice for the
+integrability of the Fourier transform times \(\zeta^2\).
+At the stationary point, when \(n=2k\tan(\alpha/2)\) is sufficiently
+large, the leading amplitude is bounded by \(1-0.5/n^2\).
+
+It remains to handle the small interval \(k\theta=O(1)\).
+With signed \(\omega\), split \(a_R=\mathcal A_R(e^{i\theta})/
+\sin\omega(\theta)\) into the term from \(H_0\) and the added
+term \(a_R^1\). Localize only \(a_R^1\) by an even smooth cutoff
+\(\chi(k\theta)\) equal to one for \(|k\theta|\le1\) and supported
+in \(|k\theta|<2\). The remaining amplitude satisfies
+\eqref{ep:dyadic}, including the transition of the cutoff.
+Near zero we have the identity
+\[
+ \frac{O(e^{i\theta})}{\sqrt{2k C(e^{i\theta})}}
+      =\frac{\sqrt\pi bh}{2\sqrt{2k}}(1-e^{i\theta})
+\]
+by continuation of the branches positive on the real diameter.
+Consequently
+\[
+ a_R^1(\theta)=-\frac{\sqrt\pi bh}{2\sqrt{2k}}\,
+ \frac{1-e^{i\theta}}{\sin\omega(\theta)}
+ \frac{B_1(-2ik\tan(\theta/2))}
+      {B_q(e^{i\theta})(1-iR^{-1/2}\tan(\theta/2))^6}.
+\]
+This extends through zero. Its cutoff version and the first six
+derivatives in \(t=k\theta\) are \(O(k^{-1/2})\).
+In particular \(a_R^1(-\theta)=-\overline{a_R^1(\theta)}\).
+
+For either of the odd phases \(\Phi_\pm\) in \eqref{ep:phase}, let
+\(b_R\) be the cutoff version or its conjugate, as appropriate.
+Then
+\[
+ \operatorname{Im}\int_0^{2/k}e^{i\Phi_\pm}b_R\,d\theta
+   =\frac1{2i}\int_{-2/k}^{2/k}e^{i\Phi_\pm}b_R\,d\theta .
+\]
+Zero has become an interior point. A separate estimate by absolute
+values on each half-line would leave a boundary term of the same
+order as the available stationary margin. The full absolute integral,
+including the prefactor, is \(O(\sqrt R\,k^{-3/2})=O(1)\).
+In the following applications let \(\Lambda\) denote the size of
+the lower bound on the phase derivative in \(t\). The second and
+third derivatives are \(O(x/k^3)=O(\Lambda)\) in each application.
+Two integrations by parts thus give \(O(\Lambda^{-2})\).
+
+For the plus sign always take \(\Lambda=(R+x)/k\).
+The same holds for the minus sign when its stationary point is
+in the fixed interior or near \(\pi\). This yields \(O(R^{-4/3})\),
+including \(x/R\to\infty\). With \(c=(bx-R)/k<-K\) the minus sign
+allows \(\Lambda=|c|\), giving \(O(|c|^{-2})\) in addition to
+the \(O(|c|^{-3/2})\) bound of Lemma~\ref{ep:synthesis}.
+Choose \(K\) sufficiently large.
+
+For \(c>K\) with stationary point \(\alpha\) near zero,
+\(c\asymp(k\alpha)^2\). Increase \(K\) to separate the small cutoff
+from the stationary cutoff. Since \(x\omega'(\theta)-R=kc+O(R/k^2)\)
+on the small cutoff, take \(\Lambda=c\) there. The resulting
+\(O((k\alpha)^{-4})\), together with the \(O((k\alpha)^{-3})\)
+error from the rest of the zero arc in Lemma~\ref{ep:synthesis},
+is absorbed by \(0.5/n^2\). At the stationary point the multiplier
+is the full \(H\), since the small cutoff vanishes there.
+
+For \(|c|\le K\), repeat the limit with \(\theta=t/k\).
+The product \(t^{1/2}H(it)\) has a finite right limit at zero,
+so dominated convergence applies uniformly on compact intervals
+of \(c\). Beyond a large cutoff \(L\) in \(t\), the same
+\(O(L^{-3/2})\) tail estimate holds by \eqref{ai:symbol}.
+We obtain
+\[
+ \sup_{|c|\le K}
+ \left|(-1)^{R+1}g_R^*((R+ck)/b)-U_H(c)\right|\to0 .
+\]
+Lemma~\ref{ai:approx} provides a strict margin on this fixed interval.
+All other arcs obey the estimates of Lemma~\ref{ep:synthesis},
+with an \(O(R^{-1/2})\) remainder at the upper endpoint.
+This proves \eqref{ai:uniform}. The amplitude is integrable at
+both ends, hence gives a finite measure on the closed band.
+
+The calculation of the pole, the reflected moment and the exact
+correction in Proposition~\ref{ep:linear} now applies without change.
+In particular \eqref{ep:bound} holds with this \(M_R\) and constants
+depending on \(H\). Thus
+\[
+ t_R\ge
+ \left[\frac{s_R}{T M_R(-q)}(1+C R^{-1/2})+\frac C R\right]^{-1}
+ =T\left(1+\frac{h\gamma}{2k}+o(k^{-1})\right).
+\]
+The normalized lower limit in \eqref{ai:limit} is at least
+\(\gamma\ge\Gamma-\varepsilon\). We have first sent \(R\) to infinity
+at fixed multiplier. Now let \(\varepsilon\downarrow0\) and use
+\(t_R\le T_R\) to finish the proof.
+\end{proof}
+
+\begin{corollary}[An explicit improvement of the lower bound]
+\label{ai:perturb}
+One has \(\Gamma\ge1/25+2D/30000>0.04006\).
+\end{corollary}
+
+\begin{proof}
+Set \(a_*=1/30000\) and \(g_*=f_0+a_*\Pi\).
+We verify the strict bound for this particular choice.
+For \(c\le0\), \eqref{ai:product} gives \(0<\Pi(c)\le1\).
+For \(0\le c<A\),
+\[
+ \log\Pi(c)\le -Z c/A-\zeta(4/3)(c/A)^2/2\le25/28,
+\]
+since the nonnegative trapezoidal remainders starting at one give
+\(Z\ge-2.5,\ \zeta(4/3)\ge3.5\). For \(c\ge A\), use
+\(Q(y)\le1/3\) for \(y\ge0\) in the calculation after
+\eqref{ai:sin}. Clearing denominators reduces this to
+\(2y^4-2y^3-y^2+3y+1\ge0\), immediate on \([0,1]\) and by
+expansion about one on the remaining ray. Thus
+\[
+ \operatorname{Re} E(c e^{i\pi/3})
+ \le \frac{pA}{3c}(0.45+3/8)\le11/60 .
+\]
+Here we integrated \(\beta(t)t^{p-2}\) up to one exactly and
+bounded \(\beta\) by \(1/8\) beyond one. Equation \eqref{ai:sin}
+gives \(|\Pi(c)|\le2D e^{11/30}/\sqrt A<2\).
+Consequently \(\|\Pi\|_\infty<2.5\) on the real axis.
+For \(c\le100\) the two left bounds in \eqref{ep:strict} suffice,
+since \(0.99991+2.5/30000<1\).
+
+For \(c=n^2\ge100\), retain the \(5.5/n^3\) remainder in the
+proof of Lemma~\ref{ep:filter}. By \eqref{ai:sin} the leading
+complex amplitude is now \(H_0(in)-iL/n\) where
+\(0<L=2Da_*e^{2\operatorname{Re}E(c e^{i\pi/3})}<10^{-4}\).
+Since \(|\operatorname{Im} H_0(in)|\le|H_0(in)-1|\le0.123/n\),
+the squared modulus is at most
+\[
+ (1-0.7/n^2)^2+(2\cdot0.123\cdot10^{-4}+10^{-8})/n^2
+ \le1-1.39/n^2 .
+\]
+After the remainder we obtain \(|g_*(c)|\le1-0.145/n^2\).
+Now apply the proof of Lemma~\ref{ai:approx} starting at
+\eqref{ai:rational}, with \(P_N=0,\ Q_N=a_*\).
+Indeed \(g_*\) satisfies \eqref{ai:growth}, has coefficient
+\(1/25+2Da_*\) by \eqref{ai:asymp}, and the Fourier and contour
+estimates apply directly. The finite-window construction proving
+\eqref{ai:limit} realizes this lower bound.
+\end{proof}
+
+\begin{corollary}[Budgets strictly inside the displacement]
+\label{ai:inside}
+Let \(x_R\to T\). If
+\[
+ \limsup_R\frac{R^{1/3}}{h^{1/3}}(x_R/T-1)<\Gamma ,
+\]
+then \eqref{th:inc}, \eqref{th:norm} and \eqref{th:vector} all hold
+at \(x=x_R\) for every choice of optimal rule.
+\end{corollary}
+
+\begin{proof}
+Choose a fixed multiplier from Lemma~\ref{ai:approx} with
+\(\gamma\) strictly above the displayed upper limit.
+The analytic function \(s(H(s)-1)\) has bounded boundary values
+by \eqref{ai:symbol} and the representation near zero.
+It has at most polynomial growth by \eqref{ai:analytic} and
+boundedness of \(B_1\), hence is bounded by the same half-plane
+argument used there. Its dilations by positive factors tending to
+infinity converge locally uniformly to \(\gamma\) in the open
+right half-plane, by normal families, \eqref{ai:gain} and uniqueness
+from the positive axis. With \(w=B_q(z)\) this yields
+\[
+ M_R(z(w))=1+\frac{h\gamma}{2k}\frac{1+w}{1-w}+o(k^{-1})
+\]
+on a compact neighborhood of \(w=0\), also after differentiation.
+
+Put \(x_*=T M_R(-q)(1-K R^{-1/2})\) with sufficiently large
+fixed \(K\). By \eqref{ep:bound} as adapted above the data
+\(x_*\mathbf1\) are feasible. The first identity in
+\eqref{ep:constant} and \eqref{ep:res} still hold, since their
+proof uses only the pole, the bounded Laurent coefficients and the
+correction estimate. Thus
+\begin{align*}
+ G_R(x_*)&\ge
+ C_*\left[2(1-q)M_R(-q)-(1-q^2)M_R'(-q)\right]-O(R^{-1/2})\\
+ &=\Lambda(x_*)-o(k^{-1}).
+\end{align*}
+Eventually \(x_*-x_R\ge c/k\) for some \(c>0\).
+Use \eqref{th:line} at \(x_R\) and the secant to \(x_*\)
+to bound every optimal supergradient from below by
+\(G'(T)-o(1)\). Fixed interior secants bound the upper limit
+by \(G'(T)\). The argument following \eqref{th:cost} now gives
+the same vector conclusion, since \(G_R(x_R)\to G(T)\)
+by \eqref{th:rigid} and feasibility of \(x_R\mathbf1\).
+The increment follows from \eqref{th:iloss}.
+\end{proof}
