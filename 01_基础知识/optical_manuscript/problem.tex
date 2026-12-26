@@ -1,0 +1,136 @@
+\section{Two questions about the same optical field}
+\label{sec:problem}
+
+Suppose we sample a blurred signal at the integers from $-R$ to $R$.
+We may want its derivative at zero. Alternatively, a second set of
+samples may arrive after an unknown displacement of known magnitude.
+A large derivative at zero might help distinguish the two signs.
+We ask exactly how large that derivative can be when both signs
+still explain both frames. The two questions impose different
+constraints even in the absence of measurement error.
+
+\subsection{Signal class and observations}
+
+Lengths are in sample spacings, and frequencies are angular frequencies.
+Fix $0<B<\pi$. Let $X_B$ be the space of real bounded functions on
+$\R$ with distributional spectrum supported in $[-B,B]$.
+We always use the smooth representative obtained by convolving with
+the inverse transform of a smooth compactly supported cutoff equal
+to one near this closed band. The class of objects is
+\[
+ \mathcal F_B=\{f\in X_B:0\le f(x)\le1\ \text{for all }x\in\R\}.
+\]
+A common transfer function $H$ is smooth on an open neighborhood of
+the band and Hermitian, $H(-\xi)=\overline{H(\xi)}$. Multiplication
+by $H$ in frequency defines $T_H$ with the convention
+$T_H e^{ix\xi}=H(\xi)e^{ix\xi}$. After multiplication by a suitable
+even cutoff, $H$ is the Fourier transform of a real Schwartz kernel
+$K$, with $H(\xi)=\int K(x)e^{-ix\xi}\,dx$ on a neighborhood of
+the band. Thus $T_H f=K*f$ independently of the cutoff.
+Neither a positive kernel nor a lower bound on $|H|$ is required.
+
+Write $F=T_H f$, $G=T_H g$, and
+$\mathsf S_R F=(F(n))_{|n|\le R}$ for integers $R\ge1$.
+The single-frame minimax error is
+\begin{equation}\label{eq:single}
+ S_R=\inf_{\Phi}\ \sup_{f\in\mathcal F_B}
+     |\Phi(\mathsf S_R F)-F'(0)| ,
+\end{equation}
+where $\Phi$ ranges over all real-valued rules on $\R^{2R+1}$.
+For $0<t\le1/2$, define the two-frame ambiguity by
+\begin{equation}\label{eq:pair}
+\begin{aligned}
+ M_R(t)=\sup\bigl\{|F'(0)|:\ &f,g\in\mathcal F_B,\quad F(n)=G(n),\\
+ &F(n+t)=G(n-t)\quad(n\in\mathbb Z,\ |n|\le R)\bigr\}.
+\end{aligned}
+\end{equation}
+Both equalities are imposed throughout the same window. Each sign
+uses a single object across its two frames. The two signs can use
+different objects, and the objects may depend on $R$. We place
+the amplitude constraint before filtering and evaluate the
+derivative after filtering. We impose no uniform bound on the
+total variation of a spectral measure.
+
+\subsection{The leading constants}
+
+Put
+\[
+ b=\sin(B/2),\qquad h=\cos(B/2),\qquad
+ q=\tan^2(B/4)=\frac{1-h}{1+h},\qquad z_0=-q.
+\]
+For $0\le\theta\le\pi$ define
+\[
+ \omega(\theta)=2\arcsin\bigl(b\sin(\theta/2)\bigr),\qquad
+ a(\theta)=|H(\omega(\theta))|,\qquad \tau=t\omega(\theta).
+\]
+Extend scalar weights evenly to the circle. For even $w$ the
+Poisson average at $z_0$ is
+\begin{equation}\label{eq:mean}
+ \av{w}=\frac1\pi\int_0^\pi
+ \frac{1-q^2}{1+2q\cos\theta+q^2}w(\theta)\,d\theta
+ =\frac1\pi\int_0^\pi\frac{h\,w(\theta)}
+                         {1-b^2\sin^2(\theta/2)}\,d\theta .
+\end{equation}
+With $\log 0=-\infty$ and $\exp(-\infty)=0$, set
+\begin{equation}\label{eq:constants}
+\begin{aligned}
+ N_H&=\frac\pi2\tan(B/4)\,\exp\av{\log a},\\
+ Q_\lambda(B,t)&=\exp\av{\log\frac{\sin\tau}{|e^{i\tau}-\lambda|}},
+ &Q(B,t)&=\max_{0\le\lambda\le1} Q_\lambda(B,t).
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Optical constants]\label{thm:optics}
+For each fixed $B,H$ as above, as $R\to\infty$,
+\begin{equation}\label{eq:asymptotics}
+ \frac{S_R}{q^R}\longrightarrow N_H,\qquad
+ \sup_{0<t\le1/2}\left|\frac{M_R(t)}{q^R}-N_H Q(B,t)\right|
+       \longrightarrow0 .
+\end{equation}
+If $\log a$ is integrable, $M_R(t)/S_R=Q(B,t)+o(1)$ uniformly
+over the same steps. If $\av{\log a}=-\infty$, both leading
+constants vanish. Even for a nonzero transfer with $S_R>0$ at
+every $R$, the ratio formula can then fail.
+\end{theorem}
+
+\begin{theorem}[Ratio of the constants]\label{thm:ratio}
+The maximizing $\lambda_*$ is unique. If $t\tan(B/2)\le1$, it equals
+one and $Q=\exp\av{\log\cos(\tau/2)}$. Otherwise $\lambda_*$
+is the unique root in $(0,1)$ of
+\begin{equation}\label{eq:root}
+ \av{\frac{\cos\tau-\lambda_*}
+            {1-2\lambda_*\cos\tau+\lambda_*^2}}=0 .
+\end{equation}
+For each $B$, $Q(B,t)$ is strictly decreasing in $t$ on $(0,1/2]$,
+with limit one at zero. The global minimum occurs at $t=1/2$
+and satisfies
+\begin{equation}\label{eq:certified}
+ 0.88817795 < \min_{\substack{0<B<\pi\\0<t\le1/2}} Q(B,t)
+             < 0.88817797 .
+\end{equation}
+\end{theorem}
+
+The last enclosure concerns a ratio of asymptotic constants for
+two different tasks. It supplies no finite-window bound for the
+ratio of the suprema and no error guarantee for an individual
+object. The proof gives an elementary lower bound and an
+integer certificate for the narrower enclosure.
+
+\paragraph{Proof strategy.}
+A block of vanishing moments identifies the first missing moments
+with Taylor coefficients of an analytic function. The derivative
+then evaluates that function at $-q$. To obtain a sharp boundary
+constraint, we resolve the oscillations of each object on the
+scale $x=\pm Ry$. The two observation equations remove the higher
+harmonics in each image separately. This step matters when the
+phase of $H$ prevents reflection of the objects. An analytic
+multiplier reduces a pair of boundary inequalities to the real
+parameter in \eqref{eq:constants}. We then synthesize two objects
+by separate inverse filters. A damped outer function handles
+accumulating or flat zeros of $H$.
+
+The scalar case $H=1$ of \eqref{eq:single} is half the
+zero-data radius for the unit ball of $X_B$. We give the full
+moment and oscillatory integral arguments below, including their
+extensions to two observations. No scalar asymptotic estimate is
+needed as an assumption.
