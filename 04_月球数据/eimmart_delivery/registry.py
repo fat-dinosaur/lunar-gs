@@ -15,6 +15,11 @@ HORIZONTAL = {
     "spots.csv":"a244f99296a0fb6f1d729201419d725e36a215158b52bdaa08ebb044e27093cd",
     "edges.csv":"fe33ea86a1cff78953f6080ab89c4e39379ca5eba420d49935c824535f43d414",
 }
+CUSTODY_COMMIT = "5954b7021d2d39a39b1c01fee380a2941a0a0131"
+CUSTODY = {
+    "matches.csv":"2b5bd036c51a0b72f5a118675cd73c6c66588c7164533a04e223d1d0bc0c91cb",
+    "archive.csv":"3525e6dd24363465d90bdc2e975d3dd69ef41c0d5754eeef71c7c0f314ad7561",
+}
 ORBIT = (1168,1863,2038,3081,4124,4992,6730,7601,7773,8296,8468,8991,9686)
 HEADERS = {
     "spots.csv":"window,local_id,clock_key,utc,lon_e,lat_n",
@@ -67,20 +72,26 @@ class Registry:
         return extract(packets,eligible,registry=self)
 
 
+def expected_prereg():
+    """Return a fresh copy of the public identity contract. This is not a grant."""
+    return dict(trial="E020",site="EIMMARTA",side="RR",geometry_commit=GEOMETRY,
+                custody_commit=CUSTODY_COMMIT,sha256_lf=HORIZONTAL|CUSTODY)
+
+
 def authenticate(proof,tables):
     need(type(proof) is dict and set(proof)==
          {"trial","site","side","geometry_commit","custody_commit","sha256_lf"},"prereg_shape")
     need(all(type(proof[k]) is str for k in proof if k!="sha256_lf") and
          (proof["trial"],proof["site"],proof["side"],proof["geometry_commit"])==
          ("E020","EIMMARTA","RR",GEOMETRY) and
-         re.fullmatch("[0-9a-f]{40}",proof["custody_commit"]) and
-         proof["custody_commit"] not in (GEOMETRY,"0"*40,"411c75d4ea2e1b737aa1ab6463e9c1b9cf85374a"),
+         proof["custody_commit"]==CUSTODY_COMMIT,
          "prereg_identity")
     pins=proof["sha256_lf"]
     need(type(tables) is dict and type(pins) is dict and pins.keys()==tables.keys()==HEADERS.keys()
          and all(type(k) is str and type(v) is str and re.fullmatch("[0-9a-f]{64}",v)
                  for k,v in pins.items()),"public_table_set")
     need(all(pins[k]==v for k,v in HORIZONTAL.items()),"horizontal_pins")
+    need(all(pins[k]==v for k,v in CUSTODY.items()),"custody_pins")
     for name,header in HEADERS.items():
         body=tables[name]
         need(type(body) is bytes and 0<len(body)<8_000_000 and body.isascii() and

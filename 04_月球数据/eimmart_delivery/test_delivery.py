@@ -100,7 +100,9 @@ class Synthetic(unittest.TestCase):
     @classmethod
     def prepare(cls,tables):
         tokens={k:sha256(v).hexdigest() for k,v in tables.items()}
-        with patch.object(reg,"HORIZONTAL",{k:tokens[k] for k in reg.HORIZONTAL}):
+        with patch.object(reg,"HORIZONTAL",{k:tokens[k] for k in reg.HORIZONTAL}), \
+             patch.object(reg,"CUSTODY",{k:tokens[k] for k in reg.CUSTODY}), \
+             patch.object(reg,"CUSTODY_COMMIT",cls.proof["custody_commit"]):
             return prereg(cls.proof|{"sha256_lf":tokens},tables,cls.inv)
 
     def alternate(self,faults=(),override=None,shift=False):
@@ -121,10 +123,22 @@ class Synthetic(unittest.TestCase):
         self.assertEqual((len(self.inv),sum(self.inv.values()),len(self.r.points),len(self.r.edges)),
                          (364,226048,3374,13827))
         # No synthetic mode in the production signature. The actual horizontal pins reject this fixture.
-        with self.assertRaisesRegex(ValueError,"horizontal_pins"):
+        with self.assertRaisesRegex(ValueError,"prereg_identity"):
             prereg(self.proof,self.tables,self.inv)
+        fixed=reg.expected_prereg()
+        with self.assertRaisesRegex(ValueError,"digest_or_header"):
+            prereg(fixed,self.tables,self.inv)
+        for k in reg.HEADERS:
+            changed=reg.expected_prereg()
+            changed["sha256_lf"][k]="0"*64
+            with self.assertRaisesRegex(ValueError,"_pins"):
+                prereg(changed,self.tables,self.inv)
+        self.assertEqual(fixed,reg.expected_prereg())
         fake={k:self.proof["sha256_lf"][k] for k in reg.HORIZONTAL}
-        with patch.object(reg,"HORIZONTAL",fake),patch("struct.unpack_from",side_effect=AssertionError):
+        other={k:self.proof["sha256_lf"][k] for k in reg.CUSTODY}
+        with patch.object(reg,"HORIZONTAL",fake),patch.object(reg,"CUSTODY",other), \
+             patch.object(reg,"CUSTODY_COMMIT",self.proof["custody_commit"]), \
+             patch("struct.unpack_from",side_effect=AssertionError):
             self.assertEqual(prereg(self.proof,self.tables,self.inv),self.r)
             for bad in (dict(trial="E014"),dict(trial="E014-C"),dict(side="LL"),
                         dict(site="JACKSONPK01"),dict(geometry_commit="c"*40),
