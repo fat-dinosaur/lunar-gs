@@ -1,0 +1,65 @@
+"""Single-image morphology-aware updates with joint improvement bounds."""
+import numpy as np
+from guarded_detail import bank as rays
+from guarded_detail.operators import check,need
+from .contrasts import calibrated,triple,ACTIVE
+from .local_metric import gram,inner
+
+CUT=1.e-8
+TINY=1.e-10
+
+
+def select(b,d,slopes,meta,goal):
+    need(goal in ("signed","strict"),"unknown amplitude target")
+    m=rays(len(d))
+    g=triple(d).reshape(3,len(d),-1)@d.reshape(len(d),-1).T
+    g=(g+g.transpose(0,2,1))/2
+    a=slopes@m.T
+    r=np.maximum(0.,np.sum((m@g)*m,axis=2))
+    div=r[0]-r[1]
+    cross=np.divide(2*(a[0]-a[1]),div,out=np.zeros_like(div),where=abs(div)>1.e-20)
+    trial=np.clip(np.vstack((np.ones(len(m)),cross,a[:2]/np.maximum(r[:2],1e-30))),0.,1.)
+    vals=trial[None]*(2*a[:2,None]-trial[None]*r[:2,None])
+    best=trial[vals.min(axis=0).argmax(axis=0),np.arange(len(m))]
+    s=np.array([1.,.75,.5,.25,.125,.0625,.015625])[:,None]*best
+    risk=s[None]*(2*a[:2,None]-s[None]*r[:2,None])
+    gain=risk.min(axis=0)
+    jump=s*a[2]
+    dual_b=gram(b)
+    norm=float(inner(dual_b,b))
+    c=m@inner(d,dual_b)
+    mat=m@g[2]@m.T
+    # For p=b+s*d_i/2, use any supported witness d_j with multiplier >=0.
+    proj=2*a[2]-c
+    diff=proj[None,None,:]-.5*s[:,:,None]*mat[None,:,:]
+    hnorm=norm+s*c+.25*s*s*r[2]
+    valid=r[2]>1e-18
+    gap=((np.maximum(diff,0.)**2/np.maximum(r[2],1e-18))*valid).max(axis=2)
+    gap=(gap-hnorm)/4
+    ok=gain>=CUT
+    signed=ok&(jump>TINY)
+    strict=signed&(gap>TINY)
+    eligible=strict if goal=="strict" else signed
+    score=np.where(eligible,gain,-1.)
+    i,j=np.unravel_index(score.argmax(),score.shape)
+    moved=bool(eligible[i,j])
+    weights=m[j]*s[i,j] if moved else np.zeros(len(d))
+    step=(weights@d.reshape(len(d),-1)).reshape(b.shape)
+    out=b+step
+    check(out)
+    lb=2*slopes[:2]@weights-((g[:2]@weights)*weights).sum(axis=-1)
+    lower=float(slopes[2]@weights)
+    need(weights.min()>=0. and weights.sum()<=1.+1e-12 and
+         (not moved or (lb.min()>=.99*CUT and lower>0)),"invalid action")
+    why=("moved" if moved else "risk" if not ok.any() else "alignment" if not signed.any() else "gap")
+    info=dict(meta,goal=goal,moved=moved,why=why,weights=weights.tolist(),lb=lb.tolist(),
+              alignment_lb=lower,gap_lb=float(gap[i,j]) if moved else None,
+              max_risk=float(gain.max()),max_alignment=float(a[2].max()),
+              max_jump=float(jump[ok].max()) if ok.any() else None,
+              max_gap=float(gap[signed].max()) if signed.any() else None)
+    return {"plane":b,"update":out},info
+
+
+def predict(y,*,noise="calibrated",goal="strict"):
+    """The strict option requires a simultaneous lower bound on both amplitude factors."""
+    return select(*calibrated(y,noise,ACTIVE),goal)
