@@ -27,11 +27,11 @@
 \]
 结合 [AIRY 式 (3)](AIRY.md) 及 [RADIUS](RADIUS.md)，以 R102 局部载波估计为输入，得到
 \[
- \frac1{25}\ \le\ 
+ \frac1{25}\le
  \liminf_R\frac{R^{1/3}(t_R/T-1)}{h^{1/3}}
- \ \le\ 
+ \le
  \limsup_R\frac{R^{1/3}(T_R/T-1)}{h^{1/3}}
- \ \le\ \max_{\mathcal F} J\ <\ 0.49. \tag{15}
+ \le\max_{\mathcal F} J\ <\ 0.49. \tag{15}
 \]
 尚未证明 (15) 中有限窗极限存在或其值等于该半轴极值。
 
