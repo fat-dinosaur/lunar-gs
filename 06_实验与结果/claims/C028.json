@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "atol": 0,
+      "path": [
+        "dev"
+      ],
+      "run": "E021",
+      "value": false
+    },
+    {
+      "atol": 0,
+      "path": [
+        "groups"
+      ],
+      "run": "E021",
+      "value": 32
+    },
+    {
+      "atol": 0,
+      "path": [
+        "hard_gate"
+      ],
+      "run": "E021",
+      "value": true
+    },
+    {
+      "atol": 0,
+      "path": [
+        "n"
+      ],
+      "run": "E021",
+      "value": 13824
+    },
+    {
+      "atol": 0,
+      "path": [
+        "votes"
+      ],
+      "run": "E021",
+      "value": {
+        "H1": 32,
+        "H2": 26,
+        "H3": 26
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "by_arm"
+      ],
+      "run": "E021",
+      "value": {
+        "control": {
+          "H1": 32,
+          "H2": 32,
+          "H3": 28
+        },
+        "corner": {
+          "H1": 32,
+          "H2": 27,
+          "H3": 27
+        },
+        "random": {
+          "H1": 32,
+          "H2": 31,
+          "H3": 29
+        }
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "passed"
+      ],
+      "run": "E021",
+      "value": {
+        "H1": true,
+        "H2": true,
+        "H3": true
+      }
+    }
+  ],
+  "id": "C028",
+  "kind": "simulation",
+  "limitations": "每项按角点臂与随机臂同组通过计票。交集缩短区间未必新增方向。仅限已指定的单维纹理、误差预算和成像族。",
+  "statement": "已知同一窗口共用增益和零点时，三项预定判向及区间检验分别在 32、26、26 组通过，均达到 24/32 的门槛。13,824 个请求均满足硬要求。"
+}
