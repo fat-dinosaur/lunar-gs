@@ -1,0 +1,84 @@
+\section{An upper bound from the slit plane}
+
+For a real unit-peak signal of type $b$ we use
+\begin{equation}\label{eq:cosh}
+ |g(u+iv)|\le\cosh(bv).
+\end{equation}
+One way to see the real-valued improvement over an exponential bound
+is to compose $g$ with the Green function
+$U(w)=\log|w+\sqrt{w^2-1}|$ of the complement of $[-1,1]$,
+choosing the exterior branch and extending by zero on the segment.
+The extension is subharmonic. On each half-plane
+$U(g(u+iv))-(b+\eta)|v|$ is subharmonic, zero on the boundary and
+bounded above for any $\eta>0$. The last fact follows by taking a
+smooth Fourier cutoff supported in $[-b-\eta/2,b+\eta/2]$ and
+absorbing polynomial factors in $v$. The bounded-above maximum
+principle on each half-plane and then $\eta\downarrow0$ give
+$U(g)\le b|v|$. The inverse Joukowski map gives \eqref{eq:cosh}.
+At a real zero the same argument gives $|g'|\le b$, since the
+imaginary semiaxis of the ellipse is $\sinh(b|v|)$.
+In particular odd projection gives $D_R(\epsilon)\le B$.
+
+Suppose first that $\epsilon=\beta$. For any admissible odd $g$
+interpolate its samples with Lemma~\ref{lem:fill}, and put $F=g-h$.
+Then $F$ is real, bounded by a constant depending only on $K$, and
+vanishes at all window integers. In the vertical strip
+$|\Re w|<\pi/2$ set
+\begin{equation}\label{eq:J}
+ z=\sin w,\qquad J(w)=e^{c\cos w}\frac{F(Rz)}{\sin(\pi Rz)} .
+\end{equation}
+The strip maps to the plane cut along the two rays from $\pm1$
+pointing away from zero. The poles inside are removable and
+$J(0)=e^c F'(0)/\pi$.
+
+Let $s=R^{-1/2}$ and $a=\pi/2-s$. On $|\Re w|\le a$ with
+$R|\Im z|\ge1$, the homogeneous form
+$|F(u+iv)|\le\|F\|_\infty\cosh(Bv)$ of \eqref{eq:cosh}
+gives $|J|\le C_K$, since
+\[
+ \Re\cos w-|\Im\sin w|=\cos(\Re w)e^{-|\Im w|}\le1 .
+\]
+If $R|\Im z|\le1$, then
+$|\sinh(\Im w)|\le1/(R\sin s)$, so
+$|\Re z|\le\cos s\sqrt{1+(R\sin s)^{-2}}\le 1+O(R^{-2})$.
+The quotient $F(u)/\sin\pi u$ is bounded by $C_K$ throughout
+$|\Im u|\le1$, $|\Re u|\le R+1/2$, by the maximum principle
+on that rectangle. On horizontal edges the denominator is at least
+$\sinh\pi$ in modulus and on the two half-integer edges it is at
+least one. Thus $J$ is bounded on the smaller closed strip.
+
+We need a sharper estimate only in boundary average. Write
+$w=\pm a+iv$. The part $|v|\le 3s$ contributes $O_K(s)$ to the
+average at zero. For $|v|>3s$ one has
+\[
+ Y=R|\Im z|=R\sin s\,|\sinh v|\ge 2,\qquad
+ |\Re z|-1=\cos s\cosh v-1\ge c_1 v^2
+\]
+for an absolute $c_1>0$ and sufficiently large $R$.
+The contribution of $g$ to the modulus of \eqref{eq:J} is bounded by
+\[
+ e^{c\Re\cos w}\frac{\cosh(BY)}{\sinh(\pi Y)}
+ \le 1+O_K(s+e^{-\pi Y}),
+\]
+where $B\ge\pi/2$ and $\Re\cos w-|\Im z|\le s$.
+For $h$ use its representation as $S_B y+r$. The measure for $r$
+costs $O_K(\beta)$ after cancelling the same exponential. The sum
+costs at most
+\[
+ C_K\beta\sum_{|j|\le R}\frac1{|Rz-j|}
+ \le C'_K\beta\left(1+\log_+\frac1{|v|}\right).
+\]
+Indeed the nearest denominator in real part is at least
+$c_1 Rv^2$ and subsequent real distances increase by one.
+Here $\log_+u=\max\{0,\log u\}$. The harmonic measure at zero
+on each edge has density
+$[4a\cosh(\pi v/(2a))]^{-1}$, as follows by mapping the strip to
+a half-plane. The logarithmic singularity is integrable and
+$\int_{\RR} e^{-\pi R\sin s\,|\sinh v|}\,dv=O(s)$.
+Averaging now yields $|J(0)|\le1+O_K(s+\beta)$.
+Using \eqref{eq:d} and the harmonic sum, we obtain
+\[
+ |g'(0)|\le \pi e^{-c}+2\beta\log R+O_K(\beta+R^{-1/2}).
+\]
+If $\epsilon>\beta$, the leading expression equals $\pi$ and the
+Bernstein bound already suffices.

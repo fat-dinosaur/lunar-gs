@@ -1,0 +1,838 @@
+\section{Odd interpolation as the bandwidth approaches Nyquist}
+\label{edge:section}
+
+Let \(X_B\) consist of the real bounded functions on \(\mathbb R\)
+with distributional Fourier support in \([-B,B]\), using their smooth
+representatives. For \(0<B<\pi\), let \(\rho_R\) be the largest radius
+for which the sample image at \(1,\ldots,R\) of the odd unit ball
+contains the cube of that radius. Equivalently, \(M_R=1/\rho_R\)
+is the worst least uniform norm of an odd interpolant to real data
+\(d=(d_n)_{n=1}^R\), \(|d_n|\le1\). Throughout this section put
+\[
+ \delta=\pi-B,\quad t=R\delta,\quad
+ q=\tan^2(B/4),\quad \lambda=-\log q
+       =2\operatorname{artanh}(\sin(\delta/2)),\quad E=e^{R\lambda}.
+\]
+In particular \(\lambda=\delta+O(\delta^3)\). We keep the exact
+exponential \(E\) when \(R\delta^3\) need not be small.
+
+\begin{theorem}[Moving bandwidth]\label{edge:main}
+For every sequence \(R\to\infty\), \(0<\delta\to0\),
+\begin{equation}\label{edge:max}
+ M_R=(1+o(1))\max\left\{\frac2\pi\log R,\
+                              \frac{E}{2\pi(1+t)}\right\}.
+\end{equation}
+The upper bound holds for linear interpolation. In particular, if
+\(t=\log\log R+\log\log\log R+s+o(1)\) with fixed real \(s\), then
+\[
+ \rho_R\log R\ \longrightarrow\
+              \frac{\pi}{2\max\{1,e^s/4\}}.
+\]
+\end{theorem}
+
+We first prove the following bound, which needs only elementary
+oscillatory estimates.
+\begin{proposition}\label{edge:rough}
+For \(R\ge2\) and all sufficiently small \(\delta>0\),
+\[
+ M_R\le (2/\pi)\log R+C E/(1+t)
+\]
+with an absolute constant \(C\).
+\end{proposition}
+
+\subsection{An exact extension of the missing frequencies}
+
+Set \(a=\cos(\delta/2)\), \(m=R-1\), and define
+\[
+ \theta(\phi)=2\arccos(a\cos(\phi/2)),\quad 0\le\phi\le\pi,
+ \qquad
+ \alpha(u)=2\operatorname{arcosh}(\cos(u/2)/a),
+                  \quad |u|\le\delta.
+\]
+Thus \(\theta\) ranges from \(\delta\) to \(\pi\),
+\(\cos\theta=a^2\cos\phi-(1-a^2)\), and \(\alpha(0)=\lambda\).
+Write \(P_r(\phi)=(1-r^2)/(1-2r\cos\phi+r^2)\).
+Use initially \(H(z)=((1+z)/2)^2\). We will also use its product
+with the following analytic factor for fixed \(0<\eta<1<L\),
+\begin{equation}\label{edge:weight}
+ H_*(z)=\frac{(1-e^{-\delta}z)^2}
+ {(1-e^{-\eta\delta}z)^{1/2}(1-e^{-L\delta}z)^2}.
+\end{equation}
+The branch is positive on the real diameter. For \(0<\alpha\le\lambda\)
+define
+\begin{align}
+ I_x(\alpha)
+ &=\frac1\pi\int_0^\pi P_{e^{-\alpha}}(\phi)
+  \operatorname{Re}\left(e^{im\phi}
+                 \frac{H(e^{i\phi})}{H(e^{-\alpha})}\right)
+       \frac{\sin(x(\pi-\theta(\phi)))}{\sin\theta(\phi)}\,d\phi,
+       \label{edge:I}\\
+ A_x(u)&=\sin u\, e^{m\alpha(u)} I_x(\alpha(u)).
+ \label{edge:kernel}
+\end{align}
+Values at \(|u|=\delta\) can be assigned by continuity.
+In both choices of \(H\), with constants allowed to depend on
+\(\eta,L\) in the second choice,
+\[
+ \left|\frac{H(e^{i\phi})}{H(e^{-\alpha})}\right|
+ \le C\cos^2(\phi/2).
+\]
+Indeed \(|1-e^{-s\delta}e^{i\phi}|\asymp_s\delta+\phi\)
+for fixed \(s>0\). Since
+\(\sin\theta=2a\cos(\phi/2)\sqrt{1-a^2\cos^2(\phi/2)}\),
+the integral has absolute majorant \(C/\delta\) after integration
+of the Poisson kernel. In particular its frequency measure is finite.
+
+For \(1\le n\le R\), write
+\(\sin(n(\pi-u))=\sin u\,Q_n(\cos u)\) with
+\(\deg Q_n\le m\). The polynomial
+\[
+ z^m Q_n\left(a^2(z+z^{-1})/2-(1-a^2)\right)
+\]
+times \(H(z)\) is analytic on a neighborhood of the closed disk and
+has real Taylor coefficients. The Poisson formula for its real part at
+\(e^{-\alpha(u)}\) gives \(A_n(u)=\sin(n(\pi-u))\).
+Consequently, with \(Y(\xi)=2\sum_{n=1}^R d_n\sin(n\xi)\),
+\begin{equation}\label{edge:g}
+ g(x)=\frac1\pi\int_0^{\pi-\delta}Y(\xi)\sin(x\xi)\,d\xi
+       +\frac1\pi\int_0^\delta Y(\pi-u)A_x(u)\,du
+\end{equation}
+is an exact real odd interpolant in \(X_B\). All frequencies used in
+the second integral belong to the closed band.
+
+If the first integral is extended to \(\pi\), it is the cardinal sum
+for the odd array on \([-R,R]\), with kernel
+\(\sin(\pi x)/(\pi x)\). Its real-axis norm is at most
+\((2/\pi)\log R+O(1)\), by separating a nearest integer and summing
+the reciprocal distances on both sides. It is \(O_b(1)\) for
+\(|x|\ge(1+b)R\), \(b>0\). The deleted integral costs
+\(O(\sqrt t)\) by Cauchy--Schwarz and
+\(\|Y\|_{L^2(0,\pi)}\le\sqrt{2\pi R}\).
+For \(t\le1\), the bound on \(I_x\) gives \(O(\sqrt t)\) for the
+second integral as well.
+
+\subsection{Uniform control of the correction}
+
+For \(t\ge1\) the essential estimate is
+\begin{equation}\label{edge:vdC}
+ |I_x(\alpha)|+\delta|\partial_\alpha I_x(\alpha)|
+       \le \frac{C}{\delta\sqrt t},
+ \qquad \delta/2\le\alpha\le\lambda,\quad x\in\mathbb R .
+\end{equation}
+We give details for both choices of \(H\).
+The two oscillatory phases, up to constants and sign, are
+\(m\phi\pm |x|\theta(\phi)\), with
+\[
+ \theta'=\frac{a\sin(\phi/2)}{\sqrt{1-a^2\cos^2(\phi/2)}},\qquad
+ \theta''=\frac{a(1-a^2)\cos(\phi/2)}
+                  {2(1-a^2\cos^2(\phi/2))^{3/2}} .
+\]
+On the first interval \([0,\delta]\) put \(D=\delta\).
+On subsequent dyadic intervals up to \(\pi/2\) take \(\phi\asymp D\).
+There \(\theta''\asymp\delta^2/D^3\).
+The supremum plus total variation of the complex amplitude is
+\(O(\delta/D^3)\), also with \(\delta\partial_\alpha\) applied.
+Indeed \(P_{e^{-\alpha}}=\sinh\alpha/(\cosh\alpha-\cos\phi)\)
+costs \(O(\delta/D^2)\), the reciprocal sine costs \(O(D^{-1})\)
+and the ratio of \(H\)'s is bounded. A \(\phi\)-derivative costs
+at most an extra \(C/D\) in each of these estimates.
+If \(|x|\ge m/2\), the second derivative estimate gives a contribution
+\[
+ O\left(\frac{\delta}{D^3}\sqrt{\frac{D^3}{R\delta^2}}\right)
+   =O\left(\frac1{\delta\sqrt t}(\delta/D)^{3/2}\right).
+\]
+If \(|x|<m/2\), the monotone first derivative has magnitude
+at least \(m/2\), giving \(O(\delta/(R D^3))\), also sufficient.
+On the remaining dyadic intervals, \(\pi-\phi\asymp D\le\pi/2\),
+the amplitude and its variation cost \(O(\delta D)\) because
+of the double zero at \(-1\), and \(\theta''\asymp\delta^2D\).
+The corresponding estimates are \(O(\sqrt{D/R})\) and
+\(O(\delta D/R)\). All sums converge. The derivative estimates used
+here follow by integration by parts for a monotone first derivative
+bounded away from zero. For a second derivative of magnitude at
+least \(b>0\), separate the part with first derivative of magnitude
+at most \(\sqrt b\), of length at most \(2/\sqrt b\), and apply
+the first estimate on the other parts. This proves \eqref{edge:vdC}.
+
+Put \(w=\delta/\sqrt t\) and take an even smooth cutoff \(\chi\)
+equal to one on \([-1/3,1/3]\) and supported in \((-1/2,1/2)\).
+In \(|u|<\delta\),
+\[
+ \alpha'(u)=-\frac{\sin(u/2)}
+                    {\sqrt{\sin^2(\delta/2)-\sin^2(u/2)}}.
+\]
+Thus \(\alpha(u)\le\lambda-cu^2/\delta\), and for \(|u|\le\delta/2\)
+we have \(\alpha\ge\delta/2\), \(|\alpha'|\le C|u|/\delta\).
+Outside the cutoff the second integral in \eqref{edge:g}
+with factor \(1-\chi(u/\delta)\) costs \(O(E\sqrt t\,e^{-ct})\)
+by the absolute majorant. For the central part let
+\(f_x(u)=\chi(u/\delta)A_x(u)\), extended oddly and periodically.
+By \eqref{edge:vdC}, with \(v=u/w\) on the principal period,
+\begin{equation}\label{edge:H1}
+ |f_x(u)|+w|f'_x(u)|
+       \le C(E/t)(1+v^2)e^{-cv^2}.
+\end{equation}
+For Fourier coefficients with normalization \(1/(2\pi)\),
+Cauchy--Schwarz and Parseval give
+\begin{equation}\label{edge:Wiener}
+ \sum_{j\in\mathbb Z}|\widehat f(j)|
+       \le Cw^{-1/2}(\|f\|_2+w\|f'\|_2).
+\end{equation}
+This uses \(\sum_j(1+w^2j^2)^{-1}=O(1/w)\).
+The left side for an odd real \(f\) is the absolute sum of its sine
+coefficients, which bounds the pairing with \(Y(\pi-u)\) in
+\eqref{edge:g}. Equations \eqref{edge:H1}--\eqref{edge:Wiener}
+therefore finish the proof of Proposition~\ref{edge:rough}.
+
+\subsection{The sharp upper bound and its location}
+
+Assume from now through the exponential lower bound that
+\(t\to\infty\) and \(\delta\to0\). In \eqref{edge:I} take
+\(H(z)=((1+z)/2)^2 H_*(z)\) with \(H_*\) from
+\eqref{edge:weight}. Define \(J_x=\delta\sqrt t\,
+I_x(\lambda)\), uniformly bounded by \eqref{edge:vdC}. After rescaling,
+\begin{equation}\label{edge:profile}
+ \frac{t}{E}f_x(wv)=J_x v e^{-v^2/2}+o_{H^1(\mathbb R)}(1),
+\end{equation}
+where the left side uses the central copy and is zero outside it.
+Indeed \(m(\alpha(wv)-\lambda)\to-v^2/2\) with one derivative
+on fixed compact intervals by the formula for \(\alpha'\), and
+\(e^{m\lambda}/E\to1\).
+There \(\alpha(wv)-\lambda=O(\delta/t)\) with one derivative,
+so \eqref{edge:vdC} permits evaluation of the normalized \(I_x\)
+at \(\lambda\) with an \(O(1/t)\) error in the same norm.
+The Gaussian bound \eqref{edge:H1} supplies integrable tails,
+uniformly in \(x\).
+
+The error in \eqref{edge:profile} costs \(o(1)\) in the absolute
+sum of sine coefficients after changing variables back. To see this,
+periodize \(v e^{-v^2/2}\) in the \(u=wv\) coordinate. The other copies
+are exponentially small in the rescaled \(H^1\) norm on the principal
+period, so \eqref{edge:Wiener} applies. The positive-index sine
+coefficients of the periodized profile are
+\[
+ \sqrt{2/\pi}\,w(nw)e^{-(nw)^2/2},\qquad n\ge1 .
+\]
+Their sum tends to \(\sqrt{2/\pi}\) by quadrature. In particular the
+correction in \eqref{edge:g} is bounded by
+\begin{equation}\label{edge:cost}
+ (E/t)\big(\sqrt{2/\pi}\,|J_x|+o(1)\big)
+\end{equation}
+uniformly over both the data and the real axis.
+
+We record the stationary phase convention for the two calculations
+below. On fixed compact intervals with smooth interior cutoffs, the
+phases after division by \(t\) converge with all derivatives. A single
+interior critical point with limiting second derivative different
+from zero contributes, for phase \(tS\) and amplitude \(b\),
+\[
+ e^{itS(z_0)+i\pi\operatorname{sgn}(S''(z_0))/4}
+          b(z_0)\sqrt{\frac{2\pi}{t|S''(z_0)|}}+o(t^{-1/2}),
+\]
+using the actual critical point \(z_0\) in the phase.
+For completeness, a smooth change of variable about the critical point
+writes \(S-S(z_0)\) as a signed square divided by two. Its Jacobian
+there is \(|S''(z_0)|^{-1/2}\). Keep the value at zero of the new
+amplitude times a cutoff, and integrate the difference, divisible by
+the new variable, by parts once. The constant term is the Fresnel
+integral, obtained by letting the positive real part of the Gaussian
+coefficient decrease to zero. Off the cutoff one integration by parts
+suffices. These estimates are uniform on compact sets of auxiliary
+parameters with uniform smooth bounds and second derivative separated
+from zero at the critical point.
+
+Consider any sequence \(x\ge0\), \(x/R\to y\in[0,\infty]\).
+On writing \(\phi=\delta z\), the scaled angle
+\(\Theta_\delta(z)=\theta(\delta z)/\delta\) converges to
+\(\sqrt{1+z^2}\) smoothly on bounded intervals, as follows from
+\(\sin^2(\theta/2)=1-a^2\cos^2(\phi/2)\). Also
+\[
+ h_\delta^+(z)=\frac{H(e^{i\delta z})}{H(e^{-\lambda})}
+       \longrightarrow h^+(z),\qquad
+ |h^+(z)|=\frac{1+z^2}{4}
+     \frac{\sqrt{1+\eta}}{(\eta^2+z^2)^{1/4}}
+     \frac{(1+L)^2}{L^2+z^2}
+\]
+smoothly on these intervals. Let \(J_x^{>K}\) denote the part with
+\(z>K\), \(K\ge2\), allowing a smooth transition on \([K,2K]\)
+of bounded total variation. The dyadic estimates for
+\eqref{edge:vdC}, after multiplication by \(\delta\sqrt t\), give
+\[
+ |J_x^{>K}|\le C_{\eta,L}
+ \begin{cases}
+ (K^{-3}+\delta^3)/\sqrt t,&0\le x<m/2,\\
+ (K^{-3/2}+\delta^{3/2})\sqrt{R/x},&x\ge m/2 .
+ \end{cases}
+\]
+Indeed on \(\phi\le\pi/2\) the sum starts at \(D\gtrsim K\delta\)
+and the two bounds per interval are respectively
+\((\delta/D)^3/\sqrt t\) and \((\delta/D)^{3/2}\sqrt{R/x}\).
+The powers of \(\delta\) alone come from the intervals at \(\pi\).
+In particular the bound is \(O_{\eta,L}(K^{-3/2}+\delta^{3/2})\)
+uniformly in \(x\). For \(y=\infty\) even the first interval
+\([0,\delta]\) gains \(\sqrt{R/x}\), so \(J_x\to0\).
+For finite \(y\), the two phases apart from the carrier \(\pi x\)
+are
+\[
+ t\left(\pm(m/R)z-(x/R)\Theta_\delta(z)\right).
+\]
+At \(z=0\) both are nonstationary after division by \(t\).
+Only the plus sign has a limiting stationary point, and only for
+\(y>1\), at \(z_y=(y^2-1)^{-1/2}\). If \(y\le1\) the integral on
+each fixed interval gives \(o(1)\) in \(J_x\) by integration by parts,
+so \(J_x\to0\). For \(1<y<\infty\), split the real part times sine
+in \eqref{edge:I} into two imaginary parts. Before taking the
+imaginary part, the plus term in \(J_x\) has amplitude
+\[
+ \frac{\sqrt t}{\pi}\left(
+             \frac{h^+(z)}{(1+z^2)^{3/2}}+o(1)\right)
+\]
+on compact intervals, with smooth convergence after dividing by
+\(\sqrt t\). The limiting second derivative in magnitude is
+\(y/(1+z_y^2)^{3/2}\). Stationary phase and then \(K\to\infty\) give
+\begin{equation}\label{edge:envelope}
+ \limsup |J_x|\le \sqrt{2/\pi}\,
+   \frac{\sqrt{z_y}}{1+z_y^2}|h^+(z_y)|
+ \le\frac{\sqrt{2/\pi}}4\sqrt{1+\eta}\,(1+1/L)^2.
+\end{equation}
+
+The two possible large terms are thus separated. Along a subsequence
+with \(|x|/R\to y\le1\), only the full cardinal sum can contribute
+at leading order. For \(y>1\), including infinity, the cardinal sum is
+bounded. The deletion error \(O(\sqrt t)\) is \(o(E/t)\).
+Taking subsequences of approximate maximizers, then
+\(\eta\downarrow0\) and \(L\to\infty\) in
+\eqref{edge:cost}--\eqref{edge:envelope}, proves the upper bound in
+\eqref{edge:max}. If a single sequence of linear maps is desired,
+choose these fixed parameters successively by a diagonal argument.
+
+\subsection{A reverse test on the retained band}
+
+Let \(p(\xi)=\sum_{n=1}^R b_n\sin(n\xi)\) have real coefficients and
+vanish at \(B\), and define
+\[
+ K(x)=\frac1\pi\int_0^B p(\xi)\sin(x\xi)\,d\xi,\qquad
+ D(p)=\sup_{\substack{g\in X_B\ {\rm odd}\\ \|g\|_\infty\le1}}
+             \left|\int_{\mathbb R} K(x)g(x)\,dx\right|.
+\]
+The multiplier \(-ip\,\mathbf1_{[-B,B]}\) belongs to \(H^1(\mathbb R)\);
+its inverse transform \(K\) is integrable by Cauchy--Schwarz.
+The integral against \(g\) equals \(\sum b_n g(n)\). To handle possible
+spectral distributions at the endpoints, first replace \(g(x)\)
+by \(g(rx)\), \(0<r<1\). Insert a smooth even Fourier cutoff equal
+to one on a neighborhood of \([-rB,rB]\) and supported inside
+\((-B,B)\), by convolving \(g(r\,\cdot)\) with its inverse transform.
+Move the convolution to \(K\) by Fubini. The multiplier is now
+\(-ip\) times the cutoff, giving the asserted formula for the
+dilated input by translation and oddness. Let \(r\uparrow1\) by
+dominated convergence. Consequently
+\begin{equation}\label{edge:dual}
+ M_R D(p)\ \ge\ \left|\sum_{n=1}^R(-1)^{n-1}b_n\right|.
+\end{equation}
+In particular the exponential lower bound below already holds for
+the alternating sample array.
+
+Choose a real \(A\in C_c^\infty(0,\infty)\) with
+\(\int_0^\infty A(s)e^{-s}\,ds\ne0\), and scale it to make this
+integral one. Write
+\[
+ h(z)=(iz)^2\int_0^\infty A(s)e^{-izs}\,ds,\qquad h(-i)=1,
+ \qquad
+ H_\delta(Z)=\left(\frac{1-Z}{\delta}\right)^2
+                      \delta\sum_{j\ge0} A(j\delta)Z^j .
+\]
+The degree of \(H_\delta\) is \(O_A(1/\delta)\), hence at most
+\(m\) eventually.
+The functions \(h_\delta(z)=H_\delta(e^{-i\delta z})\)
+converge smoothly on complex compact sets to \(h\), by quadrature.
+On \(0\le z\le\pi/\delta\), \(h_\delta\) and its first derivative
+are \(O_{A,N}((1+z)^{-N})\) for every fixed \(N\).
+Indeed each summation by parts on the smooth sampled array gains
+\(O(\delta/|1-e^{-i\delta z}|)\) for \(z\ge1\). Differentiation
+of the exponential merely replaces \(A(s)\) by \(-isA(s)\).
+The polynomial prefactor costs at most \(O((1+z)^2)\).
+At zero \(h_\delta=O(z^2)\), \(h_\delta'=O(z)\) uniformly.
+
+Define the real sine polynomial by its values on the retained band,
+\begin{equation}\label{edge:poly}
+ p(\pi-\theta(\phi))=
+       \sin\theta(\phi)\operatorname{Re}
+             \left(e^{im\phi}H_\delta(e^{-i\phi})\right).
+\end{equation}
+The real part is a polynomial of degree at most \(m\) in
+\(\cos\phi=(\cos\theta+1-a^2)/a^2\), so \(p\) has degree at most
+\(R\) and \(p(B)=0\). On the missing interval its continuation is
+\begin{equation}\label{edge:outside}
+ p(\pi-u)=\frac{\sin u}{2}
+ \left(e^{m\alpha(u)}H_\delta(e^{-\alpha(u)})
+              +e^{-m\alpha(u)}H_\delta(e^{\alpha(u)})\right).
+\end{equation}
+Using the sine coefficients and the finite sum of sines gives
+\begin{equation}\label{edge:numerator}
+ \sum_{n=1}^R(-1)^{n-1}b_n
+ =\frac2\pi\int_0^\pi p(\pi-u)
+  \frac{\cos(u/2)-\cos((R+1/2)u)}{2\sin(u/2)}\,du
+ =(1+o(1))\frac{E\delta}{\sqrt{2\pi t}} .
+\end{equation}
+Indeed the retained interval contributes \(O_A(\delta)\)
+by \eqref{edge:poly}, \(\theta'\le1\) and rapid decay of \(h_\delta\).
+The second term in \eqref{edge:outside} costs \(O_A(\delta)\)
+since both evaluations of \(H_\delta\) stay bounded.
+In the first term set \(u=wv\).
+After removing \(E\), the exponential times \(H_\delta\) converges to
+\(e^{-v^2/2}\) in \(L^1(0,\infty)\) with zero extension, by the
+Gaussian bound on \(e^{m\alpha}/E\) and \(h(-i)=1\).
+The oscillatory cosine disappears since \((R+1/2)w\to\infty\).
+The remaining half Gaussian integral gives
+\(Ew\sqrt{\pi/2}/\pi\), as claimed.
+
+\subsection{The norm of the reverse test}
+
+We prove
+\begin{equation}\label{edge:denom}
+ \limsup\frac{D(p)}{\delta\sqrt t}
+       \le \frac1{\sqrt{2\pi}}\int_0^\infty
+                                  \frac{|h(z)|}{\sqrt z}\,dz .
+\end{equation}
+There are two issues here. Frequency tails must be small in the
+integrable kernel norm, and testing the oscillatory kernel on the
+bounded bandlimited ball gives a factor \(1/2\) relative to the
+integral of its envelope.
+
+\emph{Frequency tails.}
+On the positive retained interval cut off smoothly to
+\(l\le z=\phi/\delta\le U\), with value one on \([2l,U/2]\),
+\(0<l<1/4\), \(U>4\), and derivatives of order one bounded by
+\(C/l,C/U\) on the two transition intervals. Denote this cutoff by
+\(\kappa(z)\), between zero and one. Extend the resulting multiplier
+oddly. For the omitted real multiplier \(V\), the inverse transform
+obeys
+\[
+ \|\mathcal F^{-1}V\|_1
+ \le C\left(\sqrt R\,\|V\|_2+R^{-1/2}\|V'\|_2\right)
+\]
+by Cauchy--Schwarz with weight \(1+x^2/R^2\) and Plancherel.
+For \(0<z\le2l\), \(\theta'(\delta z)\asymp z\),
+\(\sin\theta=O(\delta)\), \(d\theta\asymp\delta z\,dz\).
+The bounds on \(h_\delta,h'_\delta\) give
+\[
+ |V|\le C_A\delta z^2,\qquad
+ |V'|\le C_A(1+tz)
+\]
+where the prime on \(V\) means differentiation in frequency.
+For \(z\ge U/2\), \(\theta'(\delta z)\asymp1\),
+\(\sin\theta\le C\delta(1+z)\), so
+\[
+ |V|\le C_{A,N}\delta(1+z)^{-N},\qquad
+ |V'|\le C_{A,N}t(1+z)^{-N}.
+\]
+These statements include the cutoff derivatives. The zero at
+\(\phi=0\) ensures no jump in the zero extension at the band edge.
+It follows that the omitted kernels cost at most
+\[
+ C_A\delta\sqrt t\,\big(l^3+l^2+l/t+U^{-1}\big).
+\]
+
+\emph{Stationary phase for the compact part.}
+Write \(K_\kappa\) for the retained kernel after this cutoff. With
+\(x=Ry>0\), use \(\sin\theta\,d\theta=a^2\sin\phi\,d\phi\).
+The two phases are the same as in the upper estimate. The amplitude
+of the plus term before taking its imaginary part is exactly
+\[
+ \frac{\delta^2}{2\pi}\,a^2\frac{\sin(\delta z)}{\delta}
+                                \kappa(z)h_\delta(z)
+\]
+and the minus term has the conjugate amplitude. All stationary points
+on the cutoff lie in a fixed compact interval of \(1<y<\infty\)
+for small \(\delta\) and large \(R\). On the complement of a slightly
+larger such interval, the phase derivatives after division by \(t\)
+are bounded below in magnitude by \(c(1+y)\). Two integrations by
+parts give \(O_{A,l,U}(\delta^2 t^{-2}(1+y)^{-2})\), with integral
+in \(x\) of order \(o(\delta\sqrt t)\).
+On the larger compact interval stationary phase gives
+\begin{equation}\label{edge:carrier}
+ K_\kappa(x)=
+  \frac{\delta^2}{\sqrt{2\pi t}}
+     \operatorname{Im}\left(b(y)e^{i\pi x+i\Psi_R(y)}\right)
+        +o_{A,l,U}(\delta^2/\sqrt t)
+\end{equation}
+uniformly, with
+\[
+ b(y)=z_y\kappa(z_y)h(z_y)(1+z_y^2)^{3/4}y^{-1/2},
+ \qquad |\Psi_R'(y)|=O_{l,U}(t).
+\]
+Here \(\Psi_R\) is \(t\) times the actual plus phase without the
+carrier, after division by \(t\), evaluated at its critical point,
+minus \(\pi/4\). Differentiating that value gives
+\(-t\Theta_\delta(z_0)\). The critical point persists on the
+slightly enlarged interval by smooth convergence and strict
+monotonicity of \(\theta'\). This also handles entry and exit
+through the smooth cutoff.
+
+\emph{A carrier on a long interval.}
+Uniformly over intervals \(J\) of length \(D\to\infty\), phases
+\(\beta\), and \(g\) in the unit ball of \(X_B\),
+\begin{equation}\label{edge:half}
+ \left|\int_J g(x)\sin(\pi x+\beta)\,dx\right|
+                                      \le (1/2+o(1))D .
+\end{equation}
+To prove this choose a Schwartz kernel \(k\) with smooth Fourier
+transform equal to one near \([-\pi,\pi]\) and supported in
+\((-2\pi,2\pi)\). Since \(g=k*g\), the integral on \(J\) against
+\(e^{ij\pi x}\) for \(|j|\ge3\) is bounded by
+\(2\int |s k(s)|\,ds\). Indeed in the convolution one can subtract
+the untranslated interval indicator since \(\widehat k(-j\pi)=0\),
+and the symmetric difference has length at most \(2|s|\).
+Let \(F_N\) be the nonnegative Fej\'er kernel with coefficients
+\((1-|j|/N)_+\). The polynomial
+\[
+ \frac{F_N(v-\pi/2)-F_N(v+\pi/2)}{4(1-1/N)}
+\]
+has fundamental harmonic \(\sin v\), only odd harmonics, and mean
+absolute value at most \(1/(2(1-1/N))\).
+Replacing the sine by this polynomial costs \(O_N(1)\) in the
+pairing. First let \(D\to\infty\), then \(N\to\infty\), proving
+\eqref{edge:half}.
+
+Partition the compact \(y\)-range in \eqref{edge:carrier} into
+intervals of \(x\)-length \(\delta^{-1/2}\) with at most one shorter
+remainder. On each full interval \(b(x/R)e^{i\Psi_R(x/R)}\)
+changes by \(O_{A,l,U}(\sqrt\delta)\), since \(t/R=\delta\).
+Freeze it and use \eqref{edge:half}. The remainder has length
+\(o(R)\). The two half axes supply a factor two, canceled by the
+factor \(1/2\) in \eqref{edge:half}. Thus the compact part of the
+left side of \eqref{edge:denom} is bounded by
+\[
+ \frac1{\sqrt{2\pi}}\int_1^\infty |b(y)|\,dy
+ =\frac1{\sqrt{2\pi}}\int_0^\infty
+                       \kappa(z)\frac{|h(z)|}{\sqrt z}\,dz ,
+\]
+using \(y=\sqrt{1+z^2}/z\) and
+\(|dy/dz|=1/(z^2\sqrt{1+z^2})\).
+Letting \(l\downarrow0\), \(U\to\infty\) gives \eqref{edge:denom}.
+
+\subsection{Choice of reverse test and completion}
+
+It remains to approach \(2\pi\) in the integral of
+\eqref{edge:denom} using the allowed \(A\). For \(\epsilon>0\)
+consider
+\[
+ h_\epsilon(z)=\frac{4(1+\epsilon)^{3/2}(iz)^2}
+                         {(\epsilon+iz)^{3/2}(1+iz)^2}.
+\]
+This has \(h_\epsilon(-i)=1\) and for positive \(z\)
+\[
+ \frac{|h_\epsilon(z)|}{\sqrt z}
+ \le\frac{4(1+\epsilon)^{3/2}}{1+z^2},
+ \qquad
+ \int_0^\infty \frac{|h_\epsilon(z)|}{\sqrt z}\,dz\longrightarrow 2\pi
+                  \quad(\epsilon\downarrow0).
+\]
+For fixed \(\epsilon\), \(h_\epsilon(z)/(iz)^2\) is the Fourier
+transform of the convolution on the positive half-line of
+\(s^{1/2}e^{-\epsilon s}/\Gamma(3/2)\) and \(s e^{-s}\), multiplied
+by \(4(1+\epsilon)^{3/2}\). This follows directly from the Laplace
+integral. At zero the convolution is \(s^{5/2}\) times a smooth
+factor, by setting the integration variable equal to \(s\) times
+a variable in \([0,1]\). At infinity it and its first three
+derivatives decay exponentially up to polynomial factors by the
+same representation. Its zero extension therefore belongs to
+\(W^{3,1}(\mathbb R)\). Smooth cutoffs near zero and infinity
+approximate it in that norm by real \(A\in C_c^\infty(0,\infty)\).
+For an error of size \(e\) in that norm the error in the transform
+on the real axis is \(O(e(1+|z|)^{-3})\). Multiplication by
+\(z^{3/2}\) still gives an integrable error. Evaluation at \(-i\)
+also converges by the \(L^1\) bound and positive support, so
+normalizing to \(h(-i)=1\) is harmless.
+
+Apply \eqref{edge:dual}, \eqref{edge:numerator} and
+\eqref{edge:denom} for each fixed test before these approximations.
+We obtain
+\[
+ \liminf_{t\to\infty,\,\delta\to0}\frac{t M_R}{E}\ge\frac1{2\pi}.
+\]
+
+\emph{The logarithmic lower bound.}
+We include the sample comparison from the companion calculation
+R119 to make the argument self-contained. Let \(s=1/2\),
+\(z=j+1/2\), \(j=\lfloor R/\sqrt{\log R}\rfloor\), and set
+\[
+ c_n=\left(\frac1{s-n}-\frac1{s+n}\right)
+      -\left(\frac1{z-n}-\frac1{z+n}\right).
+\]
+For any odd \(g\in X_B\),
+\begin{equation}\label{edge:two}
+ \frac{g(s)}{\sin\pi s}-\frac{g(z)}{\sin\pi z}
+                  =\frac1\pi\sum_{n\ge1}(-1)^n c_n g(n).
+\end{equation}
+Indeed the difference
+\(e^{is\xi}/\sin(\pi s)-e^{iz\xi}/\sin(\pi z)\)
+on \([-\pi,\pi]\) has matching endpoint values and absolutely
+summable Fourier coefficients
+\((-1)^n((s-n)^{-1}-(z-n)^{-1})/\pi\).
+Multiply the resulting identity by a smooth cutoff inside
+\((-\pi,\pi)\) equal to one near \([-B,B]\). Its inverse transform
+converges in \(L^1\) by the absolute sum of the translation weights.
+Pairing with \(g\) and grouping opposite indices gives
+\eqref{edge:two}.
+
+For \(1\le n\le j\) the signed contributions inside \(c_n\)
+reinforce, and \(\sum_{n\le j}|c_n|=3\log j+O(1)\) by summing the
+two reciprocal strings at \(s\) and the left string at \(z\).
+For \(j<n\le2j\), the right string at \(z\) contributes another
+\(\log j+O(1)\), the other strings costing \(O(1)\) in total.
+Finally \(\sum_{n>R}|c_n|=O(j^2/R^2)\) by subtracting the two
+rational functions. Prescribe \(g(n)=\operatorname{sgn}((-1)^n c_n)\)
+on \(1\le n\le R\). Any interpolant has
+\[
+ (2+O(j^2/R^2))\|g\|_\infty\ge(4/\pi)\log j-O(1).
+\]
+Hence uniformly in \(B<\pi\),
+\[
+ M_R\ge (2/\pi)\log R-(1/\pi)\log\log R-O(1).
+\]
+Combining the two lower estimates with the upper estimates proves
+\eqref{edge:max} for \(t\to\infty\) and for bounded \(t\), which
+suffices by subsequences. In the stated transition window,
+\(R\lambda=t+o(1)\) and \(E/((1+t)\log R)\to e^s\).
+This completes the proof of Theorem~\ref{edge:main}.
+
+\subsection{The alternating array when the scaled gap diverges}
+
+Let \(M_R^{\rm alt}\) be the least norm for the particular samples
+\(g(n)=(-1)^{n-1}\), \(1\le n\le R\).
+\begin{corollary}\label{edge:alt}
+If \(\delta\to0\) and \(t=R\delta\to\infty\), then
+\(M_R^{\rm alt}\sim M_R\). Thus the largest feasible alternating
+amplitude in the unit ball is asymptotic to \(\rho_R\) in this range.
+\end{corollary}
+
+\begin{proof}
+The test in \eqref{edge:dual} used this very array, so it supplies
+the exponential lower bound for \(M_R^{\rm alt}\).
+For the logarithmic lower bound let \(g\) be any odd interpolant,
+\(M=\|g\|_\infty\), and put
+\[
+ d_*=\min\{\sqrt t,\log R\},\qquad J=\lfloor R/d_*\rfloor,\qquad
+ v_j=(-1)^j g(j+1/2),\quad j\in\mathbb Z.
+\]
+We first bound the mean of \(v_j\) on \(J\le j<2J\).
+Take a real even \(\gamma\in C_c^\infty(-1,1)\) with \(\gamma(0)=1\).
+Extend \(U(\xi)=\gamma(\xi/\delta)\) from \([-\pi,\pi]\)
+periodically, and write \(U(\xi)=\sum_{k\in\mathbb Z}u_k e^{ik\xi}\).
+Then \(\sum u_k=1\), and
+\(|u_k|\le C_N\delta(1+\delta|k|)^{-N}\) by integration by parts.
+The function \(\sum_k u_k(-1)^k g(x+k)\) is identically zero.
+Indeed the multiplier of the translation sum is \(U(\xi+\pi)\),
+which vanishes on a neighborhood of \([-B,B]\), since
+\(\operatorname{supp}\gamma\) is compactly contained in \((-1,1)\).
+The series of multipliers converges in every smooth norm for fixed
+\(\delta\), so the conclusion also holds for spectral distributions.
+Evaluation at \(x=j+1/2\) and multiplication by \((-1)^j\)
+gives \(\sum_k u_k v_{j+k}=0\). Subtracting shifted intervals yields
+\begin{equation}\label{edge:mean}
+ \left|\frac1J\sum_{j=J}^{2J-1} v_j\right|
+ \le \frac{2M}{J}\sum_k |k u_k|
+ \le \frac{CM}{J\delta}.
+\end{equation}
+
+Now use \eqref{edge:two} for each \(J\le j<2J\).
+The left side is \(g(1/2)-v_j\), and
+\((-1)^ng(n)=-1\) for \(1\le n\le R\).
+The first parenthesis in \(c_n\) sums to \(-2\log R+O(1)\)
+over these indices. Splitting at \(j\), the second one sums to
+\(2\log j-\log(R-j)-\log(R+j)+O(1)\).
+Since \(2J=o(R)\), this gives
+\[
+ g(1/2)-v_j=(2/\pi)\log j+O(1)+O(MJ^2/R^2)
+\]
+uniformly over the block. Average and apply \eqref{edge:mean} to get
+\[
+ \left(1+C\left(\frac1{J\delta}+\frac{J^2}{R^2}\right)\right)M
+     \ \ge\ (2/\pi)\log J-O(1).
+\]
+Here \(J\delta\to\infty\), \(J/R\to0\) and
+\(\log J=\log R-O(\log\log R)\). This proves the logarithmic lower
+bound with its full leading constant, uniformly over all interpolants.
+Together with the exponential test and \(M_R^{\rm alt}\le M_R\),
+Theorem~\ref{edge:main} proves the assertion.
+\end{proof}
+
+The averaging argument requires a diverging scaled gap. It gives
+no equivalence of the two radii for bounded \(t\).
+
+\section{The alternating array for a bounded scaled gap}
+\label{edge:bounded}
+We use the notation of Section~\ref{edge:section}. The construction
+adapts the interpolation lemma, lower half-plane carrier and slit
+plane estimate of the companion calculation R119. We give the details
+here, using a contour with half-integer sides for the slit estimate.
+
+The alternating array behaves differently in the remaining range.
+\begin{theorem}\label{edge:fixed}
+For each fixed \(C>0\), uniformly for \(0<t\le C\),
+\[
+ M_R^{\rm alt}=\frac{(2/\pi)\log R}{1+e^{-t}}+O_C(1).
+\]
+In particular the ratio of the largest feasible alternating amplitude
+to the cube radius tends to \(1+e^{-\tau}\) if \(t\to\tau<\infty\).
+\end{theorem}
+
+\begin{proof}
+Put \(A=R+1/2\) and \(P=(2/\pi)\log R\). We use the elementary
+growth estimate for real inputs \(f\in X_b\),
+\begin{equation}\label{edge:cosh}
+ |f(x+iy)|\le\|f\|_\infty\cosh(by).
+\end{equation}
+For clarity, normalize the norm to one. Convolution with a smooth
+Fourier cutoff supported in \([-b-\epsilon,b+\epsilon]\) gives the
+entire extension with bound
+\(C_\epsilon(1+|y|)^2 e^{(b+\epsilon)|y|}\) by two integrations by
+parts. For the Chebyshev polynomial \(T_n\), the function
+\(T_n(f(z)) e^{in(b+2\epsilon)z}\) is bounded in the upper
+half-plane and bounded by one on its boundary. Apply the maximum
+principle, first dividing by \(1-i\sigma z\) and then letting
+\(\sigma\downarrow0\). Sending \(\epsilon\downarrow0\) gives
+\(|T_n(f(z))|\le e^{nby}\) there. If \(2f(z)=v+1/v\),
+\(|v|\ge1\), use \(2T_n(f(z))=v^n+v^{-n}\) and let \(n\to\infty\)
+to obtain \(|v|\le e^{by}\). This proves \eqref{edge:cosh}, using
+reflection for the other half-plane.
+
+\emph{A reference interpolant.}
+Extend the alternating data from \(1\le n\le R\) to \(1\le n\le2R\)
+with factor \(W_n=\min(1,(2-|n|/R)_+)\). The full cardinal sum is
+\[
+ G(z)=-\frac{\sin\pi z}{\pi}
+        \sum_{|n|\le2R}\frac{\operatorname{sgn}(n)W_n}{z-n}.
+\]
+Apply the interpolation lemma of R119 at radius \(2R\) and scaled
+gap \(2t\le2C\). Equivalently use \eqref{edge:g} with \(R\)
+replaced by \(2R\), since \(\|Y\|_2=O(\sqrt R)\) and the correction
+then costs \(O_C(1)\) by the absolute majorant in \eqref{edge:I}.
+The resulting \(g_0\in X_B\) satisfies
+\(g_0-G\in X_\pi\) and \(\|g_0-G\|_\infty=O_C(1)\).
+With \(\log_+v=\max(0,\log v)\) for \(v>0\), we claim that on
+the real axis
+\begin{equation}\label{edge:ref}
+ g_0(x)=\frac2\pi\log_+\!\left(\frac R{1+|x|}\right)\sin\pi x+O_C(1).
+\end{equation}
+For \(0\le x\le R/2\), omit the nearest integer term, which after
+multiplication by the sine contributes \(O(1)\). The sums of
+\(1/(n-x)\) and \(1/(n+x)\) over \(1\le n\le R\), omitting that
+term in the first sum, each give \(\log(R/(1+x))+O(1)\) by
+harmonic summation. The tapered part costs \(O(1)\).
+
+For \(|x|\ge R/2\) we also need the complex estimate
+\begin{equation}\label{edge:far}
+ |G(x+iy)/\sin(\pi(x+iy))|\le C_0
+       \quad\text{if }\operatorname{dist}(x+iy,\mathbb Z)\ge1/2 .
+\end{equation}
+Indeed write \(z=k+r\) with \(k\) a nearest integer to \(x\).
+For \(1\le |n-k|\le R/4\) replace the signed weight by its value
+at \(k\), at total cost \(O(1)\) by its local \(1/R\) Lipschitz bound.
+Here the weights are extended by zero to all integers. The paired
+reciprocals cost at most
+\(C(1+|y|)\sum_{j\ge1}(j^2+y^2)^{-1}=O(1)\),
+since \(|\operatorname{Re}r|\le1/2\). More distant terms have
+total absolute value \(O(1)\). This proves \eqref{edge:far}
+and gives the remaining part of \eqref{edge:ref} by taking the
+nearest term separately before multiplication by the sine.
+
+\emph{Upper bound.}
+Write \(S_a(z)=\sqrt{a^2-z^2}\) for \(a>0\), with the branch
+positive on \((-a,a)\) and cuts along the two exterior real rays.
+For \(z=x+iy\) we have
+\[
+ |y|\le\operatorname{Re}S_a(z)\le\sqrt{a^2+y^2}
+\]
+by squaring and using the triangle inequalities for \(|a^2-z^2|\).
+Put \(A_+=R+\sqrt R\). Let \(F(x)\) be the lower half-plane boundary
+value of \(\exp(-\delta S_{A_+}(z))\). It has modulus at most one,
+\(F(-x)=\overline{F(x)}\), and is real on \((-A_+,A_+)\).
+Its spectrum lies in \((-\infty,-\delta]\). Indeed to test the
+Fourier transform against a smooth function compactly supported in
+\((-\delta,\infty)\), shift the real integral to height \(-Y\).
+The analytic factor is bounded by \(e^{-\delta Y}\), and the
+Fourier transform of the test there has integrable norm
+\(O((1+Y)^2 e^{(\delta-c)Y})\) for some \(c>0\) by integration by
+parts. One may first shift from a line just below the real axis and
+pass to boundary values by dominated convergence.
+
+Choose a fixed nonnegative real even Schwartz kernel \(\psi\)
+of integral one with Fourier support in \([-1,1]\), obtained by
+squaring a real even Schwartz function of half the bandwidth and
+normalizing. Then
+\[
+ W(x)=\operatorname{Im}\left(e^{i\pi x}(\psi*F)(x)\right)
+\]
+is real odd, belongs to \(X_B\) and has norm at most one. Indeed
+the convolution has spectrum in \([-1,-\delta]\). For \(|x|\le R\)
+the part of the convolution with \(|u|\le\sqrt R\) uses only real
+values \(F(x-u)\in[e^{-\delta A_+},1]\), and the remaining mass
+is \(O_N(R^{-N})\) for every fixed \(N\). Hence its samples on the
+window are superpolynomially small after taking the modulated
+imaginary part. Subtract their interpolant using
+Proposition~\ref{edge:rough} to obtain an exact zero-sample carrier
+\(U\), of norm at most \(1+O_C(R^{-2})\), satisfying
+\[
+ U(x)=b(x)\sin\pi x+O_C(R^{-2}),\qquad
+ e^{-\delta A_+}\le b(x)\le1\qquad (|x|\le R).
+\]
+Here \(b(x)\) can be taken to be the truncated convolution divided
+by the retained kernel mass. Take \(D=P/(1+e^{-\delta A_+})\).
+On \(|x|\le R\) the coefficient of \(\sin\pi x\) in
+\eqref{edge:ref} lies between zero and \(P\), while \(D b(x)\)
+lies between \(D e^{-\delta A_+}\) and \(D\).
+Their difference has magnitude at most \(D\).
+Outside this interval \(g_0\) is bounded by \(O_C(1)\), so
+\(\|g_0-DU\|_\infty\le D+O_C(1)\).
+
+\emph{Lower bound.}
+Put \(S=S_A\), where \(A=R+1/2\). Let \(g\) be any odd interpolant
+of norm \(M\). We can restrict attention
+to \(M\le 2P\). In the open domain
+\[
+ \Omega=\{|\operatorname{Re}z|<A\}\ \cup\
+                    \{|\operatorname{Im}z|>\sqrt R\}
+\]
+the function
+\[
+ V(z)=e^{\delta S(z)}
+          \frac{g(z)-g_0(z)}{\sin\pi z}
+\]
+is analytic, with removable singularities at the sample points by
+oddness and interpolation. It is bounded for each \(R\), by
+\eqref{edge:cosh} and \(\operatorname{Re}S\le\sqrt{A^2+y^2}\) at
+large heights and by the same estimates on the exterior parts with
+\(|y|\ge\sqrt R\). The remaining part is compact up to its boundary.
+
+On \(\partial\Omega\), \(|x|\ge A\), \(|y|\le\sqrt R\).
+At fixed \(y\) the real part of \(S(x+iy)\) is nonincreasing in
+\(|x|\) for \(|x|\ge A\). Indeed, with \(v=x^2+y^2-A^2\ge0\),
+\[
+ 2(\operatorname{Re}S(x+iy))^2
+    =2y^2+\sqrt{v^2+4A^2 y^2}-v\le 2y^2+2A|y|.
+\]
+It is therefore \(O(R^{3/4})\) on that boundary.
+On the vertical boundary segments \(|\sin\pi z|=\cosh(\pi y)\);
+on the horizontal rays \(|\sin\pi z|\ge\sinh(\pi\sqrt R)\).
+By \eqref{edge:cosh} the ratio for \(g\) is bounded there by
+\(M(1+O(e^{-2\pi\sqrt R}))\).
+The ratio for \(g_0\) is \(O_C(1)\) by \eqref{edge:far} and
+\eqref{edge:cosh} applied to \(g_0-G\). Consequently
+\[
+ \sup_{\partial\Omega}|V|
+    \le (1+O_C(R^{-1/4}))M+O_C(1)=M+O_C(1).
+\]
+Apply the maximum principle to \(V/(1+\sigma S)\), \(\sigma>0\),
+which tends to zero at infinity and has boundary modulus at most
+that of \(V\). Letting \(\sigma\downarrow0\) gives the same bound
+inside. At \(z=1/2\), \eqref{edge:ref} now yields
+\[
+ P\le M+(M+O_C(1))e^{-\delta\sqrt{A^2-1/4}}+O_C(1).
+\]
+Now \(\delta A_+=t+O_C(R^{-1/2})\) and
+\(\delta\sqrt{A^2-1/4}=t+O_C(1/R)\). Both replacements cost
+\(O_C(1)\) after multiplication by \(P=O(\log R)\).
+This proves the matching lower bound.
+\end{proof}

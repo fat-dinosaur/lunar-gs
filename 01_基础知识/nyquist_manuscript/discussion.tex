@@ -1,0 +1,91 @@
+\section{What the estimates distinguish}
+
+It is instructive to use the same $\epsilon=\tau/\log R$ at
+different gaps. At $c=1$ the limiting zero-noise error is
+$\pi/e$ and the limiting threshold for saturation is approximately
+$0.993$. At $c=2$ these numbers are $\pi/e^2$ and $1.358$.
+The number of samples alone cannot specify the attainable accuracy.
+Also \eqref{eq:noise} gives an additive approximation. It does not
+identify relative errors in arbitrarily small noise increments.
+
+\begin{table}[htbp]
+\centering
+\caption{Finite-window enclosures from the accompanying R121
+calculation. The entries are rounded outwards. The final column
+gives the limiting value in Theorem~\ref{thm:both} to three decimals.
+Each noise budget is $\tau/\log R$.}
+\label{tab:finite}
+\begin{tabular}{ccccc}
+\hline
+$c$ & $\tau$ & $R=8$ & $R=16$ & Limit\\
+\hline
+1 & 0   & $[1.1113,1.1186]$ & $[1.1324,1.1399]$ & 1.156\\
+1 & 0.5 & $[2.4500,2.4555]$ & $[2.3875,2.3936]$ & 2.156\\
+1 & 1.5 & $[3.0137,3.0144]$ & $[3.0693,3.0702]$ & 3.142\\
+2 & 0   & $[0.3894,0.3940]$ & $[0.4070,0.4119]$ & 0.425\\
+2 & 0.5 & $[1.5676,1.5712]$ & $[1.5417,1.5458]$ & 1.425\\
+2 & 1.5 & $[2.8522,2.8531]$ & $[2.9475,2.9487]$ & 3.142\\
+\hline
+\end{tabular}
+\end{table}
+
+The intervals in Table~\ref{tab:finite} are checks at specified
+finite windows. The integer verifier and its inputs are
+\texttt{verify.py} and \texttt{cert.json} in the R121 supplementary
+directory. The detailed reduction is in \texttt{BOUNDS.md}.
+For the upper enclosure a squared sinc window forms a nonnegative
+partition of unity under periodization. It preserves the derivative
+at zero and permits explicit relaxation of the other sample bounds.
+The lower enclosure corrects the residual samples of a trial
+polynomial and bounds its peak between mesh points. At $\tau=0.5$ the finite slopes lie above the limit,
+whereas at zero noise they lie below. These data give no monotonicity
+statement for longer windows. No numerical evidence is used in the
+proofs.
+
+The budget $\epsilon$ is a deterministic error per observation in
+units of peak signal. The results do not model a camera, a random
+noise spectrum or conversion of an image slope to an elevation.
+For a sampling pitch $d$, slopes in physical coordinates acquire
+a factor $1/d$, while the normalized angular bandwidth becomes
+$d$ times the physical angular cutoff. If $c$ diverges, the
+constants in the proof no longer give a uniform error estimate.
+
+\begin{thebibliography}{9}
+\bibitem{bern} S. N. Bernshtein.
+The extension of properties of trigonometric polynomials to entire
+functions of finite degree. \emph{Izv. Akad. Nauk SSSR Ser. Mat.}
+\textbf{12} (1948), 421--444.
+\href{https://www.mathnet.ru/eng/im3091}{Math-Net.Ru im3091}.
+\bibitem{ou18} A. Olevskii and A. Ulanovskii.
+On irregular sampling and interpolation in Bernstein spaces.
+\emph{Proc. Steklov Inst. Math.} \textbf{303} (2018), 178--192.
+\href{https://doi.org/10.1134/S0081543818080151}{doi:10.1134/S0081543818080151}.
+\bibitem{boas} R. P. Boas, Jr.
+Inequalities for asymmetric entire functions.
+\emph{Illinois J. Math.} \textbf{1} (1957), see p.~95.
+\href{https://doi.org/10.1215/ijm/1255378506}{doi:10.1215/ijm/1255378506}.
+\bibitem{grue} K. E. Grue. Optimal reconstruction of bandlimited
+bounded signals. \emph{IEEE Trans. Inform. Theory} \textbf{31}
+(1985), 594--601.
+\href{https://doi.org/10.1109/TIT.1985.1057083}{doi:10.1109/TIT.1985.1057083}.
+\bibitem{marcun} N. F. Marcun. Certain types of interference for
+entire functions of finite degree. \emph{Dokl. Akad. Nauk SSSR}
+\textbf{155} (1964), 270--272.
+\href{https://www.mathnet.ru/eng/dan29290}{Math-Net.Ru dan29290}.
+\bibitem{fred} K. Fredenhagen. A remark on the cluster theorem.
+\emph{Comm. Math. Phys.} \textbf{97} (1985), 461--463.
+\href{https://doi.org/10.1007/BF01213409}{doi:10.1007/BF01213409}.
+\bibitem{wave} A. H. Alharbi and H. F. Alqurashi.
+Klein--Gordon equation under random pulse forcing. Exact statistics
+and the cut-off spectral peak.
+\emph{Mathematics} \textbf{14} (2026), 4155.
+\href{https://doi.org/10.3390/math14224155}{doi:10.3390/math14224155}.
+\bibitem{ou} A. Olevskii and A. Ulanovskii.
+On irregular sampling in Bernstein spaces.
+\emph{C. R. Math.} \textbf{353} (2015), 47--50.
+\href{https://doi.org/10.1016/j.crma.2014.10.018}{doi:10.1016/j.crma.2014.10.018}.
+\bibitem{hz} W. Huang and H. Zhang.
+Sharp rates for optimal recovery of bandlimited functions from
+localized oversampling.
+\href{https://arxiv.org/abs/2611.11461v2}{arXiv:2611.11461v2} (2026).
+\end{thebibliography}

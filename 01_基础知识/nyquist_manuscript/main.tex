@@ -1,0 +1,133 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,graphicx,microtype}
+\usepackage[margin=31mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\title{Finite sampling near the Nyquist limit\\
+\large Peak-constrained differentiation and interpolation}
+\author{Research note \enspace$\cdot$\enspace Internal review}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a real signal bounded by one on the real line, observed at
+the integers from $-R$ to $R$. Its angular bandwidth is $\pi-c/R$.
+For bounded positive $c$ the minimax error for the derivative at zero
+is $\min\{\pi,\pi e^{-c}+2\epsilon\log R\}+o(1)$, uniformly in
+the error bound $\epsilon$ per sample. We give an explicit order of
+the remainder. In the same regime the largest cube of odd sample
+vectors attainable under the peak constraint has radius asymptotic to
+$\pi/(2\log R)$. A strip estimate controls the derivative left
+undetermined by exact data. Correcting the missing frequencies of
+a cardinal series costs a bounded amount in peak norm. Two separated
+half-integer readings give a converse for interpolation.
+\end{abstract}
+
+\section{Two effects of a narrow spectral gap}
+With unit lattice spacing, $x\mapsto\sin(\pi x)$ has peak one and
+slope $\pi$ at zero, yet no integer reading sees it. How much of that
+slope can still be hidden when the band stops just short of $\pi$?
+A related question asks how large an arbitrary list of sample errors
+can be before no unit-peak signal can realize it. We allow all real
+bounded bandlimited functions, including signals with infinite energy.
+
+Write $X_B$ for the real functions $g$ on $\RR$ with $\|g\|_\infty
+\le1$ and distributional Fourier support in $[-B,B]$. We use smooth
+representatives and synthesis phase $e^{ix\xi}$. Each function extends
+to an entire function of exponential type at most $B$. For instance,
+convolution with an inverse smooth cutoff equal to one on a
+neighborhood of the band gives this extension. Take $R\ge2$ integral,
+$0<c\le K$ for fixed $K$, and $B=\pi-c/R>0$. Define
+\[
+ D_R(\epsilon)=\sup\{|g'(0)|: g\in X_B,\
+           |g(n)|\le\epsilon\quad (|n|\le R)\}.
+\]
+This equals the minimax error from samples corrupted by arbitrary
+errors of magnitude at most $\epsilon$ each. Opposite admissible
+inputs can both give zero readings. Conversely half the difference
+of two inputs consistent with the same readings is admissible in
+the display, so the midpoint of the compatible slope range suffices.
+Odd projection preserves the slope and constraints. Let $\rho_R$ be
+the largest $\rho$ such that every real vector in $[-\rho,\rho]^R$
+is realized at $1,\ldots,R$ by an odd $g\in X_B$. Compactness in the
+topology of local uniform convergence gives attainment.
+For any $B>0$ the Gram matrix of the first $R$ sine functions on
+$[0,B]$ is positive definite by linear independence. Sine transforms
+of their linear combinations thus interpolate arbitrary finite odd
+data with finite norm. In particular $\rho_R>0$.
+
+\paragraph{Relation to the midpoint problem.}
+If $g$ vanishes at all window integers, subtracting the normalized
+cardinal sums at $1/2$ and at zero (by continuity) gives
+\[
+ |g(1/2)-g'(0)/\pi|\le
+ \sum_{|j|>R}\frac{1}{2\pi|j|\,|j-1/2|}=O(R^{-1}).
+\]
+The absolutely convergent difference is justified as in
+\eqref{eq:diff}. Thus the noiseless statement also controls the
+midpoint value. The window $[1-R,R]$ used for an even number of
+readings is squeezed between the symmetric windows of radii $R-1$
+and $R$, with the same bandwidth. Its limiting zero-data midpoint
+error is therefore $e^{-c}$ for fixed $c>0$.
+
+\begin{theorem}\label{thm:both}
+As $R\to\infty$, uniformly for $0<c\le K$ and $\epsilon\ge0$, put
+\[
+ \beta=\min\left\{\epsilon,\frac{\pi(1-e^{-c})}{2\log R}\right\}.
+\]
+Then
+\begin{align}
+ D_R(\epsilon)&=\pi e^{-c}+2\beta\log R+
+                O_K(\beta+R^{-1/2}),\label{eq:noise}\\
+ \frac{2}{\pi}\log R-\frac1\pi\log\log R-O(1)
+ &\le \rho_R^{-1}\le\frac2\pi\log R+O_K(1).
+ \label{eq:rho}
+\end{align}
+The lower bound in \eqref{eq:rho} holds for all $0<B<\pi$.
+\end{theorem}
+
+For fixed $c>0$, noise on the scale $\tau/\log R$ exhausts the
+limiting slope range at $\tau=\pi(1-e^{-c})/2$, whereas the
+interpolation threshold on that scale is $\pi/2$. In particular a
+nonzero slope ambiguity persists at zero noise. Here and below
+saturation refers to a leading limit. For every finite $R$ the
+Bernstein bound on the slope is $B<\pi$.
+
+Grue \cite{grue} studies optimal reconstruction of a bounded
+bandlimited signal from finitely many samples. We ask for its
+derivative at a sample node as the bandwidth and observation count
+vary together. Half-grid differences have a precedent in
+Marcun \cite{marcun}. Here we impose oddness, choose adverse data
+only inside the window and allow the extension to choose its own
+tail. The leading logarithmic coefficient $2/\pi$ also occurs
+in Bernstein's estimates for the entire lattice
+\cite{bern,ou18}. There, sampling controls all integers or
+interpolation uses the opposite side of the critical bandwidth.
+Olevskii and Ulanovskii \cite[Section 4.3]{ou18} give related
+finite-set lower bounds. The slit-domain estimate is related to the cluster bound of
+Fredenhagen \cite{fred}. The square-root exponential in the
+construction below is also familiar as a propagation multiplier
+\cite{wave}.
+
+The distinction between a finite list and a full sampling lattice
+matters. Results about stable sampling in Bernstein spaces
+\cite{ou} concern control by a sampling set. Energy constraints in
+localized reconstruction \cite{hz} pose another problem. We use
+classical bounds for real entire functions \cite{boas} and a
+finite-dimensional moment extension. The estimates are for peak
+constraints and a closing gap. No priority claim is needed for
+these tools.
+
+\input{interpolation}
+\input{slope}
+\input{lower}
+\input{discussion}
+\end{document}

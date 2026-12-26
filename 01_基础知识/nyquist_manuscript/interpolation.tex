@@ -1,0 +1,92 @@
+\section{Interpolation with a missing frequency interval}
+
+Write $K_b(u)=\sin(bu)/(\pi u)$, continued at zero. For odd real data
+$y_n$ on $|n|\le R$ let $M=\max|y_n|$ and
+\[
+ S_b y(x)=\sum_{|n|\le R} y_n K_b(x-n).
+\]
+All implicit constants below are uniform in $R$ for $R$ sufficiently
+large in terms of $K$.
+
+\begin{lemma}\label{lem:fill}
+There exists a real odd interpolant $h=S_B y+r$ of bandwidth at most
+$B$, where $r$ is the sine transform of a real measure on $[0,B]$ of
+total variation $O_K(M)$. In particular
+\begin{align}
+ \|h-S_\pi y\|_\infty+\|(h-S_\pi y)'\|_\infty&=O_K(M),\label{eq:fill}\\
+ \|h\|_\infty&\le M\bigl((2/\pi)\log R+O_K(1)\bigr),\label{eq:amp}\\
+ h'(0)&=2\sum_{n=1}^R(-1)^{n+1}y_n/n+O_K(M).
+ \label{eq:d}
+\end{align}
+\end{lemma}
+\begin{proof}
+Set $Y(\xi)=2\sum_{n=1}^R y_n\sin(n\xi)$. We have
+$S_b y(x)=\pi^{-1}\int_0^bY(\xi)\sin(x\xi)\,d\xi$.
+The omitted segment contributes at most $2cM/\pi$ in norm and
+$2cM$ to the derivative. To restore the integer values consider
+the functional
+\[
+ p\longmapsto \frac1\pi\int_B^\pi Y(\xi)p(\xi)\,d\xi
+\]
+on real sine polynomials of degree at most $R$ restricted to $[0,B]$.
+Put $\delta=c/R$. If $\|p\|_{[0,B]}\le1$, write
+$p(\pi-u)=\sin u\,Q(\cos u)$. On $[-\cos\delta,\cos\delta]$ we
+have $|Q|\le1/\sin\delta$. Chebyshev extrapolation gives, for
+$0\le u\le\delta$,
+\[
+ |p(\pi-u)|\le \frac{\sin u}{\sin\delta}
+       \cosh\bigl((R-1)\operatorname{arcosh}(\sec\delta)\bigr)
+       \le C_K ,
+\]
+since $\operatorname{arcosh}(\sec\delta)=
+\operatorname{arsinh}(\tan\delta)=\delta+O(\delta^3)$.
+The functional has norm at most $2cC_K M/\pi$. Hahn--Banach
+extension and the representation of functionals on $C[0,B]$ give
+a representing measure with the same bound. Its sine transform
+$r$ restores each missing sample exactly by testing
+$p(\xi)=\sin(n\xi)$. This proves \eqref{eq:fill}.
+At real $x$ the nearest integer contributes at most $M$ to
+$S_\pi y$, and on either side the other distances are at least
+$j-1/2$ in increasing order, for at most $2R+1$ terms. Summing
+gives \eqref{eq:amp}. Differentiation gives \eqref{eq:d}.
+\end{proof}
+
+This proves the upper estimate on $\rho_R^{-1}$. A single point
+evaluation is less useful for the converse, since samples just
+outside the window are free. A difference suppresses their
+contribution. Let $x=1/2$ and $z=m+1/2$ for $1\le m<R$. For
+any $g\in X_B$, $B<\pi$,
+\begin{equation}\label{eq:diff}
+ \pi\left(\frac{g(x)}{\sin\pi x}-\frac{g(z)}{\sin\pi z}\right)
+ =\sum_{n\in\mathbb Z}(-1)^n g(n)
+            \left(\frac1{x-n}-\frac1{z-n}\right).
+\end{equation}
+Indeed the periodic extension of
+$\pi(e^{ix\xi}/\sin\pi x-e^{iz\xi}/\sin\pi z)$ from $[-\pi,\pi]$
+has precisely these absolutely summable Fourier coefficients.
+Convolve it on the circle with a smooth approximate identity before
+pairing with the spectral distribution. All derivatives converge
+near the closed band, and absolute summability permits passage to
+the limit on the right.
+
+For odd $g$ the paired coefficients without the factor $(-1)^n$ are
+\[
+ d_n=\frac{2n}{x^2-n^2}-\frac{2n}{z^2-n^2},\qquad n\ge1 .
+\]
+They are negative through $m$ and positive thereafter. Write
+$L_j=\sum_{s=1}^j(s-1/2)^{-1}$. Summing the four partial fractions
+on the two ranges gives
+\begin{align*}
+ E&=\sum_{n>R}|d_n|
+ =L_R+L_{R+1}-L_{R-m}-L_{R+m+1}
+ =\sum_{j=1}^m\frac{2j}{(R+1/2)^2-j^2},\\
+ S&=\sum_{n=1}^R|d_n|
+ =3L_m+3L_{m+1}-2L_{2m+1}-2-E .
+\end{align*}
+For example the first $m$ absolute coefficients contribute
+$2L_m+2L_{m+1}-L_{2m+1}-2$ by direct summation.
+Take $g(n)=\rho_R(-1)^n\operatorname{sgn}d_n$ in the positive
+window. Equation~\eqref{eq:diff} gives $\rho_R S\le 2\pi+E$.
+With $m=\lfloor R/\sqrt{\log R}\rfloor$, we have
+$E=O(1/\log R)$ and $S=4\log R-2\log\log R+O(1)$.
+This proves the remaining inequality in \eqref{eq:rho}.
