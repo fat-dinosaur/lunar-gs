@@ -20,8 +20,8 @@ tasks:
   - {id: T11, owner: '04', state: verified, scope: 04_月球数据, depends: [], check: review, evidence: 04_月球数据/orbit/README.md}
   - {id: T12, owner: '05', state: verified, scope: 05_算法代码, depends: [], check: check, evidence: 05_算法代码/splat_demo/measurements.json}
   - {id: T13, owner: '06', state: verified, scope: 06_实验与结果, depends: [], check: check, evidence: 06_实验与结果/protocols/评价接口.md}
-  - {id: T14, owner: '07', state: active, scope: 07_毕业论文, depends: [], check: private}
-  - {id: T15, owner: '08', state: active, scope: 08_汇报与答辩, depends: [], check: private}
+  - {id: T14, owner: '07', state: blocked, scope: 07_毕业论文, depends: [], check: private, next: 已暂停｜私库论文工作稿已核验，等待明确恢复授权}
+  - {id: T15, owner: '08', state: blocked, scope: 08_汇报与答辩, depends: [], check: private, next: 已暂停｜保留开题双格式草稿，等待正式节点与明确恢复授权}
   - {id: T16, owner: '09', state: verified, scope: 06_实验与结果, depends: [], check: review, evidence: 06_实验与结果/reviews/R001/README.md}
   - {id: T17, owner: '10', state: verified, scope: 06_实验与结果, depends: [], check: review, evidence: 06_实验与结果/reviews/R004/README.md}
   - {id: T18, owner: '11', state: verified, scope: 06_实验与结果, depends: [T16], check: review, evidence: 06_实验与结果/replication/E001/retrain.json}
@@ -49,6 +49,6 @@ tasks:
   - {id: E020, owner: '00', state: verified, scope: 04_月球数据, depends: [E014], check: review, evidence: 06_实验与结果/replication/E020_phantoms/outcome.md}
   - {id: E021, owner: '00', state: verified, scope: 06_实验与结果, depends: [E018], check: reproduce, evidence: 06_实验与结果/records/E021/manifest.json}
   - {id: E022, owner: '00', state: verified, scope: 06_实验与结果, depends: [E020], check: review, evidence: 06_实验与结果/records/E022/manifest.json}
-  - {id: E023, owner: '00', state: active, scope: 01_基础知识, depends: [E018], check: review, next: 交叉证明有噪短窗的极限并与有限窗区间交叉检验}
+  - {id: E023, owner: '00', state: blocked, scope: 01_基础知识, depends: [E018], check: review, next: 已暂停｜六节工作证明已合编，边界情形和优先权未定，等待明确恢复授权}
   - {id: E024, owner: '00', state: verified, scope: 06_实验与结果, depends: [E019], check: reproduce, evidence: 06_实验与结果/records/E024/manifest.json}
-  - {id: E025, owner: '00', state: active, scope: 05_算法代码, depends: [E022], check: review, next: 检验在稳健平面上有条件加回地形细节的双指标风险保证及噪声误设}
+  - {id: E025, owner: '00', state: blocked, scope: 05_算法代码, depends: [E022], check: review, next: 已暂停｜仅四组开发样本，未抽正式种子，等待明确恢复授权}
