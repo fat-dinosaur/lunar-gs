@@ -11,16 +11,17 @@ from eimmart_sim import recipes, simulate, windows
 from eimmart_sim.handoff import inputs, METHODS
 
 split, (case,) = recipes.load_cases()
-# cams 由 eimmart_orbit.runtime.pair() 在上下文内提供
-spans, coverage = windows.audit(cams)
-image, truth, diagnostics = simulate.arrays(cams, case)
+# 仅在总控完成原生几何准入后执行开发例
+with simulate.pair() as cams:
+    spans, coverage = windows.audit(cams)
+    image, truth, diagnostics = simulate.arrays(cams, case)
 # 只有 image 允许传入预测进程
 lon, lat, strips = inputs(image, eimmart_pair)
 ```
 
 1. [recipes.py](recipes.py) 逐字节核实[母表](../eimmart_region/centers.csv)的 LF 规范 SHA-256 为 `592e08df1cb39a1a1a31487e7901b7d8d4d0624aac31e0ff59b6e6bc2b95bfc7`，364 窗、13 轨。开发窗 `9686-279-3` 位于 65.73926715°E、24.13704535°N。`load_cases` 仅供这一公开开发例，传入路径直接拒绝。正常模块没有抽正式样例的入口。
-2. [windows.py](windows.py) 沿用双景 64 px 内缩、±11 km 高差搜索、250 m 粗采与 0.1 m 边界夹逼。`audit` 是几何预检，不能取代 12 的完整稳定性表。正式使用 `eimmart_orbit/station_windows.csv`，须有 `site,orbit,lon_e_deg,lat_n_deg,stable_64,interpolated,windows_64_m`，顺序与母表一致。其余字段不用于选站。`windows_64_m` 是米制 JSON 区间列表。程序对 364 行逐一核对，检查五纬带和互异轨道的联合可行性。真实合格窗数、真实开发站支持及该表指纹待 12 同步后核验。
-3. [simulate.py](simulate.py) 保留 `Surface, Albedo, render, support, arrays, generate`。使用 [E014 解析地形与辐射](../next_sim/physics.py)和[原探测器](../next_sim/simulate.py)实现。以独立函数命名空间注入新相机编号、站表及同物理配置，原模块全局量不变。[physics.py](physics.py) 和 [checks.py](checks.py) 兼容原导入。开发站位置随试区变更，公开开发人工参数保持不变。真实几何运行预期 `eimmart_orbit.runtime` 的 `PIDS, R, FRAME, Cameras, pair, build` 与 E014 同约定，GRAIL、PDS3、v02、direct。任何差异先审查，不混用替身。
+2. [windows.py](windows.py) 沿用双景 64 px 内缩、±11 km 高差搜索、250 m 粗采与 0.1 m 边界夹逼。`audit` 是几何预检，不能取代 12 的完整稳定性表。正式使用 `eimmart_orbit/station_windows.csv`，须有 `site,orbit,lon_e_deg,lat_n_deg,stable_64,interpolated,windows_64_m`，顺序与母表一致。其余字段不用于选站。`windows_64_m` 是米制 JSON 区间列表。程序对 364 行逐一核对，检查五纬带和互异轨道的联合可行性。`23da0e3` 静态复核通过，窗口表 SHA-256 为 `3b1a2b0ba60d60e918ba1c5877079493eba73f2f4e13979befc5b90fc7ea8fac`。开发站在整个 [−11000,+11000] m 搜索范围内有支持。308 窗合格，排除开发轨后五带依次为 38、54、54、63、71 窗，各有 10、9、10、11、10 轨。可行的五带异轨分配共 34,832 种，按不计顺序的轨道集合去重为 792 种。只计数，未抽样。
+3. [simulate.py](simulate.py) 保留 `Surface, Albedo, render, support, arrays, generate`。使用 [E014 解析地形与辐射](../next_sim/physics.py)和[原探测器](../next_sim/simulate.py)实现。以独立函数命名空间注入新相机编号、站表及同物理配置，原模块全局量不变。[physics.py](physics.py) 和 [checks.py](checks.py) 兼容原导入。开发站位置随试区变更，公开开发人工参数保持不变。[E020 相机源码](../eimmart_orbit/runtime.py)只支持 CSPICE，主组合为 GRAIL、PDS3、平台 v02、右头 v07。它从 [next_orbit.runtime](../next_orbit/runtime.py) 导入 `construct` 并复用该处的 `Cameras` 类型。按该接口修正了预案中暂定的 direct 后端及类型检查，抽样规则、物理参数和阈值未改。仅静态核对，未加载相机或核。
 4. [handoff.py](handoff.py) 的 `inputs(image, jp)` 只接受五字段，十法顺序为 `plane, stereo, prior, gs, inverse, joint, traditional, p_direct, p_gs, p_inverse`。图像文件以 `allow_pickle=False` 读取。真实评分、六法主域、D5、压力、斑贴片规则均由外部模块定义，此处不删行、不改顺序、不读取评分值。
 
 | 文件 | 内容与单位 | 可见方 |
@@ -41,7 +42,8 @@ conda run -n py312 python -B "$Sim/release20.py" self-test
 conda run -n py312 python -B "$Sim/development.py"
 ```
 
-- [7 项自测](test_gate.py)通过。包括开发入口拒绝放行，人工窗口错行、坏摘要、无效端点、非稳定及不够异轨时拒绝，几何和网格、十法输入白名单、占位键和断点恢复。模拟第三件中断，调用序列为 1、2、3、3、4、5。已封存的前两件不重算，改写副本或绑定会报错。这里只用占位字节，无正式处方。
+- [原 7 项自测](test_gate.py)通过。包括开发入口拒绝放行，人工窗口错行、坏摘要、无效端点、非稳定及不够异轨时拒绝，几何和网格、十法输入白名单、占位键和断点恢复。模拟第三件中断，调用序列为 1、2、3、3、4、5。已封存的前两件不重算，改写副本或绑定会报错。这里只用占位字节，无正式处方。
+- [5 项适配测试](test_adapter.py)通过。共 12 项。按 `122d5a8` 的 `inputs.csv` 核验 `both + grail + v02 + v07` 共 16 项，分别为 4 个标签与 12 个核。[camera.py](camera.py) 在打开前、上下文内、关闭后检查 CSPICE 池 0 → 12 → 0。替身另测非空池、缺项、切换后端、错误姿态、异常退出与未清空。此轮只读公开清单和支持表，未加载 `spiceypy`、`eimmart_orbit.runtime` 或真核。`support.read_windows()` 无需作为本模块的依赖。
 - [人工轨迹开发例](development.py)取 [E014 理想化双右夹具](../next_sim/development.py)的恒速模型与人工太阳。共 400 万条科学列光线，抽查 300 条投影往返，最大回投误差约 1.48×10^-10 px，最大径向残差约 3.41×10^-7 m。真格最小条带裕量 124.88 px，正确偏行、反号、忽略偏行时相关系数分别为 0.99256、0.12269、0.45297。仅表示替身模型内部闭合。真实照明、真实轨迹、真实高度窗均未由该测试确认。
 - 两次独立生成与一次回读复算一致，[fixture.json](fixture.json) 的 SHA-256 为 `a44c9a5cbfcfaf4e48b39f0a97b2b3a0aecd287de12ec9b88100f86bbb7b0492`。首次含双次渲染的进程峰值工作集 226,979,840 字节，回读复算 215,306,240 字节。原生核运行的时间和内存未知。
 

@@ -4,7 +4,7 @@
 
 ## 运行前
 
-1. 核实 00 的 `06_实验与结果/protocols/E020.json`、生成程序、`eimmart_orbit/runtime.py`、原生轨道姿态依赖及 `eimmart_orbit/station_windows.csv` 均已完备。先通过原生开发例，确认 64 px 内缩的站表与 364 窗母表逐行一致，五带各可选而且能取五条互异轨道。原程序沿用的几何、窗口、配方、渲染和检查点函数与 `160d60a` 对应源码一致，母表对照 `b7c22a4`。不同版本的相机后端或字段要在抽种前审查。
+1. 核实 00 的 `06_实验与结果/protocols/E020.json`、生成程序、`eimmart_orbit/runtime.py`、原生轨道姿态依赖及 `eimmart_orbit/station_windows.csv` 均已完备。先通过原生开发例，确认 64 px 内缩的站表与 364 窗母表逐行一致，五带各可选而且能取五条互异轨道。原程序沿用的几何、窗口、配方、渲染和检查点函数与 `160d60a` 对应源码一致，母表对照 `b7c22a4`。已按 `122d5a8` 的接口改用 `cspice`，仅允许 `grail/pds3/v02/v07`。相机不要求提供 `plan.json`、`lock.json` 或 `index.csv`。输入清单的 LF 规范摘要为 `3cfceabfe66f7a20c9121eb679b54e7cd4ec915a781feaa52189610302e616b7`，4 个标签不入核池，12 个核由原生上下文打开并在退出时清理。`simulate.pair()` 同时用于开发与正式入口。不可在已有核池中嵌套运行。
 2. 等所有程序和姿态内核完成后，00 独立抽取 32 字节种子，隔离保存。登记种子原字节的 SHA-256 和窗口文件原字节的 SHA-256。不要把种子、处方、真值或诊断放入预测端。不同于 E014，种子承诺通过 `--seed-sha` 传入，`plan.json` 故意保持空承诺。程序不负责抽种或上传。
 3. 事先固定完整 Git 提交号，须包含上列公开工件且为当前 HEAD 的祖先。或沿用 E014 文件方式，传 `--freeze` 和该文件原字节 SHA-256，此时以 HEAD 检验已提交文件。程序只校验文件身份，不推断冻结记录是否已经适当登记。窗口、种子承诺和放行权限由 00 核对。命令在主树根运行，空白交付目录与私库分离，种子放在这两个目录之外。只用一个写进程。
 4. 此处不设置默认种子、默认承诺或真实输出路径。以下变量均由 00 提供既定值。`$WindowSHA` 指相机支持表，不是 `centers.csv`。生成和验证沿用同一套参数。
@@ -13,6 +13,7 @@
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $Program = '04_月球数据/eimmart_sim/release20.py'
+$WindowSHA = '3b1a2b0ba60d60e918ba1c5877079493eba73f2f4e13979befc5b90fc7ea8fac'
 $Common = @('--root',(Get-Location).Path,
             '--images',$Images,'--private',$Vault,'--seed',$Seed,
             '--seed-sha',$SeedSHA,'--windows-sha',$WindowSHA,
