@@ -78,7 +78,12 @@ def validate(out,notes):
             continue
         require(v["goal"]==m and v["why"] in ("risk","alignment","gap","moved")
                 and (v["why"]=="moved")==v["moved"] and (m=="strict" or v["why"]!="gap"),"goal")
+        reason=("risk" if v["max_risk"]<1.e-8 else
+                "alignment" if v["max_jump"]<=1.e-10 else
+                "gap" if m=="strict" and v["max_gap"]<=1.e-10 else "moved")
+        require(v["why"]==reason,"inconsistent stop reason")
         top,lower,gap=v["A_upper_m"],v["alignment_lb"],v["gap_lb"]
+        require(abs(float(np.dot(v["slopes"][2],w))-lower)<=1.e-10,"signed slope")
         require(top>0 and v["B_gain_lb_m"]==lower/top,"alignment bound")
         if v["moved"]:
             require(min(lb)>=1.e-8 and lower>1.e-10 and gap is not None,"moving bounds")
@@ -88,6 +93,7 @@ def validate(out,notes):
                 require(gap>1.e-10 and v["amp_gain_lb_m"]==min(lower,2*gap)/top,"amplitude bound")
         else:
             require(lower==0 and gap is None and v["amp_gain_lb_m"]==0,"stopped bounds")
+    require(not notes["strict"]["moved"] or notes["signed"]["moved"],"nested action")
     for k in ("interval","names","slopes","waves","upper","energy_raw","A_upper_m"):
         require(notes["signed"][k]==notes["strict"][k],"different calibration "+k)
 
