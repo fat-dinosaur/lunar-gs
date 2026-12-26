@@ -1,0 +1,676 @@
+\section{The transition in interpolation and noise amplification}
+\label{tr:section}
+
+We determine the first scale on which the optimal coefficient sum loses
+a nonzero constant relative to its zero-noise value. The same threshold
+governs the feasibility of arbitrary odd sample vectors. We keep \(B\)
+fixed in \((0,\pi)\) and use \(b=\sin(B/2)\), \(h=\cos(B/2)\),
+\(q=\tan^2(B/4)\), and the moments of Section~\ref{ba:section}.
+Set
+\begin{equation}
+\label{tr:constants}
+ T_B=\frac{\pi(1-q^2)}{\sqrt q},\qquad
+ C_*=\pi\sqrt q,\qquad
+ F_*(s)=1-s^2+2(1-q)s .
+\end{equation}
+For \(\tau>T_B\) put
+\[
+ y_\tau=\log\frac{2}{1-T_B/\tau},\qquad
+ E_1(y)=\int_y^\infty e^{-u}\,\frac{du}{u}.
+\]
+Define the loss function on \([0,\infty)\) by
+\[
+ \Delta(\tau)=
+ \begin{cases}
+ 0,&0\le\tau\le T_B,\\
+ 2E_1(y_\tau),&\tau>T_B.
+ \end{cases}
+\]
+It is continuously differentiable, with
+\(\Delta'(\tau)=T_B/(\tau^2 y_\tau)\) above the threshold.
+Write \(N_R(\epsilon)=\|p_\epsilon\|_{\mathcal A}\) for the cost of
+any minimizer of \eqref{sc:dual}.
+
+\begin{theorem}[Transition law]
+\label{tr:main}
+Let \(\epsilon_R>0\) and
+\(\tau_R=\epsilon_R/(R q^R)\to\tau\in[0,\infty)\). Then
+\begin{equation}
+\label{tr:loss}
+\begin{aligned}
+ \frac{D_R(\epsilon_R)-D_R(0)}{\epsilon_R}
+ &=\log R+\kappa_B-\Delta(\tau)+o(1),\\
+ N_R(\epsilon_R)
+ &=\log R+\kappa_B-\Delta(\tau)-\tau\Delta'(\tau)+o(1).
+\end{aligned}
+\end{equation}
+If \(0\le\tau<T_B\), the sharper formulas are
+\begin{equation}
+\label{tr:second}
+\begin{aligned}
+ \frac{D_R(\epsilon_R)-D_R(0)}{\epsilon_R}
+ &=\log R+\kappa_B+
+ \frac{1+2h-h^2-(1-h^2)\tau/T_B}{4hR}+o(R^{-1}),\\
+ N_R(\epsilon_R)&= A_R+
+  \frac{2q}{(1-q^2)R}\bigl(1-q-\tau/T_B\bigr)+o(R^{-1}),
+\end{aligned}
+\end{equation}
+where \(A_R\) is the coefficient sum in \eqref{ka:weights}.
+The weight formula in \eqref{tr:second} also holds for zero budgets.
+\end{theorem}
+
+In particular the \(R^{-1}\) correction at \(\tau=0\) applies even
+when \(\epsilon_R=o(q^R)\). At \(\tau=T_B\) the theorem asserts
+\eqref{tr:loss} only. The threshold concerns a change of order one
+in the coefficient sum. Individual coefficients may vary earlier.
+
+\subsection{Two profiles for the alternating data}
+
+For a sine polynomial \(r\) let \([r]_n\) denote its real sine
+coefficient at \(n\), with zero coefficients beyond the degree.
+Write
+\[
+ r_j(\xi)=\sin\xi\,\mathcal T_j(-s(\xi)),\quad
+ P_R=\sum_{0\le j<R}c_j r_j,\quad
+ a_{R,n}=(-1)^{n-1}[P_R]_n.
+\]
+Thus \(a_{R,n}\ge0\) and \(\sum_n a_{R,n}=A_R\)
+by \eqref{ka:weights}. Two properties of \(P_R\) will be useful.
+First, for every odd input of norm at most one,
+\begin{equation}
+\label{tr:tail}
+ g'(0)-\mathcal L_{P_R}(g)=\sum_{j\ge R}(-1)^jc_j u_j,\qquad
+ \mathcal R_B(P_R)\le C_B q^R .
+\end{equation}
+Indeed the expansion in Lemma~\ref{ba:moments} holds before imposing
+any zeros, with the terms \(j<R\) giving \(\mathcal L_{P_R}(g)\).
+The bound follows from \(|u_j|\le C_B\sqrt{j+1}\) and
+\eqref{ba:series}, since taking the odd part preserves the residual.
+Second, by \eqref{pr:ratios} applied to the difference of \(P_R\)
+and the zero-noise polynomial \(p_*\) in Lemma~\ref{sc:filter},
+\[
+ \|P_R-p_*\|_{\mathcal A}\le
+ C_B\frac{q^{-R}}R\bigl(\mathcal R_B(P_R)+\mathcal R_B(p_*)\bigr)
+ \le C_B/R .
+\]
+In particular \eqref{pr:weights} yields
+\begin{equation}
+\label{tr:bridge}
+ \|p_0-P_R\|_{\mathcal A}\le C_B/R
+\end{equation}
+for every zero-noise optimal rule \(p_0\).
+
+Put
+\begin{equation}
+\label{tr:densities}
+ c_*=\sqrt{h/\pi},\qquad
+ p(x)=2hx e^{-hx^2},\qquad f(x)=2e^{-hx^2}/x\quad(x>0).
+\end{equation}
+The probability density \(p\) controls feasibility, whereas \(f\)
+measures the loss of derivative value. We use the grid
+\(x_n=n/\sqrt R\) and weights \(\pi_{R,n}=p(x_n)/\sqrt R\).
+
+\begin{lemma}
+\label{tr:profiles}
+Write \(b_{j,n}=(-1)^{n-1}[r_j]_n\). Then
+\begin{align}
+ \sum_{n\ge1}
+ \left|\sqrt j\,q^j b_{j,n}
+ -\frac{c_*}{\sqrt j}p(n/\sqrt j)\right|&\longrightarrow0,
+ \label{tr:momentprofile}\\
+ \sum_{x_n\ge u}\left|a_{R,n}-\frac{f(x_n)}{\sqrt R}\right|
+ &\longrightarrow0\qquad(u>0).
+ \label{tr:weightprofile}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Reflecting at \(\pi\) gives
+\[
+ b_{j,n}=\frac2\pi\int_0^\pi\sin y\,
+ \mathcal T_j\bigl((1-b^2+\cos y)/b^2\bigr)\sin(ny)\,dy .
+\]
+The expansion near zero is
+\[
+ \operatorname{arcosh}\frac{1-b^2+\cos y}{b^2}
+   =-\log q-y^2/(4h)+O_B(y^4).
+\]
+After \(y=t/\sqrt j\), the amplitude in the integral for
+\(j q^j b_{j,n}\), extended by zero and excluding the sine factor,
+converges in \(L^1(0,\infty)\) to \(t e^{-t^2/(4h)}/\pi\).
+Indeed it admits a bound \(C_B t e^{-c_B t^2}\) on a fixed small
+\(y\)-interval, and the remaining integral decays exponentially.
+The sine transform of the limit at \(x>0\) is \(c_*p(x)\).
+Thus \(j q^j b_{j,n}=c_*p(n/\sqrt j)+o(1)\) uniformly in \(n\).
+For the tail use the derivative bound in the proof of
+Theorem~\ref{pr:bandcost}. By Parseval,
+\begin{equation}
+\label{tr:profiletail}
+ \sum_{n\ge N}|b_{j,n}|
+ \le C N^{-1/2}\|r_j'\|_2
+ \le C_B N^{-1/2}q^{-j}j^{-1/4}
+ \quad(j,N\ge1).
+\end{equation}
+First sum on \(n\le M\sqrt j\), then let \(M\to\infty\)
+to obtain \eqref{tr:momentprofile}.
+
+For \eqref{tr:weightprofile} write \(a_{R,n}=\sum_{j<R}c_j b_{j,n}\).
+On \(n\ge u\sqrt R\), the terms with \(1\le j\le\eta R\)
+have absolute sum at most
+\[
+ C_B(u\sqrt R)^{-1/2}\sum_{1\le j\le\eta R}j^{-3/4}
+ \le C_B u^{-1/2}\eta^{1/4}.
+\]
+The term \(j=0\) eventually vanishes on this range. On
+\(\eta R\le j<R\), replacing \(c_jb_{j,n}\) by
+\(j^{-3/2}p(n/\sqrt j)\) costs \(o(1)\) in the double absolute sum
+by \eqref{ba:series}, \eqref{tr:momentprofile}, and
+\(\sum_{\eta R\le j<R}j^{-1}=O_\eta(1)\).
+For fixed \(\eta>0\), Riemann sums in \(j/R\) converge uniformly
+after multiplication by \(\sqrt R\) on \(u\le x_n\le M\).
+The region \(x_n>M\) costs \(O_B(M^{-1/2})\) by
+\eqref{tr:profiletail} applied to all \(j<R\).
+Letting \(\eta\downarrow0\) and \(M\to\infty\) gives the density
+\[
+ \int_0^1 t^{-3/2}p(x/\sqrt t)\,dt=2e^{-hx^2}/x .
+\]
+The restriction \(u>0\) avoids its nonintegrable endpoint.
+\end{proof}
+
+\subsection{The derivative residual at prescribed samples}
+
+Consider real arrays \(d_{R,n}\), \(1\le n\le R\), uniformly bounded
+in \(R,n\). We prescribe
+\begin{equation}
+\label{tr:data}
+ g(n)=(-1)^{n-1} Rq^R d_{R,n},\qquad
+ m_R=\sum_{n=1}^R\pi_{R,n}d_{R,n}\longrightarrow m .
+\end{equation}
+Call an input admissible for these data if it is odd, belongs to
+the unit ball of \(X_B\) and realizes \eqref{tr:data}. Write
+\[
+ H_R(d)=q^{-R}\sup_g\bigl(g'(0)-\mathcal L_{P_R}(g)\bigr),
+\]
+where the supremum is over these inputs and the value is
+\(-\infty\) for infeasible data.
+
+\begin{theorem}[Prescribed samples]
+\label{tr:prescribed}
+If \(|m|>T_B\), the data are eventually infeasible.
+If \(|m|\le T_B\), then
+\[
+ \limsup_{R\to\infty}H_R(d)\le C_* F_*(m/T_B).
+\]
+For \(|m|<T_B\) the data are eventually feasible and
+\begin{equation}
+\label{tr:sectionvalue}
+ H_R(d)\longrightarrow C_* F_*(m/T_B).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{The prescribed part of the spectrum.}
+The data determine the moments \(u_k\) for \(0\le k<R\), even
+before feasibility is known, by the triangular change of basis
+in Section~\ref{ba:section}. Specifically,
+\[
+ u_k=(-1)^k Rq^R\sum_n b_{k,n}d_{R,n}.
+\]
+For every fixed \(j\ge1\), \eqref{tr:momentprofile} now gives
+\begin{equation}
+\label{tr:negmom}
+ \frac{(-1)^R u_{R-j}}{\sqrt R}\longrightarrow c_*m(-q)^j .
+\end{equation}
+Here the two discretizations of \(p\) at scales \(\sqrt{R-j}\)
+and \(\sqrt R\) differ by \(o(1)\) in absolute sum, by truncation
+to a compact interval and continuity. The bound on
+\(\|r_k\|_{\mathcal A}\) in Theorem~\ref{pr:bandcost} gives
+\begin{equation}
+\label{tr:negtail}
+ \frac{|u_{R-j}|}{\sqrt R}
+ \le C q^j\sqrt{\frac{R}{R-j+1}}
+ \le C q^j\sqrt{1+j}\qquad(1\le j\le R),
+\end{equation}
+where \(C\) may depend on the bound for the arrays.
+
+Suppose there is a subsequence with admissible \(g_R\).
+By Lemma~\ref{ba:moments}, pass to a further subsequence such that
+\((-1)^R u_{R+j}/\sqrt R\to a_j\) for every fixed integer \(j\).
+The \(a_j\) are bounded. By \eqref{tr:negmom}, the Laurent series
+on \(q<|z|<1\) is
+\begin{equation}
+\label{tr:principal}
+ A(z)=A_+(z)-\frac{q c_*m}{z+q},\qquad
+ A_+(z)=\sum_{j\ge0}a_j z^j .
+\end{equation}
+The sign \((-1)^R\) absorbs the alternating factor in
+\eqref{ba:evaluation}. From \eqref{tr:tail} and its geometric
+majorant we obtain
+\begin{equation}
+\label{tr:reslimit}
+ q^{-R}\bigl(g_R'(0)-\mathcal L_{P_R}(g_R)\bigr)
+ \longrightarrow \sqrt{\pi/h}\,A_+(-q).
+\end{equation}
+
+\emph{Boundary constraint with nonzero low moments.}
+We verify that the full Laurent series has an integrable boundary
+function satisfying
+\begin{equation}
+\label{tr:modulus}
+ |A(e^{i\theta})|\le|\mathcal O_B(e^{i\theta})|
+ \quad\text{almost everywhere},
+\end{equation}
+where \(\mathcal O_B\) is given by \eqref{ba:outer}.
+We detail the changes to Lemma~\ref{ba:boundary}, whose formulation
+assumes zero samples. Apply the oscillatory tests \eqref{ba:mode}
+to \((-1)^R g_R\). In \eqref{ba:reconstruct} we must sum from
+\(k=0\), with half weight for \(k=0\), and use \((-1)^R u_k\).
+The reconstruction still holds by the same smooth cosine expansion
+and the closed-band argument following \eqref{ba:reconstruct}.
+
+For each fixed \(\eta>0\), the contribution of \(k<(1-\eta)R\)
+is exponentially small by \eqref{tr:negtail} after cutting away a
+neighborhood of the nonpositive frequencies as in \eqref{ba:mode}.
+For each harmonic \(l\ge2\) choose \(\eta\) small enough for its
+fixed test support. Indeed, at any point where the \(y\)-derivative
+of the phase vanishes, \(\omega(\theta)=l\omega(\theta_y)\)
+on the positive arc. Thus \(y\omega'(\theta)<1\), with a uniform
+gap by compactness. The same holds with \(|\theta|\) after even
+reflection. Taking \(\eta\) smaller than this gap excludes stationary
+points for all \(k\ge(1-\eta)R\). The gradient estimate of
+Lemma~\ref{ba:boundary} is again \(c(R+k)\), so the higher
+harmonics vanish in the limit.
+
+For the first harmonic, \eqref{ba:stationary} is unchanged.
+The product with \(\cos(k\theta)\) yields frequencies \(k-R\)
+and \(-k-R\). For \(k<R\) the first now contributes the negative
+indices of \(A\), with summation justified by \eqref{tr:negtail}.
+The second frequency contributes nothing in the limit by four
+integrations by parts, using the same bound for \(k<R\) and
+Lemma~\ref{ba:moments} for \(k\ge R\). Thus \eqref{ba:gamma}
+holds with the full \(A\) in \eqref{tr:principal}.
+The real input bound limits the first harmonic to \(1/2\) in
+modulus as before. The endpoint argument after \eqref{ba:weight}
+only needs the negative coefficients to tend to zero, which follows
+from \eqref{tr:negmom}. This proves \eqref{tr:modulus}, and \(A_+\)
+is the analytic Poisson extension of its integrable boundary function.
+
+\emph{The pole forces the threshold.}
+Let \(B_q(z)=(z+q)/(1+qz)\).
+Then \(B_q A\) is analytic in the disk, including at \(-q\),
+with radial convergence in \(L^1\). By \eqref{tr:modulus} and
+the regularization used after \eqref{ba:outer},
+\[
+ F=\frac{B_q A}{\mathcal O_B}
+ \quad\text{is analytic in the disk with}\quad |F|\le1 .
+\]
+Indeed one may first multiply the quotient by
+\(\bigl((1+r)(1-z)/(2(1-rz))\bigr)^2\), use the Poisson formula,
+and let \(r\uparrow1\).
+The residue at \(-q\) prescribes
+\begin{equation}
+\label{tr:pole}
+ F(-q)=\frac{-q c_*m}{(1-q^2)\mathcal O_B(-q)}
+       =-m/T_B,\qquad \mathcal O_B(-q)=\sqrt{\pi h q}.
+\end{equation}
+In particular \(|m|\le T_B\) is necessary. Write \(s_0=m/T_B\).
+The constant term after removal of the pole is
+\begin{equation}
+\label{tr:pick}
+\begin{aligned}
+ \frac{A_+(-q)}{\mathcal O_B(-q)}
+ &=\frac{\bigl[(1+qz)\mathcal O_B(z)F(z)\bigr]'_{z=-q}}
+         {\mathcal O_B(-q)}\\
+ &=(1-q^2)F'(-q)+2(1-q)s_0
+ \le F_*(s_0).
+\end{aligned}
+\end{equation}
+Here \((1-q^2)\mathcal O_B'(-q)/\mathcal O_B(-q)=-(2-q)\).
+The function \(F\) is real on the real diameter. Schwarz--Pick
+gives the inequality, including the constant case if \(|s_0|=1\).
+Together with \eqref{tr:reslimit} this proves the upper bound by
+taking near maximizers along any feasible subsequence.
+
+\emph{Construction with a prescribed pole.}
+Suppose \(|s_0|<1\). Choose \(0<\rho,\lambda<1\) close to one and put
+\begin{equation}
+\label{tr:schur}
+\begin{aligned}
+ G_\rho(z)&=\left(\frac{1+\rho}{2}
+                   \frac{1-z^2}{1-\rho z^2}\right)^6,
+ &\alpha&=-\frac{s_0}{\lambda G_\rho(-q)},\\
+ F(z)&=\lambda G_\rho(z)
+       \frac{\alpha+B_q(z)}{1+\alpha B_q(z)},
+ & A(z)&=\mathcal O_B(z)\frac{F(z)}{B_q(z)} .
+\end{aligned}
+\end{equation}
+Choose the parameters so that \(|\alpha|<1\). We have
+\(F(-q)=-s_0\) exactly and \(|F|\le\lambda\).
+The Laurent coefficients \(a_j\) of \(A\) are real and satisfy
+\(a_{-j}=c_*m(-q)^j\) for \(j\ge1\). As \(\rho,\lambda\uparrow1\),
+the value in \eqref{tr:pick} tends to \(F_*(s_0)\), since \(G_\rho\)
+converges locally uniformly to one and the limiting disk automorphism
+attains equality in Schwarz--Pick.
+
+For fixed \(\rho,\lambda\) use \eqref{ba:synthesis} with
+\[
+ U_R(\theta)=\frac{2(-1)^R\sqrt R}{\pi}
+        \operatorname{Re}\bigl(e^{iR\theta}A(e^{i\theta})\bigr).
+\]
+Denote the output by \(g_R^*\). Cosine orthogonality gives its exact
+moments
+\begin{equation}
+\label{tr:exact}
+ u_k^*=(-1)^R\sqrt R\,(a_{k-R}+a_{-k-R}),\qquad k\ge0 .
+\end{equation}
+For \(k=0\) the two equal terms account for the doubled integral
+of the constant cosine. Neither term may be dropped in general.
+We claim
+\[
+ \limsup_R\|g_R^*\|_\infty\le\lambda .
+\]
+Indeed the boundary amplitude in the proof of \eqref{ba:amplitude}
+is multiplied by a smooth function of modulus at most \(\lambda\),
+namely \(\lambda(\alpha+B_q)/(B_q(1+\alpha B_q))\) on the unit
+circle. On compact interior arcs the stationary phase bound therefore
+becomes \(\lambda+o(1)\). The powers at the two endpoints are
+unchanged, and the same dyadic estimates apply. This argument uses
+no interior analyticity of the multiplier.
+
+\emph{Exact correction of all samples.}
+For \(0\le k<R\) put \(e_k=u_k-u_k^*\), with \(u_k\) determined
+by the data. Equations \eqref{tr:negmom}, \eqref{tr:negtail} and
+\eqref{tr:exact} imply
+\[
+ \frac{|e_{R-j}|}{\sqrt R}\to0\quad(j\ge1\text{ fixed}),\qquad
+ \frac{|e_{R-j}|}{\sqrt R}\le C\sqrt{1+j}\,q^j\quad(1\le j\le R).
+\]
+For the second term of \eqref{tr:exact} use \(q^{2R-j}\le q^j\).
+Use the odd test functions \(g_k\) constructed for \eqref{pr:osc},
+and put
+\[
+ J_R=\sum_{k=0}^{R-1}\left(e_0+2\sum_{i=1}^k e_i\right)g_k.
+\]
+By \eqref{pr:coordinate} with the reflected test,
+\(\mathcal L_{\sin\xi\,W_j(s)}(g_k)=\mathbf 1_{\{j=k\}}\)
+for \(0\le j,k<R\). Hence the first \(R\) moments of \(J_R\)
+are precisely \(e_0,\ldots,e_{R-1}\). Moreover \eqref{pr:osc} gives
+\[
+ \|J_R\|_\infty
+ \le\frac{C_B}{\sqrt R}\sum_{i<R}(R+1-i)^2 |e_i|=o(1)
+\]
+by dominated convergence. Thus \(g_R^*+J_R\) satisfies all prescribed
+samples and, eventually, the unit bound without rescaling.
+By \eqref{tr:tail}, its normalized derivative residual differs from
+that of \(g_R^*\) by \(o(1)\). Apply \eqref{tr:exact} and
+\eqref{tr:reslimit}, then let \(\rho,\lambda\uparrow1\), to obtain
+\eqref{tr:sectionvalue}.
+\end{proof}
+
+\subsection{Interpolation and variational limits}
+
+Let \(\rho_R\) be the largest \(\rho\) such that every vector
+in \([-\rho,\rho]^R\) is realized at \(1,\ldots,R\) by an odd
+member of the unit ball of \(X_B\).
+
+\begin{corollary}[Uniform interpolation radius]
+\label{tr:radius}
+As \(R\to\infty\),
+\[
+ \rho_R\sim T_B Rq^R,\qquad
+ \sup_{r\ne0}\frac{\|r\|_{\mathcal A}}{\|\mathcal L_r\|_{X_B^*}}
+ =\rho_R^{-1}\sim\frac{q^{-R}}{T_B R},
+\]
+where \(r\) runs over real sine polynomials of degree at most \(R\).
+\end{corollary}
+
+\begin{proof}
+For any fixed \(0<\tau<T_B\), all arrays with
+\(|d_{R,n}|\le\tau\) are eventually feasible. Otherwise a subsequence
+of counterexamples would satisfy \eqref{tr:data} with \(|m|\le\tau\),
+since \(\sum_{n\le R}\pi_{R,n}\to1\), contradicting
+Theorem~\ref{tr:prescribed}. For \(\tau>T_B\) take \(d_{R,n}=\tau\)
+for every \(n\). The same theorem gives infeasibility.
+The sample image of the odd unit ball is compact and convex.
+Indeed a fixed smooth Fourier cutoff gives equicontinuity, and
+locally uniform subsequential limits retain the norm bound and
+spectral support by distributional convergence. Containment of a
+cube of radius \(\rho\) is equivalent to domination of its support
+function in every direction, namely
+\(\|\mathcal L_r\|_{X_B^*}\ge\rho\|r\|_{\mathcal A}\).
+Taking odd parts does not change this dual norm.
+\end{proof}
+
+Fix \(\tau_R\to\tau\in(0,\infty)\) and
+\(\epsilon_R=\tau_R Rq^R\).
+Consider the real unit ball \(\mathcal U\) of \(L^\infty(0,\infty)\)
+with the weak-star topology from \(L^1(0,\infty)\).
+It is compact and metrizable. A grid profile takes a constant
+value \(\sigma_n\) on each interval
+\(((n-1)/\sqrt R,n/\sqrt R]\), \(1\le n\le R\), and equals one
+beyond \(\sqrt R\). It prescribes
+\(g(n)=(-1)^{n-1}\epsilon_R\sigma_n\). On grid profiles define
+\begin{equation}
+\label{tr:energies}
+\begin{aligned}
+ \mathcal H_R(\sigma)&=-H_R(\tau_R\sigma),\\
+ \mathcal F_R(\sigma)&=
+ \sum_{n=1}^R a_{R,n}(1-\sigma_n)
+       +\frac{\mathcal H_R(\sigma)}{\tau_R R}.
+\end{aligned}
+\end{equation}
+Both functionals equal \(+\infty\) off the grid or for infeasible
+data. On feasible profiles \(|\mathcal H_R|\le C_B\)
+by \eqref{tr:tail}. From \eqref{sc:dual} and oddness,
+\begin{equation}
+\label{tr:min}
+ \inf_{\mathcal U}\mathcal F_R=A_R-D_R(\epsilon_R)/\epsilon_R .
+\end{equation}
+
+\begin{theorem}[Two variational limits]
+\label{tr:gamma}
+Put \(m(\sigma)=\tau\int_0^\infty p(x)\sigma(x)\,dx\).
+The functionals in \eqref{tr:energies} \(\Gamma\)-converge on
+\(\mathcal U\) to
+\begin{equation}
+\label{tr:limits}
+\begin{aligned}
+ \mathcal H(\sigma)&=-C_*F_*(m(\sigma)/T_B),\\
+ \mathcal F(\sigma)&=\int_0^\infty f(x)(1-\sigma(x))\,dx
+\end{aligned}
+\qquad\text{if }|m(\sigma)|\le T_B ,
+\end{equation}
+and both limits are \(+\infty\) if \(|m(\sigma)|>T_B\).
+The integral in \eqref{tr:limits} may be infinite.
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bounds.}
+For any weak-star convergent grid sequence
+\(\sigma_R\to\sigma\), the numbers \(m_R\) in \eqref{tr:data}
+converge to \(m(\sigma)\). Indeed the piecewise constant right-endpoint
+approximations to \(p\), set to zero beyond \(\sqrt R\), converge
+in \(L^1\). Theorem~\ref{tr:prescribed} gives the lower bound
+for \(\mathcal H_R\), including infeasibility outside the constraint.
+For \(\mathcal F_R\) restrict to a feasible subsequence when taking
+a finite lower limit. Its second term vanishes. On every compact
+interval inside \((0,\infty)\), \eqref{tr:weightprofile} and weak-star
+convergence give the integral in \eqref{tr:limits} over that interval.
+All omitted terms are nonnegative. Exhausting the positive axis proves
+the lower bound.
+
+\emph{Recovery sequences.}
+If \(|m(\sigma)|<T_B\), cell averages of \(\sigma\), padded by one,
+converge weak-star to \(\sigma\), as is seen by testing first against
+continuous compactly supported functions. Theorem~\ref{tr:prescribed}
+gives convergence of \(\mathcal H_R\) along these profiles.
+If in addition \(\sigma=1\) on a neighborhood of zero and outside a
+compact set, \eqref{tr:weightprofile} gives convergence of
+\(\mathcal F_R\) as well. For a profile of finite \(\mathcal F\)
+with strict constraint, first replace it by one outside
+\([1/j,j]\), then let \(j\to\infty\). The constraint stays strict
+for large \(j\) and the integrals increase to the desired value.
+
+At equality in the constraint, first mix in a positive fraction
+of the profile taking the value one up to
+\(\sqrt{(\log 2)/h}\) and minus one thereafter.
+This profile has zero \(p\)-moment and finite \(\mathcal F\).
+As the fraction tends to zero, the mixed profiles tend weak-star
+to the original profile, with convergence of each finite limiting
+value by linearity of the integral and continuity of \(F_*\).
+A diagonal sequence in the metrizable space \(\mathcal U\)
+now gives the recovery sequence for each functional. This argument
+does not require exact feasibility of the cell averages at equality.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{tr:loss} for \(\tau>0\)]
+Compactness, the lower bound and the recovery sequences give convergence
+of the infima in \eqref{tr:min}. If \(\tau\le T_B\), the constant
+profile one has zero loss. For \(\tau>T_B\), put
+\(u_\tau=\sqrt{y_\tau/h}\) and let \(\sigma_*\) be one up to
+\(u_\tau\) and minus one thereafter. It is feasible, since
+\[
+ 2\int_{u_\tau}^\infty p(x)\,dx=2e^{-y_\tau}=1-T_B/\tau .
+\]
+For any feasible \(\sigma\) of finite loss,
+\(\int p(\sigma_*-\sigma)\ge0\).
+Also \((f-p/y_\tau)(\sigma_*-\sigma)\ge0\) pointwise because
+\(f(x)/p(x)=1/(hx^2)\) is strictly decreasing.
+It follows that \(\sigma_*\) minimizes the loss, with value
+\[
+ 2\int_{u_\tau}^\infty f(x)\,dx=2E_1(y_\tau).
+\]
+This also proves uniqueness up to null sets. By \eqref{tr:min},
+\eqref{ka:weights} and \(D_R(0)/\epsilon_R=O_B(1/R)\), the
+first line of \eqref{tr:loss} follows.
+
+For the second line, consider the concave functions
+\[
+ J_R(x)=\frac{D_R(xRq^R)}{Rq^R}-xA_R,\qquad x>0 .
+\]
+Every minimizing rule in \eqref{sc:dual} supplies a supergradient
+\(N_R(xRq^R)-A_R\). The pointwise limit
+\(-x\Delta(x)\) is differentiable, including at \(T_B\).
+For \(x_R\to x>0\) bound the supergradients by the two fixed
+secant slopes on \([x-2s,x-s]\) and \([x+s,x+2s]\)
+for small \(s>0\). First let \(R\to\infty\), then \(s\downarrow0\).
+This gives the asserted coefficient sum for every choice of minimizer.
+\end{proof}
+
+\begin{corollary}[Near-optimal sample profiles]
+\label{tr:profilelimit}
+Let \(\tau_R\to\tau\in(0,\infty)\). For any odd inputs feasible
+at budget \(\epsilon_R\) whose derivatives are within \(o(\epsilon_R)\)
+of \(D_R(\epsilon_R)\), the corresponding profiles converge in
+\(L^1(w(x)\,dx)\) for every nonnegative \(w\in L^1(0,\infty)\).
+The limit is one for \(\tau\le T_B\). For \(\tau>T_B\) it is one
+below \(u_\tau\) and minus one above \(u_\tau\).
+\end{corollary}
+
+\begin{proof}
+These profiles minimize \(\mathcal F_R\) up to \(o(1)\)
+by \eqref{tr:min}. Compactness and Theorem~\ref{tr:gamma}
+show that every weak-star limit is the unique minimizer
+\(\sigma_*\) described above. Since \(|\sigma_*|=1\) almost
+everywhere, we have
+\[
+ \int_0^\infty w|\sigma_R-\sigma_*|\,dx
+ =\int_0^\infty w(1-\sigma_R\sigma_*)\,dx\longrightarrow0
+\]
+by weak-star convergence.
+\end{proof}
+
+\subsection{The correction below the threshold}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{tr:main}]
+Define
+\[
+ G_R(x)=q^{-R}D_R(xRq^R)-x R A_R,\qquad
+ G(x)=C_*F_*(x/T_B).
+\]
+Here \(G_R\) is defined for \(x\ge0\), while \(G\) denotes a
+quadratic polynomial on the entire real line. We claim
+\begin{equation}
+\label{tr:secondlimit}
+ G_R(x)\to G(x)\qquad(0\le x<T_B).
+\end{equation}
+At zero this is Theorem~\ref{ba:main}. For \(0<x<T_B\) the lower
+bound follows from Theorem~\ref{tr:prescribed} with \(d_{R,n}=x\).
+For the reverse bound take feasible odd functions with derivative
+within \(o(q^R)\) of the supremum at budget \(xRq^R\).
+For their grid profiles \(\sigma_R\), the residual bound
+\eqref{tr:tail} and the lower estimate just obtained give
+\begin{equation}
+\label{tr:smallcost}
+ \sum_{n=1}^R a_{R,n}(1-\sigma_n)=O_{B,x}(1/R).
+\end{equation}
+In particular \(\sum_n\pi_{R,n}\sigma_n\to1\).
+Indeed on each compact interval of the positive axis the ratio
+\(p/f\) is bounded, so \eqref{tr:weightprofile} transfers the
+vanishing loss to the \(p\)-weights there. The two tails are controlled
+by integrability of \(p\). This implication only needs \(o(1)\)
+in \eqref{tr:smallcost}. Now \(m_R\to x\), so the upper bound in
+Theorem~\ref{tr:prescribed} and nonnegativity of the loss prove
+\eqref{tr:secondlimit}.
+
+For \(0<\tau<T_B\), the same secant argument as above gives
+\[
+ R\bigl(N_R(\epsilon_R)-A_R\bigr)\longrightarrow G'(\tau).
+\]
+The convergence of \(G_R\) is locally uniform on \((0,T_B)\).
+On a compact subinterval, fixed exterior secants bound all slopes
+by a common constant for large \(R\). Thus
+\[
+ \frac{G_R(\tau_R)-G_R(0)}{\tau_R}
+ \longrightarrow\frac{G(\tau)-G(0)}{\tau}.
+\]
+
+\emph{The endpoint \(x=0\).}
+Interior convergence of concave functions alone does not control
+the limiting slopes at zero. To obtain the missing upper bound,
+fix any zero-noise optimal rule \(p_0\), possibly depending on \(R\),
+and put
+\[
+ \sigma_n=(-1)^{n-1}\operatorname{sgn}([p_0]_n),\qquad
+ E_R=\sum_{n=1}^R a_{R,n}(1-\sigma_n).
+\]
+By \eqref{tr:bridge},
+\(0\le E_R\le2\|p_0-P_R\|_{\mathcal A}=O_B(1/R)\).
+Hence \(\sum_n\pi_{R,n}\sigma_n\to1\) as before.
+Fix \(0<s<T_B\) and prescribe the \emph{opposite} data
+\(d_{R,n}=-s\sigma_n\). Now \(m_R\to-s\).
+By Theorem~\ref{tr:prescribed} there are inputs realizing these samples
+with normalized residual at least \(G(-s)-o(1)\). Testing the rule
+\(p_0\) on such inputs yields
+\begin{align*}
+ \frac{D_R(0)}{q^R}
+ &\ge q^{-R}\bigl(g'(0)-\mathcal L_{p_0}(g)\bigr)\\
+ &\ge G(-s)-o(1)+sR\bigl(N_R(0)-A_R+E_R\bigr).
+\end{align*}
+Consequently
+\[
+ \limsup_{R\to\infty} R\bigl(N_R(0)-A_R\bigr)
+ \le\frac{G(0)-G(-s)}s .
+\]
+Let \(s\downarrow0\). The opposite inequality follows by using the
+secant of \(G_R\) on \([0,s]\). This proves convergence to \(G'(0)\)
+for the cost of every zero-noise optimal rule.
+
+For any \(\tau_R\to0\) through nonnegative values, the corresponding
+optimal supergradients of \(G_R\), and its secants from zero to any
+positive \(\tau_R\), lie between the zero-noise optimal supergradient
+and the slope on \([s,2s]\) once \(0<\tau_R<s\). At \(\tau_R=0\)
+use the result just proved. Passing to the limits gives \(G'(0)\)
+also for these sequences. The proof requires no convergence rate in
+\eqref{ba:limit}.
+
+Finally \(C_*/T_B=q/(1-q^2)=(1-h^2)/(4h)\), and
+\[
+ G'(\tau)=\frac{2q}{1-q^2}(1-q-\tau/T_B),\qquad
+ \frac{G(\tau)-G(0)}{\tau}
+ =\frac{q}{1-q^2}\bigl(2(1-q)-\tau/T_B\bigr),
+\]
+with the continuous value at zero. Substituting the expansion of
+\(A_R\) from \eqref{ka:weights} proves \eqref{tr:second} and
+completes \eqref{tr:loss} at \(\tau=0\).
+\end{proof}
