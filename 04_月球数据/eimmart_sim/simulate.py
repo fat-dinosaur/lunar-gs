@@ -15,6 +15,7 @@ from eimmart_sim.recipes import (CFG, CACHE, candidates, local, fingerprint, loa
                                  require as check, require_release)
 from eimmart_sim.handoff import PIDS
 from eimmart_sim.windows import audit
+from eimmart_sim import camera
 
 np, base = legacy.np, legacy.base
 R, FRAME = CFG["truth"]["R"], CFG["frame"]
@@ -43,15 +44,29 @@ def runtime():
     return rt
 
 
-def native(rt, cams):
-    check(isinstance(cams, rt.Cameras) and hasattr(cams, "coverage")
-          and (cams.solution, cams.timing, cams.bus, cams.engine) == ("grail", "pds3", "v02", "direct"),
-          "E020 requires the direct GRAIL PDS3 v02 runtime")
+def _validate(rt, cams, camera_class, construct):
+    check(rt.construct is construct and isinstance(cams, camera_class) and hasattr(cams, "coverage")
+          and all(getattr(cams, k, None) == v for k, v in camera.OPTIONS.items()),
+          "E020 requires GRAIL PDS3 bus v02 head v07 CSPICE")
     check(tuple(cams) == PIDS, "E020 dual-right order")
     for pid, c in cams.items():
         check((c.pid, c.pitch, c.bore, c.f, c.k, c.ns, c.nl, c.span) ==
               (pid, -.007, 2496., 701.57, 1.83e-5, 5064, 52224, (24, 5024)),
               "E020 native right calibration")
+
+
+def native(rt, cams):
+    # The borrowed constructor returns next_orbit.runtime.Cameras, not an E020 class.
+    check(hasattr(cams, "coverage"), "missing native coverage")
+    from next_orbit.runtime import Cameras, construct
+    _validate(rt, cams, Cameras, construct)
+    check(cams.model.sp.ktotal("ALL") == 12, "E020 native pool")
+
+
+def pair():
+    camera.selected((camera.ORBIT/"inputs.csv").read_bytes())
+    import spiceypy as sp
+    return camera.checked_pair(runtime(), sp, native)
 
 
 def arrays(cams, case):
@@ -89,8 +104,8 @@ def main():
     parser.add_argument("--released", type=Path, help="closed here")
     args = parser.parse_args()
     split, (dev,) = load_cases(args.released)
-    rt = runtime()
-    with (rt.pair() if args.shared is None else rt.pair(args.shared)) as cams:
+    check(args.shared is None, "E020 runtime forbids shared cache lookups")
+    with pair() as cams:
         print(json.dumps(generate(cams, split, 1, dev, args.verify), indent=2))
 
 
