@@ -4,7 +4,8 @@ import numpy as np
 from guarded_detail.operators import check, base, dual, factor, stress, need
 from guarded_detail import choose
 from guarded_detail.segments import window
-from .bank import ACTIVE, form
+from .bank import ACTIVE, form, INITIAL
+from .waves import pooled
 
 MODES=("nominal","stress","segment","calibrated")
 DELTA=.05
@@ -54,18 +55,26 @@ def apply(y,names,data,noise):
         raise ValueError("unregistered noise model")
     b,d,c,v,eig,fro=data
     allocated=CAL if noise=="calibrated" else 0.
-    cost=math.log(4*2*len(names)/(DELTA-allocated))
+    wave_share=0. if names==INITIAL else .008
+    cost=math.log(4*2*len(names)/(DELTA-allocated-wave_share))
     lo,hi=window(y) if noise=="calibrated" else dict(nominal=(0.,0.),stress=(1.,1.),
                                                       segment=(0.,1.))[noise]
     beta,p=schedule(names,eig,fro,cost)
     upper=envelope(beta,p,v,lo,hi)
+    keep=[]
+    if wave_share:
+        extra,bound,keep=pooled(y,b,lo,hi,wave_share)
+        d=np.concatenate([d,extra[None,:,:]])
+        c=np.column_stack((c,(dual(extra)*(y-b)).sum(axis=(-1,-2))))
+        upper=np.column_stack((upper,bound))
+        names=(*names,"waves")
     need(np.isfinite(upper).all(),"invalid envelope")
     safe=c-upper-1e-10
     step,note=choose(d,safe)
     proposed=b+step
     check(proposed)
     note.update(noise=noise,interval=[lo,hi],names=list(names),cost=cost,
-                group_delta=DELTA,calibration_delta=allocated,
+                group_delta=DELTA,calibration_delta=allocated,wave_delta=wave_share,waves=keep,
                 slopes=safe.tolist(),upper=upper.tolist(),
                 moved=bool(any(note["weights"])))
     return {"plane":b,"update":proposed},note

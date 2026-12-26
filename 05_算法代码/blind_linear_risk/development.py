@@ -27,15 +27,18 @@ def row(g,scene,mode,names,data):
     loss=metrics(np.stack((out["plane"]-v,out["update"]-v)))
     delta=loss[0]-loss[1]
     actual=np.sum((engine.dual(data[1])*(y-v)),axis=(-1,-2))
-    bad=np.max(actual-np.array(ds["upper"]))
-    return dict(group=g,family=scene["family"],regime=scene["regime"],mode=mode,
+    bad=np.max(actual-np.array(ds["upper"])[:,:len(names)])
+    record=dict(group=g,family=scene["family"],regime=scene["regime"],mode=mode,
                 lo=ds["interval"][0],hi=ds["interval"][1],
                 base0=loss[0,0],base1=loss[0,1],gain0=delta[0],gain1=delta[1],
                 lb0=ds["lb"][0],lb1=ds["lb"][1],step=int(ds["moved"]),
                 win=int(delta.min()>1e-8),harm=int(delta.min()<-1e-8),
                 overshoot=float(np.max(ds["lb"]-delta)),max_error_minus_upper=float(bad),
-                weights=json.dumps(dict(zip(names,ds["weights"],strict=True)),separators=(",",":")),
+                weights=json.dumps(dict(zip(ds["names"],ds["weights"],strict=True)),separators=(",",":")),
                 slopes=json.dumps(ds["slopes"],separators=(",",":")))
+    if "waves" in ds["names"]:
+        record["waves"]=','.join(map(str,ds["waves"]))
+    return record
 
 
 def run(names):
@@ -63,10 +66,10 @@ def report(rows):
 
 
 def main():
-    if len(sys.argv)!=3 or sys.argv[1] not in ("initial","active") or sys.argv[2] not in ("--record","--check"):
+    if len(sys.argv)!=3 or sys.argv[1] not in ("initial","second","third","active") or sys.argv[2] not in ("--record","--check"):
         raise SystemExit("development.py initial|active --check|--record")
     name=sys.argv[1]
-    rows=run(bank.INITIAL if name=="initial" else bank.ACTIVE)
+    rows=run(getattr(bank,name.upper()))
     report(rows)
     f=io.StringIO()
     out=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")

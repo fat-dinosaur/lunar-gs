@@ -5,7 +5,9 @@ from scipy.fft import dct
 from guarded_detail.operators import N, SIZE, S, E, dual, remove, factor, stress
 
 INITIAL=("low","band","outer","outer_band","detail")
-ACTIVE=INITIAL
+SECOND=("low","outer","detail","undo","east")
+THIRD=("low","anti","ring","hybrid","boost","detail")
+ACTIVE=THIRD
 
 
 def layout(name):
@@ -22,12 +24,33 @@ def layout(name):
     if name=="detail":
         h=(1.-gain)*np.exp(-.5*1.1**2*(f*f+g*g))
     mask=(r>0)&(r<=26)&(np.abs(h)>1e-6)
+    if name in ("undo","east"):
+        h=-gain
+        mask=(gain<-.055)&(r<36)
+        if name=="east":
+            mask=mask&(j>20)
     taper=np.clip((np.hypot(S,E)-20)/12,0.,1.) if name.startswith("outer") else np.ones(SIZE)
+    if name in ("anti","ring","boost"):
+        scale=(16+12*np.cos(f)+2*np.cos(2*f))*(16+12*np.cos(g)+2*np.cos(2*g))/900
+        h=-gain/scale
+        mask=(r>0)&(r<36)&(np.abs(gain)>.05)
+        if name=="ring":
+            taper=np.clip((np.hypot(S,E)-18)/14,0.,1.)
+        if name=="boost":
+            h=(1-gain)*np.clip((r-13)/10,0.,1.)*np.clip((40-r)/12,0.,1.)
+            mask=(r>=20)&(r<37)
+    if name=="inner":
+        h=.33*(1-gain)*np.exp(-.5*(f*f+g*g))
+        mask=(r>0)&(r<28)
+        taper=1-np.clip((np.hypot(S,E)-14)/12,0.,1.)
     return i[mask],j[mask],h[mask],taper
 
 
 def basis(name):
-    if name not in INITIAL:
+    if name=="hybrid":
+        outer,inner=basis("outer"),basis("inner")
+        return tuple(np.concatenate(pair) for pair in zip(outer,inner,strict=True))
+    if name not in INITIAL+SECOND+THIRD+("inner",):
         raise ValueError("unknown filter")
     i,j,h,win=layout(name)
     phi=dct(np.eye(N),type=2,axis=0,norm="ortho")
