@@ -1,0 +1,281 @@
+\section{What the object bound implies on the circle}
+\label{sec:carriers}
+
+The first missing moment determines the oscillation scale. We need
+both sides of the real line because the centering in
+\eqref{eq:zero} gives neither odd objects nor odd images.
+On $0<\theta<\pi$ put
+\[
+ \ell=\frac{1}{\omega'},\qquad
+ k=\sqrt{\frac{\pi\ell'\omega'}{8}},\qquad W_0=\sin\omega\,k.
+\]
+In fact, with $d=1-b^2\sin^2(\theta/2)$,
+\[
+ \omega'=\frac{b\cos(\theta/2)}{\sqrt d},\quad
+ \omega''=-\frac{bh^2\sin(\theta/2)}{2d^{3/2}},\quad
+ k^2=\frac{\pi h^2\tan(\theta/2)}{16d}.
+\]
+Thus $\ell$ increases from $1/b$ to infinity. For $y$ in that range write
+\[
+ \theta_y=\ell^{-1}(y),\qquad \nu(y)=\omega(\theta_y),\qquad
+ \phi(y)=\theta_y-y\nu(y).
+\]
+Then $\phi'=-\nu$ and $\phi''=-\omega'(\theta_y)/\ell'(\theta_y)<0$.
+
+\subsection{Local limits and filtering}
+For any of our uniformly bounded real sequences $X_R$, push forward
+$X_R(\pm Ry)\,dy$ by $y\mapsto(y,R\phi(y)\bmod 2\pi)$.
+With $X_R=1$ the measures converge locally to $dy\,d\alpha/(2\pi)$.
+Indeed, integration by parts kills each nonconstant harmonic of a
+smooth test since $\phi'\ne0$, and finite harmonic sums approximate
+continuous tests on each compact cylinder. By weak compactness and
+diagonal extraction, we can take a common subsequence for both
+signs, every field needed below and a compact exhaustion in $y$,
+preserving \eqref{eq:profiles}. Testing against absolute values
+in the unweighted limit shows that each limiting measure has a
+real density $p_\pm^X(y,\alpha)$ relative to $dy\,d\alpha/(2\pi)$,
+bounded by $\sup_R\|X_R\|_\infty$. In particular,
+\begin{equation}\label{eq:gamma}
+ \Gamma_{\pm,m}^X(y)
+ =\int_0^{2\pi}p_\pm^X(y,\alpha)e^{-im\alpha}
+                      \frac{d\alpha}{2\pi}
+ =\mathop{\rm w\!-\!lim}_{R\to\infty}
+             X_R(\pm Ry)e^{-imR\phi(y)} .
+\end{equation}
+Weak limits here are tested against smooth functions of compact
+support in $1/b<y<\infty$.
+
+For $m\ge1$, $\Gamma^X_{\pm,m}=0$ wherever $m\nu>B$ if $X_R\in X_B$.
+For example, a test $\chi$ for the minus sign leads to the frequency test
+\begin{equation}\label{eq:frequencytest}
+ \eta_R(\xi)=\int\chi(y)e^{-iR(m\phi(y)+y\xi)}\,dy .
+\end{equation}
+On a neighborhood of the entire closed band its first two derivatives
+and its value are $O_N(R^{-N})$ for every $N$ when $m\nu>B$ on the
+support. This follows by integration by parts in $y$, also after
+differentiation in $\xi$. Now use \eqref{eq:order}. Reflection
+gives the other sign.
+
+If smooth multipliers $J_R$ converge smoothly to $J$ on a common
+compact support, then
+\begin{equation}\label{eq:transfer}
+ \Gamma^{T_{J_R}X}_{\pm,m}(y)=J(\mp m\nu(y))\Gamma^X_{\pm,m}(y).
+\end{equation}
+We insert a common cutoff when needed. The kernels converge in
+$L^1$ by two integrations by parts, so we need only prove the rule
+for $J$. In the convolution at $-Ry$ with kernel variable $x$,
+change to $v=y+x/R$. At fixed $x$, the residual phase factor
+$e^{-imR(\phi(v-x/R)-\phi(v))}$ tends uniformly on the test support
+to $e^{-imx\nu(v)}$, and $\chi(v-x/R)\to\chi(v)$. The translated
+integrals are bounded by $\|\chi\|_1\sup_R\|X_R\|_\infty$. Integrate
+against the kernel by dominated convergence. At $+Ry$ the change
+is $v=y-x/R$, which reverses the frequency sign.
+
+\subsection{Recovering a positive frequency test}
+For a list of moments $w_j$ vanishing below $R$, set
+\[
+ \mathcal C_w[\chi]=\frac2\pi\sum_{j\ge R}w_j
+                \int_0^\pi\chi(\theta)\cos(j\theta)\,d\theta .
+\]
+Here $\chi$ extends smoothly and evenly to the circle. Let $\eta$
+be smooth with compact support in $\xi>0$. If $\mathsf S_R X=0$,
+use the two lists $u_j(X),v_j(X)$ to obtain
+\begin{equation}\label{eq:reconstructsingle}
+ 2\calP_X[\eta]=\mathcal C_v[\eta(\omega)]
+                 +\mathcal C_u[\eta(\omega)/(i\sin\omega)].
+\end{equation}
+The first term recovers $\eta(|\xi|)$ on the band and the second
+recovers its odd extension. For the reflected image in
+\eqref{eq:fields} the corresponding formula is
+\begin{equation}\label{eq:reconstructpair}
+ 2\calP_P[\eta]=\mathcal C_u[L_t^-(\omega)\eta(\omega)/m_t]
+                    -\mathcal C_y[\eta(\omega)/m_t] .
+\end{equation}
+Indeed, $i\sin\omega(L_t^--L_t^+)/m_t=2$ on the positive branch,
+and the two terms cancel on the negative branch. For the spatial
+reflections $X(-\cdot),P(-\cdot)$ conjugate the multipliers inside
+the brackets, keeping $\eta$ unchanged. This follows by reality
+even for complex tests.
+
+The tests in brackets vanish near $\theta=0$ and extend evenly at
+$\pi$. Their cosine series converge with every fixed number of
+derivatives when pulled back to the closed band by
+$\cos\theta=s(\xi)$. In fact the coefficients decrease faster than
+every power, whereas the fixed-order derivatives of $\cT_j$ on
+$[-1,1]$ grow at most polynomially. For example, differentiating
+$\cT_j(\cos\theta)=\cos(j\theta)$ gives
+$\cT_j'(\cos\theta)=j\sin(j\theta)/\sin\theta$, a sum of $j$
+complex exponentials multiplied by $j$. Pairing opposite
+frequencies gives a cosine polynomial of coefficient sum at most
+$j^2$. Iteration gives $\|\cT_j^{(m)}\|_\infty\le j^{2m}$ for
+$j\ge1$. The constant moment always vanishes. To justify the
+pairing up to the band edges, a $C^3$ function on $[-B,B]$ has a
+bounded $C^3$ extension to a fixed compact interval by attaching
+its degree-three Taylor polynomials with a cutoff. Use
+\eqref{eq:order} on this extension. Two such extensions with the
+same restriction differ by a function whose derivatives through
+order three vanish at the edges. Cutting that difference down to
+a shrinking band neighborhood gives $C^2$ norm tending to zero,
+by Taylor's formula. This proves independence of the extension
+and passage from partial sums, including any spectrum supported
+at $\pm B$.
+
+\subsection{Which harmonics can survive?}
+
+\begin{lemma}\label{lem:carriers}
+For a uniformly bounded sequence with $\mathsf S_R X_R=0$,
+all $\Gamma^X_{\pm,m}$ vanish for $m\ge2$. In the single-frame
+problem, writing $L=e^{i\pi/4}/\sqrt{2\pi\ell'\omega'}$, we have
+\begin{equation}\label{eq:carrierssingle}
+ \Gamma^F_{\pm,1}(y)=L\left(V\pm iA/\sin\omega\right).
+\end{equation}
+In the two-frame problem,
+\begin{equation}\label{eq:carrierspair}
+ \Gamma^P_{\pm,1}(y)=L\,\frac{L_{t_*}^{\pm}(\omega)A-Y}{m_{t_*}}.
+\end{equation}
+The right sides are initially distributions in the local coordinate
+$\theta=\theta_y$.
+\end{lemma}
+
+\begin{proof}
+Consider the minus sign and \eqref{eq:frequencytest}. We can cut
+off smoothly near nonpositive frequencies with an error smaller
+than any inverse power of $R$ in the pairing. Indeed, the minimum
+of $m\nu$ on the compact test support is positive. The cutoff can
+be chosen equal to one on the remaining part of the closed band,
+including $B$. For $m\ge2$, substitution in
+\eqref{eq:reconstructsingle} gives joint phases
+\[
+   -R(m\phi(y)+y\omega(\theta))\ \pm j\theta,\qquad j\ge R .
+\]
+Use the full circle, reflecting $\omega$ evenly on the support
+of the frequency cutoff. At $y$-stationarity we must have
+$\omega(|\theta|)=m\nu(y)$, so $|\theta|>\theta_y$ and
+$y\omega'(|\theta|)<1$. This precludes $\theta$-stationarity.
+For bounded $j/R$ compactness gives a gradient lower bound
+$c(R+j)$, and for large $j/R$ the $\theta$ derivative alone gives
+it. Integrating by parts along the gradient divided by its squared
+norm gives $O_N((R+j)^{-N})$ for every $N$, with no boundary
+term at $\pi$. The bound is summable against the moment bound of
+Lemma~\ref{lem:moment} and tends to zero after summation.
+
+For $m=1$ the unique $y$-stationary point is $\ell(\theta)$ and
+the phase $\phi(y)+y\omega(\theta)$ there equals $\theta$.
+On a compact interior subinterval containing all such angles
+from the test support in its interior,
+\begin{equation}\label{eq:stationary}
+ \eta_R(\omega)=
+ \frac{e^{-iR\theta+i\pi/4}}{\sqrt R}
+ \left(\chi(\ell)\sqrt{\frac{2\pi\ell'}{\omega'}}
+                 +O_{C^4}(R^{-1})\right).
+\end{equation}
+Here and below one can localize to that interval by a smooth
+cutoff identically one near those angles. On the complement,
+integration by parts gives rapid decay with any fixed number of
+derivatives. To see the uniform remainder, use
+\[
+ v=\operatorname{sgn}(y-\ell)
+          \sqrt{2(\theta-\phi(y)-y\omega(\theta))}
+\]
+near the critical point. This is a smooth coordinate with
+$dy/dv=\sqrt{\ell'/\omega'}$ at zero. The transformed amplitude
+has compact support and uniform smooth bounds, also after four
+parameter derivatives. For a smooth compactly supported amplitude
+$w$, Fourier inversion gives
+\[
+ \int e^{iRv^2/2}w(v)\,dv
+ = e^{i\pi/4}\sqrt{2\pi/R}
+    \int e^{-i\zeta^2/(2R)}\widehat w(\zeta)\frac{d\zeta}{2\pi}.
+\]
+The identity follows first with Gaussian damping by completing
+the square and then by dominated convergence. Replacing the last
+exponential by one costs at most $\zeta^2/(2R)$ in the integrand
+factor. This proves \eqref{eq:stationary} with the stated
+derivatives. Contributions away from the critical point remain
+rapidly decreasing even after removing the oscillatory prefactor.
+
+In \eqref{eq:reconstructsingle} and \eqref{eq:reconstructpair} the
+cosine at $R+j$ now leaves $e^{ij\theta}/2$ and
+$e^{-i(2R+j)\theta}/2$. After four integrations by parts the
+amplitude integrals are bounded by $C(1+j)^{-4}$ and
+$C(1+2R+j)^{-4}$, respectively. The frequency cutoff and all
+multipliers in these integrals have uniform smooth bounds for
+$t_R\to t_*$, including $t_*=0$. The normalized moments are at
+most $C\sqrt{1+j}$, so only the first exponential contributes
+in the limit and \eqref{eq:profiles} applies term by term.
+The factor after changing back to $dy=\ell'\,d\theta$ is
+\[
+ \frac12\,\frac2\pi\,\frac12\,
+        e^{i\pi/4}\sqrt{\frac{2\pi\ell'}{\omega'}}\frac1{\ell'}=L.
+\]
+This gives both identities for the minus sign. Applying the same
+argument to the spatial reflections gives the plus sign.
+\end{proof}
+
+\subsection{Separating the two objects}
+
+In the two-frame setting the lemma applied to $D$ and $Z$ in
+\eqref{eq:fields} removes the higher harmonics of these differences.
+For $m\ge2$ put $\zeta=\mp m\nu(y)$ at the respective sign.
+By \eqref{eq:transfer}, wherever $0<|\zeta|\le B$,
+\[
+ \begin{pmatrix}
+  1&-1\\ L_{t_*}^+(\zeta)&-L_{t_*}^-(\zeta)
+ \end{pmatrix}
+ \binom{\Gamma^F_{\pm,m}}{\Gamma^G_{\pm,m}}=0.
+\]
+Its determinant is $2i\sigma_{t_*}(\zeta)$, nonzero even at the
+auxiliary step $t_*=0$. Outside the band the harmonics vanish
+already. Hence each image separately has no higher harmonics.
+Knowing this property for $P$ alone would allow cancellation
+between the two images.
+
+If $\log a$ is integrable, the zero set of $H$ on the band
+has measure zero. Since $m\nu$ is a local diffeomorphism, its
+preimage of that set is null for each $m$. Thus
+\eqref{eq:transfer} removes the higher harmonics of each object
+as well, in either problem. Almost everywhere in $y$, the real
+density of $f$ is therefore
+\[
+ p^f_\pm(y,\alpha)=p_{\pm,0}^f(y)+2\re(\Gamma_{\pm,1}^f(y)e^{i\alpha}),
+ \qquad |p_{\pm,0}^f|+2|\Gamma_{\pm,1}^f|\le1/2 .
+\]
+The same applies to $g$. Without logarithmic integrability we
+use only the direct coefficient bound $1/2$. Define
+$\kappa=1$ if $\log a$ is integrable and $\kappa=2$ otherwise.
+By filtering, $|\Gamma^F_{\pm,1}|\le\kappa a/4$, and in the
+two-frame problem the same bound holds for $P$ since reflection
+interchanges the signs. Lemma~\ref{lem:carriers} now gives
+\begin{align}
+ |V\pm iA/\sin\omega|&\le\kappa a k
+                           &&\text{(single frame)},\label{eq:oneside}\\
+ |L_{t_*}^\pm(\omega)A-Y|&\le\kappa a m_{t_*}k
+                           &&\text{(two frames)}.\label{eq:twoside}
+\end{align}
+The matrices of the two equations in each case are invertible
+on each compact interior arc, so the distributions there are
+locally bounded functions. Subtraction and addition give
+\[
+ |A|\le\kappa a W_0,\qquad
+ |V|\le\kappa a k,\qquad |Y|\le C\kappa a\,\omega W_0
+\]
+for the corresponding lists. These bounds are integrable at both
+ends since $k$ has orders $\theta^{1/2}$ and
+$(\pi-\theta)^{-1/2}$. Real Taylor coefficients give the conjugate
+functions at negative angles.
+
+It remains to exclude distributions missed at the two endpoints.
+The difference of an original distribution and its integrable
+representative is supported at $0,\pi$. Such a distribution is
+a finite sum of point masses and their derivatives. Indeed, by
+its finite order, tests with sufficiently many vanishing derivatives
+at both points give zero after Taylor expansion and localization
+to shrinking neighborhoods. Its Fourier coefficients thus have
+the form $p_1(n)+(-1)^n p_2(n)$ for polynomials $p_1,p_2$.
+As $n\to-\infty$ these tend to zero, since the original distribution
+has no negative frequencies and the integrable representative has
+decaying coefficients. Taking even and odd indices forces both
+polynomials to vanish. Consequently $A,V$ or $A,Y$ belong to
+$H^1(\D)$, the analytic Hardy space with bounded radial $L^1$
+norms. In fact they are the Poisson extensions of the stated
+boundary functions, with convergence in $L^1$.

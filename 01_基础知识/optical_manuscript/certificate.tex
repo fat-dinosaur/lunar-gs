@@ -1,0 +1,174 @@
+\section{Integer certificate for the minimum}
+\label{sec:certificate}
+
+We prove \eqref{eq:certified} using the half-step formula
+\eqref{eq:halfstep}. The proof has two different quantifiers.
+For each bandwidth interval one feasible parameter suffices to
+bound the maximum from below. To bound the minimum from above
+we need one bandwidth at which \emph{every} parameter is covered.
+All decimals in this appendix denote exact rational numbers.
+
+\subsection{Quadrature with a known error sign}
+
+Write $\vartheta=2\psi$, $x=\cos\vartheta$, $s=(1-x)/2$ and put
+\[
+ A=p^2+\tfrac12,\qquad z=\frac1{2A},\qquad
+ \gamma=\frac{2\lambda p}{(1+\lambda^2)\sqrt A}.
+\]
+Up to a constant, $-\log D_\lambda(p,s)$ equals
+\[
+ -\log(1-zx)-\log\left(1-\gamma(1-zx)^{-1/2}\right).
+\]
+For $\lambda<1$, $0<z<1$ and
+$\gamma/\sqrt{1-z}=2\lambda/(1+\lambda^2)<1$. The binomial
+and logarithm series therefore give a uniformly absolutely
+convergent power series for $|x|\le1$ with nonnegative
+nonconstant coefficients, by convergence of the majorants
+at $x=1$.
+
+Use $N=64$ and the following equally weighted multisets of angles,
+with their respective normalized arithmetic means
+\[
+ \mathcal G=\{(j+1/2)\pi/N:0\le j<N\},\qquad
+ \mathcal L=\{j\pi/N:0\le j<2N\}.
+\]
+For odd powers of $x$, both means and the continuous mean vanish.
+For an even power use
+\[
+ \cos^{2m}\vartheta=2^{-2m}\binom{2m}{m}
+ +\sum_{k=1}^m 2^{1-2m}\binom{2m}{m-k}\cos(2k\vartheta).
+\]
+The nonconstant coefficients decrease with $k$. The $\mathcal G$
+mean of $\cos(2k\vartheta)$ is zero unless $N$ divides $k$, when
+it equals $(-1)^{k/N}$, by the geometric sum. Thus its difference
+from the continuous mean for the even power is an alternating
+sum starting with a negative term, hence nonpositive. For
+$\mathcal L$ each retained harmonic has mean one, giving the
+opposite inequality. Apply these inequalities termwise to
+$-\log D_\lambda$ and exponentiate. With
+$s_j=(1-\cos\vartheta_j)/2$ we obtain
+\begin{equation}\label{eq:quadrature}
+ \frac12\left(\prod_{j\in\mathcal G}D_\lambda(p,s_j)\right)^{-1/(2N)}
+ \le Q_\lambda\le
+ \frac12\left(\prod_{j\in\mathcal L}D_\lambda(p,s_j)\right)^{-1/(4N)} .
+\end{equation}
+Here the products range over the angles with multiplicity.
+Continuity extends the lower bound to $\lambda=1$ since all
+$\mathcal G$ nodes have $s_j>0$. The upper bound will only
+be used for $\lambda<1$.
+
+\subsection{Integer interval operations}
+Let $T=10^{16}$ and store the endpoints for $h,p,\lambda,x,s$
+as integers in units of $1/T$. Write
+$I(n)=\lfloor\sqrt n\rfloor$ for the nonnegative integer square
+root. The following instructions determine all the products
+without floating point arithmetic.
+
+\paragraph{Nodes.}
+Start with $[0,0]$ for $\mathcal G$ and the two intervals
+$[-T,-T],[T,T]$ for $\mathcal L$. Perform six rounds. In each
+round replace each $[l,u]$ by $[a,b]$ and $[-b,-a]$, where
+\[
+ a=I\left(\left\lfloor(T+l)T/2\right\rfloor\right),\qquad
+ b=\min\left\{T,I\left(\left\lfloor(T+u)T/2\right\rfloor\right)+1\right\}.
+\]
+The half-angle formula gives the required cosine multisets by
+induction, retaining both children even at zero. Finally replace
+$[l,u]$ by $[\lfloor(T-u)/2\rfloor,\lceil(T-l)/2\rceil]$
+to enclose each $s_j$.
+
+\paragraph{Products.}
+For a bandwidth interval $h\in[l/T,u/T]$ define
+\[
+ P(n)= I\left(\left\lfloor\frac{(Tn)^2}{T^2-n^2}\right\rfloor\right),
+ \qquad p_-=P(l),\quad p_+=P(u)+1 .
+\]
+These enclose $Tp$ by monotonicity. Let $L=T\lambda$ be the
+chosen integer, $0\le L\le T$. The function $D_\lambda$ increases
+with $s$, since its derivative is
+$1+\lambda^2-\lambda p/\sqrt{p^2+s}>0$. Therefore use the upper
+node endpoint $n$ for an upper product and the lower endpoint
+for a lower product. At $s=n/T$ the difference
+$p-\lambda\sqrt{p^2+s}$ is nondecreasing in $p$. An enclosing
+interval for $T$ times this difference is $[a,b]$ where
+\[
+ \begin{aligned}
+ a&=p_--\left\lceil\frac{L\big(I(p_-^2+Tn)+1\big)}{T}\right\rceil,\\
+ b&=p_+-\left\lfloor\frac{L\,I(p_+^2+Tn)}{T}\right\rfloor .
+ \end{aligned}
+\]
+For an upper factor take $Tn+\max(a^2,b^2)$. For a lower factor
+take $Tn+\min(a^2,b^2)$, replacing the minimum by zero if
+$a\le0\le b$. These bound $T^2D_\lambda$ on the required side.
+Write $P_G(l,u,L)$ for the product of the $N$ upper factors on
+$\mathcal G$ and $P_L(l,u,L)$ for the product of the $2N$ lower
+factors on $\mathcal L$.
+
+\subsection{Lower bound for every bandwidth}
+
+Set $b_-=88817795$, $b_+=88817797$ and $d=10^8$.
+Section~\ref{sec:ratio} covers the tails, since
+$9d^2>11b_-^2$ and $4d^2>5b_-^2$. The following recursion covers
+the closed middle interval. Start at $(l,u,k)=(T/10,3T/5,0)$
+and perform these operations at each node.
+\begin{enumerate}
+ \item Put $m=\lfloor(l+u)/2\rfloor$ and choose
+ \[
+   L=\min\{T,85112\,T/10^6+\lfloor205m/100\rfloor\}.
+ \]
+ Verify $0\le L\le T$.
+ \item If $P_G(l,u,L)(2b_-)^{2N}<(Td)^{2N}$, accept this leaf.
+ \item Otherwise require $l<m<u$ and $k<45$, failing the
+ certificate if either condition fails. Check both
+ $(l,m,k+1)$ and $(m,u,k+1)$.
+\end{enumerate}
+The recursion accepts $10\,772$ leaves in $21\,543$ visits with
+maximum depth $24$. The check on an accepted interval, combined
+with \eqref{eq:quadrature}, proves $Q\ge Q_{L/T}>b_-/d$ there.
+The intervals share their endpoints. The trial rule requires no
+estimate of the distance to the maximizing parameter.
+
+\subsection{Upper bound covering every parameter at one bandwidth}
+
+Take $h=0.318963$, $\lambda_c=0.738986$ and
+$\lambda_\pm=\lambda_c\pm10^{-5}$. Put $l=u=hT$ and $D=10^{13}$.
+The table gives integer bounds for $D Q_\lambda$.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Parameter & Lower integer $a$ & Upper integer $b$\\
+\midrule
+$\lambda_-$ & 8881779602538 & 8881779602541\\
+$\lambda_c$ & 8881779602913 & 8881779602916\\
+$\lambda_+$ & 8881779602628 & 8881779602631\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each row can be verified directly with $L=T\lambda$ by the
+two strict integer inequalities
+\[
+ P_G(l,u,L)(2a)^{2N}<(TD)^{2N},\qquad
+ P_L(l,u,L)(2b)^{4N}>(TD)^{4N}.
+\]
+They imply the table by \eqref{eq:quadrature}. The central lower
+bound exceeds both endpoint upper bounds. Thus the minimum of
+the strictly convex reciprocal lies between the endpoints.
+
+Let $F=8881779602916/D$ and $E=8881779602538/D$. On the right
+half of the interval, write $\lambda=\lambda_c+r10^{-5}$ with
+$0\le r\le1$. Extending the secant from the left endpoint through
+the center gives
+\[
+ \frac1{Q_\lambda}\ge
+       \frac{1+r}{Q_{\lambda_c}}-\frac{r}{Q_{\lambda_-}}
+       \ge\frac{1+r}{F}-\frac rE\ge\frac2F-\frac1E .
+\]
+The right endpoint gives the same estimate on the left half.
+Since $2E>F$ and $dFE<b_+(2E-F)$ by integer multiplication,
+\[
+   Q(B,1/2)\le\frac{FE}{2E-F}<\frac{b_+}{d}.
+\]
+Together with the lower bound this proves \eqref{eq:certified}.
+The specific quadrature order, trial rule and witness are choices
+for the finite verification. No numerical search result is used
+as an inequality.
