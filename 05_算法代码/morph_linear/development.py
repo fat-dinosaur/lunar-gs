@@ -82,8 +82,8 @@ def report(rows):
 
 
 def main():
-    if not __debug__ or len(sys.argv)!=3 or sys.argv[1] not in ("first","second","active") or sys.argv[2] not in ("--record","--check"):
-        raise SystemExit("development.py first|second|active --record|--check")
+    if not __debug__ or len(sys.argv)!=3 or sys.argv[1] not in ("first","second","third","active") or sys.argv[2] not in ("--record","--check"):
+        raise SystemExit("development.py first|second|third|active --record|--check")
     name=sys.argv[1]
     rows=run(getattr(contrasts,name.upper()))
     report(rows)

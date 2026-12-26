@@ -2,7 +2,7 @@
 import numpy as np
 from guarded_detail import bank as rays
 from guarded_detail.operators import check,need
-from .contrasts import calibrated,triple,ACTIVE
+from .contrasts import calibrated,triple,ACTIVE,THIRD
 from .local_metric import gram,inner
 
 CUT=1.e-8
@@ -12,6 +12,11 @@ TINY=1.e-10
 def select(b,d,slopes,meta,goal):
     need(goal in ("signed","strict"),"unknown amplitude target")
     m=rays(len(d))
+    if tuple(meta["names"][:-1])==THIRD:
+        eye=np.eye(len(d))
+        more=[t*v+(1.-t)*w for j,v in enumerate(eye) for k,w in enumerate(eye)
+              if j!=k for t in (1/16,1/64,1/256,1/1024)]
+        m=np.concatenate((m,more))
     g=triple(d).reshape(3,len(d),-1)@d.reshape(len(d),-1).T
     g=(g+g.transpose(0,2,1))/2
     a=slopes@m.T

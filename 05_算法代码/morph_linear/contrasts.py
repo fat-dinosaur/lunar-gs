@@ -6,12 +6,13 @@ import numpy as np
 from guarded_detail.operators import SIZE,check,base,dual,factor,stress,need
 from guarded_detail.segments import window
 from blind_linear_risk import waves,engine
-from .spatial import LOCAL,material,build
+from .spatial import LOCAL,LOW,EDGE,material,build
 from .local_metric import gram,inner
 
 FIRST=("detail","boost","east_boost")
 SECOND=FIRST+LOCAL
-ACTIVE=SECOND
+THIRD=FIRST+LOW+EDGE+("col",)
+ACTIVE=THIRD
 PHASE=.008
 COST_PAD=1.e-10
 
@@ -84,6 +85,12 @@ def calibrated(y,noise,names):
     v=np.stack([(L(q)**2).sum(axis=(-1,-2)) for L in (factor,stress)])
     e,n=zip(*(summary(name) for name in names),strict=True)
     beta,p=engine.schedule(names,e,np.stack(n,axis=-1),cost)
+    if names==THIRD:
+        for j,name in enumerate(names):
+            if name in EDGE or name=="col":
+                beta[:,:,j]*=2.
+                temp=beta[:,:,j]
+                p[:,:,j]=temp*(cost-np.log1p(-e[j]/temp[:,:,None]).sum(axis=-1))
     upper=engine.envelope(beta,p,v,lo,hi)
     extra,u,keep=phases(y,b,lo,hi)
     d=np.concatenate((d,extra[None]))
