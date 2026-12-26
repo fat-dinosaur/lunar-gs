@@ -1,0 +1,153 @@
+{
+  "checks": [
+    {
+      "atol": 0,
+      "path": [
+        "windows"
+      ],
+      "run": "E022",
+      "value": 364
+    },
+    {
+      "atol": 0,
+      "path": [
+        "statuses"
+      ],
+      "run": "E022",
+      "value": {
+        "ambiguous": 1,
+        "height_limit": 1,
+        "line_limit": 3,
+        "ok": 307,
+        "weak": 52
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "conclusions"
+      ],
+      "run": "E022",
+      "value": {
+        "primary": false,
+        "primary_reverse": false,
+        "secondary": false,
+        "traditional": true
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "primary",
+        "binary64"
+      ],
+      "run": "E022",
+      "value": {
+        "abs_delta_m": 1.7618902199363657e-18,
+        "decision_differs": false,
+        "net_m": 0.0011406237388628042,
+        "passes": false,
+        "reverse_passes": false
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "traditional",
+        "flags"
+      ],
+      "run": "E022",
+      "value": {
+        "prior_vs_traditional": true,
+        "traditional_vs_gs": true,
+        "traditional_vs_p_gs": true,
+        "traditional_vs_stereo": true
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "secondary",
+        "flags"
+      ],
+      "run": "E022",
+      "value": {
+        "gs_vs_p_gs": false,
+        "p_direct_vs_p_gs": false,
+        "p_inverse_vs_p_gs": false,
+        "prior_vs_p_gs": false,
+        "stereo_vs_p_gs": true,
+        "traditional_vs_p_gs": false
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "groups",
+        "same_disc",
+        "common",
+        "methods",
+        "traditional",
+        "service5"
+      ],
+      "run": "E022",
+      "value": 1.4478284242404638
+    },
+    {
+      "atol": 0,
+      "path": [
+        "groups",
+        "same_disc",
+        "common",
+        "methods",
+        "gs",
+        "service5"
+      ],
+      "run": "E022",
+      "value": 1.479791897689328
+    },
+    {
+      "atol": 0,
+      "path": [
+        "groups",
+        "same_disc",
+        "common",
+        "methods",
+        "prior",
+        "service5"
+      ],
+      "run": "E022",
+      "value": 1.4809325214281908
+    },
+    {
+      "atol": 0,
+      "path": [
+        "groups",
+        "same_disc",
+        "common",
+        "methods",
+        "stereo",
+        "service5"
+      ],
+      "run": "E022",
+      "value": 1.4917658086870034
+    },
+    {
+      "atol": 0,
+      "path": [
+        "groups",
+        "same_disc",
+        "common",
+        "methods",
+        "p_gs",
+        "service5"
+      ],
+      "run": "E022",
+      "value": 1.480460690182122
+    }
+  ],
+  "id": "C029",
+  "kind": "observation",
+  "limitations": "仅为 13 轨固定计价的相对高差。未服务边和超限误差计 5 m。不能外推到绝对高程、未观测区或其他定位误差。已消费的测高读数不对外复现，公开表仅能复核汇总。",
+  "statement": "EIMMARTA 的 364 窗中 307 窗给出预测。相对先验，局部泼溅的同帧直径 5 m 圆盘高差损失降低约 1.14 mm，未过 10 mm 门槛。稳健局部平面相对四个指定方法均获超过 10 mm 的改进。"
+}

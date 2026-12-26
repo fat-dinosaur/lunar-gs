@@ -1,0 +1,202 @@
+{
+  "checks": [
+    {
+      "atol": 0,
+      "path": [
+        "n"
+      ],
+      "run": "E024",
+      "value": 64
+    },
+    {
+      "atol": 0,
+      "path": [
+        "scenes"
+      ],
+      "run": "E024",
+      "value": 512
+    },
+    {
+      "atol": 0,
+      "path": [
+        "hard_gate"
+      ],
+      "run": "E024",
+      "value": true
+    },
+    {
+      "atol": 0,
+      "path": [
+        "h1"
+      ],
+      "run": "E024",
+      "value": true
+    },
+    {
+      "atol": 0,
+      "path": [
+        "h2"
+      ],
+      "run": "E024",
+      "value": true
+    },
+    {
+      "atol": 0,
+      "path": [
+        "h3"
+      ],
+      "run": "E024",
+      "value": true
+    },
+    {
+      "atol": 0,
+      "path": [
+        "counts"
+      ],
+      "run": "E024",
+      "value": {
+        "initial": {
+          "actual": 0,
+          "certified": null,
+          "contrast": 0,
+          "height": 0,
+          "joint": null,
+          "motion": 0,
+          "recovered": 0
+        },
+        "shift": {
+          "actual": 64,
+          "certified": 63,
+          "contrast": 64,
+          "height": 64,
+          "joint": 63,
+          "motion": 64,
+          "recovered": 64
+        },
+        "shift_fixed": {
+          "actual": 59,
+          "certified": 44,
+          "contrast": 61,
+          "height": 64,
+          "joint": 44,
+          "motion": 64,
+          "recovered": 60
+        },
+        "soft": {
+          "actual": 59,
+          "certified": 40,
+          "contrast": 61,
+          "height": 64,
+          "joint": 40,
+          "motion": 64,
+          "recovered": 60
+        }
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "paired",
+        "shift_minus_soft",
+        "joint"
+      ],
+      "run": "E024",
+      "value": {
+        "gained": [
+          1,
+          3,
+          6,
+          8,
+          9,
+          15,
+          16,
+          17,
+          18,
+          20,
+          22,
+          25,
+          29,
+          33,
+          35,
+          40,
+          41,
+          43,
+          45,
+          57,
+          60,
+          62,
+          63
+        ],
+        "losses": 0,
+        "lost": [],
+        "net": 23,
+        "ties": 41,
+        "wins": 23
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "paired",
+        "shift_minus_shift_fixed",
+        "joint"
+      ],
+      "run": "E024",
+      "value": {
+        "gained": [
+          3,
+          6,
+          8,
+          9,
+          15,
+          16,
+          17,
+          20,
+          22,
+          29,
+          33,
+          35,
+          40,
+          43,
+          45,
+          57,
+          60,
+          62,
+          63
+        ],
+        "losses": 0,
+        "lost": [],
+        "net": 19,
+        "ties": 45,
+        "wins": 19
+      }
+    },
+    {
+      "atol": 0,
+      "path": [
+        "paired",
+        "shift_minus_soft",
+        "actual"
+      ],
+      "run": "E024",
+      "value": {
+        "gained": [
+          22,
+          28,
+          40,
+          57,
+          63
+        ],
+        "losses": 0,
+        "lost": [],
+        "net": 5,
+        "ties": 59,
+        "wins": 5
+      }
+    }
+  ],
+  "id": "C030",
+  "kind": "simulation",
+  "limitations": "同一人工生成族的新样本。每票要求四个强材质场景全过，另四景只参加硬要求。变更包含多项约束。不能据此推断实拍精度、真实相机误差或高斯表示优劣。",
+  "statement": "同一批 64 组中，原法、只更新保证和重求动作的联合通过数为 40、44、63，实际通过数为 59、59、64。三项预定工程门槛均通过。"
+}
