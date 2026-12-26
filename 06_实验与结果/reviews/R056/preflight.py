@@ -6,8 +6,8 @@ from pathlib import PurePosixPath
 import re
 import subprocess
 
-from declarations import ORBIT, fixed, instruments, orbit_geometry
-from frozen import GEO, HERE, ROOT, SCHEMA, VIEWS, compare, encode, require, sha
+from declarations import ORBIT, fixed, instruments
+from frozen import GEO, HERE, ROOT, SCHEMA, VIEWS, OLD, REV as REGION_REV, compare, encode, require, sha
 from published import IMAGE, PROTOCOL, migrate, protocol, sources
 
 
@@ -74,21 +74,33 @@ def assets(files,white):
     return labels|runtime
 
 
+REV = "9695b6c07f5d6b503ead7c61a1117e662bd7ce61"
+WHITE_SHA = "2c6a822d3952dfbd1b40e9c3b360a0d58258c8640880183bf32e5c664604348d"
+
+
 def inventory():
-    raise PermissionError("Pending E020 whitelist, gate schema and complete source revision")
+    return _verify(REV,WHITE_SHA)
 
 
 def _verify(rev,white_sha):
-    files = sources()
+    from connections import checks, GATE
+    files = sources(latest=True)
     horizontal = fixed(files)
-    require(protocol(files) and migrate(files),"published contract drift")
-    orbit_geometry(files)
+    protocol(files)
+    migrate(files)
+    actors = checks(files)
+    require(encode(actors)==(HERE/"connections.json").read_bytes(),"public interfaces")
     raw = git("cat-file","blob",rev+":"+STAGE+"whitelist.json")
     require(sha(raw)==white_sha,"unregistered stage declarations")
     white = json.loads(raw)
     require(encode(white)==raw and not white["at_freeze"],"noncanonical or unfinished source list")
     names = sorted([*white["fixed"],PROTOCOL,*(STAGE+n for n in NAMES)])
-    require(len(names)==len(set(map(str.casefold,names))),"duplicate source")
+    require(len(names)==len(set(map(str.casefold,names)))==79 and len(white["fixed"])==73,
+            "duplicate or missing source")
+    parent,child = white["ancestry"]
+    require(child==REGION_REV and len(white["objects"])==13 and
+            git("rev-list","--parents","-n","1",child).decode().split()==[child,parent],
+            "handoff history")
     blobs(files,rev,names,white["objects"])
     src = {k:sha(files[k]) for k in names}
     require(all(src[k]==v for k,v in white["fixed"].items()) and
@@ -100,13 +112,21 @@ def _verify(rev,white_sha):
         require(literal(source,k)==v,"stage field "+k)
     require(any(isinstance(f,ast.FunctionDef) and f.name=="read_windows" for f in
                 ast.parse(files[ORBIT+"support.py"]).body),"missing window adapter")
+    require(literal(source,"ARTIFICIAL")==GATE and literal(source,"PRIMARY")==
+            dict(grail="lro_sm_25_grgm900c_l600.bsp",v02="e020_v02.bc",v07="lrolc_2012213_2012245_v07.bc"),
+            "stage gate and main solution")
     inputs = assets(files,white)
+    prior = json.loads(files[OLD+"pins.json"])["inputs"]
+    require({k:v for k,v in prior.items() if k.startswith(RUNTIME)}==
+            {k:v for k,v in inputs.items() if k.startswith(RUNTIME)},"runtime inventory")
     deps = dependencies(files,src)
+    require(deps==actors["dependencies"] and len(inputs)==28,"dependency counts")
     pins = dict(image=rev,files=src,inputs=inputs)
     audit = dict(revision=rev,allowlist_sha256=white_sha,source_count=len(src),
                  asset_count=len(inputs),gate_schema=literal(source,"ARTIFICIAL"),
                  dependencies=deps,sources_sha256=sha(encode(src)),assets_sha256=sha(encode(inputs)),
                  declarations=horizontal,history_count=len(white["objects"]),pins_sha256=sha(encode(pins)),
+                 interface_sha256=sha(encode(actors)),stage_keys={STAGE+n:src[STAGE+n] for n in NAMES},
                  assets_opened=False,stage_executed=False,official_review=False)
     return files,pins,audit
 
