@@ -12,7 +12,8 @@ W = S//64
 XY = list(product(range(14, 19), repeat=2))
 LOCAL = list(product(range(-13, 14), repeat=2))  # y, x
 CHOICES = {"patch": ["patch"], "trend": ["trend"], "order": ["order"],
-           "bands": ["square", "round"], "core": ["square_core", "round_core"]}
+           "bands": ["square", "round"], "core": ["square_core", "round_core"],
+           "linear": ["linear"], "soft": ["soft"], "exact": ["exact"]}
 COLS = (12, 20, 8, 24, 4, 28)
 
 
@@ -25,9 +26,9 @@ def ix(y, x):
     return 27*(y+13)+x+13
 
 
-@lru_cache(maxsize=7)
+@lru_cache(maxsize=10)
 def direct(kind):
-    radial = kind not in ("patch", "trend")
+    radial = kind in ("order", "square", "round", "square_core", "round_core")
     n = 743 if radial else 729
     edges = {}
     def edge(u, v, cost):
@@ -41,7 +42,12 @@ def direct(kind):
         if kind != "patch":
             for a, b in ((x, y), (y, x)):
                 for p, q in product((-1, 1), repeat=2):
-                    edge(i, ix(p*a, q*b), 24)
+                    fee = 24
+                    if kind == "linear":
+                        fee = min(24, 39-3*m)
+                    if kind in ("soft", "exact"):
+                        fee = min(24, max(8 if kind == "soft" else 0, 36-4*m))
+                    edge(i, ix(p*a, q*b), fee)
         if radial:
             r = isqrt(x*x+y*y)
             a = b = min(13, r) if "round" in kind else m
@@ -63,11 +69,13 @@ def direct(kind):
 
 def warm():
     """Compare all leaf distances independently using plain array indexing."""
-    from shape_continuum.kernel import graph
+    from shape_continuum.kernel import graph, grid_cost, _toll, SUPPLEMENT
     for kinds in CHOICES.values():
         for kind in kinds:
             _, d = direct(kind)
             model = graph(kind)
+            if kind in SUPPLEMENT:
+                require(grid_cost(True, _toll(kind))*np.int64(W) == d, "all-pairs symmetries")
             for k, (cx, cy) in enumerate(XY):
                 def coordinate(y, x):
                     return ix(max(-13, min(13, y-cy)), max(-13, min(13, x-cx)))

@@ -8,6 +8,12 @@ with Path(__file__).with_name("development.csv").open(encoding="utf8", newline="
 
 if len(data) != 308:
     raise ValueError("incomplete replay")
+second = Path(__file__).with_name("additional.csv")
+if second.is_file():
+    with second.open(encoding="utf8", newline="") as f:
+        data.extend(csv.DictReader(f))
+    if len(data) != 440:
+        raise ValueError("incomplete supplement")
 print("method layer valid moved sign fixedXY directionQuarter guaranteedQuarter joint",
       "centerWorse any99Worse meanHeight_m meanEdge_m meanD_m minBound minActual centersRange")
 for method in dict.fromkeys(d["family"] for d in data):

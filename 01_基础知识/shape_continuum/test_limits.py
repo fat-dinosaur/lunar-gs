@@ -1,8 +1,9 @@
 """Analytic boundaries, no E016 samples."""
 import unittest
-from develop import (FAMILIES, np, T, check, estimate, peak_bytes, warm, sys)
+from develop import (FAMILIES, SUPPLEMENT, np, T, check, estimate, peak_bytes, warm, sys)
 from shape_evidence.support import X, Y
 
+FAMILIES = (*FAMILIES, *SUPPLEMENT)
 Z = (X-2*Y+16)/64
 D = np.maximum(abs(X-16), abs(Y-16))
 

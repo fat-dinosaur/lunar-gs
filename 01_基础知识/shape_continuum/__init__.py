@@ -3,9 +3,9 @@ from dataclasses import dataclass
 import numpy as np
 from shape_evidence import solve
 from shape_evidence.support import (Support, check, inputs, SIGNS, J)
-from .kernel import FAMILIES, BOUNDARY, CROPS, EXPAND, D2, graph, close
+from .kernel import FAMILIES, SUPPLEMENT, BOUNDARY, CROPS, EXPAND, D2, graph, close
 
-__all__ = ["estimate", "estimate_codes", "FAMILIES"]
+__all__ = ["estimate", "estimate_codes", "FAMILIES", "SUPPLEMENT"]
 
 
 @dataclass
@@ -19,7 +19,7 @@ class Block:
 
 def branches(z, lower, upper, family):
     """Yield compact, exact endpoint fields in signed-amplitude coordinates."""
-    if family not in FAMILIES:
+    if family not in FAMILIES and family not in SUPPLEMENT:
         raise ValueError("unknown continuous family")
     for sign in SIGNS:
         a, b = (lower-z, upper-z) if sign == 1 else (z-upper, z-lower)
@@ -34,7 +34,7 @@ def branches(z, lower, upper, family):
         l = l[keep]
         h = b.ravel()[CROPS[keep]]
         h[:, BOUNDARY] = 0
-        for kind in FAMILIES[family]:
+        for kind in FAMILIES.get(family, (family,)):
             model = graph(kind)
             lo = -close(-l, model, True)
             hi = close(h, model, False)

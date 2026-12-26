@@ -25,7 +25,18 @@ FAMILIES = {"patch": ("patch",), "trend": ("trend",), "order": ("order",),
             "bands": ("square", "round"), "core": ("square_core", "round_core")}
 
 
-def grid_cost(trend):
+SUPPLEMENT = ("linear", "soft", "exact")
+
+
+def _toll(kind):
+    if kind not in SUPPLEMENT:
+        return None
+    if kind == "linear":
+        return np.minimum(24, 3*(13-CHEB))
+    return np.clip(4*(9-CHEB), 8 if kind == "soft" else 0, 24)
+
+
+def grid_cost(trend, charge):
     """Cost in 1/64 m ticks. Rows are sources, columns destinations."""
     def d(x):
         return abs(x[:, None]-x)
@@ -33,7 +44,8 @@ def grid_cost(trend):
         return 14*(d(DX)+d(DY))
     a, b = np.minimum(abs(DX), abs(DY)), CHEB
     potential = -5*(a+b)
-    return (np.minimum(9*(d(DX)+d(DY)), 24+9*(d(a)+d(b)))
+    fee = 24 if charge is None else np.minimum(charge[:, None], charge)
+    return (np.minimum(9*(d(DX)+d(DY)), fee+9*(d(a)+d(b)))
             + potential[None, :] - potential[:, None])
 
 
@@ -44,6 +56,7 @@ class Graph:
     leave: np.ndarray | None
     to_leaf: np.ndarray
     to_center: np.ndarray
+    fee: np.ndarray | None
 
 
 def layer_indices(kind):
@@ -55,13 +68,14 @@ def layer_indices(kind):
     return near, far, gap
 
 
-@lru_cache(maxsize=7)
+@lru_cache(maxsize=10)
 def graph(kind):
     """Build the distance factors once. No height-dependent caches."""
     trend = kind != "patch"
-    cost = grid_cost(trend)
+    fee = _toll(kind)
+    cost = grid_cost(trend, fee)
     enter = leave = None
-    if kind not in ("patch", "trend"):
+    if kind not in ("patch", "trend") and fee is None:
         near, far, gap = layer_indices(kind)
         # f_i -> g_far(i) costs 0. g_near(i) -> f_i costs gap_i.
         enter = np.column_stack([cost[:, far == k].min(1) for k in range(14)])
@@ -78,7 +92,8 @@ def graph(kind):
         enter, leave = enter.astype(np.int64)*U, leave.astype(np.int64)*U
     anchor, leaf = EXPAND[:, :, [16]], EXPAND[:, :, J]
     return Graph(trend, enter, leave, cost[anchor, leaf].astype(np.int64)*U,
-                 cost[leaf, anchor].astype(np.int64)*U)
+                 cost[leaf, anchor].astype(np.int64)*U,
+                 None if fee is None else fee.astype(np.int64)*U)
 
 
 def _axis(x, step):
@@ -94,7 +109,13 @@ def close(bounds, model, reverse):
     t = (bounds-potential).reshape(-1, SIDE, SIDE)
     t = _axis(_axis(t, step).transpose(0, 2, 1), step).transpose(0, 2, 1)
     out = t.reshape(-1, K)+potential
-    if model.trend:
+    if model.fee is not None:
+        # Pay for a symmetry move either at the destination or at the source.
+        out = np.minimum(out, out[:, ORBITS].min(1)+model.fee)
+        src = (bounds-potential+model.fee).reshape(-1, SIDE, SIDE)
+        src = _axis(_axis(src, step).transpose(0, 2, 1), step).transpose(0, 2, 1)
+        out = np.minimum(out, (src.reshape(-1, K)+potential)[:, ORBITS].min(1))
+    elif model.trend:
         out = np.minimum(out, out[:, ORBITS].min(1)+24*U)
     if model.enter is not None:
         enter, leave = ((model.leave.T, model.enter.T) if reverse else (model.enter, model.leave))

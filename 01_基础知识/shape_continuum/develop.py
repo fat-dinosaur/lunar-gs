@@ -21,7 +21,7 @@ from shape_evidence import estimate as baseline
 from shape_evidence.outer import outer
 from shape_evidence.support import T, CENTERS, INNER, RING
 
-from shape_continuum import estimate, FAMILIES
+from shape_continuum import estimate, FAMILIES, SUPPLEMENT
 from guarded_relief import verify_optimum
 from paired_relief import generate
 from changes import extra
@@ -50,12 +50,12 @@ def peak_bytes():
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*(1 if sys.platform == "darwin" else 1024)
 
 
-def predict_pair(codes, initial):
+def predict_pair(codes, initial, methods=METHODS):
     start = perf_counter()
     lo, hi = outer(codes).envelope_m()
     time = {"outer": perf_counter()-start}
     answers = {}
-    for family in METHODS:
+    for family in methods:
         start = perf_counter()
         fn = baseline if family in ("box", "annulus") else estimate
         try:
@@ -92,12 +92,13 @@ def grade(group, scene, lo, hi, answers):
     rows = []
     for family, result in answers.items():
         out = dict(group=group, level=scene["level"], family=family)
-        if family in FAMILIES:
+        if family in CHOICES:
             for kind in CHOICES[family]:
                 if kind not in memberships:
                     memberships[kind] = i in replay(z, actual, actual, kind, sign)
             if not any(memberships[k] for k in CHOICES[family]):
-                require(group == "new2" and family in ("core", "bands"), "uncovered registered case")
+                require((group == "new2" and family in ("core", "bands")) or
+                        (group.startswith("new") and family in SUPPLEMENT), "uncovered registered case")
                 out.update(status="outside" if result else "outside_empty")
                 rows.append(out)
                 continue
@@ -140,12 +141,12 @@ def cases():
     yield from extra()
 
 
-def run():
+def run(methods=METHODS):
     warm()
     times, rows = [], []
     for group, scene in cases():
         initial = scene["initial_m"]
-        lo, hi, answers, ms = predict_pair(scene["codes"], initial)
+        lo, hi, answers, ms = predict_pair(scene["codes"], initial, methods)
         start = perf_counter()
         check(np.int64(initial*T), np.int64(lo*T), np.int64(hi*T),
               {k: v for k, v in answers.items() if v is not None})
@@ -155,7 +156,7 @@ def run():
         require(peak_bytes() <= 800_000_000, "memory")
         if len(times) % 8 == 0 or len(times) == 44:
             print(len(times), "scenes", flush=True)
-    require(len(rows) == 44*7 and "torch" not in sys.modules, "scope")
+    require(len(rows) == 44*len(methods) and "torch" not in sys.modules, "scope")
     for label, batch in (("development", times[:32]), ("extra", times[32:])):
         for k in times[0]:
             ms = [t[k]*1000 for t in batch]
@@ -169,10 +170,12 @@ def run():
 
 
 if __name__ == "__main__":
-    require(sys.argv[1:] in ([], ["--record"]), "usage: develop.py [--record]")
-    content = run()
-    path = HERE/"development.csv"
-    if sys.argv[1:]:
+    require(sys.argv[1:] in ([], ["--record"], ["--extra"], ["--extra", "--record"]),
+            "usage: develop.py [--extra] [--record]")
+    extra_run = "--extra" in sys.argv
+    content = run(SUPPLEMENT if extra_run else METHODS)
+    path = HERE/("additional.csv" if extra_run else "development.csv")
+    if "--record" in sys.argv:
         with path.open("xb") as file:
             file.write(content)
     else:
