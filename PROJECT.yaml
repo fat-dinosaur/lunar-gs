@@ -47,7 +47,8 @@ tasks:
   - {id: E018, owner: '00', state: verified, scope: 06_实验与结果, depends: [E017], check: reproduce, evidence: 06_实验与结果/records/E018/manifest.json}
   - {id: E019, owner: '01', state: verified, scope: 06_实验与结果, depends: [E016], check: reproduce, evidence: 06_实验与结果/records/E019/manifest.json}
   - {id: E020, owner: '00', state: verified, scope: 04_月球数据, depends: [E014], check: review, evidence: 06_实验与结果/replication/E020_phantoms/outcome.md}
-  - {id: E021, owner: '00', state: active, scope: 06_实验与结果, depends: [E018], check: review, next: 在 32 组未知增益和偏移实验中核 13824 个区间与同源重复拟合}
-  - {id: E022, owner: '00', state: active, scope: 06_实验与结果, depends: [E020], check: review, next: 复核双右影像的 364 个预测与 13 轨预定同帧检验}
+  - {id: E021, owner: '00', state: verified, scope: 06_实验与结果, depends: [E018], check: reproduce, evidence: 06_实验与结果/records/E021/manifest.json}
+  - {id: E022, owner: '00', state: verified, scope: 06_实验与结果, depends: [E020], check: review, evidence: 06_实验与结果/records/E022/manifest.json}
   - {id: E023, owner: '00', state: active, scope: 01_基础知识, depends: [E018], check: review, next: 交叉证明有噪短窗的极限并与有限窗区间交叉检验}
-  - {id: E024, owner: '00', state: active, scope: 06_实验与结果, depends: [E019], check: review, next: 在新 64 组人工坑丘上检验共享相机偏移的增量价值}
+  - {id: E024, owner: '00', state: verified, scope: 06_实验与结果, depends: [E019], check: reproduce, evidence: 06_实验与结果/records/E024/manifest.json}
+  - {id: E025, owner: '00', state: active, scope: 05_算法代码, depends: [E022], check: review, next: 检验在稳健平面上有条件加回地形细节的双指标风险保证及噪声误设}
