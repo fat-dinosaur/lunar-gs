@@ -33,7 +33,10 @@ ARMS = {"old": "eimmart_pair", "new": "aperture_pair"}
 GROUPS = {"test": ("a", "b"), "dev": ("dev",), "legacy": ("legacy",)}
 TRACKS = {"test": {1863, 3081, 4124, 4992, 7773, 8296},
           "legacy": {1168, 2038, 6730, 8468, 8991}, "dev": {9686}}
-OLD_LOCK = "c3b5842be1c28f5debc3f3854beca685b41da3b1786ab336210511b1bd0b04a8"
+OLD_PY = ("__init__.py", "_frozen.py", "target.py", "bindings.py", "solver.py",
+          "diagnostics.py", "sparse.py")
+OLD_BLIND = ("predict.py", "score.py", "seals.py", "nominal.py", "gate.py")
+OLD_LOCK = "1780f72a012cf83666324fb442d4549b54ec67db2a09dd36979bad1885435449"
 NEW_LOCK = "1fec6c726e763ee8cb7d94d931dba5051880c047eb3fd458578230f806f16925"
 
 
@@ -65,8 +68,10 @@ def sources():
     """Legacy LF inventory plus both engines, E022 protocol and this package."""
     digests = base.sources()
     old = ALG/ARMS["old"]
-    frozen = {k: h for k, h in digests.items() if k.startswith(
-        ("05_算法代码/eimmart_pair/", "05_算法代码/eimmart_blind/"))}
+    prefix = "05_算法代码/eimmart_pair/"
+    required = [prefix+k for k in (*OLD_PY, "sources.json", "camera_sources.json", "INTERFACE.md")]
+    required.extend("05_算法代码/eimmart_blind/"+k for k in OLD_BLIND)
+    frozen = {k: digests[k] for k in required}
     require(sha(encode(frozen)) == OLD_LOCK, "E020 source drift from c748176")
     upstream = {}
     for name, n in (("sources.json", 23), ("camera_sources.json", 10)):
@@ -88,9 +93,7 @@ def sources():
     digests.update({k: sha(raw.replace(b"\r\n", b"\n")) for k, raw in protocols.items()})
     alg_lock = json.loads(regular(new/"sources.json").read_bytes())
     cam_lock = json.loads(regular(new/"camera_sources.json").read_bytes())
-    prefix = "05_算法代码/eimmart_pair/"
-    old_py = {prefix+k: frozen[prefix+k] for k in ("__init__.py", "_frozen.py", "target.py",
-                                                  "bindings.py", "solver.py", "diagnostics.py", "sparse.py")}
+    old_py = {prefix+k: frozen[prefix+k] for k in OLD_PY}
     require(alg_lock["sha256_lf"] == upstream["sources.json"] | old_py
             and cam_lock["sha256_lf"] == upstream["camera_sources.json"]
             and alg_lock["upstream_sha256_lf"] == {prefix+k: frozen[prefix+k] for k in upstream},
@@ -144,6 +147,11 @@ def replay_case(folder, case, split, group, key, seen, used, eligible):
     inventory(folder, ("receipt.json", "maps.npz"))
     r = base.checked_json(folder/"receipt.json", case["receipt_sha256"])
     meta, result = r["binding"], r["result"]
+    require(set(meta) == {"split", "key", "image_sha256", "pids", "strip_ids", "step_m", "line0",
+                          "lon_E", "lat_N", "strip_stats", "group", "sparse_geometry"}
+            and len(meta["strip_stats"]) == 2 and all(
+                item["finite_fraction"] == 1. for item in meta["strip_stats"]),
+            "unexpected image binding fields or incomplete strips")
     signature = sha(encode(meta))
     require(set(r) == {"binding", "signature", "result", "maps_sha256", "arrays", "nominal"}
             and r["signature"] == signature and case == dict(

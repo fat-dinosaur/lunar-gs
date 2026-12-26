@@ -159,9 +159,8 @@ class Contract(unittest.TestCase):
     def test_source_contract(self):
         # Read only public legacy source definitions; replace all table inputs with markers.
         old = s.ALG/"eimmart_pair"
-        old_files = [*old.glob("*.py"), old/"sources.json", old/"camera_sources.json",
-                     old/"INTERFACE.md", *(s.base.HERE/f for f in
-                     ("predict.py", "score.py", "seals.py", "nominal.py", "gate.py"))]
+        old_files = [*(old/k for k in s.OLD_PY), old/"sources.json", old/"camera_sources.json",
+                     old/"INTERFACE.md", *(s.base.HERE/f for f in s.OLD_BLIND)]
         frozen = {p.relative_to(s.PROJECT).as_posix(): s.sha(p.read_bytes().replace(b"\r\n", b"\n"))
                   for p in old_files}
         self.assertEqual(s.sha(s.encode(frozen)), s.OLD_LOCK)

@@ -1,7 +1,6 @@
 """Real engine API on an invented analytical world. No SPICE, release, camera file or case IO."""
 from contextlib import contextmanager
 import csv
-import json
 import os
 from pathlib import Path
 import subprocess
@@ -18,16 +17,29 @@ from aperture_blind.test_synthetic import stations, geo, markers
 import numpy as np
 
 
+BASE_SOURCES = s.base.sources
+
+
 def public_code_only():
-    """Substitute for the public E020 table inventory. Read only source and its lockfiles."""
-    old = s.ALG/"eimmart_pair"
-    files = [*old.glob("*.py"), old/"sources.json", old/"camera_sources.json",
-             old/"INTERFACE.md", *(s.base.HERE/f for f in
-             ("predict.py", "score.py", "seals.py", "nominal.py", "gate.py"))]
-    for name in ("sources.json", "camera_sources.json"):
-        files.extend(s.PROJECT/k for k in json.loads((old/name).read_bytes())["sha256_lf"])
-    return {p.relative_to(s.PROJECT).as_posix(): s.sha(p.read_bytes().replace(b"\r\n", b"\n"))
-            for p in files} | {"fixture": "no station or camera data"}
+    """Exercise E020 inventory code while replacing all station and camera tables by markers."""
+    marker = b"no station or camera data\n"
+    digest = s.sha(marker)
+    plan = dict(development_site=s.base.DEV_WINDOW, camera=s.base.PIDS, held_count=5,
+                stations=dict(latitude_edges_deg=s.base.BANDS, height_interval_m=[-4300, 3450],
+                              inset_px=64, sha256=digest))
+    original = Path.read_bytes
+
+    def code_or_marker(path):
+        if path == s.DATA/"eimmart_sim/plan.json":
+            return s.encode(plan)
+        if path.suffix in {".py", ".md"} or path.name in {"sources.json", "camera_sources.json",
+                                                          "E020.json"}:
+            return original(path)
+        return marker
+
+    with patch.object(Path, "read_bytes", code_or_marker), \
+         patch.multiple(s.base, INPUTS_SHA_LF=digest, WINDOWS_SHA=digest):
+        return BASE_SOURCES()
 
 
 def at_origin():
