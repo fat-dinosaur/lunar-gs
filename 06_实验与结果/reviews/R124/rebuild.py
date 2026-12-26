@@ -30,7 +30,7 @@ def table(kind,method):
     return {r["case"]:r for r in rows}
 
 
-def material():
+def material(with_y=False):
     master=bytes.fromhex(json.loads((P/"reveal.json").read_bytes())["master"])
     data=inputs(master,False)
     hashes=json.loads((P/"input.json").read_bytes())["files"]
@@ -57,7 +57,8 @@ def material():
         w0=np.array([float(z["w"+str(j)]) for j in range(5)])
         assert int(s["action"])==int(w0.any())
         x=scene["x"]
-        yield key,g,s,p,x,b,d,keep,w0,digest
+        item=(key,g,s,p,x,b,d,keep,w0,digest)
+        yield (*item,y) if with_y else item
 
 
 def run():
