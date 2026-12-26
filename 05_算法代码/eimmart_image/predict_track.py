@@ -109,12 +109,11 @@ def run(job_sha256, worker, workers):
     c.require(list(windows) == [x["site"] for x in sites], "camera window order")
     limits = [approved_bounds(site, windows[site["site"]]) for site in sites]
     pair = sensor.images(model.rt, job_sha256)
-    with model.rt.pair() as cams:
+    with sensor.main_pair(model.rt, spiceypy) as cams:
         for i in selection:
             start = perf_counter()
             state = predict_one(out, sites[i], limits[i], job_sha256, cams, model, sensor, pair)
             print(sites[i]["key"], state, round(perf_counter()-start, 3), flush=True)
-    c.require(spiceypy.ktotal("ALL") == 0, "camera context was not closed")
 
 
 def validate_sensor(info):
