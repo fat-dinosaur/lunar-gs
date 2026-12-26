@@ -165,6 +165,14 @@ class Artificial(unittest.TestCase):
                      [lines[0].replace("joint_lo", "dual_lo"), *lines[1:]]):
             with self.assertRaises(ValueError):
                 r.population(data, 1)
+        changed = lines.copy()
+        # A single negative zero in the repeated flat observations is numerically equal
+        # but should not be identical in the serialized prediction fields.
+        cells = changed[125].strip().split(",")
+        cells[r.HEADER.index("direct_s1")] = "-0.0"
+        changed[125] = ",".join(cells)+"\n"
+        with self.assertRaisesRegex(ValueError, "flat outputs differ"):
+            r.population(changed, 1)
         with self.assertRaisesRegex(ValueError, "formal denominator"):
             r.analyze([], 63, formal=True)
 

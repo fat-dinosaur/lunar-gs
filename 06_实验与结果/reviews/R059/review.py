@@ -216,3 +216,18 @@ def analyze(stream, count=64, *, formal=False):
                    guards={tag: safeguards(layers[tag]) for tag in ("primary", "all")},
                    table_checks_only=True, dual_columns_verified=False)
     return summary, votes, details
+
+
+if __name__ == "__main__":
+    import argparse
+    import json
+    import sys
+
+    parser = argparse.ArgumentParser(description="Check a public requests.csv on stdin, without a seed")
+    parser.add_argument("--groups", type=int, required=True)
+    parser.add_argument("--formal-layout", action="store_true",
+                        help="apply 48/64 gate to a 64-group table, not proof of published provenance")
+    args = parser.parse_args()
+    table, records, guard = analyze(sys.stdin, count=args.groups, formal=args.formal_layout)
+    print(json.dumps(dict(summary=table, votes=records, audit=guard),
+                     allow_nan=False, sort_keys=True, separators=(",", ":")))
