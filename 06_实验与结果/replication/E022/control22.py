@@ -8,6 +8,7 @@ import argparse
 from hashlib import sha256
 import json
 import os
+import shutil
 from pathlib import Path
 import sys
 import time
@@ -49,6 +50,38 @@ def store(path, raw):
         stream.flush()
         os.fsync(stream.fileno())
     need(path.read_bytes() == raw, "readback")
+
+
+R072 = {
+    "__init__.py": "ae984c800ab3ee20a4c2c325e043debf953342b7a1934bdf6d02da480cde1cd0",
+    "public.py": "cda3a0f64770acb6773750f212b4f566cdcb528762102011929b4f7b12984e74",
+    "readback.py": "a13320437bcbdda5267d96c74844e81244442b3d71f71aa110b4266f27e94a89",
+    "meter.py": "521c2e7d6e639c5bc4d0d2859722aff20fe2c2180910ab6d52abcf7d3794c1a4",
+    "reconcile.py": "9cb4bcbd282e851066121865ee3b2f4f497dde32a36b6e78f3c3bdae2662c96f",
+}
+BUNDLE = {"summary.json", "horizontal.json", "channel.json", "strata.csv",
+          "contrasts.csv", "audit.json", "report.md", "recount.json"}
+
+
+def strict(raw):
+    def pairs(items):
+        result = dict(items)
+        need(len(result) == len(items), "duplicate JSON key")
+        return result
+    return json.loads(raw, object_pairs_hook=pairs,
+                      parse_constant=lambda _: need(False, "nonfinite JSON"))
+
+
+def independent():
+    base = EX/"reviews/R072"
+    for name, value in R072.items():
+        pinned(base/name, value)
+    import R072 as peer
+    for mod in ("R072", "R072.public", "R072.readback", "R072.meter", "R072.reconcile"):
+        name = "__init__.py" if mod == "R072" else mod.split(".")[1]+".py"
+        need(Path(sys.modules[mod].__file__).resolve() == base/name, "R072 source")
+    need(callable(peer.recount), "R072 entry")
+    return peer.recount
 
 
 def source_check():
@@ -103,8 +136,9 @@ def verified(prediction, report_sha):
     support = vp.verify(sealed, prediction, JOB, FREEZE, pressure_root=OUT)
     manifest, rows = vp.c.read_seal(sealed, prediction)
     eligible = eligibility(rows)
-    need(eligible == json.loads((INSPECT/"eligible.json").read_bytes()) and
-         len(eligible) == 3374, "different independent masks")
+    other = strict((INSPECT/"eligible.json").read_bytes())
+    need(type(other) is dict and all(type(v) is bool for v in other.values()) and
+         other == eligible and len(eligible) == 3374, "different independent masks")
     for k in ("eligible_count", "eligible_sha256"):
         need(metadata(rows, eligible)[k] == report[k], "R063 eligibility")
     tables = {r["binding"]["position"]["key"]: vp.pressure(OUT, r) for r in rows}
@@ -121,12 +155,47 @@ def await_decision(pending, encode):
     while not signal.is_file():
         need(time.monotonic() < until, "no decision")
         time.sleep(1)
-    decision = json.loads(pinned(SESSION/"decision.json", signal.read_text("ascii").strip()))
-    need(decision["pending_sha256"] == sha(raw) and decision["review"] ==
-         dict(pending["review"], accepted=True) and
+    decision = strict(pinned(SESSION/"decision.json", signal.read_text("ascii").strip()))
+    need(decision["pending_sha256"] == sha(raw) and encode(decision["review"]) ==
+         encode(dict(pending["review"], accepted=True)) and
          decision["snapshot_sha256"] == pending["snapshot_sha256"] and
          decision["target_sha256"] == pending["target"]["target_sha256"], "decision")
     return decision
+
+
+def adjudicated(rows, records, tables, drill, recount):
+    import review63
+    import aperture_score as score
+    need(type(records) is list and len(records) == 3374, "handoff")
+    bundle = score.evaluate(rows, records, tables, primary_pass=True, extension=True)
+    audit = score.audit(bundle)
+    check = recount(rows, records, bundle)
+    need(type(check) is dict and check["verified"] is True and check["schema"] == "E022.R072.1" and
+         check["scope"] == audit["scope"] == "ten" and check["checks"]["strict_pairs"] == 10 and
+         len(check["contrasts"]) == 10 and check["audit_sha256"] == sha(bundle["audit.json"]) and
+         len(check["conclusions"]) == 4 and check["conclusions"] == audit["conclusions"],
+         "independent recount")
+    for k in ("eligible_sha256", "eligible_count", "receipts_sha256", "job_sha256"):
+        need(audit[k] == drill[k] == check[k], "score binding")
+    bundle["recount.json"] = review63.encode(check)
+    need(set(bundle) == BUNDLE, "full in-memory bundle")
+    return bundle
+
+
+def finish(folder, bundle, authority):
+    import review63
+    need(set(bundle) == BUNDLE and set(p.name for p in folder.iterdir()) == {"authority.json"},
+         "exclusive output")
+    hashes = {k: sha(v) for k, v in bundle.items()}
+    for k in sorted(bundle):
+        store(folder/k, bundle[k])
+    for k, value in hashes.items():
+        pinned(folder/k, value)
+    pinned(folder/"authority.json", authority)
+    manifest = review63.encode(dict(files=hashes, authority_sha256=authority, trial="E022"))
+    store(folder/"verified.part", manifest)
+    (folder/"verified.part").rename(folder/"verified.json")
+    return sha(manifest)
 
 
 def settle(a, cases, files, proof, identity):
@@ -134,9 +203,9 @@ def settle(a, cases, files, proof, identity):
     from aperture_delivery import fingerprint
     import review63
     import aperture_score as score
-    from R072 import recount
+    recount = independent()
 
-    p = json.loads(pinned(INSPECT/"outside.json", a.attestation))
+    p = strict(pinned(INSPECT/"outside.json", a.attestation))
     need(p["trial"] == "E022" and p["freeze_sha256"] == FREEZE and
          p["job_sha256"] == JOB and p["gate_sha256"] == GATE and
          p["local_sha256"] == location_id(a.custody) and p["engine_files_sha256"] == identity,
@@ -147,6 +216,10 @@ def settle(a, cases, files, proof, identity):
     encode = review63.encode
     need(encode(support) == pinned(INSPECT/"support.json", p["support_sha256"]), "support")
     drill = json.loads(pinned(INSPECT/"drill.json", p["drill_sha256"]))
+    test = strict(pinned(INSPECT/"recount_drill.json", p["recount_drill_sha256"]))
+    need(test["synthetic_only"] is True and test["sources"] == R072 and
+         set(test["outputs"]) == BUNDLE and test["rehearsal_sha256"] == p["drill_sha256"],
+         "independent calibration")
     need(drill["mode"] == "rehearsal_only" and set(drill) >= {"empty", "all"} and
          all(drill[k] == v for k, v in score.metadata(rows, mask).items()), "drill identity")
     registration = dict(trial="E022", engine="aperture_pair", scope="ten", freeze_sha256=FREEZE,
@@ -167,6 +240,13 @@ def settle(a, cases, files, proof, identity):
     need(source_check() == cases, "frozen sources changed")
     for key, value in p["additional"].items():
         pinned(ROOT/key, value)
+    folder = SESSION/"aggregate"
+    folder.mkdir()
+    need(not list(folder.iterdir()) and shutil.disk_usage(folder).free > 512*1024**2,
+         "new aggregate folder")
+    authority = encode(dict(pending=pending, decision=permit))
+    store(folder/"authority.json", authority)
+    need(independent() is recount, "reviewer changed")
     # No files containing the supplied relative observations. Never retry or undo a claim.
     records = ticket.deliver(review=permit["review"], approval=permit["approval"],
                              target_sha256=permit["target_sha256"],
@@ -174,18 +254,11 @@ def settle(a, cases, files, proof, identity):
                              approval_sha256=permit["approval_sha256"],
                              claim_sha256=permit["claim_sha256"])
     try:
-        need(len(records) == 3374, "handoff")
-        bundle = score.evaluate(rows, records, tables, primary_pass=True, extension=True)
-        audit = score.audit(bundle)
-        for k in ("eligible_sha256", "eligible_count", "receipts_sha256", "job_sha256"):
-            need(audit[k] == drill[k], "score binding")
-        for key, raw in bundle.items():
-            store(SESSION/key, raw)
-        check = recount(rows, records, bundle)
-        store(SESSION/"recount.json", encode(check))
+        bundle = adjudicated(rows, records, tables, drill, recount)
     finally:
         del records
-    print("AUDITED", sha(bundle["audit.json"]), flush=True)
+    digest = finish(folder, bundle, sha(authority))
+    print("AUDITED", digest, flush=True)
 
 
 def main():
@@ -210,7 +283,18 @@ def main():
         import review63
         import aperture_score as score
         report, rows, mask, tables, support = verified(args.prediction, args.report)
+        recount = independent()
         drill = score.rehearse(rows, tables, extension=True)
+        substitute = score.substitute(mask, score.design()[1], "all")
+        # Remove some non-origin nodes only. No access to the custody directory.
+        for i, r in enumerate(substitute):
+            if r["relative_mm"] and i % 5 == 2:
+                r.update(relative_mm=None, reason="radius_missing")
+        bundle = adjudicated(rows, substitute, tables, drill, recount)
+        summary = dict(synthetic_only=True, sources=R072,
+                       outputs={k: sha(v) for k, v in bundle.items()},
+                       rehearsal_sha256=sha(review63.encode(drill)))
+        store(INSPECT/"recount_drill.json", review63.encode(summary))
         store(INSPECT/"support.json", review63.encode(support))
         store(INSPECT/"drill.json", review63.encode(drill))
         print("REHEARSED", drill["eligible_count"], sha(review63.encode(drill)))
