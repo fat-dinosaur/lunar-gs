@@ -64,7 +64,12 @@ def run(names):
                 for goal in ("signed","strict"):
                     actions[goal]=select(*data,goal)
                 for key,pair in actions.items():
-                    rows.append(score(g,scene,mode,key,*pair))
+                    row=score(g,scene,mode,key,*pair)
+                    if names==contrasts.ACTIVE:
+                        info=pair[1]
+                        row.update(lo=info["interval"][0],hi=info["interval"][1],
+                                   energy_raw=info.get("energy_raw"))
+                    rows.append(row)
         print("group",g,"done",flush=True)
     return rows
 

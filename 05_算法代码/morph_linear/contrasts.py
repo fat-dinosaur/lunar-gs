@@ -6,13 +6,15 @@ import numpy as np
 from guarded_detail.operators import SIZE,check,base,dual,factor,stress,need
 from guarded_detail.segments import window
 from blind_linear_risk import waves,engine
+from . import energy
+from .screen import interval
 from .spatial import LOCAL,LOW,EDGE,material,build
 from .local_metric import gram,inner
 
 FIRST=("detail","boost","east_boost")
 SECOND=FIRST+LOCAL
 THIRD=FIRST+LOW+EDGE+("col",)
-ACTIVE=THIRD
+ACTIVE=FIRST+("x6",)
 PHASE=.008
 COST_PAD=1.e-10
 
@@ -76,16 +78,19 @@ def phases(y,b,lo,hi):
 def calibrated(y,noise,names):
     check(y)
     need(noise in ("nominal","stress","calibrated","segment"),"noise model")
-    lo,hi=window(y) if noise=="calibrated" else {
+    active=names==ACTIVE
+    restrict=interval if active else window
+    lo,hi=restrict(y) if noise=="calibrated" else {
         "nominal":(0.,0.),"stress":(1.,1.),"segment":(0.,1.)}[noise]
-    cost=math.log(4*3*len(names)/(.05-(.01 if noise=="calibrated" else 0.)-PHASE))
+    budget=energy.COST if active else 0.
+    cost=math.log(4*3*len(names)/(.05-(.01 if noise=="calibrated" else 0.)-PHASE-budget))
     b=base(y)
     d=build(y,names)
     q=triple(d)
     v=np.stack([(L(q)**2).sum(axis=(-1,-2)) for L in (factor,stress)])
     e,n=zip(*(summary(name) for name in names),strict=True)
     beta,p=engine.schedule(names,e,np.stack(n,axis=-1),cost)
-    if names==THIRD:
+    if names==THIRD or active:
         for j,name in enumerate(names):
             if name in EDGE or name=="col":
                 beta[:,:,j]*=2.
@@ -99,5 +104,7 @@ def calibrated(y,noise,names):
     score[:2]-=inner(dual(d),b)
     slopes=score-upper-COST_PAD
     need(np.isfinite(slopes).all(),"nonfinite lower bounds")
-    return b,d,slopes,dict(noise=noise,interval=[lo,hi],names=[*names,"waves"],waves=keep,
+    en=energy.lower(y,lo,hi) if active else 0.
+    need(np.isfinite(en),"nonfinite energy")
+    return b,d,slopes,dict(energy_raw=en,noise=noise,interval=[lo,hi],names=[*names,"waves"],waves=keep,
                           slopes=slopes.tolist(),upper=upper.tolist(),cost=cost)
