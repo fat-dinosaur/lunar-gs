@@ -97,11 +97,48 @@ def report(rows):
                   "mean_gain",*[round(np.mean([x[k] for x in a]),6) for k in ("gain0","gain1")])
 
 
+def compare(path,raw,strict):
+    want=path.read_bytes()
+    if want==raw:
+        print(path.name,"byte match")
+        return
+    ref=csv.DictReader(io.StringIO(want.decode("ascii")))
+    got=csv.DictReader(io.StringIO(raw.decode("ascii")))
+    assert ref.fieldnames==got.fieldnames
+    exact=("group","family","regime","mode","lo","hi","step","win","harm","waves","model_hit")
+    worst={}
+    seen=0
+    for i,(a,b) in enumerate(zip(ref,got,strict=True)):
+        seen+=int(a!=b)
+        for key in a:
+            if a[key]==b[key]:
+                continue
+            if key in exact:
+                raise ValueError((i,key,a[key],b[key]))
+            if key=="weights":
+                u,v=json.loads(a[key]),json.loads(b[key])
+                assert list(u)==list(v)
+                x,y=np.array(list(u.values())),np.array(list(v.values()))
+                np.testing.assert_array_equal(x>0,y>0)
+            elif key=="slopes":
+                x,y=np.array(json.loads(a[key])),np.array(json.loads(b[key]))
+            else:
+                x,y=np.array(float(a[key])),np.array(float(b[key]))
+            assert x.shape==y.shape and np.isfinite(x).all() and np.isfinite(y).all()
+            err=float(np.max(abs(x-y)))
+            worst[key]=max(worst.get(key,0.),err)
+            if err>1.e-12:
+                raise ValueError((i,key,err))
+    print(path.name,seen,"nonidentical rows, max abs differences",worst)
+    if strict:
+        raise ValueError("byte mismatch")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("run with checks enabled")
-    if len(sys.argv)!=3 or sys.argv[1] not in ("initial","second","third","active") or sys.argv[2] not in ("--record","--check"):
-        raise SystemExit("development.py initial|second|third|active --check|--record")
+    if len(sys.argv)!=3 or sys.argv[1] not in ("initial","second","third","active") or sys.argv[2] not in ("--record","--check","--numerical"):
+        raise SystemExit("development.py initial|second|third|active --check|--numerical|--record")
     name=sys.argv[1]
     rows=run(getattr(bank,name.upper()))
     report(rows)
@@ -111,9 +148,8 @@ def main():
     out.writerows(rows)
     raw=f.getvalue().encode("ascii")
     path=HERE/(name+".csv")
-    if sys.argv[2]=="--check":
-        if path.read_bytes()!=raw:
-            raise ValueError("byte mismatch")
+    if sys.argv[2]!="--record":
+        compare(path,raw,sys.argv[2]=="--check")
     else:
         with path.open("xb") as stream:
             stream.write(raw)
