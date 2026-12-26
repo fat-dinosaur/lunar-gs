@@ -16,8 +16,29 @@ sys.path[:0]=[str(ROOT/"04_月球数据"),str(ROOT/"05_算法代码")]
 
 import numpy as np
 import relief_fission as rf
-from guarded_detail.operators import metrics
-from blind_linear_risk import engine,bank
+from guarded_detail.operators import metrics,remove,read,E,S
+from blind_linear_risk import engine,bank,waves,predict
+
+
+def region(error,total):
+    """Split the existing detrended squared errors by site or edge midpoint."""
+    r=np.hypot(E,S)
+    z=remove(error)
+    v,h=read(z)
+    def gain(a):
+        return a[0]**2-a[1]**2
+    height=gain(z).ravel()
+    disc=np.r_[gain(v).ravel(),gain(h).ravel()]
+    middle=np.r_[r[3:-3,1:-1].ravel(),r[1:-1,3:-3].ravel()]
+    core=(r.ravel()<=24.,middle<=24.)
+    out={}
+    for i,a in enumerate((height,disc)):
+        mask=core[i]
+        out[f"core{i}"]=a[mask].mean()
+        out[f"outer{i}"]=a[~mask].mean()
+        check=(out[f"core{i}"]*mask.sum()+out[f"outer{i}"]*(~mask).sum())/len(a)
+        np.testing.assert_allclose(check,total[i],atol=2e-14,rtol=1e-12)
+    return out
 
 
 def row(g,scene,mode,names,data):
@@ -38,6 +59,17 @@ def row(g,scene,mode,names,data):
                 slopes=json.dumps(ds["slopes"],separators=(",",":")))
     if "waves" in ds["names"]:
         record["waves"]=','.join(map(str,ds["waves"]))
+    if names==bank.ACTIVE:
+        test,note=predict(y,noise=mode)
+        for key in out:
+            np.testing.assert_array_equal(test[key],out[key])
+        assert json.dumps(ds,allow_nan=False)==json.dumps(note,allow_nan=False)
+        record.update(region(np.stack((out["plane"]-v,out["update"]-v)),delta))
+        z,upper=waves.limits(y,*ds["interval"],ds["wave_delta"])
+        true_wave=np.einsum("jv,mjv->mj",z,waves.coefficients(engine.dual(y-v)))
+        record["max_wave_error_minus_upper"]=np.max(true_wave-upper)
+        t=int(scene["regime"]=="stress")
+        record["model_hit"]=int(ds["interval"][0]<=t<=ds["interval"][1])
     return record
 
 
@@ -66,8 +98,10 @@ def report(rows):
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("run with checks enabled")
     if len(sys.argv)!=3 or sys.argv[1] not in ("initial","second","third","active") or sys.argv[2] not in ("--record","--check"):
-        raise SystemExit("development.py initial|active --check|--record")
+        raise SystemExit("development.py initial|second|third|active --check|--record")
     name=sys.argv[1]
     rows=run(getattr(bank,name.upper()))
     report(rows)

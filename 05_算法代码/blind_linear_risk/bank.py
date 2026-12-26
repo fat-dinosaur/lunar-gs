@@ -7,7 +7,7 @@ from guarded_detail.operators import N, SIZE, S, E, dual, remove, factor, stress
 INITIAL=("low","band","outer","outer_band","detail")
 SECOND=("low","outer","detail","undo","east")
 THIRD=("low","anti","ring","hybrid","boost","detail")
-ACTIVE=THIRD
+ACTIVE=THIRD+("east_boost",)
 
 
 def layout(name):
@@ -30,7 +30,7 @@ def layout(name):
         if name=="east":
             mask=mask&(j>20)
     taper=np.clip((np.hypot(S,E)-20)/12,0.,1.) if name.startswith("outer") else np.ones(SIZE)
-    if name in ("anti","ring","boost"):
+    if name in ("anti","ring","boost","east_boost"):
         scale=(16+12*np.cos(f)+2*np.cos(2*f))*(16+12*np.cos(g)+2*np.cos(2*g))/900
         h=-gain/scale
         mask=(r>0)&(r<36)&(np.abs(gain)>.05)
@@ -39,6 +39,12 @@ def layout(name):
         if name=="boost":
             h=(1-gain)*np.clip((r-13)/10,0.,1.)*np.clip((40-r)/12,0.,1.)
             mask=(r>=20)&(r<37)
+        if name=="east_boost":
+            # Counter the extra column blur in L1, without inverting its full tail.
+            col=16+12*np.cos(g)+2*np.cos(2*g)
+            h=(1.-gain)*np.clip((r-14)/9,0.,1.)*np.clip((45-r)/9,0.,1.)
+            h*=((.36/scale)*(14/col))**1.5
+            mask=(r>=20)&(r<42)&(j>=17)
     if name=="inner":
         h=.33*(1-gain)*np.exp(-.5*(f*f+g*g))
         mask=(r>0)&(r<28)
@@ -50,7 +56,7 @@ def basis(name):
     if name=="hybrid":
         outer,inner=basis("outer"),basis("inner")
         return tuple(np.concatenate(pair) for pair in zip(outer,inner,strict=True))
-    if name not in INITIAL+SECOND+THIRD+("inner",):
+    if name not in INITIAL+SECOND+ACTIVE+("inner",):
         raise ValueError("unknown filter")
     i,j,h,win=layout(name)
     phi=dct(np.eye(N),type=2,axis=0,norm="ortho")

@@ -64,6 +64,10 @@ def apply(y,names,data,noise):
     keep=[]
     if wave_share:
         extra,bound,keep=pooled(y,b,lo,hi,wave_share)
+        if names==ACTIVE and keep:
+            # Keep the simplex constraint even on the unpooled dictionary.
+            extra=extra/len(keep)
+            bound=bound/len(keep)
         d=np.concatenate([d,extra[None,:,:]])
         c=np.column_stack((c,(dual(extra)*(y-b)).sum(axis=(-1,-2))))
         upper=np.column_stack((upper,bound))

@@ -34,14 +34,18 @@ def coefficients(x):
     return math.sqrt(2)*np.stack([u.real,-u.imag],axis=-1)
 
 
-def pooled(y,b,lo,hi,allocated):
-    """Sum only directions with two positive certified slopes. Upper bound paid before screening."""
+def limits(y,lo,hi,allocated):
     z=coefficients(y)
-    score=np.einsum("jv,mjv->mj",z,coefficients(dual(y-b)))
     v=np.einsum("ji,tmjik,jk->tmj",z,covariances(),z)
     worst=np.maximum((1-lo)*v[0]+lo*v[1],(1-hi)*v[0]+hi*v[1])
     radius=math.sqrt(2*math.log(4*2*DIM/allocated))
-    upper=radius*np.sqrt(np.maximum(0,worst))
+    return z,radius*np.sqrt(np.maximum(0,worst))
+
+
+def pooled(y,b,lo,hi,allocated):
+    """Sum only directions with two positive certified slopes. Upper bound paid before screening."""
+    z,upper=limits(y,lo,hi,allocated)
+    score=np.einsum("jv,mjv->mj",z,coefficients(dual(y-b)))
     use=np.flatnonzero(np.min(score-upper,axis=0)>1.e-10)
     if not len(use):
         return np.zeros(SIZE),np.zeros(2),[]
