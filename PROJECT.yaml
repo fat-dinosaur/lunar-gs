@@ -44,6 +44,10 @@ tasks:
   - {id: E015, owner: '00', state: verified, scope: 05_算法代码, depends: [E012], check: review, evidence: 06_实验与结果/replication/E015/pressure/README.md}
   - {id: E016, owner: '00', state: verified, scope: 06_实验与结果, depends: [E011], check: reproduce, evidence: 06_实验与结果/records/E016/manifest.json}
   - {id: E017, owner: '00', state: verified, scope: 06_实验与结果, depends: [E015], check: reproduce, evidence: 06_实验与结果/records/E017/manifest.json}
-  - {id: E018, owner: '00', state: active, scope: 06_实验与结果, depends: [E017], check: review, next: 从两帧连续模糊观测认证亚格位移。按公开输入承诺封存 9216 个单窗结果后揭盲核分}
-  - {id: E019, owner: '01', state: active, scope: 06_实验与结果, depends: [E016], check: review, next: 在新 64 组人工地形上检验连续形状限制能否给出中心起伏幅值保证}
-  - {id: E020, owner: '00', state: active, scope: 04_月球数据, depends: [E014], check: review, next: 按双右相机预案在 EIMMARTA 检查 13 轨原权服务损失与稳健局部平面对照}
+  - {id: E018, owner: '00', state: verified, scope: 06_实验与结果, depends: [E017], check: reproduce, evidence: 06_实验与结果/records/E018/manifest.json}
+  - {id: E019, owner: '01', state: verified, scope: 06_实验与结果, depends: [E016], check: reproduce, evidence: 06_实验与结果/records/E019/manifest.json}
+  - {id: E020, owner: '00', state: verified, scope: 04_月球数据, depends: [E014], check: review, evidence: 06_实验与结果/replication/E020_phantoms/outcome.md}
+  - {id: E021, owner: '00', state: active, scope: 06_实验与结果, depends: [E018], check: review, next: 在 32 组未知增益和偏移实验中核 13824 个区间与同源重复拟合}
+  - {id: E022, owner: '00', state: active, scope: 06_实验与结果, depends: [E020], check: review, next: 复核双右影像的 364 个预测与 13 轨预定同帧检验}
+  - {id: E023, owner: '00', state: active, scope: 01_基础知识, depends: [E018], check: review, next: 交叉证明有噪短窗的极限并与有限窗区间交叉检验}
+  - {id: E024, owner: '00', state: active, scope: 06_实验与结果, depends: [E019], check: review, next: 在新 64 组人工坑丘上检验共享相机偏移的增量价值}
