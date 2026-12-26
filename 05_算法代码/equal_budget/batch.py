@@ -49,7 +49,11 @@ def evaluate(g,scene,setting,verify):
     values = np.stack([base]+[result[0]["update"] for result in outputs.values()])
     losses = metrics(values-x)
     rows = []
-    for (key,(images,info)),trial in zip(outputs.items(),losses[1:],strict=True):
+    post = scene.get("released",False)
+    if post:
+        from disclosed import local_scores
+        core,shape,strict = local_scores(x,values)
+    for i,((key,(images,info)),trial) in enumerate(zip(outputs.items(),losses[1:],strict=True)):
         method,variant = key
         delta = losses[0]-trial
         lb = np.array(info["lb"])
@@ -74,6 +78,9 @@ def evaluate(g,scene,setting,verify):
                                 upper),"no refund")
         flags = dict(action=int(moved),useful=int(useful),worse=int(worse),gap=int(gap),
                      miss=int(not lo<=TRUE_T[regime]<=hi))
+        if post:
+            flags.update(central=int(useful and core[i]),shape=int(useful and shape[i]),
+                         strict=int(strict[i]),lossy=int(useful and strict[i]))
         error = verify(g,scene,method,variant,noise,info,[losses[0],trial],delta,flags)
         if error is not None:
             need(error<2e-11,("public mismatch",g,scene["family"],regime,error))
@@ -149,6 +156,8 @@ def run(batch):
     for group,scenes in cases:
         need(len(scenes)==(8 if batch=="dev" else 12),"case set")
         for scene in scenes:
+            if batch=="disclosed":
+                scene["released"] = True
             for setting in settings:
                 rows.extend(evaluate(group,scene,setting,verify))
         if group<4 or (group+1)%8==0:
