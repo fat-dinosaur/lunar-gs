@@ -2,7 +2,8 @@
 from copy import deepcopy
 from io import BytesIO
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from types import SimpleNamespace as NS
 import sys
 import unittest
 from unittest.mock import patch
@@ -74,6 +75,59 @@ class Review(unittest.TestCase):
             pid, raw, label, p = product(i)
             self.assertRaises(ValueError, rc.header, pid, raw, product(1-i)[1], p, check)
             self.assertRaises(ValueError, rc.header, pid, raw[:-1], label, p, check)
+
+    def test_bounded_header_read(self):
+        root = PurePosixPath("invented")
+        assets, products, fs, reads = {}, [], {}, []
+
+        class Prefix(BytesIO):
+            def read(self, n=-1):
+                if self.tell() != 0 or n != 5064:
+                    raise AssertionError("past the attached header")
+                reads.append(n)
+                return super().read(n)
+
+        for i in (0, 1):
+            pid, raw, label, p = product(i)
+            img, lbl = "local/eimmart_images/"+pid+".IMG", "local/eimmart_orbit/"+pid+".lbl"
+            assets[img] = rc.sha(pid.encode())
+            assets[lbl] = p["header_sha256"]
+            products.append(dict(**p, bytes=528929736, image_sha256=assets[img]))
+            fs[root/img] = NS(stat=lambda: NS(st_size=528929736),
+                              open=lambda mode, buffering, buf=raw: Prefix(buf))
+            fs[root/lbl] = NS(stat=lambda: NS(st_size=5064), read_bytes=lambda buf=label: buf)
+        stage = NS(checked=lambda path, pin: products)
+        job = dict(assets=assets, prediction={rc.PRODUCTS: rc.sha(rc.encode(products))})
+        checker = rc.header_checker(ROOT/rc.STAGE/"sensor.py")
+        with patch.object(rc, "safe", side_effect=fs.__getitem__), patch.object(rc, "header_checker", return_value=checker):
+            report, _ = rc.headers(root, stage, job)
+        self.assertEqual(reads, [5064, 5064])
+        self.assertEqual(tuple(x["id"] for x in report), rc.IDS)
+
+    def test_sealed_vs_private(self):
+        import contract as c
+        import prediction_stage as stage
+        import observables as obs
+        from test_image import two_spots, sensor as fake_info
+        job_sha = "4"*64
+        simulated = two_spots()
+        site = simulated[0]["synthetic"]
+        b = c.binding(site, job_sha)
+        obs.layout.cache_clear()
+        with patch.object(obs, "catalog", return_value=simulated):
+            public, table = obs.summarize(site, {})
+        obs.layout.cache_clear()
+        files = {name: dict(sha256="d"*64, arrays=delivery.array_ids(v))
+                 for name, v in (("maps.npz", {}), ("pressure.npz", table))}
+        r = dict(binding=b, signature=c.sha(c.encode(b)), files=files, sensor=fake_info(), **public,
+                 result=dict(status="no_overlap"), projected_images_sha256=None)
+        raw = c.encode(r)
+        self.assertEqual(rc.receipt(raw, site, job_sha, stage, rc.sha(raw)), fake_info())
+        self.assertRaises(ValueError, rc.receipt, raw, site | dict(key="002"), job_sha, stage)
+        self.assertRaises(ValueError, rc.receipt, raw, site, "5"*64, stage)
+        r["sensor"]["finite"][0] -= 1
+        self.assertRaisesRegex(ValueError, "changed private", rc.receipt, c.encode(r), site,
+                               job_sha, stage, rc.sha(raw))
 
     def test_batch(self):
         Grid, _ = grid_classes()

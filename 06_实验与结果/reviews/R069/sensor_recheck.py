@@ -269,6 +269,16 @@ def walk(sites, records, cams, project, streams, job_sha):
                 sensor_ledger_sha256=sha(encode([job_sha, ordered])))
 
 
+def receipt(raw, site, job_sha, stage, sealed_sha=None):
+    """Bind a canonical private receipt to the station and, if available, the public ledger."""
+    need(sealed_sha is None or sha(raw) == pin(sealed_sha), "changed private receipt")
+    r = stage.parse(raw)
+    need(encode(r) == raw, "noncanonical receipt")
+    c = stage.contract
+    c.verify_receipt(r, c.binding(site, job_sha))
+    return r["sensor"]
+
+
 def receipts(root, stage, job, job_sha, prediction, images):
     c = stage.contract
     out = safe(root/"out")
@@ -287,11 +297,7 @@ def receipts(root, stage, job, job_sha, prediction, images):
         path = safe(folder/"receipt.json")
         need(path.stat().st_size < 2_000_000, "oversize")
         raw = path.read_bytes()
-        need(not prediction or sha(raw) == sealed[key], "changed private receipt")
-        r = stage.parse(raw)
-        need(encode(r) == raw, "noncanonical receipt")
-        c.verify_receipt(r, c.binding(site, job_sha))
-        return raw, r["sensor"]
+        return raw, receipt(raw, site, job_sha, stage, sealed[key] if prediction else None)
 
     # Do not install/import the camera stack before complete job and asset validation.
     need(stage.check_stage(job_sha, for_prediction=True) == job, "changed assets")
