@@ -11,6 +11,7 @@ milestones:
   - {id: v0.5, goal: 训练和测试完全隔离的候选改进与消融}
   - {id: v0.6, goal: 异地复核与盲测}
   - {id: v0.7, goal: 短窗位移与坑丘幅值的可辨性及双右外区复验}
+  - {id: v0.8, goal: 相关噪声下的双指标改善、形态证据与有限窗理论复核}
   - {id: v1.0, goal: 经核验的论文和公开研究归档}
 tasks:
   - {id: T07, owner: '00', state: verified, scope: tools, depends: [], check: check, evidence: tools/lunar.py}
@@ -20,8 +21,8 @@ tasks:
   - {id: T11, owner: '04', state: verified, scope: 04_月球数据, depends: [], check: review, evidence: 04_月球数据/orbit/README.md}
   - {id: T12, owner: '05', state: verified, scope: 05_算法代码, depends: [], check: check, evidence: 05_算法代码/splat_demo/measurements.json}
   - {id: T13, owner: '06', state: verified, scope: 06_实验与结果, depends: [], check: check, evidence: 06_实验与结果/protocols/评价接口.md}
-  - {id: T14, owner: '07', state: blocked, scope: 07_毕业论文, depends: [], check: private, next: 已暂停｜私库论文工作稿已核验，等待明确恢复授权}
-  - {id: T15, owner: '08', state: blocked, scope: 08_汇报与答辩, depends: [], check: private, next: 已暂停｜保留开题双格式草稿，等待正式节点与明确恢复授权}
+  - {id: T14, owner: '07', state: review, scope: 07_毕业论文, depends: [], check: private, next: 保留私库已核验稿，新增结果须复算后再引用}
+  - {id: T15, owner: '08', state: planned, scope: 08_汇报与答辩, depends: [], check: private, next: 保留开题双格式草稿，按正式节点核对}
   - {id: T16, owner: '09', state: verified, scope: 06_实验与结果, depends: [], check: review, evidence: 06_实验与结果/reviews/R001/README.md}
   - {id: T17, owner: '10', state: verified, scope: 06_实验与结果, depends: [], check: review, evidence: 06_实验与结果/reviews/R004/README.md}
   - {id: T18, owner: '11', state: verified, scope: 06_实验与结果, depends: [T16], check: review, evidence: 06_实验与结果/replication/E001/retrain.json}
@@ -49,6 +50,7 @@ tasks:
   - {id: E020, owner: '00', state: verified, scope: 04_月球数据, depends: [E014], check: review, evidence: 06_实验与结果/replication/E020_phantoms/outcome.md}
   - {id: E021, owner: '00', state: verified, scope: 06_实验与结果, depends: [E018], check: reproduce, evidence: 06_实验与结果/records/E021/manifest.json}
   - {id: E022, owner: '00', state: verified, scope: 06_实验与结果, depends: [E020], check: review, evidence: 06_实验与结果/records/E022/manifest.json}
-  - {id: E023, owner: '00', state: blocked, scope: 01_基础知识, depends: [E018], check: review, next: 已暂停｜六节工作证明已合编，边界情形和优先权未定，等待明确恢复授权}
+  - {id: E023, owner: '00', state: active, scope: 01_基础知识, depends: [E018], check: review, next: 交叉审查等号处极限和光学双帧常数}
   - {id: E024, owner: '00', state: verified, scope: 06_实验与结果, depends: [E019], check: reproduce, evidence: 06_实验与结果/records/E024/manifest.json}
-  - {id: E025, owner: '00', state: blocked, scope: 05_算法代码, depends: [E022], check: review, next: 已暂停｜仅四组开发样本，未抽正式种子，等待明确恢复授权}
+  - {id: E025, owner: '00', state: active, scope: 05_算法代码, depends: [E022], check: review, next: 四组开发之后锁定方向与噪声校准，检验非平地收益和对照}
+  - {id: E026, owner: '09', state: active, scope: 05_算法代码, depends: [E022], check: review, next: 不拆分全量数据的线性更新与误设检验}
