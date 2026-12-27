@@ -1,4 +1,4 @@
-"""R148, df9ec51. No pixels, drawing, simulator, model fits or study files."""
+"""R148 regression following bb58007. Original counterexamples at a1157e4. No pixels, drawing, simulator, model fits or study files."""
 from fractions import Fraction as F
 from importlib import import_module
 from itertools import product
@@ -59,11 +59,13 @@ def small_table():
             a = (.125, .0625, .03125)[g] if g < 3 else .0625
             v = y or a
             q = nextafter(v, inf) if g == 3 and y == 0 else v
-            p.append(dict(**ident, image=image, geom=a/2, endpoint=-a/4,
-                          profile=0. if y and g==3 else v, control_error="",
+            p.append(dict(**ident, image=image, geom=a/2, geom_error="", endpoint=-a/4,
+                          endpoint_error="", profile=0. if y and g==3 else v, profile_error="",
                           cone=a/8, cone_score=3*a, cone_raw=a/8, cone_edge=0, cone_error="",
                           native=v, native_score=q, status="stationary",
-                          converged=1, winner=1, native_error=""))
+                          converged=1, winner=1, native_error="",flat0="stationary",
+                          flat="stationary",pos="stationary",neg="stationary",at_gain=0,
+                          at_depth=0,negative_fraction=0.,evals=10))
     p, t = [gate.csv_rows(gate.csv_bytes(rows)) for rows in (p,t)]
     cut, _ = gate.calibrate(p, 3, 2)
     check(cut == dict(geom_abs=1/32,endpoint_abs=1/64,profile_abs=1/16,cone_abs=1/128,
@@ -77,7 +79,8 @@ def small_table():
     for i in (32, 48):
         altered = p.copy()
         altered[i] = dict(p[i],native=0,native_score=0,status="error",
-                          winner=0,converged=0,native_error="ValueError")
+                          winner=0,converged=0,native_error="ValueError",flat="error",
+                          flat0="error",pos="error",neg="error",evals=0)
         check(not gate.score(altered,t,cut,3,2)[1]["criteria"]["no_exception"])
     print("small table",len(p),"rows: cuts, ties, group count, both exception vetoes OK")
 
@@ -104,11 +107,13 @@ def interface():
         for why in ("stall", "limit"):
             native.predict = lambda *_: dict(depth_m=.1,score=.1,status="stationary",
                         converged=False,winner_converged=True,branches=["stationary",why],
-                        flat_status="stationary",initial_flat_status="stationary")
+                        flat_status="stationary",initial_flat_status="stationary",
+                        at_gain_bound=False,at_depth_bound=False,negative_fraction=0.,evals=10)
             results.append(mod.estimate(None,g))
-        check(calls == [.1,.1] and results[0]["profile"] == 0 and results[0]["control_error"]=="ValueError")
-        check(results[0] == results[1])
-        print("adapter reproduced: profile .1 -> 0 on endpoint error; hidden stall/limit identical")
+        check(calls == [.1,.1] and results[0]["profile"] == .1 and results[0]["profile_error"]=="")
+        check(results[0]["endpoint_error"]=="ValueError" and results[0]["endpoint"]==0)
+        check(results[0]["neg"]=="stall" and results[1]["neg"]=="limit")
+        print("regression OK: profile preserved on endpoint error, negative branch visible")
 
 
 if __name__ == "__main__":
