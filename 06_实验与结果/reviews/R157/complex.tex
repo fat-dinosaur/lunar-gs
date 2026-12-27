@@ -1,8 +1,8 @@
 \section{任意复相位的逐数组常数}
 \label{sec:complex}
-取 $S/P\to\infty$，设 $\sqrt t\,\av(d)\to\alpha_*$，$\bv(d)/2\to\beta_*$，
-均可为复数。本节 $v$ 在单位圆上，$\mu$ 为归一圆周测度，横线表示共轭。
-给出一个可以从两侧逼近的精确常数
+沿 $R\to\infty,\ \delta\to0^+,\ t\to\infty,\ S/P\to\infty$，取复单位球内的数组。
+要求 $\sqrt t\,\av(d)\to\alpha_*$，$\bv(d)/2\to\beta_*$ 为两个有限复极限。
+用单位圆变量 $v$ 和归一圆周测度 $\mu$，横线表示共轭。定义
 \begin{align}
  U(F)&=\max_{|v|=1}\frac{|F(v)|+|F(\bar v)|}{2},&
  V(G)&=\int\max\{|G(v)|,|G(\bar v)|\}\dd\mu(v),\notag\\
@@ -14,8 +14,8 @@
 两端只取无负幂的复多项式，次数不限，因而固定次数上两端各自给出单边证书。
 
 \begin{prop}\label{pr:complex}
-在上述条件下，$m(d)/S\to\mathcal K$。特别地，若两个极限同相至多差一个负号，
-则 $\mathcal K$ 等于命题 \ref{pr:mix} 的 $F$，其中 $A=|\alpha_*|,D=|\beta_*|$。
+在上述条件下，$m(d)/S\to\mathcal K$。这里讨论逐数组最优值，
+不要求同一线性算子在全部复相位上达到该极限。
 \end{prop}
 
 \begin{proof}
@@ -26,11 +26,11 @@
 \]
 
 反向取 $F_*=\beta_*+\alpha_*v$。
-左端是 $F_*$ 在赋范空间 $(C(\mathbb T),U)$ 中到
-$\operatorname{span}\{v^k:k\ge2\}$ 的距离。若距离为正，由 Hahn--Banach
+式 \eqref{eq:duality} 的下确界是 $F_*$ 在 $(C(\mathbb T),U)$ 中到
+$\overline{v^2\C[v]}$ 的距离。若距离为正，由 Hahn--Banach
 取复线性泛函 $\Lambda$，范数一，在此子空间上消失，且在 $F_*$ 上取该距离。
-用 Fej\'er 算子 $\mathcal F_N$ 作圆周卷积，因卷积核偶且是概率密度，
-$U(\mathcal F_N f)\le U(f)$。有
+Fej\'er 卷积核是偶概率密度。卷积时将 $vu$ 和 $\bar v\bar u$ 配对，
+得 $U(\mathcal F_N f)\le U(f)$。于是
 \[
  \Lambda(\mathcal F_N f)=\int f(v)P_N(v)\dd\mu(v),\qquad
  P_N(v)=\sum_{|k|<N}(1-|k|/N)\Lambda(v^k)v^{-k}.
@@ -47,8 +47,8 @@ $G_N=vP_N$ 无负幂，且 $V(G_N)=V(P_N)\le1$。为核实最后一步，
 给出式 \eqref{eq:duality}。零距离时等式直接成立。
 
 \emph{从 $F$ 构造延拓。}
-若 $\alpha_*=0$ 或 $\beta_*=0$，分别取常数或单项式，
-对偶用 $G=v$ 或 $G=1$，并用定理 \ref{th:main} 和式 \eqref{eq:master} 即可。
+若 $\alpha_*=0$，取 $F=\beta_*,\,G=v$。若 $\beta_*=0$，取 $F=\alpha_*v,\,G=1$。
+此时 $\mathcal K=\max(|\alpha_*|,|\beta_*|)$，插值的上下界已由 \eqref{eq:scaled-even} 和 \eqref{eq:small} 夹紧。
 其余情形把任一允许的 $F$ 唯一写成
 \[
  F(v)=v\alpha_*P_0(-v^2)+\beta_*P_1(-v^2),\qquad P_0(0)=P_1(0)=1 .
@@ -82,7 +82,7 @@ $\widetilde H_1(Z)=H_0(Z)(1-\ee^{-\delta}Z)$，记 $\widetilde H_0=H_0$。
  \frac12\left(C\,\frac{F(v)}{v}+\bar C\,\frac{F(\bar v)}{\bar v}\right)+o(1).
 \end{equation}
 当 $y\le1$ 或 $y=\infty$，归一值趋零。故先对固定参数取上极限，
-再去掉 $\eta,L$ 的损失即得 $U(F)$ 上界。这里改奇权避免了在 $z$ 无界时
+再去掉 $\eta,L$ 的损失，最后取 $U(F)$ 的下确界。这里改奇权避免了在 $z$ 无界时
 把 $(1+L)/(L-\ii z)$ 当作一致趋于一。
 
 \emph{从 $G$ 构造反向检验。}
@@ -91,7 +91,7 @@ $\widetilde H_1(Z)=H_0(Z)(1-\ee^{-\delta}Z)$，记 $\widetilde H_0=H_0$。
 配对仍双线性，无共轭。取 $\gamma=1$。在 \eqref{eq:den} 中一个半轴的
 $|h_0(z)-\ii\sigma r_z h_1(z)|$ 现在应换成
 \begin{equation}\label{eq:paired-low}
- \max\left\{|h_0(z)-\ii\sigma r_z h_1(z)|,\
+ \max\left\{|h_0(z)-\ii\sigma r_z h_1(z)|,\quad
              |h_0(-z)+\ii\sigma r_z h_1(-z)|\right\}.
 \end{equation}
 确实，正负载波前的两个系数可能不互为共轭，但具有相同实公共幅度因子，
@@ -118,35 +118,78 @@ $|h_0(z)-\ii\sigma r_z h_1(z)|$ 现在应换成
 式 \eqref{eq:paired-low} 此时是 $r_z|h(z)|/2$ 乘
 $\max(|G(v)|,|G(\bar v)|)$。当 $\epsilon\downarrow0$，
 $|h(z)|/\sqrt z\to4/(1+z^2)$。用 $\dd z/(1+z^2)=\dd(\arctan z)$，
-正负半轴加起来恰覆盖两对共轭弧的各一半，故分母除以 $\sqrt t$
-的上界可逼近 $\pi V(G)/\sqrt{2\pi}$。
-因 $W_-(-\ii)=0$，分子除以 $E/(2\sqrt t)$ 趋于
+两半轴的 $v$ 走第二和第四象限。被积函数对共轭不变，故两弧给出全圆积分的一半，
+分母除以 $\sqrt t$ 的上界可逼近 $\pi V(G)/\sqrt{2\pi}$。
+因 $W_-(-\ii)=0$，由 \eqref{eq:scaled-even} 及 \eqref{eq:num}，分子除以 $E/(2\sqrt t)$ 趋于
 $\alpha_* Q_0(0)+2\beta_*Q_1(0)=\alpha_*G(0)+\beta_*G'(0)$。
-这给出 \eqref{eq:duality} 的反向证书。两界相等，结论成立。
-若极限同相，整体旋转、反射后可用命题 \ref{pr:mix} 的上下构造，
-它们只要求两极限为非负实数，允许数组其余部分为复值。
+这里先固定 $G$ 和光滑检验取极限，再逼近模型并令 $\epsilon\downarrow0$。
+由 $E/(2tS)=\sqrt{2\pi}/2$ 得到式 \eqref{eq:duality} 中该 $G$ 的比值下界。
+最后对 $G$ 取上确界，即得结论。
 \end{proof}
 
-\paragraph{相位确实影响常数。}
-取 $D=1/\sqrt{2\pi}$，令 $d_n=(-1)^n[\ii D/\sqrt t-
-\sqrt{1-D^2/t}\operatorname{sgn}n]$。则
-$\alpha_*=\ii D,\ \beta_*=D$。对照同模同相的实数据，
-那里的常数为 $D(1+\sqrt5)/2$。
-在本例中 $\mathcal K$ 严格更小。写
-$\gamma=(\sqrt5-1)/2$，$F_0(v)=D(\gamma+\ii v)/(\gamma(1+\ii\gamma v))$。
-它有指定的常数项与一次项，在单位圆上恒模 $D/\gamma$。
-取
+\subsection{复数组达到实数公式的条件}
+下面纳入 R167《两模态的独立复核与取等条件》第 59--88 行的证明。
+仍取命题 \ref{pr:complex} 的全部假设，写 $A=|\alpha_*|,\ D=|\beta_*|$，
+$M_0=(A+\sqrt{A^2+4D^2})/2$。
+
+\begin{prop}\label{pr:phase}
+总有 $\mathcal K\le M_0$。当 $AD=0$ 时取等。当 $AD>0$ 时，
 \[
- k(v)=-1+\ii(\gamma+\gamma^{-1})v-\frac{\ii\gamma}{v-\ii\gamma}
-                  -\frac{\ii\gamma v}{1+\ii\gamma v}.
+ \mathcal K=M_0 \quad\Longleftrightarrow\quad \alpha_*/\beta_*\in\R .
 \]
-有 $k(0)=k'(0)=0$，且盘内单极点被 $F_0$ 的零点消去。
-在单位圆上最后两项之和为纯虚数，故
-$\re k(v)+\re k(\bar v)=-2$。
-对充分小且固定的 $\varepsilon>0$，
-$F_\varepsilon=F_0(1+\varepsilon k)$ 在闭圆盘邻域解析，保持两个指定系数，且
+严格不等式针对每个固定的非共线极限，不给出相角趋近共线时的一致正间隔。
+\end{prop}
+\begin{proof}
+零模情形已由 \eqref{eq:small} 解决。以下设 $AD>0$。
+把两系数乘同一单位复数不改变 $U$ 的下确界，故可设
+$\beta_*=D,\ \alpha_*=A\omega,\ |\omega|=1$。
+令 $\gamma=D/M_0\in(0,1)$，则 $A=M_0(1-\gamma^2)$。取
 \[
- U(F_\varepsilon)\le(D/\gamma)(1-\varepsilon+O(\varepsilon^2))<D/\gamma .
+ F_0(v)=M_0\,\frac{\gamma+\omega v}{1+\gamma\omega v}.
 \]
-取其充分长的 Taylor 截断就得到多项式严格上界。
-这给出不能只用两个复模代入实公式的反例。
+因 $M_0\gamma=D$ 且 $M_0(1-\gamma^2)=A$，它有指定的前两项，在单位圆上恒模 $M_0$，且极点在闭盘外。
+各阶数至少为一的 Taylor 截断保留两系数并在闭盘一致逼近，故 $\mathcal K\le M_0$。
+若 $\omega=\pm1$，令 $G(v)=(1+\gamma\omega v)^2$。
+此时 $|G(v)|=|G(\bar v)|$，积分得 $V(G)=1+\gamma^2$，
+而分子模为 $A+2\gamma D=M_0(1+\gamma^2)$，故取等。
+
+反设 $\omega\notin\R$ 也取等。按 \eqref{eq:duality} 选多项式 $G_n$，
+使 $V(G_n)=1$，比值趋于 $M_0$。调节各 $G_n$ 的整体相位，令
+\[
+ L_n(v)=\bar v F_0(v)G_n(v)/M_0,\qquad
+ \int L_n\dd\mu=\frac{\alpha_*G_n(0)+\beta_*G'_n(0)}{M_0}\longrightarrow1 .
+\]
+因 $|L_n|=|G_n|$，有 $\abs{\int L_n\dd\mu}\le\norm{L_n}_1\le1$。
+由 Cauchy 不等式及两点最大值恒等式，
+\begin{align*}
+ \norm{L_n-|L_n|}_1^2
+ &\le 2\norm{L_n}_1\int (|L_n|-\re L_n)\dd\mu\longrightarrow0,\\
+ \frac12\int\big|\,|G_n(v)|-|G_n(\bar v)|\,\big|\dd\mu
+ &=V(G_n)-\norm{G_n}_1\longrightarrow0 .
+\end{align*}
+所以 $L_n$ 与实偶函数 $(|G_n(v)|+|G_n(\bar v)|)/2$ 的 $L^1$ 距离趋零。
+按 $\widehat L_n(k)=\int L_n(v)\bar v^k\dd\mu$ 记系数。
+因 $vL_n=F_0G_n/M_0$ 在闭盘邻域解析，$k<-1$ 的系数全为零。
+实偶函数的正负同阶系数相等且为实数，故每个 $k>1$ 的系数也趋于零，
+并可取子列使 $\widehat L_n(\pm1)$ 趋于同一实数 $c$。
+所有系数模至多一，所以在任意 $|v|\le r<1$ 上用几何级数控制尾项，得到
+\[
+ F_0(v)G_n(v)/M_0\longrightarrow c+v+cv^2 .
+\]
+左侧恒在非实盘内点 $-\gamma/\omega$ 为零。若 $c=0$，极限只在零点消失。
+若 $c\ne0$，实二次式的非实根共轭且乘积为一，都在单位圆上。
+两种情形均矛盾。论证只用极大化序列，未假定多项式达到上确界。
+\end{proof}
+
+\paragraph{直角相位的显式上界。}
+取 $D=1/\sqrt{2\pi}$。令
+\[
+ d_n=(-1)^n\left[\ii D/\sqrt t-\sqrt{1-D^2/t}\operatorname{sgn}n\right].
+\]
+当 $R$ 充分大，非零指标的样本模为一，零指标也在球内。奇偶相消和高斯求和给
+$\alpha_*=\ii D,\ \beta_*=D$。取一次多项式 $F(v)=D(1+\ii v)$，
+由 $|F(v)|^2+|F(\bar v)|^2=4D^2$ 及 $v=1$ 时两模相等，得到
+\[
+ \mathcal K\le U(F)=\sqrt2\,D < \frac{1+\sqrt5}{2}D .
+\]
+右端是同模同相数据的极限。这里 $\sqrt2\,D$ 仅是上界。
