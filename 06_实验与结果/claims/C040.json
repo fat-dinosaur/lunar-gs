@@ -1,0 +1,133 @@
+{
+  "id": "C040",
+  "kind": "simulation",
+  "statement": "在白高斯单位对比的人工检验中，64 个正交候选各有 10% 可见能量时，朴素单侧 5% 门槛下的最坏联合误报为 17.3081%，压缩临界值约为 2.31969。相同可见投影的 16 候选例，即使有 25% 可见能量，原 5% 门槛仍足够。",
+  "limitations": "积分是对指定模型的数值复算，整向量随机试验另计。每次只报告一项，要求已知尺度和预定线性信息。固定选择规则未必在全零均值下最坏。结果不能估算 NAC 噪声、真实样本的 Pearson 偏差或地形判断的正确率。",
+  "checks": [
+    {
+      "run": "E035",
+      "path": [
+        "check",
+        "mc",
+        "independent_vectors"
+      ],
+      "value": 4194304
+    },
+    {
+      "run": "E035",
+      "path": [
+        "check",
+        "mc",
+        "n"
+      ],
+      "value": 262144
+    },
+    {
+      "run": "E035",
+      "path": [
+        "check",
+        "mc",
+        "failures"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E035",
+      "path": [
+        "check",
+        "finite",
+        "rows"
+      ],
+      "value": 96
+    },
+    {
+      "run": "E035",
+      "path": [
+        "check",
+        "limits",
+        "rows"
+      ],
+      "value": 120
+    },
+    {
+      "run": "E035",
+      "path": [
+        "cases",
+        "shared16",
+        "naive",
+        "compressed"
+      ],
+      "value": 0.05000000000000011
+    },
+    {
+      "run": "E035",
+      "path": [
+        "cases",
+        "orth16",
+        "naive",
+        "compressed"
+      ],
+      "value": 0.16900795600439
+    },
+    {
+      "run": "E035",
+      "path": [
+        "cases",
+        "orth64",
+        "naive",
+        "compressed"
+      ],
+      "value": 0.1730808705854087
+    },
+    {
+      "run": "E035",
+      "path": [
+        "cases",
+        "orth64",
+        "naive",
+        "attack_hits"
+      ],
+      "value": 45535
+    },
+    {
+      "run": "E035",
+      "path": [
+        "cases",
+        "orth64",
+        "compressed",
+        "c"
+      ],
+      "value": 2.319685947559126
+    },
+    {
+      "run": "E035",
+      "path": [
+        "cases",
+        "orth64",
+        "compressed",
+        "compressed"
+      ],
+      "value": 0.05000000000000002
+    },
+    {
+      "run": "E035",
+      "path": [
+        "cases",
+        "orth64",
+        "compressed",
+        "attack_hits"
+      ],
+      "value": 13190
+    },
+    {
+      "run": "E035",
+      "path": [
+        "cases",
+        "orth64",
+        "all",
+        "c"
+      ],
+      "value": 3.155492603794254
+    }
+  ]
+}
