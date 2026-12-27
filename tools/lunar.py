@@ -156,6 +156,10 @@ def experiment(args):
         sys.path.insert(0, str(EX/"replication/E014"))
         from archive14 import replay
         rows, stats = replay(cfg, target)
+    elif args.id == "E030":
+        sys.path.insert(0, str(EX/"replication/E030"))
+        from archive30 import replay
+        rows, stats = replay(cfg, target)
     elif args.id == "E029":
         sys.path.insert(0, str(EX/"replication/E029"))
         from archive29 import replay
