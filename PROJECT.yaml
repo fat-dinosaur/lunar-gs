@@ -14,6 +14,8 @@ milestones:
   - {id: v0.7, goal: 短窗位移与坑丘幅值的可辨性及双右外区复验}
   - {id: v0.8, goal: 相关噪声下的双指标改善、形态证据与有限窗理论复核}
   - {id: v0.9, goal: 幅度保护的覆盖代价和近采样上限时的有限窗规律}
+  - {id: v0.10, goal: 推扫微坑的物理对照、分区误差与有限窗峰值过渡}
+  - {id: v0.11, goal: 未知反射与平地误触发的独立核验}
   - {id: v1.0, goal: 经核验的论文和公开研究归档}
 tasks:
   - {id: T07, owner: '00', state: verified, scope: tools, depends: [], check: check, evidence: tools/lunar.py}
@@ -52,10 +54,11 @@ tasks:
   - {id: E020, owner: '00', state: verified, scope: 04_月球数据, depends: [E014], check: review, evidence: 06_实验与结果/replication/E020_phantoms/outcome.md}
   - {id: E021, owner: '00', state: verified, scope: 06_实验与结果, depends: [E018], check: reproduce, evidence: 06_实验与结果/records/E021/manifest.json}
   - {id: E022, owner: '00', state: verified, scope: 06_实验与结果, depends: [E020], check: review, evidence: 06_实验与结果/records/E022/manifest.json}
-  - {id: E023, owner: '00', state: active, scope: 01_基础知识, depends: [E018], check: review, next: 复核 R120 有界参数常数和文献优先权}
+  - {id: E023, owner: '00', state: active, scope: 01_基础知识, depends: [E018], check: review, next: 复核 R136 过渡常数、R137 闭端点与文献先例}
   - {id: E024, owner: '00', state: verified, scope: 06_实验与结果, depends: [E019], check: reproduce, evidence: 06_实验与结果/records/E024/manifest.json}
   - {id: E025, owner: '00', state: verified, scope: 06_实验与结果, depends: [E022], check: reproduce, evidence: 06_实验与结果/records/E025/manifest.json}
   - {id: E026, owner: '00', state: verified, scope: 06_实验与结果, depends: [E025], check: reproduce, evidence: 06_实验与结果/records/E026/manifest.json}
   - {id: E027, owner: '00', state: verified, scope: 06_实验与结果, depends: [E026], check: reproduce, evidence: 06_实验与结果/records/E027/manifest.json}
   - {id: E028, owner: '04', state: review, scope: 05_算法代码, depends: [E026], check: review, next: 事后结果已存于 equal_budget，仍待独立新样本验证}
   - {id: E029, owner: '00', state: verified, scope: 05_算法代码/pit_inverse, depends: [E027], check: reproduce, evidence: 06_实验与结果/records/E029/manifest.json}
+  - {id: E030, owner: '00', state: active, scope: 05_算法代码, depends: [E029], check: review, next: 冻结未知反射法、独立平地校准与浅坑代价验收}
