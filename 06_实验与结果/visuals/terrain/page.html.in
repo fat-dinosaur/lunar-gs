@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模拟坑的地形与细节 · E027 / 0658</title>
+<style>
+@@STYLES@@
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <p class="kicker"><b>E027</b> <span>模拟地形</span> / 景 0658 · 组 31 · 中间噪声</p>
+    <h1>模拟坑的地形与细节</h1>
+    <p class="lead">本景两项整体误差均下降，沿真形的细节幅度 <i>B</i> 也减小了。<br><i>B</i> 衡量与真形同向的细节，不代表坑深。</p>
+  </div>
+  <table class="scores" aria-label="整景指标对照，变化以稳健局部平面为基准">
+    <thead><tr><th>整景指标</th><th>稳健平面</th><th>全数据法</th><th>变化</th></tr></thead>
+    <tbody>
+      <tr><th>高程 MSE <small>m²</small></th><td>0.13123</td><td>0.12310</td><td>−6.20%</td></tr>
+      <tr><th>高差 MSE <small>m²</small></th><td>0.11064</td><td>0.10376</td><td>−6.21%</td></tr>
+      <tr><th>同形幅度 <i>B</i> <small>mm</small></th><td>25.109</td><td>25.006</td><td>−0.103 mm</td></tr>
+    </tbody>
+  </table>
+</header>
+<aside id="fallback">
+  <h2>默认剖面 · 北距 6 m</h2>
+  <p>交互图需要启用 JavaScript 和二维画布。这里列出公开剖面上各原始格点的去面高程。格距 1.5 m，东西向共 65 点。</p>
+  <details open>
+    <summary>查看剖面数值</summary>
+    <table><thead><tr><th>东距 / m</th><th>真形 / m</th><th>稳健平面 / m</th><th>全数据法 / m</th></tr></thead>
+      <tbody>
+@@ROWS@@
+      </tbody>
+    </table>
+  </details>
+</aside>
+<div id="viewer" hidden>
+  <section class="stage" aria-label="同步三维视图">
+    <nav aria-label="显示模式">
+      <div class="switch">
+        <button data-mode="height" aria-pressed="true">地形对照</button>
+        <button data-mode="error" aria-pressed="false">两法误差</button>
+        <button data-mode="change" aria-pressed="false">高程差与贡献</button>
+      </div>
+      <select aria-label="地形配对" id="pair">
+        <option value="tf">真形 × 全数据法</option>
+        <option value="tp">真形 × 稳健平面</option>
+        <option value="pf">稳健平面 × 全数据法</option>
+      </select>
+      <span id="geometry"></span>
+      <div class="switches"><label><input type="checkbox" id="grid" checked>网格</label><label><input type="checkbox" id="trace" checked>剖面线</label></div>
+      <span class="hint">拖动旋转 · 点选格点</span>
+    </nav>
+    <div class="views">
+      <figure>
+        <figcaption><b>A</b><h2 id="title0"></h2><output id="read0"></output></figcaption>
+        <canvas id="map0" tabindex="0" aria-labelledby="title0" aria-describedby="navigation"></canvas>
+        <div id="legend0" class="legend"></div>
+      </figure>
+      <figure>
+        <figcaption><b>B</b><h2 id="title1"></h2><output id="read1"></output></figcaption>
+        <canvas id="map1" tabindex="0" aria-labelledby="title1" aria-describedby="navigation"></canvas>
+        <div id="legend1" class="legend"></div>
+      </figure>
+    </div>
+    <div class="camera">
+      <label>方位 <input type="range" min="0" max="359" id="az"><output for="az"></output></label>
+      <label>俯角 <input type="range" min="15" max="90" id="pitch"><output for="pitch"></output></label>
+      <label>垂直放大 <input type="range" min="1" max="10" id="ve"><output for="ve"></output></label>
+      <div class="buttons">
+        <button id="top">北向俯视</button>
+        <button id="reset">复位</button>
+      </div>
+    </div>
+  </section>
+  <div class="caption">
+    <span id="meaning"></span>
+    <span>65 × 65 格点 · 格距 1.5 m · 正交投影</span>
+  </div>
+  <section class="section" aria-label="东西向剖面与原格点读数">
+    <div class="trace">
+      <div class="heading">
+        <h2>东西向剖面</h2>
+        <div class="keys"><span>真形</span><span>稳健平面</span><span>全数据法</span></div>
+        <label class="zoom"><input id="zoom" type="checkbox"> 中央 24 m</label>
+      </div>
+      <svg id="profile" tabindex="0" role="img" aria-label="随格点移动的东西向剖面" aria-describedby="navigation"></svg>
+      <p id="profileNote"></p>
+    </div>
+    <div class="probe">
+      <div class="heading"><h2>格点读数</h2><span id="ij"></span></div>
+      <label>北距 <input id="north" type="range" min="-32" max="32"><output for="north"></output></label>
+      <label>东距 <input id="east" type="range" min="-32" max="32"><output for="east"></output></label>
+      <dl>
+        <dt>真形</dt><dd id="t"></dd>
+        <dt>稳健局部平面</dt><dd id="p"></dd>
+        <dt>全数据法</dt><dd id="f"></dd>
+        <dt>全 − 平 · 去面高程差</dt><dd id="diff"></dd>
+        <dt>该窗对 Δ<i>B</i> 的贡献</dt><dd id="win"></dd>
+      </dl>
+      <div class="buttons"><button id="origin">默认剖面</button><button id="minimum">定位最负贡献窗</button></div>
+    </div>
+  </section>
+  <p id="navigation">点击任一地形或沿剖面滑动可定位原格点。聚焦图后，用方向键向东、西、南、北逐格移动。剖面线与圆点置顶，虚线和空心点提示可能被遮挡，请切换俯视核对。</p>
+</div>
+<footer>
+  <p><strong>模拟数据</strong>　0658 是 83 景同时满足整景改善与幅度严格衰减的样本中，按幅度损失排序的第 42 景。该例不能代表全部 384 景，也不提供真实月面精度证据。</p>
+  <details>
+    <summary>坐标、色标与读图方法</summary>
+    <p>两图共用正交相机和格距。原点在格网中心，列向东、行向南，格心横纵跨度均为 96 m。沿中心行和中心列各有 64 个格距。方位从正北朝东顺时针计屏幕上方在地面的方向，俯角从水平面起算。水平尺沿屏幕横向，垂直尺标出 1 m 经放大和投影后的长度，正俯视时垂直长度为零。</p>
+    <p>所有高程和误差都扣除了各自的整景最小二乘平面。65 × 65 个格点全部有效。两法误差等于去面后的估计减真形。差异图的两侧共用真形几何，颜色分别编码去面高程差和 Δ<i>B</i> 的窗口贡献，单位不同，不能按颜色跨图比较。外两圈无完整 5 × 5 窗，灰色表示无窗，绝不按零计。</p>
+    <p>相邻格点连成 8,192 个三角面，三角形内线性插值仅为显示。颜色只编码数值，不加光照。细线每隔 8 格描出地形网格。可关闭网格和剖面线查看底色。剖面局部放大时橙点标出两端。选点、剖面与统计都取原始格点或原始窗中心，不使用插值读数。剖面固定使用去面高程，曲线只连接相邻点，局部放大不重新拟合。</p>
+    <p>默认剖面取中央 24 m 方框内真形峰谷差最大的东西行，并列取最北行。定位最负贡献窗是事后查看空间分解，不能替代整景判据。</p>
+  </details>
+  <details>
+    <summary>选景、指标与复算入口</summary>
+    <p>正式模拟批含 64 组。取中间、压力两档噪声和坑、断坡岩块、宽带起伏三族，共 384 景，停步保留在分母中。两项均方误差均降低至少 1% 且各净降超过 10⁻⁸ m² 的有 224 景。再要求 0 ≤ B全 &lt; B平 ≤ A 且 (B全 − A)² − (B平 − A)² &gt; 10⁻⁸ m²，剩下 83 景，按 B平 − B全 递增取中位，同值按景号升序。选例规则在披露后制定。</p>
+    <p>高程均方误差使用 4,225 个去面误差。高差均方误差在其上作完整 3 × 3 均值后取横纵相距 6 m 的差，共 7,434 对。基准为 7 × 7、三轮稳健局部平面。表中变化均在取整前计算。</p>
+    <p>H 表示在 3,721 个重叠 5 × 5 窗内分别去局部平面后，按格点覆盖次数的倒数平方根加权并除以 65。记真形为 x，则 A = ‖Hx‖₂ = 80.609 mm，B(z) = ⟨Hx, Hz⟩ / A。各窗使用同一 A 计算 ΔB = B全 − B平 的加数，合计 −103.038 μm。每窗加数不能解释为局部高程或测量精度。</p>
+    <p>公开项目 lunar-gs · E027 正式评分版 <code>03d340c</code> · <code>06_实验与结果/visuals/terrain/build.py --check</code>。从 <code>source27.collect()</code> 重演，在 <code>source.json</code> 中核对输入、预测及评分。所有图和数值均已内嵌，离线可用。</p>
+  </details>
+</footer>
+</main>
+<script id="payload" type="application/json">
+@@DATA@@
+</script>
+<script>
+@@SCRIPT@@
+</script>
+</body>
+</html>
