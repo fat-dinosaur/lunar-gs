@@ -56,7 +56,7 @@ def geometry():
                 views.append(dict(s=sun, v=obs, incidence=np.rad2deg(np.arccos(sun[2])),
                                   emission=np.rad2deg(np.arccos(obs[2])), phase=angle(sun, obs),
                                   uv=[u, v], J=j, ray_gap=gap,
-                                  J_gap=np.max(abs(j-np.array(finite).T))))
+                                  J_fd=np.array(finite).T, J_gap=np.max(abs(j-np.array(finite).T))))
             a, b = views
             rows.append(dict(k=int(k), views=views, convergence=angle(a["v"], b["v"]),
                              solar=angle(a["s"], b["s"]),
