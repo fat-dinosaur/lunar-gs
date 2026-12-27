@@ -1,0 +1,152 @@
+\section{任意复相位的逐数组常数}
+\label{sec:complex}
+取 $S/P\to\infty$，设 $\sqrt t\,\av(d)\to\alpha_*$，$\bv(d)/2\to\beta_*$，
+均可为复数。本节 $v$ 在单位圆上，$\mu$ 为归一圆周测度，横线表示共轭。
+给出一个可以从两侧逼近的精确常数
+\begin{align}
+ U(F)&=\max_{|v|=1}\frac{|F(v)|+|F(\bar v)|}{2},&
+ V(G)&=\int\max\{|G(v)|,|G(\bar v)|\}\dd\mu(v),\notag\\
+ \mathcal K&=\inf_{\substack{F(0)=\beta_*\\F'(0)=\alpha_*}}U(F)
+ =\sup_{G\ne0}
+ \frac{|\alpha_*G(0)+\beta_*G'(0)|}{V(G)}.
+ \label{eq:duality}
+\end{align}
+两端只取无负幂的复多项式，次数不限，因而固定次数上两端各自给出单边证书。
+
+\begin{prop}\label{pr:complex}
+在上述条件下，$m(d)/S\to\mathcal K$。特别地，若两个极限同相至多差一个负号，
+则 $\mathcal K$ 等于命题 \ref{pr:mix} 的 $F$，其中 $A=|\alpha_*|,D=|\beta_*|$。
+\end{prop}
+
+\begin{proof}
+\emph{先证多项式对偶。}
+共轭点配对给出 $FG$ 的一次系数的界
+\[
+ \abs{\int F(v)G(v)v^{-1}\dd\mu}\le U(F)V(G).
+\]
+
+反向取 $F_*=\beta_*+\alpha_*v$。
+左端是 $F_*$ 在赋范空间 $(C(\mathbb T),U)$ 中到
+$\operatorname{span}\{v^k:k\ge2\}$ 的距离。若距离为正，由 Hahn--Banach
+取复线性泛函 $\Lambda$，范数一，在此子空间上消失，且在 $F_*$ 上取该距离。
+用 Fej\'er 算子 $\mathcal F_N$ 作圆周卷积，因卷积核偶且是概率密度，
+$U(\mathcal F_N f)\le U(f)$。有
+\[
+ \Lambda(\mathcal F_N f)=\int f(v)P_N(v)\dd\mu(v),\qquad
+ P_N(v)=\sum_{|k|<N}(1-|k|/N)\Lambda(v^k)v^{-k}.
+\]
+$G_N=vP_N$ 无负幂，且 $V(G_N)=V(P_N)\le1$。为核实最后一步，
+对任意连续密度 $p$，泛函 $f\mapsto\int fp\dd\mu$ 在 $U$ 下的范数
+恰是 $V(p)$。上界由共轭点配对，下界取 $k\ge2$ 并用
+\[
+ f(v)=\frac{2\overline{p(v)}|p(v)|^{k-1}}
+ {|p(v)|^k+|p(\bar v)|^k+\varepsilon} .
+\]
+先令 $\varepsilon\downarrow0$，再令 $k\to\infty$，配对后的被积函数
+趋于两模的较大者并受其控制。因此取 $f=F_*$ 再令 $N\to\infty$
+给出式 \eqref{eq:duality}。零距离时等式直接成立。
+
+\emph{从 $F$ 构造延拓。}
+若 $\alpha_*=0$ 或 $\beta_*=0$，分别取常数或单项式，
+对偶用 $G=v$ 或 $G=1$，并用定理 \ref{th:main} 和式 \eqref{eq:master} 即可。
+其余情形把任一允许的 $F$ 唯一写成
+\[
+ F(v)=v\alpha_*P_0(-v^2)+\beta_*P_1(-v^2),\qquad P_0(0)=P_1(0)=1 .
+\]
+在式 \eqref{eq:H} 保持 $H_0$，将奇权换成
+$\widetilde H_1(Z)=H_0(Z)(1-\ee^{-\delta}Z)$，记 $\widetilde H_0=H_0$。
+记 $W(Z)=(Z-q)/(1-qZ)$。将 $I_j$ 中取实部的整个因子替换成
+\begin{equation}\label{eq:paired}
+ \frac12\sum_{\tau=\pm1}\ee^{\ii\tau m_j\phi}
+ \frac{\widetilde H_j(\ee^{\ii\tau\phi})}{\widetilde H_j(\ee^{-\alpha})}
+ \big[1+P_j(W(\ee^{\ii\tau\phi}))-P_j(W(\ee^{-\alpha}))\big].
+\end{equation}
+此处对 $P_j$ 的系数不取共轭。两项合并正好是整圆 Poisson 积分，
+解析因子在 $\ee^{-\alpha}$ 处归一，故样本恒等式仍成立。
+改动后的奇权在 \eqref{eq:ratio} 的上界上至多多付 $(\delta+\phi)/\delta$。
+证明 \eqref{eq:vdC} 的表格中 $j=1$ 的两列可分别乘 $O(D/\delta)$、$O(1/\delta)$，
+仍可求和且归一尾项为 $O(K^{-1}+\delta)$。在绝对积分界中，
+改动后的奇权除以 $\sin\theta$ 后仍至多 $C/\delta$。
+对固定多项式，$W$ 的导数界同命题 \ref{pr:mix}，
+故 \eqref{eq:master} 对相应复值积分核仍成立。
+
+取 $x=\sigma|x|$，$\sigma=\pm1$，沿 $|x|/R\to y>1$ 有限时，
+令 $z=z_y,\ v=\ii\sigma(1+\ii z)/r_z$。
+正载波项的奇偶振幅之比在计入 $\sigma$ 和正弦的 $-\ii$ 后为 $1/(2v)$，
+因为额外的归一奇权在驻点趋于 $(1-\ii z)/2$，同时还要除以 $r_z$。
+反载波因正弦展开的系数相反，对应的比值为 $1/(2\bar v)$。
+两处的 $W$ 分别趋于 $-v^2$ 和 $-\bar v^2$。
+由 \eqref{eq:env} 与 \eqref{eq:paired}，
+令 $C=\ee^{\ii\Phi_R}\sqrt{2\pi}\, C_0^*(z)$，则延拓值除以 $S$ 为
+\begin{equation}\label{eq:paired-upper}
+ \frac12\left(C\,\frac{F(v)}{v}+\bar C\,\frac{F(\bar v)}{\bar v}\right)+o(1).
+\end{equation}
+当 $y\le1$ 或 $y=\infty$，归一值趋零。故先对固定参数取上极限，
+再去掉 $\eta,L$ 的损失即得 $U(F)$ 上界。这里改奇权避免了在 $z$ 无界时
+把 $(1+L)/(L-\ii z)$ 当作一致趋于一。
+
+\emph{从 $G$ 构造反向检验。}
+把式 \eqref{eq:p} 的实部改为两反向指数的半和，$U_j$ 的系数均不取共轭，
+即对复检验函数的实、虚部分别按原规则构造再复线性合并。
+配对仍双线性，无共轭。取 $\gamma=1$。在 \eqref{eq:den} 中一个半轴的
+$|h_0(z)-\ii\sigma r_z h_1(z)|$ 现在应换成
+\begin{equation}\label{eq:paired-low}
+ \max\left\{|h_0(z)-\ii\sigma r_z h_1(z)|,\
+             |h_0(-z)+\ii\sigma r_z h_1(-z)|\right\}.
+\end{equation}
+确实，正负载波前的两个系数可能不互为共轭，但具有相同实公共幅度因子，
+对应 $z$ 和 $-z$。冻结后对于 $(c_+\ee^{\ii\pi x}+c_-\ee^{-\ii\pi x})/2$，
+除去两项均为零的情形，将两系数同时除以较大模。
+归一系数对是若干单位复数对的凸组合。
+单位复数对给出单位复常数乘带相位余弦，故 \eqref{eq:half} 原样适用。
+该论证直接约束复单位球，不依赖实部压缩。
+
+写 $G(\zeta)=Q_0(-\zeta^2)+2\zeta Q_1(-\zeta^2)$，取式 \eqref{eq:test} 中
+第一式为 $h(z)$，置 $W_-=(1-\ii z)/(1+\ii z)$，
+\[
+ h_0(z)=\frac{1+\ii z}{2}h(z)Q_0(W_-),\qquad
+ h_1(z)=h(z)Q_1(W_-).
+\]
+这些检验同样可以逼近。因 $W_-=2/(1+\ii z)-1$，
+乘以 $W_-$ 等于在原半轴上作两倍单边指数核卷积减去原函数。
+它在零延拓的 $W^{3,1}$ 上有界且保持正半轴支撑，
+故对每个固定多项式仍可用紧支光滑函数逼近，最后的 $(1+\ii z)$
+至多再付一次导数。具体可将卷积结果先向右平移少量，
+再光滑化并在大半径截断，误差控制同式 \eqref{eq:test} 之后。
+
+因为 $-\bar v^2=W_-$ 且 $\bar v=-\ii\sigma r_z/(1+\ii z)$，
+式 \eqref{eq:paired-low} 此时是 $r_z|h(z)|/2$ 乘
+$\max(|G(v)|,|G(\bar v)|)$。当 $\epsilon\downarrow0$，
+$|h(z)|/\sqrt z\to4/(1+z^2)$。用 $\dd z/(1+z^2)=\dd(\arctan z)$，
+正负半轴加起来恰覆盖两对共轭弧的各一半，故分母除以 $\sqrt t$
+的上界可逼近 $\pi V(G)/\sqrt{2\pi}$。
+因 $W_-(-\ii)=0$，分子除以 $E/(2\sqrt t)$ 趋于
+$\alpha_* Q_0(0)+2\beta_*Q_1(0)=\alpha_*G(0)+\beta_*G'(0)$。
+这给出 \eqref{eq:duality} 的反向证书。两界相等，结论成立。
+若极限同相，整体旋转、反射后可用命题 \ref{pr:mix} 的上下构造，
+它们只要求两极限为非负实数，允许数组其余部分为复值。
+\end{proof}
+
+\paragraph{相位确实影响常数。}
+取 $D=1/\sqrt{2\pi}$，令 $d_n=(-1)^n[\ii D/\sqrt t-
+\sqrt{1-D^2/t}\operatorname{sgn}n]$。则
+$\alpha_*=\ii D,\ \beta_*=D$。对照同模同相的实数据，
+那里的常数为 $D(1+\sqrt5)/2$。
+在本例中 $\mathcal K$ 严格更小。写
+$\gamma=(\sqrt5-1)/2$，$F_0(v)=D(\gamma+\ii v)/(\gamma(1+\ii\gamma v))$。
+它有指定的常数项与一次项，在单位圆上恒模 $D/\gamma$。
+取
+\[
+ k(v)=-1+\ii(\gamma+\gamma^{-1})v-\frac{\ii\gamma}{v-\ii\gamma}
+                  -\frac{\ii\gamma v}{1+\ii\gamma v}.
+\]
+有 $k(0)=k'(0)=0$，且盘内单极点被 $F_0$ 的零点消去。
+在单位圆上最后两项之和为纯虚数，故
+$\re k(v)+\re k(\bar v)=-2$。
+对充分小且固定的 $\varepsilon>0$，
+$F_\varepsilon=F_0(1+\varepsilon k)$ 在闭圆盘邻域解析，保持两个指定系数，且
+\[
+ U(F_\varepsilon)\le(D/\gamma)(1-\varepsilon+O(\varepsilon^2))<D/\gamma .
+\]
+取其充分长的 Taylor 截断就得到多项式严格上界。
+这给出不能只用两个复模代入实公式的反例。
