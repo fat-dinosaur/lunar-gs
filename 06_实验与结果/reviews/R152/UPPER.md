@@ -2,7 +2,7 @@
 
 [总览](README.md) · [质心格记号](CELLS.md) · [原闭带修复](../R146/EXTEND.md)
 
-取上界参数 $A=(1+1/\ell)R,\ \alpha=\kappa-Kr^2$。令 $u=\operatorname{artanh}(z/A)$。对每个整数 $|n|\le R$，令 $v=\operatorname{artanh}(n/A)$，平移质量格使 v 为质心。用该格的乘积 J 定义
+先对实数据取上界参数 $A=(1+1/\ell)R,\ \alpha=\kappa-Kr^2$。令 $u=\operatorname{artanh}(z/A)$。对每个整数 $|n|\le R$，令 $v=\operatorname{artanh}(n/A)$，平移质量格使 v 为质心。用该格的乘积 J 定义
 $$
 H_n(z)=\frac{J(u)}{2J'(v)\tanh((u-v)/2)} .
 $$
@@ -24,7 +24,7 @@ $$
 $$
 E_0 f=G-\Im\{e^{i\pi x}(\psi*Z_-)(x)\}
 $$
-属于 $X_{\pi-\delta}$。这里 $H_n(z)/(z-n)$ 的下侧边值的谱支撑在 $\xi\le-\delta$，而 $1/(\pi(x-n-i0))$ 的变换为 $2i{\bf1}_{\xi<0}e^{-in\xi}$，正好在调制后消去 G 的缺口部分，包括 $\pi$ 的邻域，负侧由实性给出。详见原闭带修复的移线证明。
+属于 $X_{\pi-\delta}$。这里 $H_n(z)/(z-n)$ 的下侧边值的谱支撑在 $\xi\le-\delta$，而 $1/(\pi(x-n-i0))$ 的变换为 $2i{\bf1}_{\xi<0}e^{-in\xi}$，正好在调制后消去 G 的缺口部分。若 $\delta>0$，这包括 $\pi$ 的邻域。若 $\delta=0$，只需在 $\xi>\pi$ 上成立，闭带允许端点。负侧由实性给出。详见原闭带修复的移线证明。
 
 对 $|x|\le R+R/(2\ell)$，在卷积中以 $R/(4\ell)$ 为近段半径，近段用导数界、远段用 Schwartz 尾，得卷积与 Z 之差是 $o(1)$。各样点上近段卷积为实数，故若 T 表示整数取样，则 $\|TE_0-I\|\le C\ell K_0(\ell/R)^2$。又 $\|E_0\|=O(\log R)$，所以 $E=E_0(TE_0)^{-1}$ 精确插值且全轴改动 $o(1)$。外段 $|G|=O(1+\log\ell)$ 和 $\ell K_0=o(\log R)$，故那里峰值为 $o(\log R)$。内段有
 $$
