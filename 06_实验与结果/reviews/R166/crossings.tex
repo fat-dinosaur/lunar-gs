@@ -1,0 +1,128 @@
+\section{Signs and the first crossings}\label{sec:cross}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cross}]
+For $q=\sqrt{2s/(\kappa\ell)}$, substitution in \eqref{eq:nominal}
+using the expansions in Lemma~\ref{lem:parameters} gives
+\[
+ a_0=q+\tfrac{\kappa}{3}q^2+O(q^3),\qquad
+ G_0=Y+\frac{4s^2}{3\ell}+O(s^{5/2}/\ell^{3/2}).
+\]
+For example, the second term diverges at $s=\ell^{3/4}$.
+Replacing $G_0$ by $Y$ to bounded accuracy requires a restriction.
+In $U/2\le Y\le2U$, we have
+$s=O(\ell^{1/3}U^{2/3})$ and hence $s^2/\ell=o(1)$.
+Thus $G_0=Y+o(1)$, $X_0\sim3Y/\kappa$, and $\eta_0\log X_0=o(1)$.
+By Theorem~\ref{th:main},
+\[
+ \log\frac{\cost(B)-\kappa\log(Rr)}{\log\ell}
+  =Y-U-\nu\log U+O(1).
+\]
+Compare the ratio to $\kappa/3$ to decide the sign. In the two
+outer regions $Y<U/2$ and $Y>2U$, the estimates $G_0\sim Y$ and
+$\log X_0=o(Y)$ give respectively a ratio tending to zero and a
+ratio tending to infinity. At $Y=U+\tfrac34\log U$ the ratios are
+comparable to $U^{1/4}$ for all data and $U^{-1/4}$ for odd data.
+This proves the stated separation.
+\end{proof}
+
+For each choice of cost and field, define
+\[
+ s_p^*=\inf\{s\ge0:B=\pi-(\kappa\ell+s)/R>0,\
+                   \cost(B)\ge\kappa\log R\}.
+\]
+The costs are nondecreasing in $s$. The two test points
+$Y=U+\nu\log U\pm(C_*+1)$ both satisfy \eqref{eq:regime} and
+bracket the first crossing. Consequently
+\begin{align*}
+ s_p^*&=\ell^{1/3}\left(\frac{3}{2\sqrt\pi}\right)^{2/3}
+              (U+\nu\log U+O(1))^{2/3},\\
+ s_1^*-s_0^*&\sim\frac13\left(\frac{3}{2\sqrt\pi}\right)^{2/3}
+                    \ell^{1/3}U^{-1/3}\log U .
+\end{align*}
+The second line compares the same cost and field. It follows by the
+mean value theorem, since the difference in $Y$ is
+$\tfrac12\log U+O(1)$. No strict monotonicity is needed.
+
+\step{Fixed intervals and attainment}
+For fixed $R$ and $B>0$, exponentials at $2R+1$ frequencies in
+$(-B,B)$ distinct modulo $2\pi$ give a bounded linear right inverse
+by the Vandermonde determinant. Apply real and odd projections when
+needed. A bounded minimizing sequence has a locally uniformly
+convergent subsequence by \eqref{eq:growth} and Cauchy's estimates.
+The supremum norm is lower semicontinuous, and dominated convergence
+against Schwartz functions preserves closed support. For maps, take
+subsequences for the finitely many columns simultaneously. The
+individual optimum is Lipschitz in the data by any right inverse,
+so its maximum on the unit ball is attained.
+
+The costs are also continuous in $B>0$ for fixed $R$. In a small
+neighbourhood choose a common right inverse at a smaller positive
+bandwidth. For $B_1<B_2$ in this neighbourhood, replace $g$ at $B_2$
+by $g(B_1 x/B_2)$. Its sample error is at most
+$e^{B_2}R(1-B_1/B_2)\norm g$ by the unit-circle Cauchy estimate.
+Correct it with the common inverse. This linear operation preserves
+oddness when required. Monotonicity gives continuity from both sides.
+Thus at the first crossing the level is attained, without excluding
+a plateau. These fixed-$R$ arguments supply no uniform asymptotic
+constants.
+
+\clearpage
+\section{Scope and related estimates}\label{sec:scope}
+
+The following comparisons describe the ranges of other working
+proofs. None of their asymptotic estimates is needed for
+Theorem~\ref{th:main}.
+
+\step{A bounded transition window}
+For each fixed $T$, the estimates in \cite{R151,R152} give
+$\cost(B)=\kappa\log(Rr)+O_T(1)$ for $|s|\le T\ell^{1/3}$.
+R151 uses the reciprocal of our $r$. That range and $sr\to\infty$
+are disjoint. One cannot let $T$ grow in the bounded-error estimate.
+We use the centroid cells of \cite{R152} on separate rays and count
+half-integer residues directly as in \cite{R151}. The square-root
+edge and the additional central mass require separate estimates.
+
+\step{Relative leading terms}
+For $\delta\to0^+$ and $t=R\delta\to\infty$, the leading-order
+result in \cite{R157} uses $E_*=\tan^{-2R}(B/4)$ and gives
+\[
+ \mathcal M_{R,0}\sim\max\{\kappa\log R,E_*/\sqrt{2\pi t}\},
+ \qquad
+ \mathcal M_{R,1}\sim\max\{\kappa\log R,E_*/(2\pi t)\}.
+\]
+In \eqref{eq:regime}, $\log E_*=t+O(R\delta^3)=t+o(1)$ and
+$t/\ell\to\kappa<1$. Both exponential competitors are $o(\log R)$,
+so that result agrees with the common leading term. Its two
+comparisons of leading terms occur at
+$t=\ell+\tfrac12\log\ell+\tfrac12\log(8/\pi)+o(1)$ and
+$t=\ell+\log\ell+\log4+o(1)$ respectively. The crossings here concern
+the sign of a smaller difference at $t/\ell\to\kappa$. The present
+analysis does not extend to $t/\ell\to1$ or give the cost of a
+specified general array.
+
+\step{Limits of the conclusion}
+For matching choices of field and cost, the ratio of the odd to the
+unrestricted increment above $\kappa\log(Rr)$ is comparable to
+$X_0^{-(1+\eta_0)/2}$. The total costs have ratio tending to one.
+We do not determine the exact multipliers of the increments or all
+signs when $Z_p$ stays in the unresolved bounded interval. This
+one-dimensional, noiseless statement gives no measured reconstruction
+accuracy. The paper reorganizes the internal argument of \cite{R156}
+with the checks in \cite{R162}. No historical priority is claimed.
+
+\begingroup
+\small
+\renewcommand{\refname}{Companion working notes}
+\begin{thebibliography}{R162}
+\bibitem[R151]{R151} The logarithmic correction in the critical window.
+\texttt{R151/main.tex}, Theorem 1 and the half-integer test.
+\bibitem[R152]{R152} Centroid cells at a quadratic degeneracy.
+\texttt{R152/CELLS.md} and \texttt{R152/README.md}.
+\bibitem[R156]{R156} Two crossings in the moving gap.
+\texttt{R156/README.md}, equation (23) and associated proofs.
+\bibitem[R157]{R157} Extension of unrestricted finite arrays below Nyquist.
+\texttt{R157/main.tex}, Theorem 1.
+\bibitem[R162]{R162} Internal audit of the moving-gap estimates.
+\texttt{R162/SCALE.md} and \texttt{R162/CHECK.md}.
+\end{thebibliography}
+\endgroup

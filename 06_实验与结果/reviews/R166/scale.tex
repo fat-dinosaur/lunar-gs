@@ -1,0 +1,152 @@
+\section{Setting the two radii}\label{sec:scale}
+
+We need a small change of radius to control the size of the interpolant
+outside the window and the size of an integral in the reverse estimate.
+These two changes have opposite signs.
+
+Let $A$ be the cut location and put $d=\delta A/\ell$. For $0<a<1$ set
+\begin{equation}\label{eq:budget}
+\begin{gathered}
+ b=\sqrt{1-a^2},\qquad \beta=\atanh a,\qquad D=Ldb,\\
+ \Lambda=d(a-b\arcsin a),\qquad
+ F=D+\Lambda=d(a+b\arccos a).
+\end{gathered}
+\end{equation}
+Thus $F(t/\ell,a_0)=1$. Use $K=100$ throughout. The choices
+below define two different actual radii $a$ via the last column.
+Write $\sigma_*=-1$ for the upper bound and $\sigma_*=1$ for the lower.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Argument & $A$ & Required $\ell F(d,a)$\\
+\midrule
+Upper bound & $(1+1/\ell)R$ & $\ell+\nu\log X_0-K/a_0$\\
+Lower bound & $R$ & $\ell+\nu\log X_0+K/a_0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With the applicable $a$ define
+\begin{equation}\label{eq:widths}
+ X=\ell a^3,\qquad h=a/X,\qquad h_e=aX^{-2/3},
+ \qquad w_c=a/\sqrt X.
+\end{equation}
+Here $h$ sets the reference length for the harmonic sums, $h_e$ is
+the size of the first interval next to the gap, and $w_c$ is the
+width of the central concentration. In particular $h=rX^{-2/3}$.
+
+\begin{lemma}\label{lem:parameters}
+The nominal root and both actual roots exist uniquely for all
+sufficiently large $R$ in \eqref{eq:regime}. We have
+$a/a_0\to1$, $a_0\to0$, $X/X_0\to1$, $X_0\to\infty$ and
+\begin{equation}\label{eq:shift}
+ \ell\Lambda=G_0-\nu\eta_0\log X_0-\sigma_*\kappa K+o(1).
+\end{equation}
+Thus $e^{\ell\Lambda}X^{-\nu}\as\amp$ and $\log\amp\sim\kappa X_0/3=o(\ell)$.
+\end{lemma}
+
+\begin{proof}
+Put $d_0=t/\ell$. Eventually $\kappa<d_0<1$.
+The function $F/d$ decreases from $L$ to 1. Indeed
+\[
+ F_a=-da\arccos(a)/b,\qquad
+ \Lambda_a=da\arcsin(a)/b.
+\]
+At zero we have
+\[
+ F/d=L-La^2/2+a^3/3+O(a^4),\qquad
+ \Lambda/d=a^3/3+O(a^5).
+\]
+It follows that $a_0^2\sim 2s/(\kappa\ell)$ and
+$X_0\as (sr)^{3/2}\to\infty$. The change $d-d_0=O(1/\ell)$
+at fixed $a_0$ changes $\ell F$ by $O(1)$ and $\ell\Lambda$ by
+$O(a_0^3)$. Set $H=1+\log X_0+K/a_0$. We have
+\[
+ \frac{H}{\ell a_0^2}=O\left(\frac{1+a_0\log X_0}{X_0}\right)=o(1).
+\]
+Since $|F_a|\as a_0$ on $[a_0/2,2a_0]$, both target levels lie
+strictly between the endpoint values there, and
+$|a-a_0|\lesssim H/(\ell a_0)$. At fixed $d$ the derivative of
+$\Lambda$ with respect to $F$ is $-\arcsin(a)/\arccos(a)$.
+This ratio has bounded derivative in $a$ on the interval in question.
+Replacing it by $-\eta_0$ in the integral costs at most
+\[
+ C H|a-a_0|\lesssim \frac{H^2}{\ell a_0}
+ =O\left(\frac{(1+a_0\log X_0)^2}{X_0}\right)=o(1).
+\]
+Now $\eta_0/a_0\to\kappa$. This proves \eqref{eq:shift}.
+The remaining conclusions follow from $G_0\sim\kappa X_0/3$.
+\end{proof}
+
+\step{Two checks on uniformity}
+Taking $a_0=(\log\ell)^{-1/2}$ and solving for $t$ gives
+$s\sim\kappa\ell/(2\log\ell)$ and
+$\eta_0\log X_0\sim\kappa\sqrt{\log\ell}$. Dropping $\eta_0$ would
+give an unbounded multiplicative error. Conversely, at $s=\ell^{1/3}$
+we would have $a_0\sim\sqrt\pi\,r$. The lower target would exceed
+$\max_{0\le a\le1}\ell F(t/\ell,a)=\ell+Ls$ since
+$K/\sqrt\pi>L$. This illustrates the role of $sr\to\infty$.
+
+\section{A potential with a central gap}\label{sec:potential}
+Use the principal branch
+\[
+ u=\atanh(z/A)=\tfrac12\log((A+z)/(A-z)),\qquad z=A\tanh u .
+\]
+The plane cut along the real rays from $\pm A$ maps onto
+$|\Im u|<L$. For $u=x+\ii y$ direct calculation gives
+\begin{equation}\label{eq:cancel}
+ \Re\sech u-|\Im\tanh u|
+   =\frac{\cos y}{\cosh x+|\sin y|}\ge0 .
+\end{equation}
+Define a density on the two real rays $|v|\ge\beta$ and a kernel by
+\begin{align}
+ m(v)&=\frac{d\ell}{\pi}|\tanh v|\sqrt{(\tanh^2v-a^2)_+},
+ \label{eq:density}\\
+ g_y(x)&=-\log|\tanh((x+\ii y)/2)|
+ =\tfrac12\log\frac{\cosh x+\cos y}{\cosh x-\cos y}.
+ \label{eq:green}
+\end{align}
+The kernel is even in both variables, decreasing in each absolute value,
+and $\int_\R g_y=\pi(L-|y|)$. For $0<y<L$ differentiation under
+the integral and $v=\sinh x$ give derivative
+$-\int_\R\sin y\,\dd v/(v^2+\sin^2y)=-\pi$. Use the boundary value
+zero and monotone convergence at $y=0$.
+
+\begin{lemma}\label{lem:potential}
+Write $D\ell+E(x)=d\ell\sech x+(g_0*m)(x)$.
+Then $E=0$ on $|x|\ge\beta$, $E(0)=\ell\Lambda$, and in the gap
+\begin{equation}\label{eq:potential}
+ E'(x)=-d\ell\tanh x\sqrt{a^2-\tanh^2x},\qquad
+ \ell\Lambda-E(x)\as X(x/a)^2 .
+\end{equation}
+In particular $|E'|\lesssim 1/h$.
+\end{lemma}
+\begin{proof}
+Pair $v,-v$ and put $w=\sech x$, $z'=\sech v$. The sum of the
+two kernels is $\log|(w+z')/(w-z')|$. The convolution equals
+\[
+ P(w)=\frac{d\ell}{\pi}\int_0^b
+ \frac{\sqrt{b^2-\rho^2}}{\rho}\log\left|\frac{w+\rho}{w-\rho}\right|\dd\rho .
+\]
+For $0<w<b$ use principal values on differentiating. This follows
+by subtracting the smooth density factor at the pole locally and
+integrating the constant times the logarithm explicitly.
+For $w>b$ ordinary differentiation suffices.
+Putting $\rho=b\sin\theta$, then $q=\tan\theta$, gives
+\begin{align*}
+ -\frac{\pi P'(w)}{2d\ell}
+ &=\pv\int_0^b\frac{\sqrt{b^2-\rho^2}}{w^2-\rho^2}\dd\rho\\
+ &=L+(b^2-w^2)\pv\int_0^\infty
+                  \frac{\dd q}{w^2+(w^2-b^2)q^2}.
+\end{align*}
+At a fixed interior pole the transformed one-sided cutoffs have
+ratio tending to one. The last integral is zero for $0<w<b$ by
+the logarithmic antiderivative and $L/(w\sqrt{w^2-b^2})$ for $w>b$.
+Thus $d\ell w+P(w)$ is constant on $0<w<b$, and its derivative
+above $b$ is $d\ell\sqrt{w^2-b^2}/w$. The expressions join continuously
+at $b$ by local integrability, with both derivative limits zero.
+Letting $x\to\infty$ and using $m(+\infty)=d\ell b/\pi$ identifies
+the constant as $D\ell$. Integration from $b$ to 1 gives $E(0)$.
+The chain rule gives the asserted derivative. Its absolute value
+is comparable to $\ell a|x|$ for $|x|\le\beta/2$. Integration there
+and monotonicity on the rest of the gap give the two-sided estimate.
+\end{proof}
