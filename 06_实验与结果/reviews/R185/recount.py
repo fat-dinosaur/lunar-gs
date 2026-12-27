@@ -269,7 +269,9 @@ def run():
         strict = [t for t in stronger if t["joint"] and t["equal"] and t["beats"]]
         per_case = [t for t in stronger if t["beats"] and t["witness"]
                     and table[t["idx"]][pair[0]]["gap"] == 0.]
-        stats.update(verify_both=len(stronger), verify_both_witness=sum(t["joint"] for t in stronger),
+        stats.update(joint_beats=sum(bool(t["joint"] and t["beats"]) for t in bad),
+                     joint_beats_stronger=sum(bool(t["joint"] and t["beats"]) for t in stronger),
+                     verify_both=len(stronger), verify_both_witness=sum(t["joint"] for t in stronger),
                      same_new_beats=len(per_case), same_new_beats_both_witness=sum(t["joint"] for t in per_case),
                      all_strict=len(strict), first_all_strict=strict[0]["idx"] if strict else None)
         output[name] = stats
