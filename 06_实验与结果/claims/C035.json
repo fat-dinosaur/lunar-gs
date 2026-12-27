@@ -1,0 +1,99 @@
+{
+  "id": "C035",
+  "kind": "simulation",
+  "statement": "E029 错位真坑相对零深度的第二期预测中，8 组内圆均变差，8 组外环均改善，整圆 5 组改善。两类平地的原位输运提案有 60/256 个条件出现虚假起伏却改善整圆分数。",
+  "limitations": "8 组配对开发模拟，含虚拟光照与机位，影像重复使用。分数为共同高度场读出。无噪声反例量级微小，不能推论真实月面的误差率。",
+  "checks": [
+    {
+      "run": "E029",
+      "path": [
+        "n"
+      ],
+      "value": 8
+    },
+    {
+      "run": "E029",
+      "path": [
+        "b_rows"
+      ],
+      "value": 3840
+    },
+    {
+      "run": "E029",
+      "path": [
+        "P_pairs"
+      ],
+      "value": 128
+    },
+    {
+      "run": "E029",
+      "path": [
+        "flat_pairs"
+      ],
+      "value": 256
+    },
+    {
+      "run": "E029",
+      "path": [
+        "flat_bad"
+      ],
+      "value": 60
+    },
+    {
+      "run": "E029",
+      "path": [
+        "flat_both_bad"
+      ],
+      "value": 30
+    },
+    {
+      "run": "E029",
+      "path": [
+        "flat_clean_bad"
+      ],
+      "value": 38
+    },
+    {
+      "run": "E029",
+      "path": [
+        "shift_inside_gain_micro_winning_groups"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E029",
+      "path": [
+        "shift_outside_gain_micro_winning_groups"
+      ],
+      "value": 8
+    },
+    {
+      "run": "E029",
+      "path": [
+        "shift_mse_gain_micro_winning_groups"
+      ],
+      "value": 5
+    },
+    {
+      "run": "E029",
+      "path": [
+        "shift_wins"
+      ],
+      "value": 58
+    },
+    {
+      "run": "E029",
+      "path": [
+        "transport_wins"
+      ],
+      "value": 128
+    },
+    {
+      "run": "E029",
+      "path": [
+        "negative_wins"
+      ],
+      "value": 0
+    }
+  ]
+}
