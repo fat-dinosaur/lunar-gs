@@ -1,0 +1,596 @@
+\documentclass[UTF8,11pt,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{定理}
+\newtheorem{prop}{命题}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\av}{\mathcal A}
+\newcommand{\bv}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\as}{\asymp}
+\allowdisplaybreaks
+\title{R157\quad 接近 Nyquist 时一般有限数组的尖锐延拓代价}
+\author{一维理论复核}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+奇样本的正弦多项式在缺带中心必为零。放开奇性后，余弦多项式在同一点已有零阶项。
+它决定最坏数据的指数首项。对一条指定数组，是否激发该项可以直接从样本核算。
+下文同时给出预先固定的线性延拓、反向检验、实数据前两项相近时的逐数组结论，
+并单列缺口不趋零时尚能证明的范围。
+
+\section{对象与量词}
+令 $R$ 为正整数，$0<B<\pi$。$X_B$ 是实或复值有界函数中分布 Fourier 谱支撑在
+$[-B,B]$ 的光滑代表元，范数取全实轴上确界。变换约定为 $\widehat f(\xi)=
+\int f(x)\ee^{-\ii x\xi}\dd x$。令 $d=(d_{-R},\ldots,d_R)$，$\norm d_\infty\le1$，
+$m(d)$ 为满足 $g(n)=d_n$ 的 $g\in X_B$ 范数下确界。
+$M$ 是 $m(d)$ 的上确界，$N$ 是把整个样本空间线性延拓到 $X_B$ 的右逆算子范数下确界。
+复数域要求复线性。下标 $\mathrm e,\mathrm o$ 表示限制到偶、奇子空间，
+输出也可要求相同奇偶性，因为对称化是压缩。设
+\[
+ \begin{gathered}
+ \delta=\pi-B,\qquad a=\cos(\delta/2),\qquad b=\sin(\delta/2),\qquad t=R\delta,\\
+ \lambda=2\operatorname{artanh} b,\qquad q=\ee^{-\lambda}=\tan^2(B/4),\qquad E=q^{-R}.
+ \end{gathered}
+\]
+用精确宽度 $w=\sqrt{2b/R}$，记
+\begin{align*}
+ P&=\frac2\pi\log R,\qquad X=\frac{E}{\sqrt{2\pi t}},\qquad
+ S=\frac{X}{\sqrt t},\qquad Q=\max(P,X),\\
+ \av(d)&=\frac{w}{\sqrt{2\pi}}\sum_{|n|\le R}(-1)^n d_n\ee^{-(nw)^2/2},\\
+ \bv(d)&=\frac{w}{\sqrt{2\pi}}\sum_{|n|\le R}(-1)^{n-1} d_n(nw)\ee^{-(nw)^2/2}.
+\end{align*}
+除最后一节外，均沿任意序列 $R\to\infty,\ \delta\to0^+,\ t\to\infty$。
+此时 $w\sim\delta/\sqrt t$ 且 $Rw\sim\sqrt t$，所以两个泛函范数分别趋于
+$1$ 和 $\sqrt{2/\pi}$。
+
+\begin{thm}\label{th:main}
+对实数域和复数域均有
+\[
+ M\sim N\sim M_{\mathrm e}\sim N_{\mathrm e}\sim Q,\qquad
+ M_{\mathrm o}\sim N_{\mathrm o}\sim\max\{P,E/(2\pi t)\}.
+\]
+存在同一族保奇偶性的线性右逆 $\cL$，在整个单位球上一致满足
+\begin{equation}\label{eq:sand}
+ X\bigl(|\av(d)|-o(1)\bigr)\le m(d)\le\norm{\cL d}_\infty
+ \le \max\{P,X|\av(d)|\}+o(Q).
+\end{equation}
+特别当 $X/P\to\infty$，两个中间量除以 $X$ 后都等于 $|\av(d)|+o(1)$。
+若进一步 $S/P\to\infty$ 且 $\sqrt t\,|\av(d)|=o(1)$，则二者除以 $S$
+后都等于 $|\bv(d)|/2+o(1)$。
+\end{thm}
+
+这是加性小余项。若主模态消失，式 \eqref{eq:sand} 本身不给相对误差。
+深区 $X/P\to\infty$ 的渐近最坏数组有一个等价判据。令
+$p_n=w\ee^{-(nw)^2/2}/\sqrt{2\pi}$，则存在 $|\zeta_R|=1$ 使
+$\sum p_n|(-1)^nd_n-\zeta_R|^2\to0$。事实上取 $\zeta_R$ 为 $\av(d)$
+的相位，左侧至多 $2(\sum p_n-|\av(d)|)$，反向用 Cauchy 不等式即可。
+
+写 $\ell=\log\log R$。若 $t=\ell+\frac12\log\ell+s+o(1)$，$s$ 固定，则
+\[
+ M/\log R\longrightarrow\max\{2/\pi,\ee^s/\sqrt{2\pi}\}.
+\]
+两项相等 的位置为 $s=\frac12\log(8/\pi)$，奇类为
+$t=\ell+\log\ell+\log 4+o(1)$。此处 $R\delta^3=o(1)$。
+一般只有 $\lambda=\delta+\delta^3/24+O(\delta^5)$，例如
+$\delta=R^{-1/3}$ 时换成 $\ee^t$ 会漏掉趋于 $\ee^{1/24}$ 的因子。
+
+\section{正向构造}
+\subsection{把缺带频率换成带内频率}
+沿用 R120 的带内参数和缺带参数
+\[
+ \theta(\phi)=2\arccos(a\cos(\phi/2)),\quad 0\le\phi\le\pi,\qquad
+ \alpha(u)=2\operatorname{arcosh}(\cos(u/2)/a),\quad |u|\le\delta .
+\]
+则 $\cos\theta=a^2\cos\phi-b^2$，$\alpha(0)=\lambda$。
+以下 $j=0,1$ 分别代表偶、奇，$C_0(r)=\cos r,\ C_1(r)=\sin r$，
+$m_j=R-j$。固定 $0<\eta<1<L$，取
+\begin{align}
+ H_j(Z)&=\left(\frac{1+Z}{2}\right)^2
+ \frac{(1-\ee^{-\delta}Z)^{1+j}}
+ {(1-\ee^{-\eta\delta}Z)^{1/2}(1-\ee^{-L\delta}Z)^{1+j}},
+ \quad P_\alpha(\phi)=\frac{\sinh\alpha}{\cosh\alpha-\cos\phi},
+ \label{eq:H}\\
+ I_j(x,\alpha)&=\frac1\pi\int_0^\pi P_\alpha(\phi)
+ \re\left(\ee^{\ii m_j\phi}\frac{H_j(\ee^{\ii\phi})}{H_j(\ee^{-\alpha})}\right)
+ \frac{C_j(x(\pi-\theta(\phi)))}{(\sin\theta(\phi))^j}\dd\phi,\notag\\
+ A_j(x,u)&=(\sin u)^j\ee^{m_j\alpha(u)} I_j(x,\alpha(u)).
+ \notag
+\end{align}
+根号在实直径取正值。取 $\alpha>0$，端点按极限处理，对积分无影响。
+对 $|n|\le R$，$C_j(n(\pi-u))/(\sin u)^j$ 是 $\cos u$ 的次数至多
+$m_j$ 的多项式 $T$。将 $T(a^2(Z+Z^{-1})/2-b^2)$ 乘以 $Z^{m_j}H_j(Z)$
+后在闭圆盘邻域解析，Taylor 系数实。在 $\ee^{-\alpha}$ 处对实部用 Poisson
+公式得到 $A_j(n,u)=C_j(n(\pi-u))$。设
+$Y_j(\xi)=\sum_{|n|\le R}d_n C_j(n\xi)$。取
+\begin{equation}\label{eq:L}
+ (\cL d)(x)=\frac1\pi\sum_{j=0}^1\left[
+ \int_0^B Y_j(\xi)C_j(x\xi)\dd\xi+
+ \int_0^\delta Y_j(\pi-u)A_j(x,u)\dd u\right].
+\end{equation}
+它在各样本点精确插值。实部只作用于固定核，故复数据仍为复线性。
+对 $0<\alpha\le\lambda$ 有
+\begin{equation}\label{eq:ratio}
+ \left|\frac{H_j(\ee^{\ii\phi})}{H_j(\ee^{-\alpha})}\right|
+ \le C_{\eta,L}\cos^2(\phi/2)\sqrt{\frac{\delta}{\delta+\phi}},
+\end{equation}
+由 $|1-\ee^{-s\delta}\ee^{\ii\phi}|\as_s\delta+\phi$ 直接得到。
+由 $\sin\theta=2a\cos(\phi/2)\sqrt{1-a^2\cos^2(\phi/2)}$，
+有 $|I_j|\le C\delta^{-j}$，且绝对积分同阶有界。所以输出是闭带内有限测度的
+逆变换，确属 $X_B$。
+
+把 \eqref{eq:L} 的两项带内积分一起延长到 $\pi$，仅产生一份
+$G(x)=\sum d_n\sinc(x-n)$，其中 $\sinc r=\sin(\pi r)/(\pi r)$，在零处为一。
+调和和给出 $|G|\le P+O(1)$，$|x|\ge(1+\epsilon)R$ 时 $|G|=O_\epsilon(1)$。
+删除区总误差由 Parseval 和 Cauchy 不等式至多 $O(\sqrt t)$。把奇偶两份绝对
+上界相加会误把对数常数加倍。
+
+\subsection{驻点与幅度}
+令 $J_j(x)=\delta^j\sqrt t\, I_j(x,\lambda)$。先固定 $\eta,L$。
+对 $\delta/2\le\alpha\le\lambda$ 一致有
+\begin{equation}\label{eq:vdC}
+ \delta^j\sqrt t\bigl(|I_j|+\delta|\partial_\alpha I_j|\bigr)=O(1).
+\end{equation}
+这里及下文涉及 $x$ 的估计可先取 $x\ge0$，负半轴仅给奇项增加负号。
+为核算端点，记 $D=\delta$ 代表首段 $[0,\delta]$，以后取
+$\phi\as D$ 的二进段直到 $\pi/2$，另一端取 $\pi-\phi\as D$。
+把实部和三角函数拆成两相位 $m_j\phi\pm x\theta(\phi)$。
+对振幅及其 $\delta\partial_\alpha$，上确界加总变差分别至多常数乘
+\[
+ \frac{\delta^{3/2}}{D^{5/2+j}}\quad\text{和}\quad
+ \delta^{3/2}D^{2-j}.
+\]
+这是因为 $P_\alpha=O(\delta/D^2)$ 或 $O(\delta)$，
+式 \eqref{eq:ratio} 右边再除以 $(\sin\theta)^j$ 在两端均损失
+$D^{-j}$。在两端各因子求一次 $\phi$ 导数至多按同一上界多付 $1/D$，
+对 $\alpha$ 求导的分母项多付 $1/\delta$。又
+\[
+ \theta'=\frac{a\sin(\phi/2)}{\sqrt{1-a^2\cos^2(\phi/2)}},\qquad
+ \theta''=\frac{ab^2\cos(\phi/2)}{2(1-a^2\cos^2(\phi/2))^{3/2}} .
+\]
+故 $\theta''$ 分别可比于 $\delta^2/D^3,\ \delta^2D$。
+当 $x<R/2$，一阶导数单调且模 $\gtrsim R$，否则用二阶导数估计。
+乘归一因子 $\delta^j\sqrt t$ 后，各段贡献为下表中量的 $O$ 阶
+\[
+\begin{array}{c|cc}
+ &\phi\text{ 近零}& \phi\text{ 近 }\pi\\ \hline
+ x<R/2 & (\delta/D)^{5/2+j}/\sqrt t & \delta^{2+j}D^{2-j}/\sqrt t\\
+ x\ge R/2 & \sqrt{R/x}(\delta/D)^{1+j}
+           & \sqrt{R/x}\,\delta^{1+j}D^{3/2-j}
+\end{array}
+\]
+第一行右列采用 $\sqrt t/R=\delta/\sqrt t$，并将 $\delta^{5/2+j}$ 放宽。
+求和即得 \eqref{eq:vdC}，$\phi>K\delta$ 的归一尾项为
+$O(K^{-1}+\delta)$，$x/R\to\infty$ 时 $J_j\to0$。
+
+令 $z=\phi/\delta$，记 $\Theta_\delta(z)=\theta(\delta z)/\delta$。
+由半角公式 $\sin(\theta/2)=\sqrt{b^2+a^2\sin^2(\phi/2)}$，
+$\Theta_\delta$ 在紧区间光滑收敛到 $\sqrt{1+z^2}$。
+沿 $x/R\to y<\infty$ 的子列，提取载波 $\pi x$ 后两相位是
+$t(\pm z-(x/R)\Theta_\delta(z))$，并把 $\ee^{\mp\ii j\delta z}$ 归入振幅。
+当 $y\le1$，在任意固定紧区间分部积分，再去尾，得 $J_j\to0$。
+当 $1<y<\infty$，只有正号相位有驻点，极限为 $z_y=1/\sqrt{y^2-1}$。
+正号项在取实部或虚部前的振幅为
+\[
+ \frac{\sqrt t}{\pi}\left(
+ \frac{h_j^+(z)}{(1+z^2)^{1+j/2}}+o(1)\right),\quad
+ h_j^+(z)=\left(\frac{1-\ii z}{2}\right)^{1+j}
+ \sqrt{\frac{1+\eta}{\eta-\ii z}}
+ \left(\frac{1+L}{L-\ii z}\right)^{1+j}.
+\]
+这里正号项占一半，$\delta P_\lambda(\delta z)\to 2/(1+z^2)$。
+相位除以 $t$ 后二阶导数模趋于 $y/(1+z_y^2)^{3/2}$，故以 $z=z_y$ 记
+\begin{align}
+ J_0(x)&=\re(\ee^{\ii\Phi_R}C_0^*(z))+o(1),&
+ J_1(x)&=\im(\ee^{\ii\Phi_R}C_1^*(z))+o(1),\notag\\
+ C_j^*(z)&=\sqrt{\frac2\pi}\frac{\sqrt z\,h_j^+(z)}{(1+z^2)^{(1+j)/2}},&
+ |C_j^*(z)|&\le
+ \frac{\sqrt{1+\eta}(1+1/L)^{1+j}}{2^j\sqrt{2\pi}} .
+ \label{eq:env}
+\end{align}
+$\Phi_R$ 用实际正号相位在实际驻点的值加 $\pi x-\pi/4$。
+只对振幅和归一曲率取极限，未要求 $t\delta^2\to0$。
+这里和下文的紧区间驻相可直接将驻点邻域换为带符号的
+$\sqrt{2(\text{相位峰值}-\text{相位})}$ 坐标，使用归一相位。
+雅可比因子在零点为归一曲率模的负二分之一次幂。将光滑振幅减去零点值乘局部截断，
+余项含该坐标的一次因子，分部积分为 $O(1/t)$。常数项由 Fresnel 积分给出
+$\sqrt{2\pi/t}\ee^{-\ii\pi/4}$。当驻点通过光滑支撑边界时在稍大区间做同一变换。
+
+\subsection{从局部高斯到全样本一致估计}
+令 $\chi(u)$ 是 $u/\delta$ 的光滑偶截断，在 $|u|\le\delta/3$ 为一，
+在 $|u|\ge\delta/2$ 为零。因
+\[
+ \alpha'(u)=-\frac{\sin(u/2)}{\sqrt{b^2-\sin^2(u/2)}},\qquad
+ R(\alpha(u)-\lambda)\le-c(u/w)^2 ,
+\]
+非中心段修正用 $|I_j|\le C\delta^{-j}$ 和 Cauchy 不等式至多
+$O(E\sqrt t\,\ee^{-ct})$。令 $u=wv$，在截断内，
+\[
+ R(\alpha(wv)-\lambda)=-v^2/2+O(v^4/t),\quad
+ R\partial_v\alpha(wv)=-v+O(|v|^3/t).
+\]
+于是中心段作零延拓后，在 $H^1(\R_v)$ 中一致有
+\begin{align}
+ \frac{\sqrt t}{E}\chi(wv)A_0(x,wv)&=J_0(x)\ee^{-v^2/2}+O(1/t),
+ \label{eq:even-gauss}\\
+ \frac{t}{E}\chi(wv)A_1(x,wv)&=J_1(x)v\ee^{-v^2/2}+o(1).
+ \label{eq:odd-gauss}
+\end{align}
+具体地，$\alpha-\lambda=O(\delta v^2/t)$，$\partial_v\alpha=O(\delta|v|/t)$，
+在 \eqref{eq:vdC} 中可换成 $\lambda$，代价连同一阶导数被某固定多项式乘
+$\ee^{-cv^2}/t$ 控制。指数差用两端同为高斯上界的中值估计。
+奇项另有 $\ee^{-\alpha}$ 和 $w\sqrt t/\delta$ 趋于一，只用 $o(1)$。
+保持偶项的 $O(1/t)$ 要用精确宽度。
+
+对周期 $2\pi$ 的函数，Cauchy 不等式和 Parseval 给出
+\[
+ \sum_{n\in\mathbb Z}|\widehat f_n|
+ \le Cw^{-1/2}\big(\norm f_2+w\norm{f'}_2\big),
+ \qquad \widehat f_n=\frac1{2\pi}\int_{-\pi}^{\pi} f(u)\ee^{-\ii nu}\dd u .
+\]
+将两条高斯在 $u$ 上周期化，其余副本在主周期的缩放范数中指数小。
+偶高斯的复 Fourier 系数为 $p_n$，奇高斯的一侧正弦系数为 $2p_n(nw)$。
+与 $Y_j(\pi-u)$ 在半周期配对时，偶项零频只算一次，非零频对应 $\pm n$ 各一次，
+奇项含 $\sin(n(\pi-u))=(-1)^{n-1}\sin(nu)$。故式 \eqref{eq:L} 成为
+\begin{equation}\label{eq:master}
+ \cL d=G+O(\sqrt t)+
+ \frac E{\sqrt t}\left(J_0\av(d)+O(1/t)\right)
+ +\frac Et\left(J_1\bv(d)+o(1)\right).
+\end{equation}
+所有误差对数据与位置一致，常数暂依赖 $\eta,L$。
+
+取近最大点使 $|x|/R$ 沿子列有极限。极限不超过一时 $J_j\to0$，
+大于一时 $G=O(1)$，所以两项取最大值即可，且 $\sqrt t=o(S)$。
+将 \eqref{eq:env} 代入，再令 $\eta\downarrow0,\ L\to\infty$，
+得到式 \eqref{eq:sand} 的上界、奇空间上界和第二尺度上界。
+可对每组固定参数待上述有界误差除以相应尺度足够小后再换下一组。
+特别要求偶余项除以 $S$ 也趋零，故同一对角选择适用于全部数据。
+
+\section{反向检验}
+\subsection{多项式、闭谱支撑与分子}
+为同时检验前两个尺度，先允许任意实 $f_j\in C_c^\infty(0,\infty)$，
+定义与 \eqref{eq:H} 无关的
+\[
+ h_j(z)=(\ii z)^2\int_0^\infty f_j(s)\ee^{-\ii zs}\dd s,\qquad
+ U_j(Z)=\left(\frac{1-Z}{\delta}\right)^2
+       \delta\sum_{k\ge0} f_j(k\delta)Z^k,\qquad
+ h_{j,\delta}(z)=U_j(\ee^{-\ii\delta z}).
+\]
+次数为 $O_f(1/\delta)<R-1$。Riemann 和给出复紧集上连导数收敛到 $h_j$。
+在 $0\le z\le\pi/\delta$，函数与一阶导数均一致快速衰减，在零点分别为
+$O(z^2),O(z)$。确实，对离散和做 $k$ 阶差分付出 $O_f(\delta^k)$，
+再除以 $|1-\ee^{-\ii\delta z}|^k\gtrsim(\delta z)^k$，求导只把采样函数换成
+$-isf_j(s)$ 或作用于至多二次增长的前因子。
+
+在带内正半轴定义实三角多项式
+\begin{equation}\label{eq:p}
+ p_j(\pi-\theta(\phi))=(\sin\theta(\phi))^j
+       \re\big(\ee^{\ii m_j\phi} U_j(\ee^{-\ii\phi})\big).
+\end{equation}
+实部是 $\cos\phi$ 的次数至多 $m_j$ 的多项式，故
+$p_j(\xi)=\sum_{n=0}^R c_{jn} C_j(n\xi)$，其中 $c_{10}=0$，
+$p_j(B)=0$。在缺带它等于
+\[
+ p_j(\pi-u)=\frac{(\sin u)^j}{2}
+ \left[\ee^{m_j\alpha}U_j(\ee^{-\alpha})
+             +\ee^{-m_j\alpha}U_j(\ee^\alpha)\right].
+\]
+置
+\[
+ K_j(x)=\frac1\pi\int_0^B p_j(\xi)C_j(x\xi)\dd\xi,\qquad
+ T_j(d)=c_{j0}d_0+\frac12\sum_{n=1}^R c_{jn}
+                 (d_n+(-1)^j d_{-n}).
+\]
+乘子 $(-\ii)^jp_j\mathbf1_{[-B,B]}$ 属于 $H^1(\R)$，故其逆变换
+$K_j\in L^1$。对任意插值 $g$，
+$\int K_j(x)g(x)\dd x=T_j(d)$。为避免把分布直接乘不光滑函数，
+先用 $g(rx)$，$0<r<1$，插入一个在 $[-rB,rB]$ 邻域为一、支撑在
+$(-B,B)$ 的光滑偶频率截断。因 $g(rx)$ 与此截断的逆变换卷积后不变，
+Fubini 可将卷积移至核。此时乘子可用全三角多项式乘该截断，
+平移公式给出对 $g(rn)$ 的相同有限和。让 $r\uparrow1$ 用支配收敛即得，
+包含谱端点可能的质量。对任意实数 $\gamma$ 于是有
+\begin{equation}\label{eq:dual}
+ |T_0(d)+(\gamma/\delta)T_1(d)|\le m(d)\,D_\gamma,\quad
+ D_\gamma=\sup_{\norm g_\infty\le1,\ g\in X_B}
+ \abs{\int_\R(K_0+(\gamma/\delta)K_1)g\dd x}.
+\end{equation}
+允许一项为零。核为实值，复数域在旋转配对相位后取实部有相同上确界。
+对固定检验有一致估计
+\begin{align}
+ T_0(d)&=\frac E2\left[U_0(q)\av(d)+O_f(1/t)\right],\notag\\
+ T_1(d)&=\frac{Ew}{2}\left[h_1(-\ii)\bv(d)+o(1)\right].
+ \label{eq:num}
+\end{align}
+其中 $U_0(q)=h_{0,\delta}(-\ii\lambda/\delta)\to h_0(-\ii)$。
+为验证这一点，将 $T_j$ 写为 $\pi^{-1}\int_0^\pi p_jY_j$。
+中心段与 \eqref{eq:even-gauss}、\eqref{eq:odd-gauss} 同法，
+把 $U_j(\ee^{-\alpha})$ 换为 $U_j(q)$ 时，函数及缩放导数误差分别为
+$O_f(v^2/t),O_f(|v|/t)$。保留带的 $L^2$ 范数为
+$O_f(\delta^{j+1/2})$，由 $\theta'\le1$、$\sin\theta\le C\delta(1+z)$
+和快速衰减可知。衰减支 $\ee^{-m_j\alpha}U_j(\ee^\alpha)$ 以相同方式计入，
+二者配对至多 $O_f(\delta^j\sqrt t)$，增长支非中心段至多
+$O_f(\delta^j E\sqrt t\,\ee^{-ct})$。这些量连除以 $Ew^j$ 后也为 $o(1/t)$。
+
+\subsection{分母与载波的半因子}
+记 $r_z=\sqrt{1+z^2}$。要证明
+\begin{equation}\label{eq:den}
+ \limsup \frac{D_\gamma}{\sqrt t}\le
+ \frac1{\sqrt{2\pi}}\int_0^\infty
+ \frac{\sum_{\sigma=\pm1}|h_0(z)-\ii\sigma\gamma r_z h_1(z)|}
+      {2\sqrt z\,r_z}\dd z .
+\end{equation}
+首先在 $z=\phi/\delta$ 上用光滑截断 $\kappa$，支撑于
+$[l,U]$，在 $[2l,U/2]$ 为一，$0<l<1/4,\ U>4$，两端导数分别不超过
+$C/l,C/U$。对任一遗漏乘子 $V$ 及 $H>0$ 有
+\begin{equation}\label{eq:tail}
+ \norm{\mathcal F^{-1}V}_1\le C\big(\sqrt H\norm V_2+
+ H^{-1/2}\norm{V'}_2\big)
+\end{equation}
+（用权 $1+x^2/H^2$ 做 Cauchy 不等式）。对 $p_j/\delta^j$ 的遗漏部分取
+$H=R$。在 $z<2l$ 有 $|V|=O_f(z^2)$，
+$|V'(\xi)|=O_f((1+tz)/\delta)$，因为 $|\dd\xi|\as\delta z\dd z$。
+在 $z>U/2$ 有 $|V|+R^{-1}|V'|=O_{f,k}((1+z)^{-k})$，
+此处 $\theta'$ 有正下界，$\sin\theta/\delta\le C(1+z)$。
+代入得到遗漏核的 $L^1$ 范数至多
+$C_f\sqrt t(l^3+l^2+l/t+U^{-1})$。
+
+在正负半轴各写 $x=\sigma Ry,\ y>0$。对正频率积分，
+$\cos$ 与 $\sin$ 分别对应取实部与取虚部，负半轴只改变后一项符号。
+载波 $\pi Ry$ 外取共同相位 $t(z-y\Theta_\delta(z))$，
+把 $\ee^{-\ii j\delta z}$ 纳入振幅，其余相位无驻点。
+在包含所有驻点像的稍大紧区间 $1<y<\infty$ 上，截断核之和为
+\[
+ \frac{\delta}{\sqrt{2\pi t}}\re\left(
+ \ee^{\ii\pi Ry+\ii\Psi_R(y)}
+ z\kappa(z)r_z^{1/2}y^{-1/2}
+ \left[h_0(z)-\ii\sigma\gamma r_z h_1(z)\right]\right)
+       +o_{f,l,U,\gamma}(\delta/\sqrt t),\quad z=z_y .
+\]
+事实上正号项的积分前因子为 $\delta/(2\pi)$，
+$\theta'(\delta z)\to z/r_z$，归一曲率贡献 $r_z^{3/2}/\sqrt y$。
+$\Psi_R$ 是实际驻相值减 $\pi/4$，$|\Psi_R'|\le C_{l,U}t$。
+在紧区间外相位导数模至少为 $c_{l,U}t(1+y)$，
+分部积分两次给 $O_{f,l,U,\gamma}(\delta t^{-2}(1+y)^{-2})$，
+积分后是 $o(\sqrt t)$。
+
+对单位球的任一 $g$、任意相位 $\beta$ 和长度 $D\to\infty$ 的任意区间 $I$，
+有一致估计
+\begin{equation}\label{eq:half}
+ \abs{\int_I g(x)\cos(\pi x+\beta)\dd x}\le(1/2+o(1))D.
+\end{equation}
+令 Schwartz 核 $k$ 的 Fourier 变换在 $[-\pi,\pi]$ 邻域为一，
+支撑在 $(-2\pi,2\pi)$。因 $g=k*g$，对 $|j|\ge3$，
+$\int_I g(x)\ee^{\ii j\pi x}\dd x$ 的模至多 $2\int |s k(s)|\dd s$。
+这是在卷积中减去未平移的区间指示函数后用对称差长度估计。
+令 $F_N$ 为系数 $(1-|j|/N)_+$ 的非负 Fej\'er 核，则
+$(F_N(v)-F_N(v-\pi))/(4(1-1/N))$ 只有奇谐波，基波为 $\cos v$，
+平均绝对值至多 $1/(2(1-1/N))$。用它替换余弦只损失 $O_N(1)$，
+先令 $D\to\infty$ 再令 $N\to\infty$ 即得 \eqref{eq:half}。
+
+把两半轴上的紧段分别分成长度 $\delta^{-1/2}$ 的区间，最多各剩一小段。
+除载波外的复振幅连相位因子在每段只变化 $O_{f,l,U,\gamma}(\sqrt\delta)$。
+冻结后用 \eqref{eq:half}，再以 $y=r_z/z$，$|\dd y|=\dd z/(z^2r_z)$
+换元，得到 \eqref{eq:den} 右端带 $\kappa$ 的积分。去掉两端截断即得结论。
+这里两半轴各自有因子 $1/2$，没有用余弦绝对值均值 $2/\pi$。
+
+\subsection{可逼近的检验和常数}
+给定 $\epsilon>0$ 和实 $\gamma$，先取模型
+\begin{equation}\label{eq:test}
+ h_1(z)=\frac{4(1+\epsilon)^{3/2}(\ii z)^2}
+               {(\epsilon+\ii z)^{3/2}(1+\ii z)^2},\qquad
+ h_0(z)=\frac{(1-\gamma^2)+(1+\gamma^2)\ii z}{2}\,h_1(z).
+\end{equation}
+两者在 $-\ii$ 均为一。除去 $(\ii z)^2$ 后第一式为正半轴上
+$s^{1/2}\ee^{-\epsilon s}/\Gamma(3/2)$ 与 $s\ee^{-s}$ 卷积的 Fourier
+变换再乘 $4(1+\epsilon)^{3/2}$，可直接用 Laplace 积分核对。
+其原函数近零是 $s^{5/2}$ 乘光滑函数，远处连前三阶导数均指数衰减至多差多项式因子。
+因此可在 $W^{3,1}(\R)$ 中由实光滑紧支于正半轴的 $f_1$ 逼近。
+取 $f_0=((1-\gamma^2)f_1+(1+\gamma^2)f'_1)/2$ 正好实现第二式。
+若误差为 $e$，$h_1$ 的实轴误差至多 $Ce z^2/(1+|z|)^3$，
+故 \eqref{eq:den} 的积分误差为 $O_\gamma(e)$，在 $-\ii$ 的评价也收敛。
+可先令 $R\to\infty$，再逼近并令 $\epsilon\downarrow0$。
+有
+\[
+ \frac{|h_1(z)|}{\sqrt z}\le\frac{4(1+\epsilon)^{3/2}}{1+z^2},\qquad
+ \int_0^\infty\frac{|h_1(z)|}{\sqrt z}\dd z\longrightarrow2\pi .
+\]
+仅用偶检验（$\gamma=0$），式 \eqref{eq:den} 的右边趋于
+$\pi/\sqrt{2\pi}$。仅用奇检验（另置 $h_0=0,\gamma=1$），右边趋于
+$2\pi/\sqrt{2\pi}$，相应分子是 $T_1/\delta$。
+由 \eqref{eq:dual}、\eqref{eq:num} 和 $w/\delta\sim t^{-1/2}$ 即得
+\begin{equation}\label{eq:lower}
+ m(d)\ge X(|\av(d)|-o(1)),\qquad
+ m(d)\ge S(|\bv(d)|/2-o(1)).
+\end{equation}
+误差在整个单位球一致。特别取 $d_n=(-1)^{n-1}\operatorname{sgn}(n)$
+可达奇指数下界。实数据的检验也约束复插值。
+
+\section{同一偶数组可同时见证两项}
+令 $k=\lfloor R/\min(t^{1/4},\log R)\rfloor$，$s=k+1/2,\ z=2k+1/2$。
+把 $(-1)^n$ 在 $k<|n|\le2k$ 处变号，其余保持。因 $kw\to\infty$，
+$\av(d)\to1$，故第一条指数下界不变。对任一插值有
+\[
+ \frac{g(s)}{\sin\pi s}-\frac{g(z)}{\sin\pi z}=
+ \frac1\pi\sum_{n\in\mathbb Z}(-1)^n
+ \left(\frac1{s-n}-\frac1{z-n}\right)g(n).
+\]
+两归一指数的频率函数之差在 $\pm\pi$ 处取值相同，其 Fourier 级数恰有上述
+绝对可和系数。乘以支撑于 $(-\pi,\pi)$、在闭带邻域为一的光滑截断后，
+逆变换按 $L^1$ 收敛，配对即得等式。
+把 $1\le n\le R$ 的正负指标合并，除去 $(-1)^n$ 的系数为
+\[
+ c_n=\frac{2(z-s)(sz+n^2)}{(s^2-n^2)(z^2-n^2)} .
+\]
+在变号块内恰为负，其余为正，零点只计 $1/s-1/z$。
+在距 $s$ 或 $z$ 不超过 $k/3$ 的两个邻域，$|c_n|$ 分别是对应倒距离加上
+$O(1/k)$，共给 $4\log k+O(1)$ 的下界。$|n|>R$ 的尾和至多
+$O(k/R)\norm g_\infty$。所以
+$(2+O(k/R))\norm g_\infty\ge(4/\pi)\log k-O(1)$，而
+$\log k\sim\log R$。奇空间的同阶对数下界由 R120 第 555 行起的两点差
+直接给出（用 $s=1/2,\ z=k+1/2$，正负指标相减，在正指标上按系数符号取值，
+首个极点给 $2\log k$，第二个给 $2\log k$）。结合正向上界与
+\eqref{eq:lower}，定理 \ref{th:main} 得证。
+
+\paragraph{纯交替不总是最坏。}
+对 $d_n=(-1)^n$，在所有上述序列上都有 $m(d)\sim X$。
+只需在 \eqref{eq:L} 的 $Y_0$ 中用光滑偶截断 $\psi(n/R)$
+将样本延长到 $|n|\le2R$，其中 $0\le\psi\le1$，在 $[-1,1]$ 上为一，
+支撑在 $(-2,2)$。核只须对原来 $|n|\le R$ 的评价点精确，
+故仍然插值。此时 $|Y_0(\pi-u)|\le CR(1+R|u|)^{-2}$，
+$|u|\le\pi$，由两次离散分部求和得到。保留带积分至多 $O(1)$，
+中心修正仍用所有 Fourier 系数绝对和，首项至多 $(1+o(1))X$。
+结合 \eqref{eq:lower} 即得。由此在 $X=o(P)$ 时不能仅用纯交替检验对数峰。
+
+\section{实数组前两模态可比时的逐数组结论}
+\begin{prop}\label{pr:mix}
+设 $S/P\to\infty$，数组为实值，$\sqrt t\,|\av(d)|\to A<\infty$，
+$|\bv(d)|\to2D$。则
+\[
+ \frac{m(d)}S\longrightarrow F=\frac{A+\sqrt{A^2+4D^2}}2 .
+\]
+输出允许复值也相同。此处构造按极限比例选取，不宣称同一线性算子在全部比例上同时最优。
+\end{prop}
+\begin{proof}
+变号和反射可让两泛函都非负。一项为零的极限情形由 \eqref{eq:master} 和
+\eqref{eq:lower} 得到。设 $A,D>0$，取 $\gamma=D/F\in(0,1)$，
+则 $A=F(1-\gamma^2)$。置 $v=(1+\ii z)/r_z$。
+在反向检验 \eqref{eq:test} 中，两半轴的组合恰为
+\[
+ h_0-\ii\sigma\gamma r_z h_1=
+ \frac{1+\ii z}{2} h_1 (1-\ii\sigma\gamma/v)^2 .
+\]
+最后因子取模后在两侧的平均是 $1+\gamma^2$。于是分母除以 $\sqrt t$
+的上界可逼近 $(1+\gamma^2)\pi/\sqrt{2\pi}$，
+分子除以 $E/(2\sqrt t)$ 趋于 $A+2\gamma D$（先取归一检验）。
+故 $\liminf m(d)/S\ge(A+2\gamma D)/(1+\gamma^2)=F$。
+
+正向在 \eqref{eq:H} 的 $H_0,H_1$ 上分别乘以下列因子
+\[
+ U_0^*(W)=\frac1{1+\gamma^2 W},\qquad
+ U_1^*(W)=\frac{1+W}{1+\gamma^2 W},\qquad
+ W=\frac{Z-q}{1-qZ}.
+\]
+它们在闭盘邻域解析，在 $Z=q$ 取一，$W(\ee^{-\alpha})\in[0,1]$，
+所以分母评价不退化。边界上 $|\partial_\phi W|\lesssim\delta/(\delta+\phi)^2$，
+实轴上 $|\partial_\alpha W|\lesssim1/\delta$。对固定 $\gamma<1$，
+式 \eqref{eq:ratio} 至 \eqref{eq:master} 的估计仍成立，只须将驻相振幅分别
+乘 $U_j^*(v^2)$，因为 $W(\ee^{\ii\delta z})\to v^2$。
+又 $C_1^*/C_0^*=(1+L)/(2v(L-\ii z))$。
+在正半轴，除以 $S$ 的组合在取实部前，除去相位及 $\sqrt{2\pi}\,C_0^*$ 后，
+当 $L\to\infty$ 时为
+\[
+ A U_0^*(v^2)-\ii Dv^{-1}U_1^*(v^2)
+ =\frac{Fv-\ii D}{v(1+\ii\gamma v)} .
+\]
+其模为 $F$，负半轴把 $v$ 换为 $-v$ 同理。
+这里不能直接在无界的 $z$ 上令 $(1+L)/(L-\ii z)$ 一致趋于一。
+保留有限 $L$ 时的额外误差至多
+\[
+ D\,\frac{|1+v^2|}{1-\gamma^2}
+ \left|\frac{1+L}{L-\ii z}-1\right|
+ =\frac{2D}{(1-\gamma^2)|L-\ii z|}.
+\]
+于是 \eqref{eq:env} 给出上界 $F$，先对固定参数取序列上极限，
+再让 $L\to\infty,\eta\downarrow0$。实部压缩保证对实输入允许复值也无改进。
+\end{proof}
+例如 $d_n=(-1)^n[A/\sqrt t-(1-A/\sqrt t)\operatorname{sgn}n]$
+在 $R$ 充分大时属于单位球，$\sqrt t\,\av(d)\to A$，
+$\bv(d)\to\sqrt{2/\pi}$。若 $A>0$，结果严格大于分开只取
+$\max(A,D)$ 的下界，也严格小于三角不等式的 $A+D$。
+一般复数组不能靠变号和反射把两个复相位同时化实，故这里保留定理
+\ref{th:main} 的通用结论。
+
+\section{当缺口不再趋于零}
+若只说 $t\to\infty$ 而未限定 $\delta\to0$，允许固定 $B$ 甚至 $B\to0$。
+以下给出独立的阶估计和逐数组归一结论。记 $d^*_n=(-1)^n$，
+$M_*=m(d^*)$，保留精确的 $w,\lambda$。
+
+\begin{prop}\label{pr:fixed}
+对任意固定 $\delta_0>0$，在 $\delta_0\le\delta<\pi$ 上一致有
+\[
+ M_*\as_{\delta_0} E/\sqrt R,\qquad
+ M\sim N\sim M_{\mathrm e}\sim N_{\mathrm e}\sim M_* .
+\]
+存在保奇偶性的统一线性延拓，使 $m(d)$ 与其输出范数除以 $M_*$
+均为 $|\av(d)|+O_{\delta_0}(R^{-1/2})$。
+这里没有求出 $M_*\sqrt R/E$ 的极限。
+\end{prop}
+\begin{proof}
+此时 $b\gtrsim_{\delta_0}1$，$w\as R^{-1/2}$，
+$q=a^2/(1+b)^2$，特别 $q/a=O(a)$。固定足够小的 $u_0>0$，
+在 $|u|\le 2u_0$ 有 $\alpha\ge c_{\delta_0}$，$\lambda-\alpha=O(u^2)$。
+在整个缺带 $\lambda-\alpha\ge c u^2$。式 \eqref{eq:L} 仅取权
+$H_j=((1+Z)/2)^2$ 得到右逆 $\cL_0$。
+当 $\alpha\ge c_{\delta_0}$，Poisson 核及导数一致有界，
+$\sin\theta\as a\cos(\phi/2)$，$\theta'\le a$，
+$\theta''\as a\cos(\phi/2)$。故
+\[
+ |I_j|+|\partial_\alpha I_j|\le C_{\delta_0}a^{-j}/\sqrt R .
+\]
+确实 $a|x|<R/3$ 用一阶导数，其余在 $\pi$ 端距为 $D$ 的二进段上，
+振幅连总变差为 $O(a^{-j}D^{2-j})$，二阶导数至少为常数乘 $RD$，
+可直接求和。对剩余 $\alpha$，绝对积分界 $O(a^{-j})$ 仍成立。
+
+用固定截断和 $v=u/w$，中心偶项如 \eqref{eq:even-gauss} 在
+$H^1(\R_v)$ 有 $O(1/R)$ 的归一误差，因为 $b$ 有正下界。
+奇项因 $\sin u=O(w|v|)$ 且 $\ee^{(R-1)\lambda}=qE$，
+同一范数为 $O(qEw/(a\sqrt R))$。非中心项至多
+$O((q/a)^j E\sqrt R\,\ee^{-cR})$，这里必须在增长指数上保留 $R-j$。
+保留带代价至多 $O(\sqrt R)$。按前述 Fourier 系数绝对和估计得到
+\[
+ \norm{\cL_0 d}_\infty=O(E/\sqrt R),\qquad
+ \av(d)=0\ \Longrightarrow\ \norm{\cL_0 d}_\infty=O(E/R).
+\]
+
+定义余弦多项式 $p(\pi-\theta(\phi))=(1-\cos\phi)\cos((R-1)\phi)$。
+它在 $B$ 处为零，且
+\[
+ |p(\pi)|=(\cosh\lambda-1)\cosh((R-1)\lambda)
+ \ge(1-q)^2 E/4\gtrsim_{\delta_0} E .
+\]
+反向配对 $d^*$ 恰为 $p(\pi)$。由 $\theta'\as a\sin(\phi/2)$，
+保留带乘子有 $\norm p_2=O(\sqrt a)$，$\norm{p'}_2=O(R/\sqrt a)$，
+其中 $1-\cos\phi$ 的二阶零点消除求导奇性。在 \eqref{eq:tail} 取
+$H=R/a$，得核的 $L^1$ 范数为 $O(\sqrt R)$。从而 $M_*\gtrsim E/\sqrt R$。
+
+最后令 $u^*=d^*/\av(d^*)$。高斯求和的全变差估计和截尾给出
+$\av(d^*)=1+O(R^{-1/2})$。取 $u^*$ 的实偶插值 $g^*$，
+范数至多 $(1+1/R)m(u^*)$。线性映射
+\[
+ d\longmapsto\av(d)g^*+\cL_0(d-\av(d)u^*)
+\]
+的第二项一致为 $O(M_*/\sqrt R)$。反向将同一项从任意插值扣除，
+用 $m(\av(d)u^*)=|\av(d)|m(u^*)$ 即得逐数组双边界。
+$\norm\av=1+O(R^{-1/2})$ 保证算子范数结论。这里近最优 $g^*$ 的选取只证明存在性。
+\end{proof}
+
+\paragraph{常数外推的具体障碍。}
+当 $\delta$ 固定，式 \eqref{eq:half} 本身仍成立，但已无法在越来越长的区间
+冻结除去 $\pi x$ 后的相位。若改在局部驻相频率 $\xi$ 处冻结，取
+$0<\xi<B/3$，则闭带允许
+\[
+ g(x)=\frac{9\cos(\xi x)-\cos(3\xi x)}8 .
+\]
+令 $u=\cos(\xi x)$，右侧为 $(3u-u^3)/2$，故范数为一。
+其与 $\cos(\xi x)$ 的周期平均配对为 $9/16>1/2$。
+这否定了对所有局部频率一律使用半因子的步骤，未否定某一特定极限常数。
+在 $\delta\to0$ 的深区，任意固定 $z$ 的驻相频率仍趋于 $\pi$，
+故这个障碍不影响定理 \ref{th:main}。
+
+\paragraph{证明来源及边界。}
+采用本仓 R120 的 $\theta,\alpha$、正弦延拓、载波估计和检验原型，定位见
+同目录说明。这里对一般数组重新核算了余弦、混合检验和两个尺度。
+仅处理一维有限插值的数学模型。未使用物理采样器、地形或任何观测。
+\end{document}
