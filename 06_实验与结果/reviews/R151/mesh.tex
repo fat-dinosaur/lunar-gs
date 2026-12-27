@@ -1,0 +1,142 @@
+\section{Flattening the potential at a quadratic zero}
+Use the strip $|\Im u|<L$, with
+\[
+ z=A\tanh u,\quad S=\sech u,\quad \delta=t/R,\quad
+ d_*=\delta A/\ell,\qquad A/R=1+O(1/\ell).
+\]
+The map has image the plane slit along the two real rays from $\pm A$.
+For $u=x+iy$,
+\begin{equation}\label{cancel}
+ \Re S-|\Im\tanh u|=\frac{\cos y}{\cosh x+|\sin y|}.
+\end{equation}
+Put $g_y(x)=-\log|\tanh((x+iy)/2)|$. This kernel is even
+and decreases with $|x|$ and $|y|$. The identities we need are
+\begin{equation}\label{integral}
+ \int_\R g_y(v)\dd v=\pi(L-|y|),\qquad
+ \int_\R g_0(x-v)\sech^2 v\dd v=\pi\sech x .
+\end{equation}
+For the first use $g_y(x)=\tfrac12\log[(\cosh x+\cos y)/
+(\cosh x-\cos y)]$ and differentiate the integral for $0<y<L$.
+Substitution $s=\sinh x$ gives derivative $-\pi$, and the kernel
+vanishes on the upper boundary. The real-axis limit follows by
+monotone convergence. For the second integrate by parts with primitive
+$\tanh v-\tanh x$, which kills the singularity at $v=x$.
+The resulting integrand is $\sech x\sech v$.
+
+Let $\alpha$ satisfy $|\alpha-\kappa|=O(r^{-2})$.
+The signed density $\rho_0(v)=\ell(\alpha-d_*\sech^2 v)/\pi$
+satisfies $d_*\ell\sech x+(g_0*\rho_0)(x)=D\ell$, $D=L\alpha$.
+The issue is local: $\rho_0$ can be negative near zero. Choose a
+smooth even function $b$ supported in $[-2,2]$, equal to one on
+$[-1,1]$, with integral zero. Put
+\[
+ \rho(v)=\rho_0(v)+M r\,b(rv/T),\qquad
+ h(v)=(r+\ell\tanh^2 v)^{-1}.
+\]
+All constants may depend on $C_0$ and the fixed bounds on
+$\alpha,d_*$. First choose $M$ sufficiently large to dominate the
+possible negative constant term by at least $r$. Then take $T$
+sufficiently large that on $|v|\ge T/r$ the quadratic term
+$d_*\ell\tanh^2 v/\pi$ dominates both the bounded multiple of $r$
+and $M r\|b\|_\infty$. Hence
+\begin{equation}\label{reg}
+ \rho\asymp1/h,\qquad |\rho'|\lesssim h^{-2},\qquad
+ d_*\ell\sech x+(g_0*\rho)(x)=D\ell+O(1).
+\end{equation}
+The derivative of the last error is $O(r)$. In fact the added
+density has bounded mass in absolute value, support of length
+$O(1/r)$ and integral zero. For $|x|\le 4T/r$, subtract $\log r$
+from the kernel and scale by $r$. The remaining logarithmic
+singularity is integrable uniformly. Apply the same argument to the
+derivative of the density, gaining a factor $r$. For $|x|>4T/r$
+use $|g'_0(s)|\le1/|s|$ and cancellation, or differentiate
+the kernel directly for the derivative bound.
+A positive floor without zero total change would generally cost
+an extra multiple of $\log r$ here.
+
+\section{Discrete product with a variable mesh}
+Set $q(x)=\int_0^x\rho(v)\dd v$ and choose
+$v_j=q^{-1}(j+\theta)$, $j\in\Z$, where $0\le\theta<1$.
+Choose the real signs in
+\[
+ J(u)=\exp(-d_*\ell\sech u)\prod_{j\in\Z}\pm\tanh((u-v_j)/2)
+\]
+to make the tails tend to one. The product converges locally
+uniformly, also at finite points of the strip boundaries, since the
+two tails are exponentially summable for each fixed $R$. Its only
+zeros in the strip are the simple real nodes.
+
+\begin{lemma}\label{mesh}
+Uniformly in $\theta$, for real $x$ and every node $v=v_j$,
+\begin{align}
+ |J(x)|&\lesssim e^{-D\ell},&
+ |J'(v)|&\asymp e^{-D\ell}/h(v).\label{real}\\
+ \left|\frac{d}{dx}\log\left|\frac{J(x)}{x-v}\right|\right|
+ &\lesssim 1/h(v)\quad (|x-v|\le c h(v))\label{local}
+\end{align}
+for an absolute choice of sufficiently small $c$ depending on the
+fixed bounds. These estimates persist if each node with
+$|v_j|\le2\ell$ is moved a distance at most $C e^{4\ell}/R$
+and the others are left fixed.
+\end{lemma}
+
+\begin{proof}
+We give details because a loss of a power of $\ell$ in
+\eqref{real} would affect the exterior bound. Write $X=q^{-1}$.
+Directly from the density and its derivative,
+\begin{align}
+ X'(s)&\asymp
+ \big[r\min\{(1+|s|)^{2/3},r^2\}\big]^{-1},
+ & |X''(s)|&\lesssim X'(s)/(1+|s|).\label{inv}
+\end{align}
+Indeed for $|v|\le1$ we have
+$|q(v)|\asymp r|v|+\ell |v|^3$ and
+$|\rho'(v)|\lesssim r^2+\ell |v|$.
+For $|v|\ge1$ the density is comparable to $\ell$,
+with derivative $O(\ell e^{-2|v|})$.
+Use $X''/X'=-\rho'(X)/\rho(X)^2$.
+
+Compare $\sum_j g_0(x-v_j)$ with the integral of
+$g_0(x-X(s))$ over $s\in\R$, using unit cells about $s_j=j+\theta$.
+Put $a=q(x)$ and $m=|s_j-a|$. For $m\ge3$, \eqref{inv} gives
+throughout the cell
+\[
+ \frac{X'(s)}{|X(s)-x|}
+ \lesssim U_j:=\frac1m+\frac{1}{(1+|s_j|)^{2/3}m^{1/3}} .
+\]
+To see this, bound the distance below by $|s-a|$ times the minimum
+scale from \eqref{inv} on the interval between $s$ and $a$.
+Using $|g_0^{(k)}(y)|\lesssim |y|^{-k}$ for $k=1,2$,
+the midpoint error per cell is $O(U_j^2+U_j/(1+|s_j|))$.
+The sum is bounded independently of $a$ since $\sum_{m\ge3}U_j^2$
+is bounded and Cauchy--Schwarz applies to the second term.
+On the remaining cells $X'\asymp h(x)$ and the integral on each
+is $\log(1/h(x))+O(1)$ by scaling the logarithm.
+All central point values except possibly the nearest in the
+$s$ coordinate are the same to bounded error. The exceptional
+value exceeds this reference by at least $-O(1)$, and removing it
+when $x=v_j$ leaves a deficit of $\log(1/h(x))+O(1)$.
+Combining with \eqref{reg} and the derivative $1/2$ of the deleted
+factor proves \eqref{real}.
+
+For \eqref{local}, set $H=h(v)$. On $|x-v|\le cH$, remove the node
+at $v$. Compare the remaining derivative sum with the principal value
+of the integral. Within a symmetric neighbourhood of $x$ of radius
+$c' H$ there are no remaining nodes if $c,c'$ are small.
+Oddness of the derivative kernel and
+$\sup|\rho'|\lesssim H^{-2}$ there give an integral $O(1/H)$.
+On the complement use the bounded discrepancy of node counts
+against $\rho$ on every interval. The total variation and boundary
+values of the derivative kernel there are $O(1/H)$.
+The derivative error in \eqref{reg} is $O(r)=O(1/H)$.
+Replacing the removed factor by its linear part has bounded
+logarithmic derivative on this interval. This proves \eqref{local}.
+
+The stated perturbations preserve bounded discrepancy and separation
+at local scale. In the midpoint argument the finitely many near-cell
+comparisons are unchanged up to constants. For the other point
+values a displacement costs $O(\ell e^{4\ell}/R)$ per moved node,
+since separation there is at least a constant times $1/\ell$.
+Only $O(\ell^2)$ nodes move. This also proves the assertions at the
+new nodes.
+\end{proof}
