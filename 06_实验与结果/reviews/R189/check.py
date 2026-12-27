@@ -5,6 +5,7 @@ from statistics import mean
 from support import (HERE, JOBS, KS, NEW, PIDS, PUB, S, boxes, check, corners, height_sets,
                      np, reachable, shifts, trials)
 from readings import lookup, SCALE, verify_files
+from reachable import candidates
 from audit import guard, stats, metadata, check_mask
 
 
@@ -84,6 +85,14 @@ def summary():
     check({str(k):v for k,v in verify_files().items()}==rep["published"],"input stamps")
     rows=rep["panels"]
     cross=json.loads((HERE/"cross.json").read_bytes())["results"]
+    actual=json.loads((HERE/"reachable.json").read_bytes())
+    for c,p in zip(cross,actual,strict=True):
+        check((p["k"],p["w"],p["n"],p["common"],p["all_hit"],p["clear"])==
+              (c["k"],c["width"],c["n"],c["common"],c["all_hit"],c["clear_per_candidate"]),
+              "reachable count check")
+        for ex,proof in zip(c["examples"],p["examples"],strict=True):
+            check(next(candidates(c["k"],ex),None)==proof and min(ex["weights"])>0,
+                  "coefficient witness")
     check([(r["k"],r["w"]) for r in rows]==JOBS,"denominator")
     for a,c in zip(rows,cross,strict=True):
         b=a["diagnostics"]
