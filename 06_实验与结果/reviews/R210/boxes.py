@@ -22,10 +22,6 @@ ONE = I(1)
 ZERO = I(0)
 
 
-def plane(x):
-    return x[0], x[1]
-
-
 def attenuation(r2):
     """exp(-r^2/2048), r in metres. Outward after each square."""
     return decay(r2/8192).sq().sq()

@@ -1,9 +1,6 @@
 """R210, integer proof checker for an ambiguous full row or field at 0.30 m."""
 from hashlib import sha256
 import json
-from pathlib import Path
-import sys
-
 from boxes import Geometry, HERE, I, S, attenuation, need
 
 

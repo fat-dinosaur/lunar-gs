@@ -79,8 +79,12 @@ if __name__ == "__main__":
             with (HERE/file).open("x", encoding="ascii", newline="\n") as f:
                 json.dump(obj, f, indent=indent, sort_keys=True, allow_nan=False)
                 f.write("\n")
-    elif sys.argv[1:]:
-        raise SystemExit("use --create once or no arguments")
-    else:
+    elif sys.argv[1:] in ([], ["--alternative"]):
         saved = json.loads((HERE/"field.json").read_bytes())
-        print("All rows certified. Same witness stream:", saved["stream_sha"] == result["stream_sha"])
+        same = {k:v for k,v in saved.items() if k not in ("numpy", "scipy")} == {
+                k:v for k,v in result.items() if k not in ("numpy", "scipy")}
+        print("All rows certified. Same witness and bounds:", same)
+        if sys.argv[1:] != ["--alternative"]:
+            need(same, "different candidate; use --alternative for a new proof only")
+    else:
+        raise SystemExit("use --create once, --alternative, or no arguments for exact replay")

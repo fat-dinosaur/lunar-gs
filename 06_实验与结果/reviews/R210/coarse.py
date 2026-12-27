@@ -1,7 +1,7 @@
 """Uniform contact-free counterexample at coarse resolution. Standard library only."""
 import json
 import sys
-from boxes import Geometry, I, HERE, S, ZERO, ONE, decay, dot, sub, add, mul, need
+from boxes import Geometry, I, HERE, ZERO, decay, sub, add, need
 
 
 def norm(x):
@@ -38,8 +38,9 @@ def design(lam, h_min, h_max, left=".565", right=".225", eta=".01"):
     residual = []
     for j in (0, 1):
         # log(L_j^S/L_3^S), normalized, with projection Jacobians.
-        terms = [(c, j, 1) for c in fields[:2]]+[(fields[2], 2, 1)]
-        signed = [(sg, vec[which]) for vec, ix, _ in terms for sg, which in ((1, ix), (-1, 2 if ix == j else j))]
+        signed = [(1, fields[0][j]), (-1, fields[0][2]),
+                  (1, fields[1][j]), (-1, fields[1][2]),
+                  (1, fields[2][2]), (-1, fields[2][j])]
         g = tuple(-sum(s*v[i] for s, v in signed) for i in (0, 1))
         quad = matnorm([-sum(s*v[a]*v[b] for s, v in signed) for a, b in ((0,0),(0,1),(1,1))])
         rem = ZERO

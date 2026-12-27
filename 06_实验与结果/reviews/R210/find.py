@@ -52,7 +52,7 @@ def trial(h=".2", lam=".3", alt=0, west=True, half=17, factor=1.0205, mid=31,
         if verbose:
             print("no candidate", h, lam, alt, west, factor, flush=True)
         return None
-    plan["weights"] = wt
+    plan["normalized_search_weights"] = wt  # use search() for raw-radiance weights
     best = bound(rows, wt)[0]
     if verbose:
         print(h, lam, alt, west, float(best[0]), best[1:], sum(np.count_nonzero(x) for x in wt),
