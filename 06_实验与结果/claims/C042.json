@@ -1,0 +1,623 @@
+{
+  "id": "C042",
+  "kind": "simulation",
+  "statement": "在 128 m 已知真形对照的 900 例中，高斯基相对斜面有 504 个可评几何且增分的例子。其中 374 例两向误差均减小，61 例两向误差均增大，后者 44 例来自扫描曲弯。64 m 有 5 个两法都通过形状见证的强反例。",
+  "limitations": "模拟中连续求交并积分，共 15 个纹理包反复用于不同条件。增分超过 10⁻⁶，两向去均值高差 RMS 同向变化均须超过 0.01 m。比较的是显式高度基，未测泼溅、外部高程或实际传感器误差分布。",
+  "checks": [
+    {
+      "run": "E037",
+      "path": [
+        "cases"
+      ],
+      "value": 1800
+    },
+    {
+      "run": "E037",
+      "path": [
+        "packs"
+      ],
+      "value": 15
+    },
+    {
+      "run": "E037",
+      "path": [
+        "predictions"
+      ],
+      "value": 7200
+    },
+    {
+      "run": "E037",
+      "path": [
+        "layers"
+      ],
+      "value": 480
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "TF",
+        "n"
+      ],
+      "value": 900
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "TF",
+        "gains"
+      ],
+      "value": 548
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "TF",
+        "agree"
+      ],
+      "value": 323
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "TF",
+        "counter"
+      ],
+      "value": 189
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "TF",
+        "witness_counter"
+      ],
+      "value": 49
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "TF",
+        "both_witness_counter"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "TF",
+        "both_pass"
+      ],
+      "value": 20
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "TF",
+        "terrain_changed"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GT",
+        "n"
+      ],
+      "value": 900
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GT",
+        "gains"
+      ],
+      "value": 504
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GT",
+        "agree"
+      ],
+      "value": 374
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GT",
+        "counter"
+      ],
+      "value": 61
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GT",
+        "witness_counter"
+      ],
+      "value": 2
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GT",
+        "both_witness_counter"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GT",
+        "both_pass"
+      ],
+      "value": 17
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GT",
+        "terrain_changed"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "PT",
+        "n"
+      ],
+      "value": 900
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "PT",
+        "gains"
+      ],
+      "value": 501
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "PT",
+        "agree"
+      ],
+      "value": 359
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "PT",
+        "counter"
+      ],
+      "value": 74
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "PT",
+        "witness_counter"
+      ],
+      "value": 1
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "PT",
+        "both_witness_counter"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "PT",
+        "both_pass"
+      ],
+      "value": 20
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "PT",
+        "terrain_changed"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GP",
+        "n"
+      ],
+      "value": 900
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GP",
+        "gains"
+      ],
+      "value": 305
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GP",
+        "agree"
+      ],
+      "value": 161
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GP",
+        "counter"
+      ],
+      "value": 21
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GP",
+        "witness_counter"
+      ],
+      "value": 13
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GP",
+        "both_witness_counter"
+      ],
+      "value": 12
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GP",
+        "both_pass"
+      ],
+      "value": 1
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GP",
+        "terrain_changed"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "TF",
+        "n"
+      ],
+      "value": 900
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "TF",
+        "gains"
+      ],
+      "value": 419
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "TF",
+        "agree"
+      ],
+      "value": 163
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "TF",
+        "counter"
+      ],
+      "value": 143
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "TF",
+        "witness_counter"
+      ],
+      "value": 8
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "TF",
+        "both_witness_counter"
+      ],
+      "value": 7
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "TF",
+        "both_pass"
+      ],
+      "value": 12
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "TF",
+        "terrain_changed"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GT",
+        "n"
+      ],
+      "value": 900
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GT",
+        "gains"
+      ],
+      "value": 558
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GT",
+        "agree"
+      ],
+      "value": 455
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GT",
+        "counter"
+      ],
+      "value": 41
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GT",
+        "witness_counter"
+      ],
+      "value": 12
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GT",
+        "both_witness_counter"
+      ],
+      "value": 5
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GT",
+        "both_pass"
+      ],
+      "value": 26
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GT",
+        "terrain_changed"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "PT",
+        "n"
+      ],
+      "value": 900
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "PT",
+        "gains"
+      ],
+      "value": 546
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "PT",
+        "agree"
+      ],
+      "value": 427
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "PT",
+        "counter"
+      ],
+      "value": 42
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "PT",
+        "witness_counter"
+      ],
+      "value": 9
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "PT",
+        "both_witness_counter"
+      ],
+      "value": 5
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "PT",
+        "both_pass"
+      ],
+      "value": 22
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "PT",
+        "terrain_changed"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GP",
+        "n"
+      ],
+      "value": 900
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GP",
+        "gains"
+      ],
+      "value": 353
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GP",
+        "agree"
+      ],
+      "value": 235
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GP",
+        "counter"
+      ],
+      "value": 23
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GP",
+        "witness_counter"
+      ],
+      "value": 13
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GP",
+        "both_witness_counter"
+      ],
+      "value": 13
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GP",
+        "both_pass"
+      ],
+      "value": 4
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w64",
+        "GP",
+        "terrain_changed"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E037",
+      "path": [
+        "w128",
+        "GT",
+        "by_mode",
+        "bend",
+        "counter"
+      ],
+      "value": 44
+    }
+  ]
+}
