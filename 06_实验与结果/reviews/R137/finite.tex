@@ -1,0 +1,109 @@
+\section{A finite counterexample and the exact steps}\label{finite}
+
+\begin{proposition}
+For $N\ge4$ there is an admissible trigonometric interpolant at
+$h=\pi/N$ with
+\[
+ \norm F\le
+ \left[1+\frac14\left(C_N-\frac1{1+c_N}\right)^2\right]^{1/2}
+ < C_N-c_N,\qquad c_N=\frac1{N\sin(\pi/(2N))}.
+\]
+The first failure of the printed lower bound occurs at $N=4$.
+\end{proposition}
+\begin{proof}
+The mean of $\sin t_j$ equals $c_N$ by a geometric sum.
+For $0\le s\le1$, convexity of the reciprocal gives
+\[
+ C_N=R_N(0)\ge R_N(s)\ge (1+c_N)^{-1}.
+\]
+Choose $q(t)=b\cos t$ in \eqref{family} with $b$ the midpoint
+of these bounds. Apply Cauchy--Schwarz to
+$\sin Nt+\cos Nt\cos t\,[R_N(\sin t)-b]$.
+For $N=4$, $C_4=\sqrt{2+\sqrt2}$ lies between $1.847$ and $1.848$,
+and $c_4=1/(2\sqrt{2-\sqrt2})<0.654$.
+The upper estimate is below $1.179$, whereas $C_4-c_4>1.193$.
+
+For completeness, $c_N$ decreases and $C_N$ increases with $N$.
+The former follows from the monotonicity of $\sin x/x$ on
+$(0,\pi/2)$. For the latter, integrate the geometric sum in
+$\pi\csc(\pi x)=\int_{\R}e^{xu}/(1+e^u)\,du$, $0<x<1$
+(the beta integral), to obtain
+\[
+ C_N=\frac1\pi\int_0^\infty
+       \frac{\tanh(u/2)}{N\sinh(u/(2N))}\,du.
+\]
+The denominator decreases with $N$. Decreasing $c_N$ only
+widens the gap between the stated lower bound and our upper
+estimate. Increasing $C_N$ widens it too, since the derivative
+of the upper estimate with respect to $C_N$ is below $1/2$.
+For $N=2,3$ the proposed lower bounds are at most one.
+\end{proof}
+
+The printed calculation after (23) can also be checked at the
+neighbouring half-grid point. Formula \eqref{ref} at $\pi/N$
+gives the signed value $-C_N+2c_N$, by moving just one term
+of the sum. The expression printed at the foot of p.~430
+uses $2\sin(\pi/(2N))$ in place of $2c_N$.
+In any minimax comparison, a correction may change the sign of
+one of the two values. The counterexample above uses neither
+of these intermediate steps.
+
+\subsection*{Strict decrease and saturation}
+Write $w(t)=\cos Nt\cos t$, $y=\sin^2 t$ and
+$G(y)=R_N(\sqrt y)$. The admissible functions in \eqref{family} are
+\begin{equation}\label{polys}
+ F(t)=\sin Nt+w(t)\{G(y)-P(y)\},\qquad \deg P\le k-1 .
+\end{equation}
+Here $P=0$ if $k=0$. The representation follows from the odd
+Chebyshev polynomials after division by $\cos t$.
+For every $j\ge0$, $(-1)^j G^{(j)}(y)>0$ on $0<y<1$.
+Indeed, repeated application of $-(2s)^{-1}d/ds$ to
+$(s+a)^{-1}$ produces a positive sum of terms proportional to
+$s^{-p}(s+a)^{-q}$ with $p\ge0$, $q\ge1$. Thus $G-P$ has at
+most $k$ distinct zeros on $[0,1]$ by Rolle's theorem.
+
+If $\norm F=1$, each sample strictly inside $(0,\pi/2)$
+must be stationary. Differentiating \eqref{polys} forces
+$G-P=0$ at the $\lfloor N/2\rfloor$ distinct interior sample
+ordinates. Hence $k\ge\lfloor N/2\rfloor$. Conversely at that
+value use
+\[
+ \sum_{j=0}^{2N-1}d_j
+ \left(\frac{\sin(N(t-t_j))}{2N\sin((t-t_j)/2)}\right)^2 .
+\]
+The shifted nonnegative kernels sum to one, as follows by
+expanding the square of a geometric sum. They interpolate on
+the grid. Their sum with the indicated signs has degree at most
+$2N-1$, and the signed half-period reduces the bound to $2N-2$
+for odd $N$. Both degrees are admissible at the stated step.
+
+When the minimum is above one, take a minimizer and its compact
+set of active points, where $|F|=\norm F$. On that set $w$ is
+nonzero and $\sgn(Fw)=\sgn(G-P)$. A polynomial of degree at most
+$k$ can have precisely this sign on the active set. Put one
+simple root at each sign-changing zero between the active points,
+then choose the overall sign. Subtracting a small positive multiple
+of $w$ times this polynomial strictly reduces the peak. Indeed,
+on a neighbourhood of the active set the directional decrease is
+uniform and its complement has a strict margin. This proves the
+strict decrease claimed in Theorem~\ref{main}.
+
+\subsection*{An exact finite certificate}
+For $0\le k\le\lfloor N/2\rfloor$, choose any $k+1$ ordered
+distinct points $s_i\in[0,\pi/2]$ with $w(s_i)\ne0$. Put
+\[
+ y_i=\sin^2s_i,\qquad
+ \lambda_i=\left(w(s_i)\prod_{j\ne i}(y_i-y_j)\right)^{-1}.
+\]
+Then
+\[
+ M_N(h)=\max\left\{1,\ \sup_{s_0<\dots<s_k}
+ \frac{|\sum_i\lambda_i H_N(s_i)|}{\sum_i|\lambda_i|}\right\}.
+\]
+The lower bound follows from the vanishing of the divided
+difference of a polynomial of degree below $k$. If the minimum
+is above one, the active set contains $k+1$ points with alternating
+signs of $Fw$. Otherwise a polynomial of degree at most $k-1$
+with these signs on the active set gives the same contradiction
+as above. On the alternating points all $\lambda_i F(s_i)$
+have the same sign, proving equality.

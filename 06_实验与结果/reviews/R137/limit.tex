@@ -1,0 +1,148 @@
+\section{The constant term when few frequencies enter}\label{limits}
+
+Let $\alpha=2/\pi$. We prove \eqref{sharp} with error tending
+to zero independently of the odd integer $L$, subject to
+$m=N/L\to\infty$. In particular this includes $L=1$.
+The two competing peaks have very different locations.
+The first is at $t=0$. The second lies at distance of order
+$1/(L\sqrt{\log m})$ from zero.
+
+\subsection*{Removing the low frequencies}
+Use the admissible correction
+\[
+ U_L(t)=2\alpha\sum_{\substack{1\le r\le L\\ r\ \mathrm{odd}}}
+                 \frac{\cos(rt)}r,\qquad
+ C(t)=A_N(t)-U_L(t),\qquad v=Lt .
+\]
+Thus the remaining approximation problem is to choose a real
+odd-frequency cosine sum $q$ of degree at most $L$ to minimize
+\begin{equation}\label{remaining}
+ \sup_{0\le t\le\pi/2}|\sin Nt+\cos Nt\,[C(t)-q(t)]| .
+\end{equation}
+Set
+\[
+ a=C(0),\qquad B=\alpha\log(2L)-U_L(0),\qquad c_0=\frac{\log m}{\pi}.
+\]
+Here $B=O(1)$ by the harmonic sum. We have
+\begin{align}
+ C_N&=\alpha\{\log N+\gamma+\log(8/\pi)\}+O(N^{-2}),\label{cn}\\
+ a-B&=\alpha\{\log m+\gamma+\log(4/\pi)\}+O(N^{-2}).\label{ab}
+\end{align}
+Indeed subtract $\pi^{-1}(1/x+1/(1-x))$ from $\csc(\pi x)$.
+The difference extends smoothly to $[0,1]$, has integral
+$\alpha\log(2/\pi)$, and its midpoint rule has error $O(N^{-2})$.
+The subtracted terms contribute
+$\alpha(2H_{2N}^{\rm harm}-H_N^{\rm harm})$, with
+$H_n^{\rm harm}=\sum_{j=1}^n1/j$. This proves \eqref{cn}.
+Equation \eqref{ab} follows by subtraction.
+
+We record estimates uniform on $0\le t\le\pi/2$:
+\begin{align}
+ C(t)&\le a+O(v^2) &&(0\le v\le1),\label{small}\\
+ C(t)&=\alpha\log(1/v)+B+O(v^2+1/(mv))
+                       &&(0<v\le1),\label{mid}\\
+ |C(t)|&=O(1)          &&(v\ge1).\label{big}
+\end{align}
+The first uses monotonicity of $A_N$ and
+$0\le U_L(0)-U_L(t)=O(v^2)$ by summing $r t^2$.
+For the second, $\tan((s-t)/2)$ is increasing in $s\in[0,\pi]$.
+Its midpoint sum defining $A_N$ differs from the normalized
+integral by at most its range divided by $N$. Hence
+\[
+ A_N(t)=\alpha\log\cot(t/2)+O(1/(N\sin t)).
+\]
+This proves \eqref{mid} by expansion at zero. For \eqref{big},
+use $\log\cot(t/2)=2\sum_{r\ge1,\ r\ {\rm odd}}\cos(rt)/r$
+on $0<t<\pi$. It follows by expanding the logarithms of
+$1\pm z$ inside the disk and taking radial limits.
+The omitted series is $O(1/(L\sin t))$ by summation by parts,
+giving the desired bound.
+
+\subsection*{Upper estimate}
+Balance the two peaks by setting
+\[
+ D(c)=\frac{1+\log(\pi c/2)}{\pi},\qquad
+ c=\frac{a+B+D(c_0)}2=c_0+O(\log c_0).
+\]
+For all sufficiently large $m$ use
+\[
+ q(t)=(c-\sqrt c)\cos Lt+\sqrt c\,J(t),\qquad
+ J(t)=\cos t\left(\frac{\sin(kt)}{k\sin t}\right)^2,
+ \quad k=(L+1)/2.
+\]
+The square has even frequencies through $2k-2$, so $J$ belongs
+to the indicated span. We have $|J|\le1$, $J=1+O(v^2)$ for
+$v\le1$, and $|J|\le1-\eta$ on $v\ge1$ for an absolute $\eta>0$.
+For the last claim, $k=1$ is immediate. For $k\ge2$ the ratio
+$\sin(kt)/(k\sin t)$ decreases on $(0,\pi/k)$ as
+$x\cot x$ decreases on $(0,\pi)$. At $t=1/L$ the ratio is
+at most
+$[\sin(1/2)/(1/2)]/[\sin(1/3)/(1/3)]<1$.
+For $t\ge\pi/k$ use $k\sin t\ge2$.
+
+We show $\sup |C-q|\le a-c+o(1)$ by splitting the interval.
+\begin{enumerate}
+\item For $0\le v\le m^{-1/2}$, $q=c+O(c/m)$.
+By monotonicity of $A_N$, $U_L(t)\le U_L(0)$ and \eqref{mid}
+at $v=m^{-1/2}$, we have $C(t)\ge c_0-O(1)$.
+The other side follows from \eqref{small}.
+\item For $m^{-1/2}\le v\le c^{-1/3}$,
+$C(t)\le c_0+O(1)$ and $q\ge c-O(c^{1/3})$.
+For the competing sign,
+\[
+ q-C\le c-B-\frac{cv^2}{2}+\alpha\log v+o(1)
+       \le c-B-D(c)+o(1).
+\]
+Indeed $\sqrt c\,v^2+cv^4=o(1)$, and the scalar maximum is
+at $v^2=\alpha/c$. Since $D(c)=D(c_0)+o(1)$,
+this is $a-c+o(1)$.
+\item For $c^{-1/3}\le v\le1$, \eqref{mid} gives
+$|C|=O(\log c)$ and $0\le q\le c-c_1c^{1/3}$ with absolute
+$c_1>0$. For $v\ge1$, use \eqref{big} and
+$|q|\le c-\eta\sqrt c$. Both bounds are below $a-c$ in
+absolute error for large $m$.
+\end{enumerate}
+The sine in \eqref{remaining} costs only $o(1)$ since
+$\sqrt{1+(a-c+o(1))^2}=a-c+o(1)$. This proves the upper bound.
+
+\subsection*{Lower estimate}
+Write $M=M_N(h)$ and let $q$ minimize \eqref{remaining}.
+Set $Q=\norm q$. The classical trigonometric Bernstein inequality
+gives $\norm{q'}\le LQ$, $\norm{q''}\le L^2Q$.
+For the first inequality, if $|q'(t_0)|>LQ$, choose a shifted
+cosine of frequency $L$ and amplitude just above $Q$, agreeing
+at $t_0$ and with derivative of the same sign and smaller magnitude.
+The difference alternates at the $2L$ extrema of the cosine
+and has at least three zeros in the interval containing $t_0$.
+This contradicts the degree bound. Apply the inequality again
+to obtain the second one.
+
+By symmetry a maximum of $|q|$ occurs on $[0,\pi/2]$.
+Choose a grid point $t=j\pi/N$ in $[1/(Lc_0),\pi/2]$ within
+$L^{-1}(1/c_0+\pi/m)$ of this maximum. On this grid
+$|q(t)-C(t)|\le M$ and \eqref{mid}--\eqref{big} give
+$|C(t)|=O(\log c_0)$. Hence, by the upper bound,
+\[
+ (1-1/c_0-\pi/m)Q\le M+O(\log c_0),\qquad
+ Q\le c_0+O(\log c_0).
+\]
+Use a second grid point with
+$v=Lt=\sqrt{\alpha/c_0}+O(1/m)$. The value at zero gives
+$q(0)\ge a-M$. As $q'(0)=0$,
+\[
+ 2M\ge a-C(t)-\tfrac12 Qv^2
+     \ge a-B-D(c_0)+o(1).
+\]
+The last inequality follows from \eqref{mid} and the bound for $Q$.
+It matches $a-c$ in the upper bound after division by two.
+Substituting \eqref{ab} gives \eqref{sharp} and proves the theorem.
+
+\section{Interpretation}
+Just below the first step the peak is
+$(2/\pi)\log N+O(1)$, whereas at the step it is
+$\pi^{-1}(\log N-\tfrac12\log\log N)+O(1)$.
+This discontinuity uses both the infinite grid and the inclusion
+of the spectral endpoints. It cannot be transferred to an arbitrary
+finite record. Nor does it contradict a full-lattice worst-case
+lower bound obtained by choosing a slightly shorter sign block
+whose first extra frequency is still outside the band.

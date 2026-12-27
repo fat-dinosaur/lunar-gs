@@ -1,0 +1,148 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_\infty}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{An endpoint jump in the least peak of an interpolant\\for alternating blocks of samples}
+\author{Research note R137 \quad$\cdot$\quad working manuscript}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A block-alternating sign sequence occurs in a 1948 interpolation
+problem of S.~N.~Bernstein. We determine when the least possible
+peak of a bounded interpolant changes as its bandwidth increases.
+At the first extra frequency the leading logarithmic term falls by
+a factor of two. We compute the next term and the additive constant
+uniformly when the number of extra frequencies is sublinear in the
+block size. We also give a finite counterexample to the lower bound
+in the printed Theorem~5 of the original paper. The result concerns
+a prescribed sequence. It does not reduce the worst-case peak over
+all unit data by the same factor. A sign change on one half-line
+gives a sharp witness for the full worst-case value.
+\end{abstract}
+
+\section{A prescribed sign sequence}
+Let $N\ge2$ be an integer, $h\ge0$, and
+\[
+ d_n=(-1)^{n+\lfloor n/N\rfloor},\qquad n\in\mathbb Z.
+\]
+Let $M_N(h)$ be the infimum of $\norm g$ over bounded continuous
+real functions on $\R$ with $g(n)=d_n$ and distributional Fourier
+support in $[-\pi-h,\pi+h]$ (phase $e^{-ix\xi}$). The norm is
+taken on the whole real line. Taking real parts gives the same
+infimum for complex-valued functions. Put
+\[
+ C_N=\frac1N\sum_{j=0}^{N-1}\csc\frac{(j+1/2)\pi}{N},
+ \qquad k=\left\lfloor\frac{Nh/\pi+1}{2}\right\rfloor .
+\]
+All frequencies at the endpoints of the band are allowed.
+All logarithms are natural.
+
+\begin{theorem}\label{main}
+The infimum is attained. It depends on $h$ only through $k$.
+At $k=0$ the value is $C_N$. It decreases strictly at each new
+step until $k=\lfloor N/2\rfloor$, where it reaches one.
+For $k\ge1$ write $L=2k-1$ and $m=N/L$.
+Uniformly as $m\to\infty$,
+\begin{equation}\label{sharp}
+ M_N(h)=\frac1\pi\left(\log m-\frac12\log\log m+
+        \gamma+\log\frac{4\sqrt2}{\pi}-\frac12\right)+o(1),
+\end{equation}
+where $\gamma$ is Euler's constant.
+\end{theorem}
+
+Bernstein's Theorem~5 and (24) in \cite[pp.~429--431]{B}
+give the lower bound $C_N-1/(N\sin(\pi/(2N)))$ for these
+samples when $h=\pi/N$. In the variables of the original statement
+take $p_1=N$, $q=1$ and replace its argument $x$ by $\pi x/N$.
+The signs there are $(-1)^\lambda$ for even $n$ and
+$(-1)^{\lambda+1}$ for odd $n$, with $\lambda=\lfloor n/N\rfloor$.
+The stated degree is \emph{at most} $p_1+q$.
+Section~\ref{finite} gives a direct counterexample for every $N\ge4$,
+without using \eqref{sharp}. The same year's note \cite{note}
+concerns a different part of \cite{B}. We refer to the printed
+statement and make no claim about priority of a correction.
+
+\section{Reduction to an interval}\label{reduction}
+Set $t=\pi(x+1/2)/N$, $t_j=(j+1/2)\pi/N$ and
+$\epsilon=(-1)^{N+1}$. We can take the interpolant to be an even
+trigonometric polynomial in $t$ with
+$F(t+\pi)=\epsilon F(t)$ and degree at most $N+Nh/\pi$.
+Indeed, average translates through $j\pi$ with weights
+$\epsilon^j/J$ for $0\le j<J$. These averages preserve the data
+and the bound. They are equicontinuous, since convolution with
+a Schwartz kernel whose Fourier transform equals one near the
+common spectral interval reproduces each function and bounds its
+derivative. A locally uniform subsequential limit has the original
+spectral constraint by dominated convergence against Schwartz
+tests. Its defect from the signed period is zero by telescoping.
+Only finitely many Fourier coefficients can remain. The relation
+$d_{-n-1}=d_n$ permits taking the even part. Thus it suffices to
+take the peak on $0\le t\le\pi/2$. The finite-dimensional minimum
+exists by compactness of bounded sets of coefficients.
+
+A reference polynomial of degree at most $N-1$ is
+\begin{equation}\label{ref}
+ H_N(t)=\frac{\cos Nt}{N}\sum_{j=0}^{N-1}\csc(t_j-t).
+\end{equation}
+The singularities are removable. Each term is $(-1)^j$ times
+$\sin(N(t-t_j))/(N\sin(t-t_j))$, so the desired samples follow.
+It is even by pairing $j$ with $N-1-j$. Its cosine coefficients
+are nonnegative. In fact, at any signed frequency $r$ with
+$|r|\le N-1$ and $r\equiv N-1\pmod 2$, its complex Fourier
+coefficient equals
+\[
+ \frac1N\sum_{j=0}^{N-1}(-1)^j e^{-irt_j}
+ =\frac{1}{N\cos(r\pi/(2N))}.
+\]
+Consequently $\norm{H_N}=H_N(0)=C_N$.
+
+For $0\le k\le\lfloor N/2\rfloor$, the whole family in this
+symmetry class is
+\begin{equation}\label{family}
+ F(t)=H_N(t)-\cos Nt\, q(t),\qquad
+ q(t)=\sum_{\nu=1}^{k} b_\nu\cos((2\nu-1)t).
+\end{equation}
+Indeed the only possible extra frequencies are
+$N+1,N+3,\ldots,N+2k-1$. Cancel them by the displayed products,
+which vanish at all sample sites. What remains after subtracting
+$H_N$ has degree below $N$ and $2N$ zeros per period, hence is zero.
+
+On the interval of interest the reference polynomial also satisfies
+\begin{align}
+ H_N(t)&=\sin Nt+\cos Nt\, A_N(t),\label{decomp}\\
+ A_N(t)&=\frac1N\sum_{j=0}^{N-1}\tan\frac{t_j-t}{2}
+       =\cos t\,R_N(\sin t),\qquad
+ R_N(s)=\frac1N\sum_{j=0}^{N-1}\frac1{s+\sin t_j}.\label{pair}
+\end{align}
+To see this use $\csc u-\cot u=\tan(u/2)$ and
+$\sum_j\cot(t_j-t)=N\tan Nt$, obtained by differentiating the
+logarithm of the sine product. Pairing $t_j$ with $\pi-t_j$
+gives the last identity. In particular $A_N$ is nonnegative
+and decreasing, with $A_N(0)=C_N$.
+
+\input{finite}
+\input{limit}
+\input{repair}
+\begin{thebibliography}{9}
+\bibitem{B}
+S.~N.~Bernstein.
+Transfer of properties of trigonometric polynomials to entire
+functions of finite degree (in Russian).
+\emph{Izv. Akad. Nauk SSSR Ser. Mat.} \textbf{12} (1948),
+421--444. \href{https://www.mathnet.ru/rus/im3091}{Original edition}.
+\bibitem{note}
+S.~N.~Bernstein.
+Note on the preceding paper (in Russian).
+\emph{Izv. Akad. Nauk SSSR Ser. Mat.} \textbf{12} (1948),
+571--573. \href{https://www.mathnet.ru/rus/im3097}{Original edition}.
+\end{thebibliography}
+\end{document}

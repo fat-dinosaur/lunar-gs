@@ -1,0 +1,87 @@
+\section{The worst-case value at the same endpoint}\label{repair}
+
+The preceding calculation concerns the particular $d_n$.
+For the full grid we can keep the sharp upper bound and attain it
+by reversing the signs on just one half of the grid.
+
+\begin{theorem}\label{switch}
+For every integer $N\ge2$, $h=\pi/N$, the worst minimum peak over
+all sequences with $|a_n|\le1$ is exactly $C_N$. The real sequence
+\[
+ a_n=\sgn(n+1/2)\,d_n
+\]
+attains it. The optimal norm of a linear right inverse also equals
+$C_N$. Both equalities hold for odd sequences and odd extensions
+and for complex scalars.
+\end{theorem}
+\begin{proof}
+For the upper bound use Bernstein's cardinal kernel
+\cite[pp.~424, 428]{B}
+\[
+ K(x)=\frac{\sin\pi x}{\pi x}\frac{\sin(\pi x/N)}{\pi x/N},
+ \qquad (Ea)(x)=\sum_{n\in\mathbb Z}a_n K(x-n).
+\]
+At zero both quotients are interpreted as one. The sum converges
+locally uniformly and the bandlimit follows by taking distributional
+limits, since the absolute sum is uniformly bounded. To compute it,
+use periodicity and set $0<x<1$. Grouping $n$ modulo $N$ and using
+$\sum_{j\in\mathbb Z}(u-j)^{-2}=\pi^2\csc^2(\pi u)$ gives
+\[
+ \sum_n |K(x-n)|=\frac{\sin\pi x}{N}
+     \sum_{r=0}^{N-1}\csc\frac{\pi(x+r)}N
+   = H_N\bigl(\pi(x-1/2)/N\bigr).
+\]
+The last equality follows from \eqref{ref} by replacing $r$ with
+$N-1-r$. Thus the sum has maximum $C_N$. At $x=-1/2$ the signs
+of the kernel translates are exactly $d_n$, hence
+$(Ed)(jN-1/2)=\epsilon^j C_N$. For the switched sequence $a$,
+absolute summability of the half-integer translates gives
+\[
+ \lim_{j\to\pm\infty}\epsilon^j(Ea)(jN-1/2)=\pm C_N.
+\]
+
+Suppose that a real extension $g$ of $a$ has $\norm g<C_N$.
+Then
+\[
+ V(z)=\frac{g(z)-(Ea)(z)}{\sin\pi z},\qquad U(z)=V(Nz-1/2)
+\]
+are entire and $|U(x+iy)|\le C e^{\pi|y|}$.
+Here the zeros at the integers are removable.
+For clarity, a bounded bandlimited function $f$ of bandwidth $b$
+satisfies $|f(x+iy)|\le\norm f e^{b|y|}$.
+Convolving with a smooth Fourier cutoff of width $b+\eta$
+gives an entire extension bounded by
+$C_\eta(1+|y|)^2 e^{(b+\eta)|y|}$ by two integrations by parts.
+Apply the maximum principle on upper half-disks to
+$f(z)e^{i(b+2\eta)z}/(1-i\sigma z)$ and let
+$\sigma,\eta\downarrow0$, then reflect to the lower half-plane.
+Dividing by the sine away from the real axis saves type $\pi$.
+In a fixed horizontal strip use the maximum principle on
+rectangles with half-integer vertical sides to bound $V$.
+
+Since $\sin\pi(jN-1/2)=-(-1)^{jN}$,
+\[
+ (-1)^j U(j)=\epsilon^j\{(Ea)(jN-1/2)-g(jN-1/2)\}.
+\]
+This is bounded below by a positive constant for all sufficiently
+large positive $j$, and above by a negative constant on the negative
+tail. However, integrating $U(z)/(z\sin\pi z)$ around the square
+$|\Re z|,|\Im z|\le J+1/2$ gives
+\[
+ U'(0)+\sum_{j=1}^J\frac{(-1)^j}{j}\{U(j)-U(-j)\}=O(1).
+\]
+Indeed the integrand is $O(1/J)$ on the four sides and the displayed
+terms are $\pi$ times the residues. The two tails would force
+logarithmic divergence, a contradiction.
+
+The kernel is even, so it gives the same upper bound on the odd
+subspace. For the reverse bound, place the finite word
+$a_{-r},\ldots,a_r$ at sites $1,\ldots,2r+1$, complete by zeros
+on the rest of the positive axis, and extend oddly.
+If all such data admitted interpolants with a common bound strictly
+below $C_N$, their translates back to the origin would have a
+locally uniform limit interpolating the full switched sequence.
+The compactness argument of Section~\ref{reduction} applies.
+The complex case follows by the same absolute-sum upper bound and
+taking the real part for the lower bound.
+\end{proof}
