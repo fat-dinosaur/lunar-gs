@@ -1,0 +1,100 @@
+\section{Computing and protecting the test}
+\paragraph{Finite simulation.}
+Simulate $B$ independent draws of \eqref{eq:max}, also independent of the
+observed image errors. With the observed standardized statistic $T$, use
+\[
+ p_B(T)=\frac{1+\#\{b:M_P^{(b)}\ge T\}}{B+1}.
+\]
+If the selected mean is nonpositive, $T\le u_S^\top\ee$ on that event.
+For any fixed simulated sample a rejection is an upper set of $T$.
+Theorem~\ref{t:sharp} bounds the probability of a false rejection by the
+corresponding rejection probability with a new independent $M_P$.
+A rank argument bounds this last probability by the nominal level.
+The guarantee averages over the simulation. A reused table must be
+independent of the data used by the selector, which must not see the table.
+The Gaussian draws need only the Gram matrix
+$K_{ij}=\ell_i^\top\ell_j+r_i r_j$.
+
+\paragraph{Quantization before selection.}
+Suppose an observed $\widetilde Y$ has coordinate errors bounded by
+$\delta_j$ relative to $Y$. Subtract $b_h=\sum_j|u_{hj}|\delta_j$
+from the observed numerator.
+If rounding is coordinatewise before applying $A$, a safe projector is
+the coordinate projector onto all nonzero columns of $A$.
+If the bound allows arbitrary perturbations depending on the entire image,
+this projector need not be safe: the selector could learn unobserved noise
+through the perturbations. One must either enlarge the observation
+space accordingly or ensure that the reported index agrees with a specified
+ideal selector on $AY$ whenever a report is issued. In the latter case
+the false-report event is contained in the ideal selector's error event.
+The same subset argument applies if stability is checked only for winners
+separated from competitors over the whole rounding box. It does not yield
+conditional validity given that stability was certified.
+
+\paragraph{An unknown common noise scale.}
+Choose $0<\gamma<\alpha<1/2$ and an $m$-row matrix $D$ with orthonormal
+rows, fixed before seeing the second image. Write $\chi^2_{m,\gamma}$ for
+the lower $\gamma$ quantile of a central chi-square distribution. Then
+\begin{equation}
+ U=\frac{\norm{D\widetilde Y}+\norm{|D|\delta}}{\sqrt{\chi^2_{m,\gamma}}}
+ \quad\text{satisfies}\quad
+ \pr{U<\sigma}\le\gamma ,
+\end{equation}
+where $|D|$ is entrywise absolute value. In fact the numerator dominates
+$\norm{DY}$. An isotropic Gaussian places the most mass in a fixed centered
+ball when its mean is zero. Rotate the mean to the first coordinate,
+condition on the rest, and integrate a univariate normal over a centered
+interval to see this. Take a nonnegative critical value $c$ with
+$\pr{M_P>c}\le\alpha-\gamma$. Report a positive contrast only when
+$u_S^\top\widetilde Y-b_S>cU$. The error is at most $\alpha$ by splitting
+off $\{U<\sigma\}$, even if $D$ reads selection or test pixels.
+Selection itself may not use $U$ unless that information is included in
+the selector's observation space. Large spatial changes in $D\mu$ can
+destroy power. No camera noise scale is estimated in this note.
+
+\paragraph{What if the reference also carries noise?}
+For two independent Gaussian images
+$Y_v=\mu_v+\sigma_v g_v$, fix deterministic centered validation
+operators $B_{vh}$. Let $C_h=B_{1h}^\top B_{2h}$.
+Suppose selection uses only $P_1Y_1$ and $P_2Y_2$. A different target
+is $\mu_1^\top C_S\mu_2$.
+For each candidate the observed minus latent inner product is
+\begin{equation}\label{eq:bilin}
+ \sigma_1 g_1^\top C_hY_2+\sigma_2 Y_1^\top C_hg_2
+ -\sigma_1\sigma_2 g_1^\top C_hg_2.
+\end{equation}
+For the first term condition on $Y_2$ and use
+Theorem~\ref{t:sharp} with directions
+$C_hY_2/\norm{C_hY_2}$. Multiply its critical value by
+$\sigma_1\norm{C_SY_2}$. Reverse the roles for the second term.
+Zero vectors contribute zero and can be ignored for each bound, allowing
+the corresponding selector to abstain.
+For the last term set $s_h=\norm{C_h}_{\rm F}>0$, omitting zero matrices.
+Use the upper quantile of
+\[
+ \max_h\big\{(P_2 b_h')^\top g_2+\norm{(I-P_2)b_h'}G\big\},
+ \qquad b_h'=-C_h^\top g_1/s_h,
+\]
+where $g_1,g_2,G$ are independent standard normals of the appropriate
+dimensions, newly drawn in each replicate. Multiply this quantile by
+$\sigma_1\sigma_2 s_S$. To justify it, first condition on $g_1$ and
+$P_2g_2$. The same nested upper rays apply even though the $b_h'$ now
+have unequal lengths. Integrating over both conditioned quantities
+proves the bound. Subtracting the three upper bounds from $Y_1^\top C_SY_2$
+gives a lower confidence limit with failure probability at most the sum of
+three preassigned tail probabilities. This calculation assumes no rounding
+and known scales. Its power can be poor. The bilinear result need not be sharp.
+
+\paragraph{Scope and priority.}
+Full simultaneous protection \cite{berk}, conditional inference given the
+selection event \cite{fithian}, and randomized splitting \cite{rasines} solve
+related problems with different information sets or guarantees.
+Information-based leakage bounds \cite{banerjee} do not require the
+same Gaussian design. Pointwise maximization of conditional errors
+is an established strategy in adaptive tests, including the distinct
+sample-size problem in Graf et al. \cite{graf}. We make no priority claim
+for that step. The compressed Gaussian law, equality cases and
+width criterion are the specific statements to compare against prior work.
+Outside the Gaussian model orthogonal coordinates need not be independent:
+for independent symmetric signs, their sum is zero precisely when the
+absolute value of their difference is two.

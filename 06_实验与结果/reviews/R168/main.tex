@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks,pdfauthor={Working proof R168}]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pr}[1]{\Prob\!\left\{#1\right\}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\tail}{\overline\Phi}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Var}{\operatorname{Var}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{How much of the validation image\\has the search already seen?}
+\author{Working proof R168}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A search over shifts or heights can reuse validation pixels at discarded candidates.
+We study one reported linear contrast of a Gaussian image after arbitrary selection
+based on a known linear observation. The exact worst-case one-sided error equals
+the tail of a Gaussian maximum with the invisible part of every direction
+replaced by a single common coordinate. We characterize equality with both
+a single test and full simultaneous inference. Along increasing finite families,
+no excess at even one fixed cutoff is equivalent to vanishing Gaussian width
+of the visible projections. A vanishing fraction of reused noise energy alone
+does not suffice. We separate this statement from conditional inference given a
+winner, dependence between images, and the physical validity of a match.
+\end{abstract}
+
+\section{A selected target}
+Fix a reference image. For a second image write
+$Y=\mu+\sigma\ee$ in $\R^d$, where $\ee\sim N(0,I_d)$,
+$\sigma>0$, and $\mu$ is arbitrary. All designs below are fixed or are
+functions of the reference, independent of $\ee$. Results then hold
+conditionally on the reference. A finite nonempty family $u_h$, $h\in H$,
+has $\norm{u_h}=1$. A procedure observes $AY$ for a known matrix $A$,
+selects $S\in H$, and reports the contrast $u_S^\top Y$.
+Independent randomization is allowed. Put $P=A^\dagger A$, the orthogonal
+projector onto the row space. Observing $AY$ and observing $PY$ are
+equivalent. The matrix includes \emph{all} inputs to selection, including
+those at discarded candidates.
+
+For example let $D_h$ and $B_h$ be centered interpolation matrices on the
+validation grid, for the reference $x$ and the second image, respectively.
+Set $v_h=B_h^\top D_hx$ and $u_h=v_h/\norm{v_h}$, discarding zero directions
+before seeing $Y$. The numerator of the observed correlation is then
+$\norm{v_h}\,u_h^\top Y$. Tests below refer to the sign of $u_h^\top\mu$.
+A noise-free direction for the reference would be a different target.
+Agreement with the observed direction does not establish the height of terrain.
+
+At a fixed cutoff $c$ the error of interest is
+\begin{equation}\label{eq:risk}
+ \pr{u_S^\top\mu\le 0,\quad u_S^\top Y>\sigma c}.
+\end{equation}
+This is a joint error probability, which may be small even if the conditional
+probability of error given $S=h$ is large for some $h$.
+The selected target is a classical problem in simultaneous and selective
+inference \cite{berk,fithian}. We fix which linear information is available
+to the selector, and leave its decision rule unspecified.
+
+\section{The sharp critical law}
+Write $\ell_h=Pu_h$, $w_h=(I-P)u_h$, $r_h=\norm{w_h}$ and
+$a_h=(\ell_h,r_h)\in\R^{d+1}$. For independent standard Gaussian
+$g\in\R^d$ and $G\in\R$ set
+\begin{equation}\label{eq:max}
+ M_P=\max_{h\in H}(\ell_h^\top g+r_hG).
+\end{equation}
+It is essential that the same $G$ appear in every term.
+
+\begin{theorem}[Partial-information envelope]\label{t:sharp}
+For every real $c$,
+\begin{align}
+ \sup_{\mu,S}\pr{u_S^\top\mu\le 0,\ u_S^\top Y>\sigma c}
+ &=\sup_{\mu,S}\pr{u_S^\top\ee>c}
+ =\pr{M_P>c}. \label{eq:exact}
+\end{align}
+The suprema range over all means and all selectors measurable with respect
+to $PY$ and independent randomization. For known $\sigma$ both are attained
+at the zero mean. A maximizing rule may depend on $c$.
+\end{theorem}
+
+\begin{proof}
+The first event implies the second. Given $p=P\ee$ and the independent
+randomization, $S$ is fixed. The conditional probability for a fixed index is
+\[
+ q_h(p)=
+ \begin{cases}
+ \tail((c-\ell_h^\top p)/r_h),&r_h>0,\\
+ {\bf1}\{\ell_h^\top p>c\},&r_h=0,
+ \end{cases}
+\]
+where $\tail$ is the upper tail of the standard normal.
+Thus the second probability is at most $\E\max_h q_h(p)$.
+Conditional on $Pg=p$, the exceedances in \eqref{eq:max} are nested
+upper rays in $G$, including the empty and full sets. Their union has
+probability $\max_h q_h(p)$. Finally, at $\mu=0$ the rule selecting the
+first maximizer of $q_h(PY/\sigma)$ attains both equalities. There is
+no assertion that the actual residuals $w_h^\top\ee$ are comonotone.
+\end{proof}
+
+For any mean, \eqref{eq:exact} also gives the one-sided lower confidence
+limit $u_S^\top Y-\sigma c$ at error probability at most $\pr{M_P>c}$.
+No atom can occur in $M_P$ since each of finitely many marginals is
+standard normal. If the information space grows, the worst risk cannot fall,
+by inclusion of selector classes. Discarding a report after validation can
+only reduce \eqref{eq:risk} if no replacement is reported.
+
+\begin{proposition}[Both equality cases]\label{p:equal}
+Let $c>0$. For $M_{\rm all}=\max_h u_h^\top\ee$,
+\[
+ \tail(c)\le \pr{M_P>c}\le\pr{M_{\rm all}>c}.
+\]
+Equality on the left holds precisely when all $\ell_h$ coincide.
+Equality on the right holds precisely when all nonzero $w_h$ lie on
+one positive ray, including the vacuous case of no such vectors.
+\end{proposition}
+\begin{proof}
+The maximum contains each marginal. For two distinct unit directions
+$a_i,a_j$, their Gaussian projections have correlation strictly below one.
+There is positive probability that one exceeds $c$ and the other does not,
+also in the antipodal case. This proves the first claim since $r_h$ is
+determined by $\ell_h$.
+For the second, condition on $p=P\ee$. A union of residual half-spaces
+has probability at least the greatest of their probabilities.
+If the residual normals are positively collinear the events are nested.
+Conversely, in a neighborhood of $p=0$ no deterministic event occurs since
+$c>0$. Every nonzero residual then gives a proper open half-space.
+Choose one with largest conditional probability. Unless all normals
+are on its positive ray, some other half-space contains an open set outside
+its closure, of positive Gaussian measure in the residual subspace.
+The neighborhood of $p=0$ has positive probability, so the inequality
+is strict.
+\end{proof}
+
+\section{Which growing searches cost nothing?}
+Allow $d,H,P$ and the contrasts to change along a sequence. Define the
+one-sided Gaussian width of the visible projections and the compressed width by
+\[
+ W=\E\max_h \ell_h^\top g,\qquad V=\E M_P .
+\]
+Both are invariant under translation of their respective sets. Denote the
+diameters of $(\ell_h)$ and $(a_h)$ by $D$ and $D_*$.
+With $b=\max_h r_h-\min_h r_h$,
+\begin{equation}\label{eq:width}
+ D/\sqrt{2\pi}\le W\le V\le W+b/\sqrt{2\pi},
+ \qquad b^2\le 2D,\qquad D_*^2\le D^2+2D .
+\end{equation}
+The first inequality uses the expected maximum of two centered normals,
+half their expected absolute difference. Jensen gives the second.
+The maximum of the sums is bounded by the sum of the maxima,
+and $\E\max_h r_hG=b/\sqrt{2\pi}$. The last two claims follow from
+$\abs{r_i-r_j}^2\le\abs{\norm{\ell_i}^2-\norm{\ell_j}^2}$.
+
+\begin{theorem}[Width criterion]\label{t:width}
+Along any such sequence the following are equivalent:
+\begin{enumerate}
+\item $W\to0$.
+\item $\pr{M_P>c}-\tail(c)\to0$ at every fixed real $c$.
+\item This difference tends to zero at one fixed finite real $c$.
+\end{enumerate}
+More generally, if $D\to0$ and $W\to w\in[0,\infty)$ then
+$M_P$ converges in law to $N(w,1)$. If $W\to\infty$ then
+$M_P\to\infty$ in probability, with no condition on $D$.
+\end{theorem}
+\begin{proof}
+Fix any index $h_0$. For $\xi=(g,G)$,
+\[
+ M_P=a_{h_0}^\top\xi+F(\xi),\qquad
+ F(\xi)=\max_h(a_h-a_{h_0})^\top \xi,\qquad \E F=V .
+\]
+We have $F\ge0$ and $\Var F\le (\pi^2/8)D_*^2$.
+Indeed take an independent copy $\xi'$ and set
+$\xi_t=\cos t\,\xi+\sin t\,\xi'$ for $0\le t\le\pi/2$.
+For fixed $t$, $\xi_t$ and its derivative are independent standard
+Gaussian vectors. Removing identical forms, ties have measure zero at
+fixed $t$. Along almost every path the maximum is absolutely continuous
+with derivative $\nabla F(\xi_t)^\top \dot\xi_t$ almost everywhere.
+Cauchy--Schwarz and integration give
+\[
+ 2\Var F=\E(F(\xi)-F(\xi'))^2
+ \le \frac{\pi}{2}\int_0^{\pi/2}
+       \E\norm{\nabla F(\xi_t)}^2\,dt
+ \le \frac{\pi^2}{4}D_*^2 .
+\]
+Thus $D\to0$ implies $F-W\to0$ in mean square by \eqref{eq:width}.
+The same rotation argument gives $\Var M_P\le\pi^2/8$, so $W\to\infty$
+implies divergence in probability.
+
+The first condition implies the second since $D\le\sqrt{2\pi}W$.
+For the converse, if $D_*$ stays above $\delta>0$ along a subsequence,
+two compressed directions have correlation at most $1-\delta^2/2$.
+The two-variable tail excess is strictly positive at each correlation
+in $[-1,1-\delta^2/2]$, and continuous by the representation
+$(Z,\rho Z+\sqrt{1-\rho^2}Z')$ with independent normals. Its minimum there
+is positive. This contradicts the third condition, so $D\le D_*\to0$.
+If $W$ fails to vanish, a further subsequence has a strictly positive
+or infinite limiting width. The preceding limits give a positive
+tail excess at the specified cutoff, another contradiction.
+\end{proof}
+
+\paragraph{A small amount per candidate can be expensive.}
+Take $m$ orthonormal visible directions $e_h$ and $m$ orthonormal
+invisible directions $f_h$, all mutually orthogonal. Let
+$u_h=\sqrt{\lambda_m} e_h+\sqrt{1-\lambda_m} f_h$,
+$0\le\lambda_m\le1$. The rule choosing the largest visible coordinate
+at zero mean is worst at every cutoff.
+The compressed maximum has law
+\[
+ \sqrt{\lambda_m}\,\max_{1\le h\le m}g_h+
+ \sqrt{1-\lambda_m}\,G .
+\]
+If $\lambda_m\to0$ and $\lambda_m\log m\to L<\infty$ its limit is
+$N(\sqrt{2L},1)$. If $\lambda_m\log m\to\infty$, its tail at every
+fixed cutoff tends to one. Indeed
+$\max_{h\le m}g_h/\sqrt{2\log m}\to1$ in probability:
+use the union bound above $(1+\eta)\sqrt{2\log m}$ and
+$(1-\tail(t))^m\le e^{-m\tail(t)}$ at $t=(1-\eta)\sqrt{2\log m}$,
+$0<\eta<1$, integrating the normal density over $[t,t+1/t]$ for a lower bound.
+In contrast, making every $e_h$ the \emph{same} visible direction restores
+the single-test law at any fixed leakage fraction. The geometry of variation
+across candidates matters even when repeated pixel counts are identical.
+
+\paragraph{An explicit two-location failure.}
+Let $Z_0,Z_1,Z_2$ be independent standard normal contrasts on disjoint
+columns of two pixels each. The two scores are $-\operatorname{sign}Z_0$
+and $-\operatorname{sign}Z_1$. These are two-point correlations with a
+fixed reversed reference. Test with $Z_1$ or $Z_2$, respectively.
+Use the larger score, breaking ties toward the first.
+Each location has disjoint training and validation supports. However
+the second location wins exactly if $Z_0>0$ and $Z_1<0$.
+For $c\ge0$ the reported tail is therefore
+$\tail(c)+(1/4)\tail(c)$. A nominal $5\%$ test has size $6.25\%$.
+The worst rule in Theorem~\ref{t:sharp} has size $1-\Phi(c)^2$,
+which is $9.75\%$ at that cutoff. This distinction between the actual
+and worst selectors is material.
+
+\input{extensions}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{berk}
+R. Berk, L. Brown, A. Buja, K. Zhang and L. Zhao.
+\emph{Valid post-selection inference}.
+Annals of Statistics 41 (2013), 802--837.
+\href{https://doi.org/10.1214/12-AOS1077}{doi:10.1214/12-AOS1077}.
+\bibitem{fithian}
+W. Fithian, D. Sun and J. Taylor.
+\emph{Optimal inference after model selection}.
+\href{https://arxiv.org/abs/1410.2597}{arXiv:1410.2597}.
+\bibitem{rasines}
+D. G. Rasines and G. A. Young.
+\emph{Splitting strategies for post-selection inference}.
+\href{https://arxiv.org/abs/2102.02159}{arXiv:2102.02159}.
+\bibitem{banerjee}
+S. Banerjee.
+\emph{A leakage bound for confidence sets after black-box selection}.
+\href{https://arxiv.org/abs/2604.26706}{arXiv:2604.26706}.
+\bibitem{graf}
+A. C. Graf et al.
+\emph{Maximum type 1 error rate inflation in multiarmed clinical
+trials with adaptive interim sample size modifications}.
+\href{https://doi.org/10.1002/bimj.201300153}{doi:10.1002/bimj.201300153}.
+\end{thebibliography}
+\end{document}
