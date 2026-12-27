@@ -79,7 +79,7 @@ def inspect(row, algebra):
 def test_equal(rows, source):
     checks = []
     for theta in (*THETA, "gaussian"):
-        triplet = [next(row for row in source if row.get("theta") == theta and row["mode"] == key)
+        triplet = [next(row for row in source if row.get("theta") == theta and row.get("mode") == key)
                    for key in ("level", "point", "pre_mimic")]
         spread = max(float(np.ptp(np.stack([r[k] for r in triplet]), axis=0).max()) for k in ("a", "b"))
         need(spread < 1.e-12, "ray-equivalent worlds")
