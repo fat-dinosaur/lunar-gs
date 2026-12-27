@@ -1,4 +1,5 @@
 """E029 synthetic pushbroom observations. No inverse problem or data fitting."""
+from copy import copy
 from dataclasses import dataclass
 import numpy as np
 from .model import Shape, Truth, truth, profile, reflectance, _material, _noise, require
@@ -19,7 +20,9 @@ class Pair:
 
     @property
     def images(self):
-        return np.stack([v.image for v in self.views])
+        stack = np.stack([v.image for v in self.views])
+        stack.flags.writeable = False
+        return stack
 
 
 def _simulate(epoch, group, world, law, rotate, noise, sub):
@@ -45,7 +48,8 @@ def _simulate(epoch, group, world, law, rotate, noise, sub):
             image += noise*_noise(group, epoch, j, N)
         require(np.isfinite(image).all(), "nonfinite radiance")
         image.flags.writeable = sun.flags.writeable = view.flags.writeable = False
-        views.append(View(f.camera.pid, f.sample0, f.line0, sun, view, theta, f.camera, image))
+        # Keep changes to a caller's lens attributes out of the beam cache.
+        views.append(View(f.camera.pid, f.sample0, f.line0, sun, view, theta, copy(f.camera), image))
     return Pair(epoch, scene.shape, law, sub, noise, tuple(views))
 
 

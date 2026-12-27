@@ -96,6 +96,9 @@ def _frames(epoch):
         center = cam.pose(np.array([float(v)]))[0][0]
         view = _unit((center-ANCHOR)@BASIS)
         require(sun[2] > .55 and view[2] > .92, "wrong geometry for slope bound")
+        for k, cosine in (("inc", sun[2]), ("em", view[2]), ("phase", sun@view)):
+            require(abs(np.rad2deg(np.arccos(cosine))-float(row[key+k])) < .001,
+                    "inconsistent nominal lighting or pose")
         sun.flags.writeable = view.flags.writeable = False
         frames.append(_Frame(cam, int(np.floor(u+.5))-N//2, int(np.floor(v+.5))-N//2, sun, view))
     return tuple(frames)
