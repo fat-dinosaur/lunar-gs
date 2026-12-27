@@ -1,6 +1,6 @@
 # R144 · 留数下界、局部峰值和取整
 
-以下行号对应 `3448281` 的 [R136/lower.tex](../R136/lower.tex)。固定 $0\le Rh\le C\ell$，$\ell=\log\log R$，$\kappa=2/\pi$。估计允许依赖固定的 $C$。本页用实奇数据检验**任意**实延拓。证明所用的商、中心样本和尾权分别是三个容易产生常数误差的位置。
+以下行号对应 `3448281` 的 [R136/lower.tex](../R136/lower.tex)。固定 $0\le Rh\le C\ell$，$\ell=\log\log R$，$\kappa=2/\pi$，$\mathcal H(s)=\kappa(\log(1/s)+\gamma+\log8)$。估计允许依赖固定的 $C$。本页用实奇数据检验**任意**实延拓。证明所用的商、中心样本和尾权分别是三个容易产生常数误差的位置。
 
 ## 1. 两个可复现的反例及其作用域
 
@@ -30,7 +30,7 @@ $$
 
 | 位置 | 可用估计 | 积分绝对值除以 $P$ 的量级上界 |
 |---|---|---|
-| 水平边 | $\vert \Im z\vert \gtrsim A e^{-2\ell}/\ell>1$，$\vert \sin q\vert \ge\sinh\vert \Im q\vert $，实方向高斯积分 $O(1/\sqrt\beta)$ | $O_C(\exp(-\ell^{3/4}+O(\ell^{1/3})))$ |
+| 水平边 | $\vert \Im z\vert \gtrsim A e^{-2\ell}/\ell>1$，$\vert \sin q\vert \ge\sinh\vert \Im q\vert$，实方向高斯积分 $O(1/\sqrt\beta)$ | $O_C(\exp(-\ell^{3/4}+O(\ell^{1/3})))$ |
 | 竖边 | $\vert y\vert \le\pi/4$ 有 $\vert \Re z\vert \le A$，其余有 $\vert \Im z\vert >1$。$\Re q(\pm U+iy)-q(\pm U)=O_C(\ell e^{-2U})$，故 $\vert \sin q\vert \gtrsim e^{\vert \Im q\vert }$ | $O_C(\ell^{1/6}\exp(\ell-\ell^{7/3}+O(\ell^{4/3})))$ |
 
 两条边上 $e^{h|\Im z|}$ 均被精确抵消，包括 $h=0$。实节点到割点至少 $c A e^{-2\ell}$。对 $[x_j,b_j]$ 上每点取半径 $\rho=c'A e^{-2\ell}/\ell$ 的小圆，$h\rho=O_C(1)$。半格替换的误差至多 $O_C(\ell(\log R)^3/R)$。此步只能直接移 $V$，例如 $g(z)=\sin(\pi z)$ 在半格平移时可以改变 1。
@@ -48,7 +48,7 @@ $$
 
 任意连续整数区间的 $\sum a_n=O_C(D_0)$ 还可直接离散证明。在正轴把区间按未取整的 $x_j$ 切分，完整块的连续长度单调递减且至多 $D_0$，故交替和不超过首块长。两个不完整块也各至多 $D_0$。每块长度换成整数计数仅差 $O(1)$，所经块数不超过 $O(1+q(\operatorname{atanh}(R/A)))=O_C(1+\ell\log R)=o(D_0)$，包括近端点的空块。负轴反射后仍成立。于是分部求和对从距离 $L$ 开始的任一侧给 $O_C(D_0/L)$，无须把无限多取整跳点视为有效样本。
 
-**独立核常数。** 可把原稿的小中心改作 $|u_j|\le1$，此时先保留 $D_j\asymp_C D_0$，暂不以 $D_0$ 替换。每侧首 $m$ 块的倒数和用 $2H_{2L}-H_L=\log L+\gamma+2\log2+O(1/L)$，再用上面的 $L_r^\pm$，得到
+**独立核常数。** 可把原稿的小中心改作 $|u_j|\le1$，此时先保留 $D_j\asymp_C D_0$，暂不以 $D_0$ 替换。每侧首 $m$ 块的倒数和用 $2\mathsf h_{2L}-\mathsf h_L=\log L+\gamma+2\log2+O(1/L)$（$\mathsf h_n$ 为调和数），再用上面的 $L_r^\pm$，得到
 $$
  \log D_j+\gamma+2\log2+
  \sum_{r=1}^{m-1}(-1)^r\log\frac{r+1}{r}
@@ -63,13 +63,13 @@ $\log(D_0/D_j)\le 2\log\cosh u_j\le u_j^2$，加权替换误差为 $O_C(1/\beta)
 
 ## 4. 第 122–126、153–163 行的非中心权重
 
-不能只把 $O(\log R)$ 乘原稿的 $e^{-\ell^{1/6}/2}$，那个乘积发散。首块有长度 $\gtrsim D_j$，每侧先得到 $\log D_j-O_C(1)$，余下最坏损失至多 $\log(2R/D_j)+O_C(1)$。从而
+粗估会给出发散的控制量 $(\log R)e^{-\ell^{1/6}/2}$。首块有长度 $\gtrsim D_j$，每侧先得到 $\log D_j-O_C(1)$，余下最坏损失至多 $\log(2R/D_j)+O_C(1)$。从而
 $$
  H_j\ge B_*-O_C(1+\log\ell+|u_j|).
 $$
 原稿中心外的加权损失至多 $O_C((1+\ell)e^{-\ell^{1/6}/2})$。采用本页 $|u_j|\le1$ 的核法时同理替换指数为 $-\beta/2$。原点只损失 $O_C(\ell^{-5/6})$。由 $|\sin\pi b_j|=1$ 和第 2 节的交替和，
 $$
- \|g\|_\infty\ \ge\
+ \|g\|_\infty\ge
  \frac1P\sum_{j\in J}(-1)^{j+1}p_j\frac{g(b_j)}{\sin\pi b_j}
  \ \ge\ B_*-O_C(\ell^{-1/3}).
 $$

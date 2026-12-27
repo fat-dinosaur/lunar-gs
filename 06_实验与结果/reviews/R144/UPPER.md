@@ -16,12 +16,12 @@ $$
  \int_0^\sigma (1-s/\sigma)\sin(sr)\,ds
    =\frac{1-\sin(\sigma r)/(\sigma r)}r
 $$
-（$r=0$ 取零）。故 $G_d-\sin(\pi x)T$ 确为双 sinc 和，$\|\mu\|\le(2R+1)\sigma/(2\pi)$，$\|T'\|\le\sigma\|\mu\|$。向上取整给 $\sigma\le h+b/A$，即使 $\sigma<h$，也有 $|\lambda|\le A(\sigma-h)_+\le b$。$e^{i\kappa(s) z}$ 单独支付 $e^{h|\Im z|}$，其中 $\kappa(s)$ 是原稿的频率投影。它不进入条带近似。取 $v=\ell^{-1/4}$ 有
+（$r=0$ 取零）。故 $G_d-\sin(\pi x)T$ 确为双 sinc 和，$\|\mu\|\le(2R+1)\sigma/(2\pi)$，$\|T'\|\le\sigma\|\mu\|$。向上取整给 $\sigma\le h+b/A$，即使 $\sigma<h$，也有 $|\lambda|\le A(\sigma-h)_+\le b$。令 $k_s$ 表示原稿的频率投影 $\kappa(s)$。$e^{ik_s z}$ 单独支付 $e^{h|\Im z|}$。它不进入条带近似。取 $v=\ell^{-1/4}$ 有
 $$
  b\tan v-\Omega v
    =\kappa\left(-\tfrac23\ell^{1/2}+O(\ell^{1/4})\right).
 $$
-因此误差乘总变差 $O_C(\ell)$ 后仍为 $O_C(\operatorname{poly}(\ell)e^{-c\sqrt\ell})$。下半平面的 $\operatorname{atanh}(z/A)$ 落在半宽 $\pi/2$ 的条带内。逐频积分在紧集有一致可积界，且近似式连续依赖 $\lambda$，故定义解析函数。实数据有 $d\mu(-s)=\overline{d\mu(s)}$（反射测度意义），$\lambda,\kappa(s)$ 反号，于是 $F$ 在 $(-A,A)$ **精确实值**，$|F(z)|\le K e^{h|\Im z|}$，$K=O_C(\ell^3e^{\ell-\ell^{3/4}})$。估计不要求在割点处有连续延拓。
+因此误差乘总变差 $O_C(\ell)$ 后仍为 $O_C(\operatorname{poly}(\ell)e^{-c\sqrt\ell})$。下半平面的 $\operatorname{atanh}(z/A)$ 落在半宽 $\pi/2$ 的条带内。逐频积分在紧集有一致可积界，且近似式连续依赖 $\lambda$，故定义解析函数。实数据有 $d\mu(-s)=\overline{d\mu(s)}$（反射测度意义），$\lambda,k_s$ 在 $s\mapsto -s$ 下各自反号，于是 $F$ 在 $(-A,A)$ **精确实值**，$|F(z)|\le K e^{h|\Im z|}$，$K=O_C(\ell^3e^{\ell-\ell^{3/4}})$。估计不要求在割点处有连续延拓。
 
 **第 96–136 行。** 对测试函数 $\varphi\in C_c^\infty((h,\infty))$，在 $z=x-iY$ 处 $e^{-iz\xi}=e^{-ix\xi-Y\xi}$。假设 $\inf\operatorname{supp}\varphi\ge h+c$，移线后的配对模至多 $C_\varphi K(1+Y)^2e^{-cY}$，对负 $h$ 同样有效。固定 $Y$ 先由两次分部积分去掉竖边，边界值由有界收敛配可积衰减取得。于是卷积截到 $[-1,h]$，调制到 $[\pi-1,\pi+h]$，取虚部再并入负频镜像。只用分布谱，闭端原子无须消失。
 
@@ -69,7 +69,7 @@ $$
 $$
  2((\Re S)^2-y^2)=|A^2-z^2|+A^2-|z|^2\ge0 .
 $$
-于是 $e^{-\delta S}P$ 在下半平面有衰减 $e^{-\delta|y|}$，上面的频谱证明允许 $h=-\delta$。实内段 $S(A\tanh u)=A\operatorname{sech}u$，抵消正指数且不放大绝对误差。此时 $L_Z=O((te^{4t}+\ell^2)/R)$，$M_Z=O(te^{4t}+\ell)$，$\|J\|=O(\log R)$。回填必须用 $J(T_RW)$，直接补基数和会越带。内段
+于是 $e^{-\delta S}P$ 在下半平面有衰减 $e^{-\delta|y|}$，上面的频谱证明允许 $h=-\delta$。实内段 $S(A\tanh u)=A\operatorname{sech}u$，抵消正指数且不放大绝对误差。此时 $L_Z=O((te^{4t}+\ell^2)/R)$，$M_Z=O(te^{4t}+\ell)$，$\|J\|=O(\log R)$。此处用 $J(T_RW)$ 回填。$\delta>0$ 时直接补非零的有限基数和会越带。内段
 $$
  Jd-W+J(T_RW)=G_d+\sin(\pi x)V_d-\sin(\pi x)(V_d+T)+o(1).
 $$
