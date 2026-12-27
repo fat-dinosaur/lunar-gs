@@ -27,8 +27,10 @@ By \eqref{local},
 \]
 Thus the contribution of these $n$ to the absolute sum of
 $\sinc(\pi(x-n))H_n(x)$ is at most $\kappa\log b_x+O(1)$, where
-$\sinc(y)=\sin(y)/y$. Use the bound one for the closest term,
-then the two harmonic sums. For the rest write $k=|x-n|$.
+$\sinc(y)=\sin(y)/y$. Use the bound one for the bare
+$\sinc$ at the closest index, then the two harmonic sums. The closest
+windowed term is at most $1+O(1/b_x)$, and all near-window
+corrections together cost $O(1)$ by summing $O(1/b_x)$ per index. For the rest write $k=|x-n|$.
 From \eqref{real} and $2|\tanh((u-v)/2)|\ge|\tanh(u-v)|$,
 \[
  |\sinc(\pi(x-n))H_n(x)|
