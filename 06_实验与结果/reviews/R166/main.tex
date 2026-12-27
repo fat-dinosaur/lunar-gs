@@ -1,0 +1,162 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=26mm,top=27mm,bottom=26mm,headheight=15pt,headsep=9mm]{geometry}
+\usepackage{fancyhdr,needspace}
+\usepackage[hidelinks,pdftitle={Two thresholds for peak growth in finite bandlimited interpolation},
+  pdfauthor={Working proof R166}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Finite bandlimited interpolation}
+\fancyhead[R]{\small R166\enspace$\cdot$\enspace Working proof}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\allowdisplaybreaks[1]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\amp}{\mathcal E_p}
+\newcommand{\cost}{\mathcal M_{R,p}}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\newcommand{\as}{\asymp}
+\newcommand{\step}[1]{\par\medskip\Needspace{4\baselineskip}\noindent\textbf{#1.}\enspace}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\atanh}{artanh}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\pv}{pv}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\title{\vspace{-2.6em}\LARGE\bfseries Two thresholds for peak growth\\in finite bandlimited interpolation}
+\author{\normalsize Working proof R166\enspace$\cdot$\enspace 27 December 2026}
+\date{\vspace{-1.8em}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given $2R+1$ consecutive unit-bounded samples, how large must an exact
+bandlimited interpolant become on the real line? Put $\ell=\log\log R$
+and take bandwidth $\pi-((2/\pi)\ell+s)/R$ with
+$s/\ell^{1/3}\to\infty$ and $s/\ell\to0$.
+The worst peaks for arbitrary and odd samples both grow as
+$(2/\pi)\log R$. We locate two distinct crossings of this level.
+The correction consists of a
+common negative logarithm and a positive term determined up to fixed
+factors. The latter comes from a narrow group of central samples.
+Pairing opposite samples in the odd problem suppresses its size.
+A residue calculation adds the central contribution to the local
+harmonic sums on the same data. The estimates hold for both individual
+interpolation and linear extension over either scalar field.
+\end{abstract}
+
+\section{Problem and main result}\label{sec:model}
+Let $R$ be a positive integer, $S_R=\{-R,\ldots,R\}$ and
+$\mathbb K=\R$ or $\C$. For $B>0$, let $\mathcal B_B$ consist of
+bounded continuous $\mathbb K$-valued functions on $\R$ with
+distributional Fourier support in the \emph{closed} band $[-B,B]$,
+in the convention $\widehat g(\xi)=\int g(x)e^{-\ii x\xi}\dd x$.
+The norm is the supremum over the entire real axis. Samples outside
+$S_R$ are free. Write $T_Rg=(g(n))_{n\in S_R}$.
+
+Use $p=0$ for all data in $\mathbb K^{S_R}$ and $p=1$ for the odd
+subspace, where $f_{-n}=-f_n$ and the output must also be odd.
+With these restrictions understood, define
+\[
+ M_{R,p}(B)=\sup_{\norm f\le1}\ \inf_{T_Rg=f}\norm g,\qquad
+ N_{R,p}(B)=\inf_{T_R E=I}\|E\|_{\infty\to\infty}.
+\]
+The first infimum is over $g\in\mathcal B_B$. The second is over
+$\mathbb K$-linear maps into that space. We write $\cost(B)$ for
+either cost. All logarithms are natural. Set
+\begin{equation}\label{eq:regime}
+\begin{gathered}
+ L=\pi/2,\quad \kappa=1/L,\quad \ell=\log\log R,\quad r=\ell^{-1/3},\\
+ B=\pi-\delta,\quad \delta=t/R,\quad t=\kappa\ell+s,\qquad
+ sr\longrightarrow\infty,\quad s/\ell\longrightarrow0 .
+\end{gathered}
+\end{equation}
+The parameter $s$ may grow at any rate consistent with these two
+conditions as $R\to\infty$.
+
+For all sufficiently large $R$ let $a_0\in(0,1)$ be the unique solution of
+\begin{equation}\label{eq:nominal}
+ t(a_0+b_0\arccos a_0)=\ell,\qquad b_0=\sqrt{1-a_0^2}.
+\end{equation}
+Use this exact root to define
+\begin{equation}\label{eq:increment}
+\begin{aligned}
+ X_0&=\ell a_0^3,& G_0&=t(a_0-b_0\arcsin a_0),\\
+ \nu&=(1+p)/2,& \eta_0&=\arcsin(a_0)/\arccos(a_0),\\
+ &&\amp&=e^{G_0}X_0^{-\nu(1+\eta_0)} .
+\end{aligned}
+\end{equation}
+
+\begin{theorem}\label{th:main}
+There exist absolute constants $0<c<C<\infty$ such that along
+every sequence in \eqref{eq:regime}, for all sufficiently large $R$,
+\begin{equation}\label{eq:main}
+ c\amp\ \le\ \cost(B)-\kappa\log(Rr)\ \le\ C\amp .
+\end{equation}
+This holds for both $p$, both scalar fields and both costs.
+\end{theorem}
+The starting index may depend on the sequence. Throughout,
+$\lesssim$ and $\as$ use constants independent of the sequence,
+with fixed numerical choices in the proof. In particular
+\[
+ \cost(B)-\kappa\log R
+ =-\tfrac{\kappa}{3}\log\ell+
+ \exp\{G_0-\nu(1+\eta_0)\log X_0+O(1)\}.
+\]
+The bounded error applies to the \emph{logarithm of the positive
+increment}. Its exact multiplier remains undetermined.
+
+\begin{corollary}\label{cor:cross}
+Put
+\[
+ U=\log\log\ell,\qquad
+ Y=\frac{2\sqrt\pi}{3}\frac{s^{3/2}}{\sqrt\ell},\qquad
+ Z_p=Y-U-\nu\log U .
+\]
+There is an absolute $C_*>0$ such that along any sequence
+in \eqref{eq:regime}, eventually the difference
+$\cost(B)-\kappa\log R$ is negative for $Z_p<-C_*$ and positive
+for $Z_p>C_*$. At $Y=U+\tfrac34\log U$, every unrestricted cost
+lies above $\kappa\log R$ and every odd cost lies below it.
+\end{corollary}
+
+\step{Idea of the proof}
+The strip coordinate $u=\atanh(z/A)$ puts the observation interval
+between two cuts. We place real zeros on the two rays outside a central
+gap in this coordinate. A weighted analytic product then has nearly
+constant peak size along the two rays and is exponentially smaller at
+the centre. Its ratios give interpolation windows. Its reciprocal
+tests all possible interpolants. Near each zero the test recovers a
+harmonic sum. Samples much closer to the centre contribute an additional
+positive mass. Oddness costs one power of the ratio of the central
+width to the gap width, in both estimates.
+
+\step{Proof dependencies}
+Section~\ref{sec:scale} sets different parameters for construction
+and obstruction. Sections~\ref{sec:potential} and~\ref{sec:mesh}
+establish the product estimates used on both sides.
+Sections~\ref{sec:upper} and~\ref{sec:lower} prove
+Theorem~\ref{th:main}. Section~\ref{sec:cross} then proves
+Corollary~\ref{cor:cross} and locates the first crossings. The proof
+includes the required analytic estimates. The companion notes compared
+in Section~\ref{sec:scope} supply context only.
+
+\input{scale}
+\input{mesh}
+\input{upper}
+\input{lower}
+\input{crossings}
+\end{document}

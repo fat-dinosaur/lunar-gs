@@ -1,0 +1,222 @@
+\section{A linear extension}\label{sec:upper}
+
+Take the upper parameters of Section~\ref{sec:scale} and the
+undisplaced mesh. For now let the data be real, $\norm f\le1$,
+and put $a_n=(-1)^nf_n$. With $u=\atanh(z/A)$ and
+$v=\atanh(n/A)$ define
+\[
+ H_n(z)=
+ \begin{cases}
+ J(u)/J(v),& |v|\le\beta,\\
+ Q_i(u)/Q_i(v),&v\in I_i,\ |v|>\beta .
+ \end{cases}
+\]
+Assign shared endpoints by a fixed symmetric rule. All prescribed
+integers, including $\pm R$, lie strictly inside $(-A,A)$.
+These functions are analytic on the slit plane, real on $(-A,A)$
+and take the value one at $n$. In the gap $H_{-n}=H_n$.
+By \eqref{eq:cancel} and Lemma~\ref{lem:mesh},
+\begin{equation}\label{eq:column}
+ |H_n(z)|\lesssim e^{-\delta|\Im z|}
+ \begin{cases}
+ e^{D\ell+E(v)},& |v|\le\beta,\\
+ w_i e^{D\ell},&v\in I_i,\ |v|>\beta .
+ \end{cases}
+\end{equation}
+
+\subsection{An exterior estimate before convolution}
+
+Set $\sinc x=\sin x/x$, with value 1 at zero, and write
+\[
+ G(x)=\sum_{n\in S_R}f_n\sinc(\pi(x-n)),\qquad
+ Z(z)=\frac1\pi\sum_{n\in S_R}a_n\frac{1-H_n(z)}{z-n}.
+\]
+The poles of $Z$ are removable. With $K_0=e^{F\ell}$, we have
+$|Z|\lesssim\ell K_0$ throughout the slit plane and
+$|Z'|\lesssim\ell^2 K_0/R$ for $|\Re z|\le R+3R/(4\ell)$.
+In this last region use circles of radius $R/(8\ell)$ along
+the segment from $n$ to $z$. Cauchy's estimates for $H_n'$ and
+$H_n''$ give respective bounds $C\ell K_0/R$ and
+$C\ell^2K_0/R^2$ for the divided difference and its derivative.
+Elsewhere use the denominators directly.
+
+The crude $K_0$ can exceed $e^\ell$. We need a sharper bound on
+the lower boundary value $Z_-$, defined almost everywhere with the
+two cut endpoints immaterial. For $|x|\ge R+R/(4\ell)$ the sum
+of bare reciprocal distances is $O(\log\ell)$. The terms with
+$|v|>\beta$ involving $H_n$ cost at most
+$C h_e e^{D\ell}\log\ell=o(e^\ell)$. Indeed
+\[
+ D\ell-\ell=\nu\log X_0-K/a_0-\ell\Lambda,\qquad
+ \log\ell=\log X+3\log(1/a).
+\]
+Since $\ell\Lambda\as X$, the factor $e^{D\ell-\ell}$ absorbs
+any fixed power of $\ell$. This argument does not apply to
+$K_0/e^\ell$.
+
+For $|\sigma|=|n|/A\le a$, the denominator $|x-n|$ is
+$\gtrsim A$. In the odd case pair the terms before taking absolute
+values. Since $a_{-n}=-a_n$ and the two windows agree, we gain
+a factor $|\sigma|$ from
+\[
+ \frac1{x-n}-\frac1{x+n}=\frac{2n}{x^2-n^2}.
+\]
+For both cases \eqref{eq:potential} yields
+\begin{equation}\label{eq:gaussian}
+ \frac1A\sum_{|\sigma|\le a}|\sigma|^p e^{E(v)}
+ \lesssim e^{\ell\Lambda} w_c^{p+1}.
+\end{equation}
+For $p=0$ the power is one even at zero. To see the estimate,
+group $|\sigma|$ in intervals $[jw_c,(j+1)w_c)$.
+Each contains $O(Aw_c)$ terms since $Aw_c\to\infty$.
+After scaling, the resulting sum is bounded by a constant times
+$\sum_{j\ge0}(1+j)^p e^{-c j^2}$. Thus the gap terms cost at most
+\[
+ C e^{F\ell} a^{p+1}X^{-\nu}
+ =C e^\ell a^{p+1}(X_0/X)^\nu e^{-K/a_0}=o(e^\ell).
+\]
+We have proved the required exterior bound $Z_-=o(\log R)$.
+
+\subsection{Closing the band and interpolating exactly}\label{sec:spectral}
+
+Take a real even Schwartz kernel $\psi$ with smooth Fourier transform
+supported in $[-1,1]$ and equal to 1 on $[-1/2,1/2]$. Define
+\[
+ E_0f(x)=G(x)-\Im\{e^{\ii\pi x}(\psi*Z_-)(x)\}.
+\]
+We prove the spectral assertion at fixed $R$, with $\delta<1/2$.
+For $\Im z<0$ put
+\[
+ V(z)=\sum_{n\in S_R}\frac{a_nH_n(z)}{\pi(z-n)},\qquad
+ V_-=\sum_{n\in S_R}\frac{a_n}{\pi(x-n-\ii0)}-Z_- .
+\]
+The second equality gives existence of the distributional lower
+boundary value, since $Z$ is bounded for fixed $R$. We claim
+$\supp\widehat V_-\subset(-\infty,-\delta]$. For a smooth test
+function compactly supported in $(-\delta,\infty)$, pair $V$ with
+the Fourier transform of the test, starting just below the real
+axis. Shift to height $-Y$. There the transform has $L^1$ norm at
+most $C(1+Y)^2 e^{(\delta-\epsilon)Y}$ for some $\epsilon>0$,
+by two integrations by parts. The vertical edges vanish for fixed
+heights, and \eqref{eq:column} gives $|V|\le C_R e^{-\delta Y}/Y$.
+Pass to the boundary on the initial line and then let $Y\to\infty$.
+
+For $\eta>0$ the identity
+$1/(x-\ii\eta)=\ii\int_{-\infty}^0 e^{\eta\xi+\ii x\xi}\dd\xi$
+gives the transform of the bare pole divided by $\pi$ at $n$
+as $2\ii\,{\bf1}_{\xi<0}e^{-\ii n\xi}$ in the limit.
+Consequently on $\xi>\pi-\delta$ the transformed imaginary part in
+$E_0$ equals
+\[
+ {\bf1}_{|\xi|<\pi}\sum_n f_n e^{-\ii n\xi}=\widehat G(\xi).
+\]
+Indeed modulation restores $f_n$, the flat cutoff equals one on
+$[-\delta,0]$, and taking the imaginary part divides by $2\ii$
+here, since the conjugate term is supported in $[-\pi-1,-\pi+1]$.
+This is equality of distributions on an open set containing the
+old endpoint $\pi$. Reflection handles the other end. Thus
+$E_0 f\in\mathcal B_B$.
+
+For $|x|\le R+R/(2\ell)$ use convolution radius $R/(4\ell)$.
+The near part uses the derivative bound, and the remainder uses
+Schwartz decay and the global bound. Since $K_0\le e^\ell X_0^\nu$,
+the error is $O(\ell^2K_0/R)=o(1)$. Hence, uniformly in this region,
+\begin{equation}\label{eq:rows}
+ E_0 f(x)=\sum_n f_n\sinc(\pi(x-n))H_n(x)+o(1).
+\end{equation}
+Outside, $G=O(\log\ell)$. The same convolution radius uses only
+the exterior estimate on the near part, giving $E_0 f=o(\log R)$
+there. These regional bounds are combined by a maximum.
+
+For odd inputs first project the output onto its odd part, and call
+the resulting map $E_1$. Otherwise set $E_1=E_0$. At all prescribed
+integers the near convolution is real before modulation and the
+modulating factor is real. Thus
+$\|T_R E_1-I\|\lesssim\ell K_0(\ell/R)^2$.
+Invert on the appropriate data space. The exact extension
+$E_1(T_RE_1)^{-1}$ differs by $o(1)$ in operator norm, by the
+Neumann series and the crude bound $\|E_1\|\lesssim\log R+\ell K_0$.
+Only the spectral identity above uses a fixed-$R$ bound. Neither a
+fixed relative distance to the cuts nor $K_0=o(\log R)$ was assumed.
+
+\subsection{The row sum in the interior}
+For the range in \eqref{eq:rows} use real $u=\atanh(x/A)$ and put
+\[
+ \tau=x/A,\quad \sigma=n/A,\quad e=1-\tau^2,\quad
+ \Delta=|\tau-\sigma|,\qquad b_\tau=\frac1{\ell(a^2+\tau^2)} .
+\]
+Here $e\gtrsim1/\ell$, $b_\tau\le h=o(a)$ and
+$A e b_\tau\gtrsim R/\ell^2$. If $\Delta\le c_0 e b_\tau$ with
+$c_0$ sufficiently small, $b_\sigma\as b_\tau$ and
+$|u-v|\lesssim\Delta/e$. A sample on a ray belongs to a cell
+of length at least a constant times $b_\sigma$. A gap sample has
+$b_\sigma\as h$. Hence \eqref{eq:derivative} and \eqref{eq:gapder}
+also cover a short segment crossing the edge. Since $H_n(n)=1$,
+\[
+ H_n(x)=1+O(\Delta/(e b_\tau)).
+\]
+The correction costs at most $C/(A e b_\tau)$ per summand in
+\eqref{eq:rows}, and $O(1)$ in total. Bound the closest bare sinc
+by one and sum reciprocal distances on the two sides for the others.
+The near contribution is at most
+\begin{equation}\label{eq:near}
+ \kappa\log(A e b_\tau)+O(1)\le\kappa\log(Rh)+O(1).
+\end{equation}
+
+\step{Remaining samples on the rays}
+For $v\in I_i$ and $\Delta>c_0 e b_\tau$ we claim
+\begin{equation}\label{eq:farcol}
+ |H_n(x)|\lesssim w_i(1+e/\Delta).
+\end{equation}
+The deleted zero $v_i$ may differ from the sample coordinate $v$.
+If $|u-v|\ge2w_i$, then $|u-v_i|\ge|u-v|/2$ and
+\[
+ |\tanh((u-v_i)/2)|\ge\tfrac14|\tanh(u-v)|
+ \ge\frac{\Delta}{4(e+\Delta)} .
+\]
+Use \eqref{eq:all} and \eqref{eq:removed}. If $|u-v|<2w_i$,
+then $\Delta/e\le4w_i$ for large $R$ by the subtraction identity
+for $\tanh$. In this range $H_n(x)=O(1)$.
+Indeed within $c w_i$ of $v_i$ use the local bound for $Q_i$.
+Elsewhere use $|J(u)|\lesssim e^{-D\ell}$ and the lower bound
+of order $w_i$ on the factor removed. This proves \eqref{eq:farcol}.
+
+The corresponding absolute sum is bounded by
+\[
+ \frac C A\sum w_i(\Delta^{-1}+e\Delta^{-2})
+ =O(1+X^{1/3}).
+\]
+The first part is $O(h_e\log\ell)=o(1)$. In the second, $\Delta>a$
+costs $O(h_e/a)$. For $\Delta\le a$ we have
+$w_i\lesssim X^{1/3} b_\tau$. For $|\tau|\le3a$ use $h_e/h=X^{1/3}$.
+For $|\tau|>3a$ use \eqref{eq:farh}, since
+$|\sigma|\as|\tau|$ and $|\sigma|>2a$. Summing the inverse squares
+starting at $c_0 e b_\tau$ gives the stated estimate.
+
+\step{Remaining samples in the gap}
+Here $|H_n(x)|\lesssim e^{E(v)-E(u)}$. If $|\tau|\le a/4$,
+then $E(u)\gtrsim X$ by \eqref{eq:potential} and integration up to
+the edge. If $|\sigma|>a/8$, then $E(v)\le\ell\Lambda-cX$.
+In either case the cost is $O(e^{\ell\Lambda-cX}(1+\log X))$.
+Indeed when $|\tau|\le2a$ the distances in the sum range from
+a constant times $h$ to $3a$, and $a/h=X$. Farther away
+the reciprocal sum after division by $A$ is bounded.
+
+The only samples left satisfy $|\sigma|\le a/8,\ |\tau|>a/4$.
+All are in the far sum, in complete pairs. Use
+$1/|x-n|\lesssim 1/(Aa)$ for unrestricted data. For odd data,
+pairing gives the bound $C|\sigma|/(Aa^2)$ on the difference
+of reciprocal denominators. By \eqref{eq:gaussian} this costs at most
+\[
+ C a^{-p-1}e^{\ell\Lambda}w_c^{p+1}
+ =C e^{\ell\Lambda} X^{-\nu}\lesssim\amp .
+\]
+By Lemma~\ref{lem:parameters} this scale absorbs all previous errors
+in the inner estimate. Since $h=rX^{-2/3}$, \eqref{eq:near} gives
+the upper bound in \eqref{eq:main}. The exterior bound is smaller.
+
+Finally, complexify the real basis columns, using only the positive
+indices as independent coordinates for odd data. At each point the
+sum of the absolute column values is attained by choosing real signs,
+so complexification does not increase the operator norm. The resulting
+operator is complex linear. This completes both upper bounds.

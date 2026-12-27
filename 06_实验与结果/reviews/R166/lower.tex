@@ -1,0 +1,201 @@
+\section{One array and two contributions to its peak}\label{sec:lower}
+
+Take the lower parameters, so $A=R$. We shall make the sample
+residues have a common sign. The pole at each auxiliary node
+then recovers a harmonic sum from nearby samples. A second group
+of samples in the gap gives extra mass in the very same calculation.
+
+\subsection{Placement and boundary bounds}
+
+For $|v_i|\le2\ell$ round $R\tanh v_i$ to the nearest half-integer
+$b_i$ with ties resolved symmetrically, and move $v_i$ to its new
+preimage. Indeed the distance of the original images to $\pm R$
+is $\gtrsim R e^{-4\ell}$, so the displacements are $O(e^{4\ell}/R)$.
+Use the even product $J$ for the moved nodes.
+Pick $U_*\in[\ell-1,\ell]$ with $R\tanh U_*$ a half-integer and
+$\dist(U_*,\{v_i\})\ge c/\ell$ for a small fixed $c>0$.
+In the middle half of the interval remove neighbourhoods of radius
+$2c/\ell$ about the $O(\ell)$ nearby nodes. A positive length
+remains. Rounding the image of a remaining point to a half-integer
+moves the preimage by $O(e^{2\ell}/R)=o(1/\ell)$.
+
+Define an entire function
+\[
+ W(u)=(u/a)^p e^{-u^2}
+       \{\sinc(u/a+\ii)\sinc(u/a-\ii)\}^2 .
+\]
+On the real axis
+\begin{equation}\label{eq:test}
+ |W(x)|=(|x|/a)^p e^{-x^2}
+ \frac{(\sin^2(x/a)+\sinh^2 1)^2}{(1+x^2/a^2)^2}
+ \as (|x|/a)^p e^{-x^2}(1+|x|/a)^{-4}.
+\end{equation}
+For $|n|<R\tanh U_*$ set $u_n=\atanh(n/R)$ and prescribe
+\[
+ f_n=(-1)^n\sgn(W(u_n)J(u_n)).
+\]
+Put $\sgn(0)=0$ and set all remaining prescribed entries to zero,
+including $\pm R$, where $u_n$ is never used. These are even
+data for $p=0$ and odd data for $p=1$.
+
+Let $g$ be any real interpolant of norm $M$. We may assume
+$M\le2\log R$, since $\log\amp=o(\ell)$. We use
+\begin{equation}\label{eq:growth}
+ |g(x+\ii y)|\le M e^{B|y|}.
+\end{equation}
+For completeness, convolve with the inverse Fourier transform of
+a smooth cutoff equal to one near $[-B,B]$ and supported in
+$[-B-\eta,B+\eta]$. Two integrations by parts give an entire
+extension bounded by $C_\eta M(1+|y|)^2e^{(B+\eta)|y|}$.
+On upper half-discs apply the maximum principle to
+$g(z)e^{\ii(B+2\eta)z}/(1-\ii\epsilon z)$. The semicircle bound
+tends to zero as its radius grows because
+$(1+y)^2 e^{-\eta y}$ is bounded there and the denominator grows
+at least linearly in the radius. The diameter bound is $M$.
+Let $\epsilon,\eta$ decrease to zero, and reflect for the lower half.
+This proves \eqref{eq:growth} with prefactor one.
+
+Integrate counterclockwise on the rectangle $|\Re u|\le U_*$,
+$|\Im u|\le v_*=L-1/\ell$, using $Z_1(u)=R\tanh u$,
+\begin{equation}\label{eq:contour}
+ \frac{W(u)g(Z_1(u))}{J(u)\sin(\pi Z_1(u))}\dd u .
+\end{equation}
+On the horizontal edges,
+\[
+ |\Im Z_1(x+\ii y)|
+ =\frac{R|\sin(2y)|}{\cosh(2x)+\cos(2y)}
+ \gtrsim R e^{-2\ell}/\ell>1.
+\]
+The sum $\sum_i g_y(x-v_i)$ is $O(1)$ there. In fact the integral
+against $m$ is $O(1)$ since $\int g_y=\pi/\ell$ and $m=O(\ell)$.
+The discrepancy error is bounded by a constant times the total
+variation $2g_y(0)=O(1/\ell)$. The quotient of $g$ by the sine
+is bounded by $C M e^{-\delta|\Im Z_1|}$ from \eqref{eq:growth}.
+On multiplying by $1/J$, the exponent remaining by \eqref{eq:cancel}
+is at most $d\ell\cos y/(\cosh x+|\sin y|)=O(1)$.
+Since $\sinc w=\tfrac12\int_{-1}^1e^{\ii tw}\dd t$,
+\[
+ |W(x+\ii y)|\le C a^{-p}(1+|x|)^p
+                       e^{-x^2+y^2+4|y|/a}.
+\]
+Thus the combined horizontal bound is
+\begin{equation}\label{eq:boundary}
+ C a^{-p}\exp(\ell+4L/a).
+\end{equation}
+
+On either vertical edge, flatten $g_0$ at distance $c/\ell$
+when summing over the nodes. This does not change the point
+values. The variation of the capped kernel is $O(\log\ell)$,
+and its integral against $m$ is $O(\ell)$. Thus $1/|J|\le e^{O(\ell)}$.
+If $|\Im Z_1|\ge1$, apply \eqref{eq:growth} as before. Otherwise
+$|\sin(2y)|\lesssim e^{2U_*}/R=o(1/\ell)$, forcing
+$|y|\lesssim e^{2U_*}/R$ because $|y|\le v_*$. The real part
+of $Z_1$ then differs from the chosen half-integer by
+$O(R e^{-2U_*}y^2)=o(1)$, and the sine is bounded away from zero.
+The Gaussian factor makes the vertical integrals $o(1)$, since
+$1/a=o(\ell)$.
+
+\subsection{The full weight of the two rays}
+
+No nonreal point of this strip maps to a real integer under $Z_1$.
+At each enclosed auxiliary node $\sin(\pi b_i)$ has modulus one.
+Its residue in \eqref{eq:contour} therefore has modulus at most
+$M P_i$, where
+\[
+ P_i=\frac{|W(v_i)|}{|J'(v_i)|},\qquad
+ P=\sum_{|v_i|<U_*} P_i .
+\]
+The sample poles are disjoint from the nodes. Their residues are
+nonnegative and equal to
+\begin{equation}\label{eq:sample}
+ A_n=\frac{|W(u_n)|}{\pi Z_1'(u_n)|J(u_n)|},
+ \qquad Z_1'(u)=R\sech^2u .
+\end{equation}
+Indeed the sine derivative is $\pi(-1)^n Z_1'(u_n)$ and the data
+were chosen with precisely the required signs. At $n=0$ this gives
+a positive residue for $p=0$ and a removable singularity for $p=1$.
+
+By \eqref{eq:slope} and \eqref{eq:test},
+\begin{equation}\label{eq:mass}
+ P\as a e^{D\ell},\qquad
+ \sum_{|v_i|<U_*}P_i\{1+|v_i|+\log(1+|v_i|/a)\}\lesssim P .
+\end{equation}
+Indeed $P_i\as e^{D\ell}w_i|W(v_i)|$. Along the rays
+$|v_i|\gtrsim a$, $w_i\lesssim h_e=o(a)$ and $|v_i|w_i=O(1)$
+for the enclosed nodes by \eqref{eq:length}. The weights vary
+by bounded factors over a cell. Substituting $x=az$ reduces
+the upper estimates to integrability of
+$z^p(1+z)^{-4}(1+z+\log(1+z))$ for $z\ge1$.
+Complete cells inside $[2a,3a]$ have combined length $\gtrsim a$,
+giving the lower estimate.
+
+For each enclosed node take the sample window
+\[
+ |n-b_i|\le T_i,\qquad T_i=c_0 Z_1'(v_i) w_i .
+\]
+For sufficiently small fixed $c_0$, the intervals
+$|u-v_i|\le 2c_0 w_i$ stay in their cells and within the rectangle,
+since near the vertical edges $w_i\as1/\ell$. Their images cover
+the stated windows, as $|(\log Z_1')'|\le2$ on the real axis.
+The windows are thus disjoint and avoid the gap. Also
+$\min T_i\gtrsim R e^{-2\ell}/\ell\to\infty$.
+
+With $k=|n-b_i|$ a positive half-integer, write the exact ratio
+\begin{equation}\label{eq:three}
+ \frac{A_n}{P_i/(\pi k)}
+ =\frac{|W(u_n)|}{|W(v_i)|}
+  \left|\frac{(u_n-v_i)J'(v_i)}{J(u_n)}\right|
+  \frac{k}{Z_1'(u_n)|u_n-v_i|}.
+\end{equation}
+Each factor is $1+O(k/T_i)$. In fact
+$|u_n-v_i|\lesssim w_i k/T_i$. The first logarithmic derivative
+is $O(1/a+|v_i|)$ on the window by \eqref{eq:test}, with
+$w_i(1/a+|v_i|)=O(1)$. For the second use
+\eqref{eq:derivative} and $\tanh(z/2)=(z/2)(1+O(z^2))$.
+The third follows by comparing $Z_1'$ to its average on the
+segment. Thus the absolute error per term is $O(P_i/T_i)$.
+Summing both half-integer harmonic sums gives at least
+$P_i(\kappa\log T_i-O(1))$ per window. By \eqref{eq:localh},
+\[
+ \log T_i\ge \log(Rh)-C\{1+|v_i|+\log(1+|v_i|/a)\}.
+\]
+Using \eqref{eq:mass}, all these windows together contribute at least
+\begin{equation}\label{eq:rays}
+ P\{\kappa\log(Rh)-O(1)\}.
+\end{equation}
+In particular the coefficient of the logarithm uses the exact sum
+of the actual $P_i$. Comparability with a continuous integral alone
+would lose that coefficient.
+
+\subsection{Additional mass from the central gap}
+
+Count also the integers with $w_c\le u_n\le2w_c$. This interval lies
+strictly inside the gap for large $R$. There are $\as Rw_c$ such
+integers, since $Rw_c=R/\sqrt{\ell a}\to\infty$.
+By \eqref{eq:potential}, \eqref{eq:gap} and \eqref{eq:test},
+\[
+ |1/J(u_n)|\gtrsim e^{F\ell},\qquad |W(u_n)|\gtrsim (w_c/a)^p .
+\]
+Their residues in \eqref{eq:sample} therefore sum to at least
+\begin{equation}\label{eq:center}
+ c a e^{F\ell} X^{-\nu}\gtrsim P e^{\ell\Lambda} X^{-\nu}.
+\end{equation}
+The ratio of \eqref{eq:boundary} to this central contribution is at most
+\[
+ C a^{-p-1}(X/X_0)^\nu \exp(4L/a-K/a_0)=o(1)
+\]
+since $a/a_0\to1$ and $K>4L$. This comparison matters.
+For the slow path in Section~\ref{sec:scale}, the bound
+\eqref{eq:boundary} divided by $P$ can even diverge.
+
+All unused sample residues are nonnegative. By the residue theorem,
+the sum of \eqref{eq:rays} and \eqref{eq:center} is at most
+$MP$ plus the contour bound divided by $2\pi$. It follows that
+\[
+ M\ge\kappa\log(Rh)-O(1)+c\amp
+ \ge\kappa\log(Rr)+c'\amp .
+\]
+Here $\log(r/h)=\tfrac23\log X=o(\amp)$. For complex interpolants
+take real parts, preserving the real samples and the symmetric closed
+support. The lower bound on the individual cost also bounds every
+linear extension. This proves Theorem~\ref{th:main}.
