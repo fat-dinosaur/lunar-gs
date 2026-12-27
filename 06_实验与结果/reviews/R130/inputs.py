@@ -19,8 +19,9 @@ PUB = HERE.parents[1]/"replication"/"E027"
 GUARD = HERE.parent/"R124"/"guard.csv"
 GEOM = HERE.parent/"R125"/"geometry.jsonl"
 SHORT = HERE.parent/"R125"/"witness.csv"
-sys.path[:0] = [str(ROOT/"04_月球数据"), str(ROOT/"05_算法代码")]
+sys.path[:0] = [str(HERE), str(ROOT/"04_月球数据"), str(ROOT/"05_算法代码")]
 import numpy as np
+from verify import source_hash
 
 
 def require(value, name):
@@ -59,7 +60,7 @@ def sources():
         files[stem] = PUB/"tables"/(stem+"_01.csv")
         require(info["receipt"]["files"][stem+".csv"] == digest(files[stem].read_bytes()), stem)
     allpaths = paths+list(files.values())+[GUARD, GEOM, SHORT]
-    index = {p.relative_to(ROOT).as_posix(): digest(p.read_bytes()) for p in allpaths}
+    index = {p.relative_to(ROOT).as_posix(): source_hash(p) for p in allpaths}
     return master, info["input"]["files"], files, dict(sha256=index, frozen_python=len(locked))
 
 
