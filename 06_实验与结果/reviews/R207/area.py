@@ -33,7 +33,7 @@ def response(u, z, coefficient, idx):
     return hull(la.log(), ls.log()), jac.log()
 
 
-def sweep(h, l, start, steps, bounds=False):
+def sweep(h, l, start, steps, bounds=False, details=None):
     u = start
     rays = [u]
     high = low = jac = I(0)
@@ -48,6 +48,8 @@ def sweep(h, l, start, steps, bounds=False):
             gh, jh = response(u, zh, coefficient, idx)
             gl, jl = response(v, zl, coefficient, idx)
             high, low, jac = high+gh, low+gl, jac+jh-jl
+            if details is not None:
+                details.append((idx, u, q, gh, gl))
         rays.extend([q, v])
         u = v
     return u, high, low, jac, rays
