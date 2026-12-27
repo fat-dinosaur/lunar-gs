@@ -1,10 +1,12 @@
 """Single CLI for the versioned experiment contracts."""
 import argparse
+import csv
 import importlib.util
 import os
 from pathlib import Path
 import platform
 import re
+import runpy
 import subprocess
 import sys
 
@@ -15,7 +17,87 @@ for var in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
     os.environ.setdefault(var, "2")
 
 from lunargs.records import (RECORDS, EX, close_tree, compare_trials, config, read_json,
-                             verify_record, write_result)
+                             digest, verify_record as verify_standard_record, write_result)
+
+
+# E039/E040 predate CLI integration. Their existing manifests and markdown
+# protocols must remain byte-identical; neither has a protocols/E0xx.json.
+PUBLIC = {
+    "E039": ("6ac8e6db4a99dce480250b510cd66840c4eca9bf68388e60910dba333f1c39f6",
+             "trials.csv", 930, "fe451688e70785cd9d42a6c5b75f0ad52bb95333"),
+    "E040": ("8b1f31d0fef810c1d01406b6fe8e1af7a9d4abee49262be02dbe4b38b564fd4f",
+             "windows.csv", 75, "baf7bedd5980e7253ac50ee9e49aa908ba991643"),
+}
+
+
+def verify_record(folder):
+    folder = Path(folder)
+    study = folder.name
+    if study not in PUBLIC:
+        return verify_standard_record(folder)
+    expected, table, count, commit = PUBLIC[study]
+    path = folder/"manifest.json"
+    if folder != RECORDS/study or digest(path) != expected:
+        raise ValueError(f"{study}: unexpected public manifest")
+    manifest = read_json(path)
+    # E039 also lists its panels as outputs, relative to the repository.
+    for base, files in [(ROOT, manifest["inputs"]),
+                        (ROOT if study == "E039" else folder, manifest["outputs"])]:
+        for name, h in files.items():
+            f = base/name
+            if f.resolve() != f or digest(f) != h:
+                raise ValueError(f"{study}: changed {name}")
+    with (folder/table).open(encoding="utf8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    field = "relation" if study == "E039" else "shift"
+    if (len(rows) != count or {int(r["k"]) for r in rows} != set(range(-7, 8))
+            or len({(r["k"], r[field]) for r in rows}) != count):
+        raise ValueError(f"{study}: unexpected rows")
+    return dict(id=study, kind="observation", revision=commit, rows=count)
+
+
+def replay_public(study, target):
+    """Run the pinned public algebra. Never import an acquisition module."""
+    record = verify_record(RECORDS/study)
+    local = ROOT/"local"
+    if (not target.is_relative_to(local) or target == local or
+            any(target.is_relative_to(local/d) for d in
+                ("worktrees", "observations", "external", "thesis", "05_私人记录"))):
+        raise ValueError("use a dedicated local scratch directory")
+    here = EX/"replication"/study
+    # E039 imports its sibling core by bare name; isolate it across CLI calls.
+    previous = sys.modules.pop("core", None)
+    sys.path.insert(0, str(here))
+    try:
+        ns = runpy.run_path(str(here/"replay.py"), run_name="__main__")
+        # E039 keeps its rebuilt products, E040 retains the parsed rows.
+        built = ns["products"] if study == "E039" else ns["products"](ns["rows"])
+    finally:
+        sys.path.pop(0)
+        sys.modules.pop("core", None)
+        if previous is not None:
+            sys.modules["core"] = previous
+    source = RECORDS/study
+    files = {p.name:b for p, b in built.items() if p.parent == source}
+    if study == "E040":
+        files["trials.csv"] = files["windows.csv"]  # CLI alias in scratch only
+    target.mkdir(parents=True, exist_ok=True)
+    for p in target.iterdir():
+        if (p.name not in files or p.is_symlink() or not p.is_file()
+                or p.stat().st_nlink != 1 or p.read_bytes() != files[p.name]):
+            raise ValueError("expected empty or identical scratch output")
+    for name, body in files.items():
+        p = target/name
+        if not p.exists():
+            with p.open("xb") as f:
+                f.write(body)
+        if p.read_bytes() != body:
+            raise ValueError(f"{study}: output differs")
+    close_tree(read_json(source/"summary.json"), read_json(target/"summary.json"), atol=0, rtol=0)
+    compare_trials(source/PUBLIC[study][1], target/"trials.csv", atol=0, rtol=0)
+    print(study, record["rows"], "records, 15 windows", target)
+    print("summary and rows verified")
+    return 0
 
 
 def read_plan():
@@ -112,6 +194,9 @@ def check(light=False):
 
 
 def experiment(args):
+    if args.id in PUBLIC:
+        dest = ROOT/args.out if args.out else ROOT/"local/04_训练输出"/args.id
+        return replay_public(args.id, dest.resolve())
     cfg = config(args.id)
     target = ((ROOT / args.out) if args.out else (ROOT / "local/04_训练输出"/args.id)).resolve()
     if not target.is_relative_to((ROOT / "local").resolve()) or target in [
