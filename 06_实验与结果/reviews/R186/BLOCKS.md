@@ -1,6 +1,6 @@
 # 多级检验与有限共享扰动
 
-本页取 $u\to\infty,\ u^2=O(\log c)$，$nQ(u)=1$，$\gamma$ 为欧拉常数。证明两种不同的组合不会提高 [正交族](ORTHOGONAL.md) 的绝对系数。这里没有把固定块的估计当成随规模一致的估计。
+本页取 $u\to\infty,\ u^2=O(\log c)$，$nQ(u)=1$，$\gamma$ 为欧拉常数。证明三种不同的组合不会提高 [正交族](ORTHOGONAL.md) 的绝对系数。这里没有把固定块的估计当成随规模一致的估计。
 
 ## 一、共用的高斯换测度计算
 
@@ -141,3 +141,51 @@ e^{-(\gamma+D_0)/2}
 $$
 
 末步用第一节混合不等式和 $(1+x)e^{-x}\le1$。这覆盖固定组数的共享高斯扰动，包括不等半径。未控制组数发散、扰动向量无界或组间独有坐标再相关的情形。
+
+## 四、多个同量级的增长块
+
+这里独有坐标的组合方式改成笛卡尔积。固定 $k\ge2$，每块均增长，令
+
+$$
+M=\tau Z+c^{-1}\sum_{j=1}^k b_j H_{n_j},\quad
+n_j Q(u_j)=1,\quad b_j=u_j+a_j,\quad
+N=\sum_j b_j^2,\quad \tau^2=1-N/c^2.
+$$
+
+各块和 $Z$ 相互独立。设 $N=O(\log c)$，$b_j/\sqrt N\to\rho_j>0$，$a_j$ 有界。取子列使 $a_j\to A_j$。记 $\lambda_j=\phi(A_j)/\Phi(A_j)$。则
+
+$$
+\frac{c^2(R/J-1)}{N}\to
+\frac12\sum_j\rho_j^2 A_j\lambda_j
+-\sum_{i<j}\rho_i\rho_j\lambda_i\lambda_j,
+\qquad
+\frac{c^2(R-J)_+}{L e^{L/2}}\to0 .
+$$
+
+因此把预算拆给多个有固定比例、处在竞争区的独立大块，不会提高正交族的绝对系数。这里 $a_j$ 允许正负抵消，不能直接按单块的正负分别取正部。
+
+**矩的核算。** 置 $T_j=b_j(H_{n_j}-b_j)$，$T=\sum_j T_j$。各块分别用 $e^{b_j H_{n_j}-b_j^2/2}$ 归一加权，乘积期望记为 $\mathbb E_*$，联合归一常数即 $J$。按赢家分解后，倾斜的 $T_j/b_j$ 恰服从标准正态 $G$ 给定 $b_j+G\ge H_{n_j-1}$ 的分布，右端竞争者独立。条件事件概率趋于 $\Phi(A_j)>0$，故尾由正常数倍的高斯尾控制。前两阶矩趋于截断正态矩 $\lambda_j,1-A_j\lambda_j$。各块仍独立。
+
+给定块最大值，超限所需 $Z$ 阈值为 $x=c\tau-T/(c\tau)$。风险率 $h=\phi/Q$ 给出精确式
+
+$$
+R/J=\mathbb E_*\left[e^{-T^2/(2(c^2-N))}\frac{h(c)}{h(x)}\right].
+$$
+
+在 $|T|\le c^2/4$ 上 $x\asymp c$。由 $h(x)=x+1/x+O(x^{-3})$ 得 $h(c)/h(x)=1+(N/2+T)/c^2+O((1+N+|T|)^2/c^4)$。指数因子在期望中可换成 $1-T^2/(2c^2)$，误差 $O(N^2/c^4)$，因为 $\mathbb E_* T^4=O(N^2)$。余区在 $x\ge0$ 时被积函数至多 $C c$，用倾斜高斯尾即可。$x<0$ 时 $T>c^2-N$，改用等价被积函数 $Q(x)e^{-N/2-T}/Q(c)$，得到指数小上界。因而
+
+$$
+c^2(R/J-1)=N/2+\mathbb E_*T-\mathbb E_*T^2/2+o(N).
+$$
+
+代入矩就得第一式。
+
+**为什么不能联合放大。** 写 $x_j=\rho_j\lambda_j>0,\ z_j=\rho_j A_j$。由截断正态均值 $x_j+z_j>0$。相对系数的两倍是
+$\sum_j x_j(x_j+z_j)-(\sum_j x_j)^2$。若 $\sum_j z_j\le0$，第一项至多为 $(\max_j x_j)\sum_j x_j$，严格小于第二项，故最终 $R<J$。若 $\sum_j z_j>0$，则 $\log J=\sum_j\log n_j+O(1)$，用 $L=\sum_j b_j\mu_{n_j}$ 和[极值中心展开](ORTHOGONAL.md#L12)，有
+
+$$
+\log J-L/2=-\tfrac12\sum_j a_j u_j+O(\log N)
+          =-\tfrac12\sqrt N\left(\sum_j z_j+o(1)\right).
+$$
+
+故 $J/e^{L/2}\to0$，而 $L\sim N$。所有收敛子列的绝对正偏差归一化极限均为零，完成论证。
