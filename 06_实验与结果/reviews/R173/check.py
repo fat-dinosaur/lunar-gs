@@ -15,12 +15,40 @@ def require(name, value, expected=None):
     print(f"{name:38} {value:.12f}")
 
 
+def footprint(shift):
+    # R169 note, lines 33-75. Only integer coordinates of the artificial example.
+    return [{(x+shift+dx, y+dy) for dx in (0, 1) for dy in (0, 1)}
+            for x, y in ((0, 0), (10, 0), (0, 10))]
+
+
+def check_interface():
+    for shift in (-7, 4, 5):
+        t1, t2, v1, v2 = map(footprint, (0, shift, 3, shift+3))
+        blocks = (t1, t2, v1, v2)
+        for i, x in enumerate(blocks):
+            if len(set.union(*x)) != 12:
+                raise ValueError("intra-block dependence")
+            for j in range(i+1, len(blocks)):
+                if (i, j) != (1, 2) and set.union(*x) & set.union(*blocks[j]):
+                    raise ValueError((shift, i, j))
+        k = [[len(x & y)/4 for y in v1] for x in t2]
+        for i in range(3):
+            for j in range(3):
+                expected = float(shift == -7 and i == 1 and j == 0)
+                expected += 0.5 * (shift == 4 and i == j)
+                if k[i][j] != expected:
+                    raise ValueError((shift, i, j))
+        tr = sum(k[i][i] for i in range(3)) - sum(map(sum, k))/3
+        require(f"R169 B centered trace at {shift}", tr, {-7: -1/3, 4: 1, 5: 0}[shift])
+
+
 def run():
+    check_interface()
     q = sf(c)
     require("fixed reversed-score rule", 1.25 * q, 0.0625)
     require("sign-only supremum, zero mean", 1.5 * q, 0.075)
     require("linear-input supremum", 2*q-q*q, 0.0975)
-    require("fixed selector, nuisance = 1", 2*cdf(1)*q)
+    require("fixed score rule, nuisance = 1", q*(1+cdf(1)/2))
 
     # Half-interval construction for 19 simulated ranks.
     n = 19
