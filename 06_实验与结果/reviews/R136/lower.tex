@@ -16,8 +16,10 @@ Take
 \]
 Use the sign immediately to the right at a zero. Extend oddly,
 setting $a_0=d_0=0$. For $j>0$ put $b_j=\lceil x_j\rceil-1/2$,
-$b_{-j}=-b_j$, and $b_0=1/2$. These half-integers locate jumps
-between the data, up to the missing sample at the origin.
+$b_{-j}=-b_j$, and $b_0=1/2$. For the index set $J$ below and
+the neighbouring blocks in \eqref{distances}, these half-integers
+locate the jumps up to the missing sample at the origin. We need
+no such interpretation of arbitrarily large indices.
 
 \subsection*{Testing every available correction}
 Let $g$ be any real interpolant. It suffices to consider
@@ -25,8 +27,8 @@ $\norm g\le2\log R$. The quotient
 \[
  V(z)=\frac{g(z)-G_d(z)}{\sin\pi z}
 \]
-is analytic in the slit plane used above, since the interior
-poles are removable. In $|\Re z|\le A$ or $|\Im z|\ge1$ we have
+is analytic on $\mathbb C\setminus((-\infty,-A]\cup[A,\infty))$
+with $A=R+1/2$, since all the interior poles are removable. In $|\Re z|\le A$ or $|\Im z|\ge1$ we have
 \begin{equation}\label{growth}
  |V(z)|\le C_2\log R\,e^{h|\Im z|}.
 \end{equation}
