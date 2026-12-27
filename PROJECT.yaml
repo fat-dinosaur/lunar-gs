@@ -26,7 +26,7 @@ tasks:
   - {id: T11, owner: '04', state: verified, scope: 04_月球数据, depends: [], check: review, evidence: 04_月球数据/orbit/README.md}
   - {id: T12, owner: '05', state: verified, scope: 05_算法代码, depends: [], check: check, evidence: 05_算法代码/splat_demo/measurements.json}
   - {id: T13, owner: '06', state: verified, scope: 06_实验与结果, depends: [], check: check, evidence: 06_实验与结果/protocols/评价接口.md}
-  - {id: T14, owner: '07', state: review, scope: 07_毕业论文, depends: [], check: private, next: 保留私库已核验稿，新增结果须复算后再引用}
+  - {id: T14, owner: '07', state: review, scope: 07_毕业论文, depends: [], check: private, next: 保留私库已核验稿，E034 至 E038 已登记为待并入内容}
   - {id: T15, owner: '08', state: planned, scope: 08_汇报与答辩, depends: [], check: private, next: 保留开题双格式草稿，按正式节点核对}
   - {id: T16, owner: '09', state: verified, scope: 06_实验与结果, depends: [], check: review, evidence: 06_实验与结果/reviews/R001/README.md}
   - {id: T17, owner: '10', state: verified, scope: 06_实验与结果, depends: [], check: review, evidence: 06_实验与结果/reviews/R004/README.md}
@@ -55,7 +55,7 @@ tasks:
   - {id: E020, owner: '00', state: verified, scope: 04_月球数据, depends: [E014], check: review, evidence: 06_实验与结果/replication/E020_phantoms/outcome.md}
   - {id: E021, owner: '00', state: verified, scope: 06_实验与结果, depends: [E018], check: reproduce, evidence: 06_实验与结果/records/E021/manifest.json}
   - {id: E022, owner: '00', state: verified, scope: 06_实验与结果, depends: [E020], check: review, evidence: 06_实验与结果/records/E022/manifest.json}
-  - {id: E023, owner: '00', state: active, scope: 01_基础知识, depends: [E018], check: review, next: 复核 R136 过渡常数、R137 闭端点与文献先例}
+  - {id: E023, owner: '00', state: review, scope: 01_基础知识, depends: [E018], check: review, next: 已暂停。新授权后按接续说明复核 R166 过渡带和文献先例}
   - {id: E024, owner: '00', state: verified, scope: 06_实验与结果, depends: [E019], check: reproduce, evidence: 06_实验与结果/records/E024/manifest.json}
   - {id: E025, owner: '00', state: verified, scope: 06_实验与结果, depends: [E022], check: reproduce, evidence: 06_实验与结果/records/E025/manifest.json}
   - {id: E026, owner: '00', state: verified, scope: 06_实验与结果, depends: [E025], check: reproduce, evidence: 06_实验与结果/records/E026/manifest.json}
