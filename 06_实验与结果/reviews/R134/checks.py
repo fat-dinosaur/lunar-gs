@@ -84,6 +84,33 @@ def polynomial_checks():
     return count
 
 
+def arc_checks():
+    """UPPER.md. Verify the arc construction on monomials as exact power series."""
+    q = 20  # m=2. Include extra degrees as an algebraic stress test.
+    def mul(a, b):
+        return [sum(a[j]*b[h-j] for j in range(h+1)) for h in range(q+1)]
+
+    checks = 0
+    log = [F(0)] + [F((-1)**(j-1), j) for j in range(1, q+1)]
+    for t in (F(0), F(1, 512), F(1, 3), F(7)):
+        # v = -ix/(256R), w = exp(v)-1. Omit the common (128i)^p.
+        # The truncated H for X^p is (1+w)^(-a) log(1+w)^p, a=256t.
+        a = 256*t
+        coeff = [F(1)]
+        for j in range(1, q+1):
+            coeff.append(coeff[-1] * (-a-j+1)/j)
+        for p in range(7):
+            # Expand w^j, then apply exp(av). All frequencies take the minus sign.
+            freq = [sum(comb(j, r)*(-1)**(j-r)*coeff[j] for j in range(r, q+1))
+                    for r in range(q+1)]
+            for n in range(q+1):
+                moment = sum(u * (a+r)**n for r, u in enumerate(freq))
+                require(moment == (factorial(p) if n == p else 0), "arc moment")
+                checks += 1
+            coeff = mul(coeff, log)
+    return checks
+
+
 if __name__ == "__main__":
     cases = [(k, ell, 0) for k in (2, 3, 5, 8) for ell in (1, 2, 5, 16)]
     cases.extend([(4, 7, 13), (9, 3, 79)])
@@ -93,6 +120,7 @@ if __name__ == "__main__":
         print(r, k, ell, lower)
     print("witness_cases", len(cases))
     print("repair_equalities", polynomial_checks())
+    print("arc_moments", arc_checks())
     # Floating-point illustration only, separate from all rational checks.
     delta = 2.0**-30
     print("binary64", "delta", delta.hex(), "acos_cos_delta", acos(cos(delta)).hex())
