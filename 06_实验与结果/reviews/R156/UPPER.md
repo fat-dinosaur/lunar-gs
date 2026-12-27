@@ -30,7 +30,7 @@ Z(z)=\frac1\pi\sum_{|n|\le R}a_n\,\frac{1-H_n(z)}{z-n}.
 $$
 全割域内有粗界 $|Z|\lesssim\ell K_0$，其中 $K_0=e^{F\ell}$。在 $|\Re z|\le R+3R/(4\ell)$ 还有 $|Z'|\lesssim\ell^2 K_0/R$。如 [R152 上界](../R152/UPPER.md)，在 n 到 z 的线段上使用半径 $R/(8\ell)$ 的圆作一、二阶估计，其余区域直接用分母。$K_0\le e^\ell X_0^\nu$，故这些界足以控制卷积尾和窗内导数。
 
-为控制外段，取实轴下侧边值，$|x|\ge R+R/(4\ell)$。裸分母和为 $O(\log\ell)$。翼项至多 $O(e^{D\ell}h_e\log\ell)=o(e^\ell)$。事实上
+为控制外段，取几乎处处的实轴下侧边值（$\pm A$ 两处可任意赋值），$|x|\ge R+R/(4\ell)$。裸分母和为 $O(\log\ell)$。翼项至多 $O(e^{D\ell}h_e\log\ell)=o(e^\ell)$。事实上
 $$
 D\ell=\ell+\nu\log X_0-K/a_0-\ell\Lambda,\qquad
 \log\ell=\log X+3\log(1/a).
