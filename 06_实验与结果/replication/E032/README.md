@@ -1,6 +1,6 @@
 # E032 的三层核查
 
-数据来自 [NASA PDS 的两幅 LROC NAC CDR](../../../04_月球数据/primary_reader/SOURCES.md)，由 NASA / GSFC / Arizona State University 提供。[登记](../../protocols/E032_主选A.md) 明确了范围。这里保留轻量派生记录，不分发原始影像或相机内核。
+数据来自 [NASA PDS 的两幅 LROC NAC CDR](../../../04_月球数据/primary_reader/SOURCES.md)，[归档及标定出处](../../../04_月球数据/primary_pilot/)按现行任务引注列示。[登记](../../protocols/E032_主选A.md) 明确了范围。这里保留轻量派生记录，不分发原始影像或相机内核。
 
 1. **公开汇总重算**。仓库根目录、项目的 Python 环境运行 `python tools/lunar.py reproduce E032 --out local/replay32`，目标用新目录。从 [两景回执](receipt.json) 和 [15 份记录](windows/) 检查位置、格点数、峰簇、拒判与五种位置关系，重新生成 [结果](../../records/E032/) 并比对散列。此步无需联网，无法从摘要还原逐点相关或检验历史请求。
 2. **本机整条曲线**。在仓库根目录把本目录加入 Python 模块路径，执行 `import archive32 as a` 与 `a.verify_arrays(a.f.CACHE / "screen01")`。在 75 组数值上逐项复算掩膜、局部极大、区间、签名和首个最大值，再以 `a.aggregate` 检查汇总。曲线签名对有限浮点数作十亿分之一量化，原始数据、标签和矩形摘要直接取字节散列。全曲线和像元不进 Git。
