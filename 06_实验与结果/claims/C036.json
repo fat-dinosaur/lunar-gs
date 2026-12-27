@@ -1,0 +1,168 @@
+{
+  "id": "C036",
+  "kind": "simulation",
+  "statement": "已知坑位和尺度的独立模拟中，按校准后的残差改善判据，原生法在 2,048 项浅坑条件中命中 1,372 次，128 个评估组均无平地触发。按同一原生深度的绝对值设门槛仅命中 11 次。双锥分数命中 1,441 次，1 组触发。",
+  "limitations": "方法为完整流程，照明含虚拟改光。主参照连续剖面阈值高过命中区间，必为零票。双锥对比与原生绝对值对比只作机制诊断。原生分数通过相对门槛，未达到 75% 样本线。128 个组独立，组内条件配对，不能解释为真实月面精度或自由地形重建。",
+  "checks": [
+    {
+      "run": "E030",
+      "path": [
+        "rows"
+      ],
+      "value": 9728
+    },
+    {
+      "run": "E030",
+      "path": [
+        "calibration_groups"
+      ],
+      "value": 160
+    },
+    {
+      "run": "E030",
+      "path": [
+        "evaluation_groups"
+      ],
+      "value": 128
+    },
+    {
+      "run": "E030",
+      "path": [
+        "methods",
+        "native_score",
+        "primary_success"
+      ],
+      "value": 1372
+    },
+    {
+      "run": "E030",
+      "path": [
+        "methods",
+        "native_score",
+        "flat_groups"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E030",
+      "path": [
+        "methods",
+        "native_score",
+        "wins"
+      ],
+      "value": 128
+    },
+    {
+      "run": "E030",
+      "path": [
+        "methods",
+        "native_score",
+        "worst_group_hits"
+      ],
+      "value": 6
+    },
+    {
+      "run": "E030",
+      "path": [
+        "methods",
+        "profile_abs",
+        "primary_success"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E030",
+      "path": [
+        "methods",
+        "cone_score",
+        "primary_success"
+      ],
+      "value": 1441
+    },
+    {
+      "run": "E030",
+      "path": [
+        "methods",
+        "cone_score",
+        "flat_groups"
+      ],
+      "value": 1
+    },
+    {
+      "run": "E030",
+      "path": [
+        "methods",
+        "native_abs",
+        "primary_success"
+      ],
+      "value": 11
+    },
+    {
+      "run": "E030",
+      "path": [
+        "methods",
+        "native_raw",
+        "primary_success"
+      ],
+      "value": 1804
+    },
+    {
+      "run": "E030",
+      "path": [
+        "methods",
+        "cone_raw",
+        "primary_success"
+      ],
+      "value": 1793
+    },
+    {
+      "run": "E030",
+      "path": [
+        "methods",
+        "profile_raw",
+        "primary_success"
+      ],
+      "value": 1275
+    },
+    {
+      "run": "E030",
+      "path": [
+        "mean_gain_check",
+        "lower_millionths"
+      ],
+      "value": 604144
+    },
+    {
+      "run": "E030",
+      "path": [
+        "convergence",
+        "total"
+      ],
+      "value": 9728
+    },
+    {
+      "run": "E030",
+      "path": [
+        "convergence",
+        "winner"
+      ],
+      "value": 8612
+    },
+    {
+      "run": "E030",
+      "path": [
+        "convergence",
+        "all"
+      ],
+      "value": 8225
+    },
+    {
+      "run": "E030",
+      "path": [
+        "errors",
+        "native_error"
+      ],
+      "value": 0
+    }
+  ]
+}

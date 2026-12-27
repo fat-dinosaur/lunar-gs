@@ -61,4 +61,5 @@ tasks:
   - {id: E027, owner: '00', state: verified, scope: 06_实验与结果, depends: [E026], check: reproduce, evidence: 06_实验与结果/records/E027/manifest.json}
   - {id: E028, owner: '04', state: review, scope: 05_算法代码, depends: [E026], check: review, next: 事后结果已存于 equal_budget，仍待独立新样本验证}
   - {id: E029, owner: '00', state: verified, scope: 05_算法代码/pit_inverse, depends: [E027], check: reproduce, evidence: 06_实验与结果/records/E029/manifest.json}
-  - {id: E030, owner: '00', state: active, scope: 05_算法代码, depends: [E029], check: review, next: 冻结未知反射法、独立平地校准与浅坑代价验收}
+  - {id: E030, owner: '00', state: verified, scope: 05_算法代码/shape_gate, depends: [E029], check: reproduce, evidence: 06_实验与结果/records/E030/manifest.json}
+  - {id: E031, owner: '05', state: active, scope: 05_算法代码, depends: [E030], check: review, next: 识别连续高斯表面与显式高度场在同一像元积分下的等效范围和差异}
