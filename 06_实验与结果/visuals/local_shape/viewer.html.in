@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'">
+<title>E036 · 局地形状候选 | Local shape candidates</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#192b39;font:15px/1.5 Arial,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:18px 28px}header,.row,.tools,.scale,.points{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}h1{margin:0;font-size:25px;letter-spacing:.01em}h2{margin:0;font-size:16px}
+.eyebrow{color:#37647e;font-size:12px;font-weight:bold;letter-spacing:.1em}p{margin:5px 0}small,.muted{color:#435b69;font-size:13px}
+button,select{font:inherit;font-weight:600;color:#193d50;padding:5px 9px;background:white;border:1px solid #a0b4bc;border-radius:5px;cursor:pointer}
+button:hover,select:hover{border-color:#196782}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #138fa8}
+.tools{margin:13px 0}.tools label,.controls label{color:#415868;font-size:13px}label select{margin-left:5px}
+#location{margin-left:auto;font-size:14px;font-weight:bold}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+article,.readout{padding:14px 18px 12px;background:white;border:1px solid #d6e1e6;border-radius:9px}
+article{border-top:3px solid var(--color)}article h2,article strong{color:var(--color)}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+.plot{display:block;width:100%;height:clamp(214px,30vh,345px);margin:2px 0}
+.plot text{font:600 13px Arial,sans-serif;fill:#254253;paint-order:stroke;stroke:white;stroke-width:3;stroke-linejoin:round}
+.plot [data-i]{cursor:crosshair}
+.scale{justify-content:center;margin:10px 0;font-size:13px}.legend{display:flex;align-items:center;gap:8px}.ramp{height:10px;width:160px;background:linear-gradient(90deg,#204975,#619fc1,#e9f0e8,#edac60,#9c3e21)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border-top:1px solid #dfebee;padding-top:9px}.stats span{display:block;font-size:12px;color:#485e6b}.stats b{font-size:17px}
+.info{font-size:13px;margin-top:7px;color:#354e60}.value{margin:0 0 9px;font-weight:bold}
+.points{justify-content:space-between;padding-bottom:9px}input{width:190px;accent-color:#00627c;cursor:ew-resize}
+#verdict{font-weight:bold;color:#005970}#verdict.no{color:#923d0f}footer{color:#425869;font-size:13px;margin-top:12px}
+@media(max-width:870px){.pair{grid-template-columns:1fr}.tools{gap:8px}main{padding:12px}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:21px}.row{gap:6px}#location{margin:0}article,.readout{padding:12px}.scale{gap:5px}}
+@media(max-width:540px){.plot{height:auto;aspect-ratio:460/326}.scale{flex-direction:column}.info span{display:block}.info i{display:none}}
+@media print{body{background:white}main{padding:0}.pair{grid-template-columns:1fr 1fr}button,input{display:none}.plot{height:240px}}
+</style>
+<main>
+<header><div><div class="eyebrow">E036　/　LROC NAC　·　A</div><h1 id="title"></h1></div><button id="lang">English</button></header>
+<p class="muted" id="sub"></p>
+<div class="tools">
+<label><span id="winLabel"></span><select id="win"></select></label>
+<label><span id="widthLabel"></span><select id="width"></select></label>
+<label><span id="viewLabel"></span><select id="view"></select></label>
+<button id="reset"></button><span id="location"></span>
+</div>
+<div class="pair">
+<article style="--color:#005970" id="A"></article>
+<article style="--color:#a44415" id="B"></article>
+</div>
+<div class="scale"><span id="scaleTitle"></span><div class="legend"><span>−10</span><div class="ramp"></div><span>+10 m</span></div><span id="viewNote"></span></div>
+<div class="readout">
+<div class="points"><label><b id="pointLabel"></b> <input type="range" id="point" min="0" max="84" step="1" value="24"></label><span id="xy"></span><span id="verdict"></span></div>
+<div id="deltas" class="stats" aria-live="polite"></div></div>
+<footer><p id="rules"></p><p id="notes"></p></footer>
+</main>
+<script type="application/json" id="data">__R183__</script>
+<script>
+"use strict";
+const $=s=>document.getElementById(s),payload=JSON.parse($("data").textContent);
+const {xy,tri,rows}=payload;
+let en=false;
+const t=(zh,eng)=>en?eng:zh;
+const fmt=(x,d=3)=>x==null?"NA":x.toFixed(d).replace("-","−");
+const pair=["A","B"];
+const modelNames=()=>({F:t("常高","Constant"),T:t("倾斜","Tilt"),G:t("高斯基","Gaussian"),P:t("多项式","Polynomial")});
+const vals=(v)=>v.map(([name,x])=>"<div><span>"+name+"</span><b>"+x+"</b></div>").join("");
+function options(el,mapping,v){
+ el.replaceChildren(...mapping.map(([value,title])=>new Option(title,value)));el.value=String(v);
+}
+function init(reset){
+ const k=reset?4:+$("win").value, w=reset?64:+$("width").value, view=reset?"side":$("view").value;
+ document.documentElement.lang=en?"en":"zh-CN";
+ $("lang").textContent=en?"中文":"English";
+ $("title").textContent=t("局地形状候选对照","Local shape candidates");
+ $("sub").textContent=t("同窗、同配准。切换模型和拟合网格，比较另一网格的复核分数。候选面没有独立高程验证。",
+ "Same window and alignment. Change the model or fit grid to compare scores on the other grid. No independent height validation.");
+ $("winLabel").textContent=t("窗号","Window");
+ $("widthLabel").textContent=t("窗宽","Width");
+ $("viewLabel").textContent=t("视角","View");
+ $("reset").textContent=t("恢复选例","Reset example");
+ $("scaleTitle").textContent=t("相对各面 85 点均值","Relative to each 85-point mean");
+ $("pointLabel").textContent=t("锚点","Anchor");
+ options($("win"),Array.from({length:15},(_,i)=>[i-7,"k = "+(i>7?"+":"")+(i-7)]),k);
+ options($("width"),[[64,t("64 m 诊断","64 m diagnostic")],[128,t("128 m 主尺度","128 m primary")]],w);
+ options($("view"),[["side",t("斜视","Oblique")],["top",t("俯视","Plan")]],view);
+ for(const id of pair){
+  const m=reset?"G":$(id+"model").value, g=reset?(id=="A"?7:6):+$(id+"grid").value;
+  $(id).innerHTML='<div class="row"><h2>'+id+'</h2><div class="controls"><label>'+t("模型","Model")+
+    '<select id="'+id+'model"></select></label><label>'+t("拟合","Fit")+'<select id="'+id+'grid"></select></label></div></div>'+
+    '<svg class="plot" id="'+id+'plot" viewBox="-230 -163 460 326" role="img"></svg><div class="value" id="'+id+'value"></div>'+
+    '<div class="stats" id="'+id+'stats"></div><div class="info" id="'+id+'info"></div>';
+  options($(id+"model"),Object.entries(modelNames()).map(([k,v])=>[k,k+" · "+v]),m);
+  options($(id+"grid"),[[7,"7×7"],[6,"6×6"]],g);
+  $(id+"model").onchange=$(id+"grid").onchange=render;
+  $(id+"plot").onpointermove=pointAt;
+  $(id+"plot").onclick=pointAt;
+ }
+ if(reset)$("point").value=24;
+ $("rules").textContent=t("仅同模型、相反拟合网格可检验双向见证。四项相关均须 ≥ 0.96 且 85 点最大绝对差 ≤ 4 m。NA 表示复核缺失。",
+ "The internal test applies only to opposite fit grids of the same model. All four correlations must reach 0.96 and the largest difference must not exceed 4 m. NA indicates a missing check.");
+ $("notes").textContent=t("z 为相对 1,737,400 m 参考球的候选径向偏移，按 0.125 m 量化。中心 z = h + d，6×6 网格不含中心。坡度仅计线性项。三角面辅助显示。G 使用显式高斯基，无泼溅渲染。第二轨偏移 τ 随窗及尺度锁定。",
+ "z is a candidate offset from a 1,737,400 m sphere in 0.125 m steps. Centre z = h + d. The 6×6 grid excludes the centre. Slopes use linear terms. Facets aid viewing. G uses a Gaussian basis without splatting. The second-track offset τ is fixed per window and width.");
+ render();
+}
+const palette=[[32,73,117],[97,159,193],[233,240,232],[237,172,96],[156,62,33]];
+function colour(x){
+ const q=(x+10)/5, i=Math.min(3,Math.floor(q));
+ return "rgb("+palette[i].map((v,j)=>Math.round(v+(q-i)*(palette[i+1][j]-v))).join(",")+")";
+}
+function position(x,y,z,w){
+ if($("view").value==="top")return [139*x,-139*y];
+ const az=32*Math.PI/180,el=42*Math.PI/180;
+ return [105*(Math.cos(az)*x+Math.sin(az)*y),-105*(Math.sin(el)*(-Math.sin(az)*x+Math.cos(az)*y)+Math.cos(el)*5*z/w)];
+}
+let current=[];
+function draw(id,c,w){
+ const p=xy.map(([x,y],i)=>position(x,y,c.z8[i]/8-c.mean,w)),svg=$(id+"plot");
+ svg.setAttribute("aria-label",id+t(" 候选曲面"," candidate surface"));
+ const pts=tri.map(face=>'<polygon points="'+face.map(i=>p[i].map(v=>v.toFixed(2)).join(",")).join(" ")+'" fill="'+
+         colour(face.reduce((s,i)=>s+c.z8[i]/8,0)/3-c.mean)+'"/>').join("");
+ const marks=p.map(([x,y],i)=>'<g data-i="'+i+'" transform="translate('+x+','+y+')"><circle r="2.55" fill="#fff" stroke="#42596b"/>'+
+      '<circle r="7.5" fill="transparent"/></g>').join("");
+ const north=position(0,1,0,w),east=position(1,0,0,w);
+ function arrow(dir,name,dy){
+  const len=Math.hypot(...dir),x=dir[0]*43/len,y=dir[1]*43/len;
+  return '<path d="M-211 114 l'+x+" "+y+'" stroke="#254253" stroke-width="1.6"/><text x="'+(-211+x-2)+'" y="'+(114+y+dy)+'">'+name+'</text>';
+ }
+ const corners=[0,6,48,42],base=corners.map(i=>position(...xy[i],-.145*w,w));
+ const frame=$("view").value==="top"?"":'<g stroke="#9aadb8" fill="#eef2f4" stroke-width=".8"><polygon points="'+base.join(" ")+'"/>'+
+    corners.map((i,j)=>'<path d="M'+base[j]+'L'+p[i]+'"/>').join("")+'</g>';
+ svg.innerHTML=frame+'<g stroke="#6f8189" stroke-width=".65" stroke-linejoin="round">'+pts+'</g>'+marks+
+   '<g pointer-events="none">'+arrow(east,"E",13)+arrow(north,"N",-4)+'<circle id="'+id+'focus" r="6" stroke="white" stroke-width="5" fill="none"/>'+
+   '<circle id="'+id+'inner" r="6" stroke="#122234" stroke-width="2" fill="none"/></g>';
+ const slopes=fmt(c.slopeE)+", "+fmt(c.slopeN);
+ $(id+"stats").innerHTML=vals([[t("拟合 r","Fit r"),fmt(c.fit,5)],[t("复核 r","Check r"),fmt(c.check,5)],
+ [t("中心 (m)","Centre (m)"),fmt(c.center,1)],[t("均值 (m)","Mean (m)"),fmt(c.mean)]]);
+ $(id+"info").innerHTML="(h, a, b, d) = ("+[c.h,c.a,c.b,c.d].join(", ")+") m <i>·</i> <span>"+t("东、北坡度","E, N slopes")+" ("+slopes+") %</span><div>"+
+    t("分网格均值","Grid means")+"　7×7  "+fmt(c.mean7)+" m　6×6  "+fmt(c.mean6)+" m</div>";
+ return p;
+}
+function render(){
+ const k=+$("win").value,w=+$("width").value;
+ current=pair.map(id=>{
+  const m=$(id+"model").value,g=+$(id+"grid").value;
+  const r=rows.find(r=>r.k===k&&r.width===w&&r.model===m), c=r[g===7?"first":"second"];
+  return {r,c,g,p:draw(id,c,w)};
+ });
+ const [a,b]=current;
+ $("location").textContent=t("窗心北坐标 ","Centre northing ")+k*256+" m    ·    τ = "+a.r.tau+" m";
+ $("viewNote").textContent=$("view").value=="top"?t("正交俯视","Plan view"):t("正交斜视，方位 148°，仰角 42°，竖向 ×2.5","Orthographic, bearing 148°, elevation 42°, 2.5× vertical");
+ const applies=a.r===b.r&&a.g!==b.g;
+ $("verdict").textContent=!applies?t("自由比较，不判见证","Comparison only"):a.r.witness?t("通过内部见证","Internal pass"):t("未通过内部见证","No internal pass");
+ if(applies)$("verdict").textContent+=t("　同尺度同模型通过 ","　Passes at this width and model ")+rows.filter(r=>r.width===w&&r.model===a.r.model&&r.witness).length+"/15";
+ $("verdict").className=applies&&!a.r.witness?"no":"";
+ selectPoint();
+}
+function pointAt(e){
+ const item=e.target.closest("[data-i]");
+ if(item){$("point").value=item.dataset.i;selectPoint();}
+}
+function selectPoint(){
+ const i=+$("point").value,[a,b]=current, w=a.r.width;
+ pair.forEach((id,j)=>{
+  const [x,y]=current[j].p[i],c=current[j].c;
+  for(const suffix of ["focus","inner"])$(id+suffix).setAttribute("transform","translate("+x+","+y+")");
+  $(id+"value").textContent="z = "+fmt(c.z8[i]/8)+" m   ·   "+t("相对均值 ","from mean ")+fmt(c.z8[i]/8-c.mean)+" m";
+ });
+ const dz=a.c.z8.map((z,j)=>(b.c.z8[j]-z)/8),avg=b.c.mean-a.c.mean;
+ $("xy").textContent="#"+i+"   ·   "+(i<49?"7×7":"6×6")+"   ·   (E, N) = ("+xy[i].map(x=>x*w/2).join(", ")+") m";
+ $("deltas").innerHTML=vals([[t("本点 B − A","Point B − A"),fmt(dz[i])+" m"],[t("均值 B − A","Mean B − A"),fmt(avg)+" m"],
+ [t("最大绝对差","Max |B − A|"),fmt(Math.max(...dz.map(Math.abs)))+" m"],[t("去均值 RMS","Centred RMS"),fmt(Math.sqrt(dz.reduce((s,z)=>s+(z-avg)**2,0)/85))+" m"]]);
+}
+$("win").onchange=$("width").onchange=$("view").onchange=render;
+$("point").oninput=selectPoint;
+$("reset").onclick=()=>init(true);
+$("lang").onclick=()=>{en=!en;init(false)};
+init(true);
+</script>
+</html>
