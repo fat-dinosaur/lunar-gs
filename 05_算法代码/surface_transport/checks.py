@@ -113,5 +113,18 @@ def strips():
     return table
 
 
+def split_stencil():
+    """Post-run regression: nonuniform masses in the second-order neighbour fit."""
+    f = build("smooth", "gaussian", 2)
+    w = np.ones(len(grid) + 1)
+    w[40], w[-1] = .37, .63
+    g = Surface(np.vstack((grid, grid[40])), np.concatenate((f.coeff, f.coeff[40:41])),
+                mass=w, radius=1.01)
+    error = max(maxabs(push(f, cam, 8)["image"] - push(g, cam, 8)["image"]) for cam in views)
+    if error > 1e-10:
+        raise ArithmeticError(error)
+    return error
+
+
 def check():
     return dict(affine=plane(), derivatives=gradient(), rejected=rejected(), counterexample=strips())

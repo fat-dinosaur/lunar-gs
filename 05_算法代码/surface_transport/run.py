@@ -14,7 +14,7 @@ sys.path.insert(0, str(HERE.parent))
 import numpy as np
 
 from surface_transport import push, ray
-from surface_transport.checks import check, maxabs
+from surface_transport.checks import check, maxabs, split_stencil
 from surface_transport.envelope import envelope
 from surface_transport.fixtures import Analytic, build, perturb, views
 
@@ -105,6 +105,8 @@ def compare(x, y):
     if isinstance(x, list):
         return max((compare(a, b) for a, b in zip(x, y, strict=True)), default=0.)
     if isinstance(x, float):
+        if not np.isfinite([x, y]).all():
+            raise ArithmeticError("nonfinite replay")
         return abs(x - y)
     if x != y:
         raise ValueError((x, y))
@@ -116,6 +118,7 @@ if __name__ == "__main__":
         raise SystemExit("run.py [--record | --unit]")
     t0 = perf_counter()
     units = check()
+    print("split-stencil regression max", split_stencil())
     if "--unit" in sys.argv:
         print(json.dumps(units, indent=2, allow_nan=False))
         raise SystemExit

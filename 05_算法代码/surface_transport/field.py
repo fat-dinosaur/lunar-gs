@@ -2,7 +2,7 @@
 import numpy as np
 
 
-def _stencil(xy, radius):
+def _stencil(xy, radius, mass):
     # Linear map taking sampled gradients to local symmetric Hessians.
     if radius is None:
         return None
@@ -12,10 +12,12 @@ def _stencil(xy, radius):
     for i, center in enumerate(xy):
         delta = xy - center
         keep = np.linalg.norm(delta, axis=1) <= radius
-        a = delta[keep]
+        # A split into coincident copies must not give that neighbour extra votes.
+        wt = np.sqrt(mass[keep])
+        a = delta[keep]*wt[:, None]
         if np.linalg.matrix_rank(a) != 2 or np.linalg.cond(a) > 1e6:
             raise ValueError("insufficient independent neighbours")
-        d[:, i, keep] = np.linalg.pinv(a)
+        d[:, i, keep] = np.linalg.pinv(a)*wt
         d[:, i, i] -= d[:, i].sum(axis=1)
     return d
 
@@ -48,7 +50,7 @@ class Surface:
                 raise ValueError("nonfinite surface")
             a.flags.writeable = False
         self.radius = radius
-        self.d = _stencil(self.centers, radius)
+        self.d = _stencil(self.centers, radius, self.mass)
         self.c = self.expand(self.coeff)
 
     def replace(self, coeff):
