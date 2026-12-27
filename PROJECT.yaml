@@ -1,5 +1,5 @@
 schema: 1
-# 2026-12-28 明确恢复。v0.12 为起点，旧测高保持关闭。
+# 2026-12-28 v0.13 按额度规则暂停。需明确恢复授权，旧测高保持关闭。
 name: lunar-gs
 question: 高斯泼溅何时能辨认真实月面起伏，何时会将亮度变化误判为地形？
 entry: tools/lunar.py
@@ -27,7 +27,7 @@ tasks:
   - {id: T11, owner: '04', state: verified, scope: 04_月球数据, depends: [], check: review, evidence: 04_月球数据/orbit/README.md}
   - {id: T12, owner: '05', state: verified, scope: 05_算法代码, depends: [], check: check, evidence: 05_算法代码/splat_demo/measurements.json}
   - {id: T13, owner: '06', state: verified, scope: 06_实验与结果, depends: [], check: check, evidence: 06_实验与结果/protocols/评价接口.md}
-  - {id: T14, owner: '07', state: review, scope: 07_毕业论文, depends: [], check: private, next: 私稿已并入 E034 至 E038，E039 和 E040 待按证据等级评估}
+  - {id: T14, owner: '07', state: review, scope: 07_毕业论文, depends: [], check: private, next: 私稿已并入 E034 至 E040，接手先看私库交接与证据固定版本}
   - {id: T15, owner: '08', state: planned, scope: 08_汇报与答辩, depends: [], check: private, next: 保留开题双格式草稿，按正式节点核对}
   - {id: T16, owner: '09', state: verified, scope: 06_实验与结果, depends: [], check: review, evidence: 06_实验与结果/reviews/R001/README.md}
   - {id: T17, owner: '10', state: verified, scope: 06_实验与结果, depends: [], check: review, evidence: 06_实验与结果/reviews/R004/README.md}
