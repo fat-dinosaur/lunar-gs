@@ -17,6 +17,7 @@ milestones:
   - {id: v0.10, goal: 推扫微坑的物理对照、分区误差与有限窗峰值过渡}
   - {id: v0.11, goal: 未知反射与平地误触发的独立核验}
   - {id: v0.12, goal: 选峰后复核的像元依赖、几何设计与可验证的条件界}
+  - {id: v0.13, goal: 三视观测设计和混合材料下的可辨条件与失败边界}
   - {id: v1.0, goal: 经核验的论文和公开研究归档}
 tasks:
   - {id: T07, owner: '00', state: verified, scope: tools, depends: [], check: check, evidence: tools/lunar.py}
@@ -26,7 +27,7 @@ tasks:
   - {id: T11, owner: '04', state: verified, scope: 04_月球数据, depends: [], check: review, evidence: 04_月球数据/orbit/README.md}
   - {id: T12, owner: '05', state: verified, scope: 05_算法代码, depends: [], check: check, evidence: 05_算法代码/splat_demo/measurements.json}
   - {id: T13, owner: '06', state: verified, scope: 06_实验与结果, depends: [], check: check, evidence: 06_实验与结果/protocols/评价接口.md}
-  - {id: T14, owner: '07', state: review, scope: 07_毕业论文, depends: [], check: private, next: 保留私库已核验稿，E034 至 E038 已登记为待并入内容}
+  - {id: T14, owner: '07', state: review, scope: 07_毕业论文, depends: [], check: private, next: 私稿已并入 E034 至 E038，E039 和 E040 待按证据等级评估}
   - {id: T15, owner: '08', state: planned, scope: 08_汇报与答辩, depends: [], check: private, next: 保留开题双格式草稿，按正式节点核对}
   - {id: T16, owner: '09', state: verified, scope: 06_实验与结果, depends: [], check: review, evidence: 06_实验与结果/reviews/R001/README.md}
   - {id: T17, owner: '10', state: verified, scope: 06_实验与结果, depends: [], check: review, evidence: 06_实验与结果/reviews/R004/README.md}
@@ -71,3 +72,5 @@ tasks:
   - {id: E036, owner: '00', state: verified, scope: 05_算法代码/local_shape, depends: [E034], check: reproduce, evidence: 06_实验与结果/records/E036/manifest.json}
   - {id: E037, owner: '00', state: verified, scope: 05_算法代码/shape_truth, depends: [E036], check: reproduce, evidence: 06_实验与结果/records/E037/manifest.json}
   - {id: E038, owner: '00', state: verified, scope: 05_算法代码/dense_check, depends: [E036], check: reproduce, evidence: 06_实验与结果/records/E038/manifest.json}
+  - {id: E039, owner: '12', state: verified, scope: 06_实验与结果/replication/E039, depends: [E038], check: reproduce, evidence: 06_实验与结果/records/E039/manifest.json}
+  - {id: E040, owner: '12', state: verified, scope: 06_实验与结果/replication/E040, depends: [E038], check: reproduce, evidence: 06_实验与结果/records/E040/manifest.json}
