@@ -20,7 +20,8 @@ WORLD=("F","M","D05","D10","D20","D50","P")
 LAW=("lambert","ls","power","mixture")
 LEVEL={"F":0.,"M":0.,"D05":.05,"D10":.1,"D20":.2,"D50":.5}
 PRIMARY_CLASSES=("D10","D20")
-PRED_KEYS="group slot image geom endpoint profile control_error cone cone_score cone_raw cone_edge cone_error native native_score status converged winner native_error".split()
+PRED_KEYS="group slot image geom geom_error endpoint endpoint_error profile profile_error cone cone_score cone_raw cone_edge cone_error native native_score status converged winner native_error flat0 flat pos neg at_gain at_depth negative_fraction evals".split()
+FAIL_FIELDS=("geom_error","endpoint_error","profile_error","cone_error","native_error")
 TRUTH_KEYS="group slot law turn world truth image".split()
 
 
@@ -71,15 +72,33 @@ def check_predictions(rows,nc=CAL,nt=TEST):
             need(0<=s and isfinite(s),"score")
         need(all(str(r[k]) in ("0","1") for k in ("converged","winner","cone_edge")) and
              int(r["winner"])>=int(r["converged"]),"convergence flags")
-        for key,fields in (("control_error",RAW[:3]),("cone_error",("cone","cone_score","cone_raw")),
+        for key,fields in (("geom_error",("geom",)),("endpoint_error",("endpoint",)),
+                           ("profile_error",("profile",)),("cone_error",("cone","cone_score","cone_raw")),
                            ("native_error",("native","native_score"))):
             if r[key]:
                 need(r[key].isascii() and r[key].isidentifier() and
                      all(float(r[z])==0. for z in fields),"failure must keep zero")
         need(r["status"] in ("flat","stationary","stall","limit","error") and
              (r["status"]=="error")==bool(r["native_error"]),"inconsistent native error")
-        if int(r["winner"]):
-            need(r["status"] in ("flat","stationary"),"claimed convergence")
+        need(0<=float(r["negative_fraction"])<=1 and int(r["evals"])>=0 and
+             str(r["at_gain"]) in ("0","1") and str(r["at_depth"]) in ("0","1"),"diagnostic")
+        if r["native_error"]:
+            need(all(r[k]=="error" for k in ("flat","flat0","pos","neg")) and
+                 int(r["evals"])==int(r["winner"])==0,"failed state")
+            continue
+        branches=(r["pos"],r["neg"])
+        need(int(r["evals"])>0 and all(r[k] in ("stationary","roundoff","stall","limit")
+                                       for k in ("flat","flat0")),"flat solver")
+        need((branches==("skip","skip") and r["status"]=="flat") or
+             all(k in ("stationary","stall","limit") for k in branches),"branches")
+        if r["status"]!="flat":
+            need(float(r["native"])!=0 and
+                 r["status"]==r["pos" if float(r["native"])>0 else "neg"],"selected branch")
+        else:
+            need(float(r["native"])==0.,"selected flat")
+        win=r["flat"] in ("stationary","roundoff") and r["status"] in ("flat","stationary")
+        good=win and all(k in ("stationary","skip") for k in branches)
+        need(int(r["winner"])==win and int(r["converged"])==good,"claimed convergence")
     return True
 
 
@@ -148,9 +167,13 @@ def active_actions(p,cut):
     return out
 
 
-def sign_p(w,l):
+def sign_tail(w,l):
     n=w+l
-    return sum(comb(n,k) for k in range(w,n+1))/2**n
+    return Fraction(sum(comb(n,k) for k in range(w,n+1)),2**n)
+
+
+def sign_p(w,l):
+    return float(sign_tail(w,l))
 
 
 def evalue(differences,k,unit=10**6):
@@ -212,7 +235,7 @@ def score(pred,truth,cut,nc=CAL,nt=TEST):
         false=Counter()
         for t,p in joint[g]:
             w,l,b,d=t["world"],t["law"],int(t["turn"]),float(t["truth"])
-            for f in ("native_error","control_error","cone_error"):
+            for f in FAIL_FIELDS:
                 failures[f]+=int(bool(p[f]))
                 if g>=nc:
                     failures["evaluation_"+f]+=int(bool(p[f]))
@@ -223,6 +246,11 @@ def score(pred,truth,cut,nc=CAL,nt=TEST):
             convergence[part+"_"+p["status"]]+=1
             convergence[part+"_winner"]+=int(p["winner"])
             convergence[part+"_all"]+=int(p["converged"])
+            for k in ("flat0","flat","pos","neg"):
+                convergence[part+"_"+k+"_"+p[k]]+=1
+            for k in ("at_gain","at_depth","evals"):
+                convergence[part+"_"+k]+=int(p[k])
+            convergence[part+"_negative"]+=int(float(p["negative_fraction"])>0)
             if g<nc:
                 continue
             for k,(z,fired) in active_actions(p,cut).items():
@@ -258,11 +286,11 @@ def score(pred,truth,cut,nc=CAL,nt=TEST):
             x["flat_groups"]=sum(v[k+"_false"]>0 for v in groups)
         results[k]=x
     p=results[PRIMARY]
-    tail=sign_p(p["wins"],p["losses"])
+    tail=sign_tail(p["wins"],p["losses"])
     ready=(nc==CAL and nt==TEST)
     # Integer thresholds, predeclared primary only. Pilot data never count.
     passes={"gain":10*(p["primary_success"]-results[REF]["primary_success"])>=16*nt,
-            "paired_sign":tail<=.025,"false_groups":p["flat_groups"]<=6,
+            "paired_sign":40*tail<=1,"false_groups":p["flat_groups"]<=6,
             "no_exception":failures["native_error"]==0}
     passed=ready and all(passes.values())
     mean=mean_bound([g[PRIMARY+"_hits"]-g[REF+"_hits"] for g in groups])
@@ -270,7 +298,8 @@ def score(pred,truth,cut,nc=CAL,nt=TEST):
              "passed_and_positive_mean":passed and mean["positive"],
              "passed_and_above_tenth_mean":passed and mean["above_tenth"],"calibration_groups":nc,"evaluation_groups":nt,"rows":len(pred),
              "primary":PRIMARY,"reference":REF,"primary_per_group":16,
-             "main_p_one_sided":tail,"criteria":passes,"formal_size":ready,
+             "main_p_one_sided":float(tail),"main_p_fraction":str(tail),
+             "criteria":passes,"formal_size":ready,
              "passed":passed,"met_75_and_passed":passed and 4*p["primary_success"]>=3*16*nt,
              "thresholds":cut,"errors":dict(failures),"convergence":dict(convergence),
              "methods":results}

@@ -35,41 +35,61 @@ def geometry(width,center,projectors,suns,views,shell):
                 immutable(shell),prepare(grid,suns=s,observers=views)) for s in suns)
 
 
+ERRORS=(ArithmeticError, ValueError, RuntimeError, np.linalg.LinAlgError)
+
+
 def controls(images,geom):
-    y=ratios(images,geom)
-    plain=finish(y,geom)[0]
-    profile=solve(y,geom)[0]
-    options=[finish(y-a,geom)[0] for a in
-             (geom.lambert,geom.lambert+geom.law_axis)]
-    endpoint=min(options,key=lambda e:e.mse)
-    return (float(plain.depth_m),float(endpoint.depth_m),float(profile.depth_m))
+    result={}
+    try:
+        y=ratios(images,geom)
+    except ERRORS as exc:
+        for name in ("geom","endpoint","profile"):
+            result[name]=0.
+            result[name+"_error"]=type(exc).__name__
+        return result
+    for name in ("geom","endpoint","profile"):
+        try:
+            if name=="geom":
+                candidate=finish(y,geom)[0]
+            elif name=="profile":
+                candidate=solve(y,geom)[0]
+            else:
+                options=[finish(y-a,geom)[0] for a in
+                         (geom.lambert,geom.lambert+geom.law_axis)]
+                candidate=min(options,key=lambda e:e.mse)
+            v=float(candidate.depth_m)
+            need(-1.<=v<=3.,"profile")
+            result[name]=v
+            result[name+"_error"]=""
+        except ERRORS as exc:
+            result[name]=0.
+            result[name+"_error"]=type(exc).__name__
+    return result
 
 
 def estimate(images,g):
     image=immutable(images)
     need(image.shape==(2,96,96) and image.min()>0 and type(g) is Public,"pair")
-    error=(ArithmeticError, ValueError, RuntimeError, np.linalg.LinAlgError)
-    result={}
-    try:
-        ds=controls(image,g.log_map)
-        need(all(-1.<=v<=3. for v in ds),"profile")
-        result.update(geom=ds[0],endpoint=ds[1],profile=ds[2],control_error="")
-    except error as exc:
-        result.update(geom=0.,endpoint=0.,profile=0.,control_error=type(exc).__name__)
+    result=controls(image,g.log_map)
     try:
         c=law_cone.solve(image,g.log_map)
-        need(-1.<=c.depth_m<=3. and 0<=c.score<np.inf,"cone")
+        need(-1.<=c.depth_m<=3. and -1.<=c.raw_m<=3. and 0<=c.score<np.inf,"cone")
         result.update(cone=float(c.depth_m),cone_score=float(c.score),cone_raw=float(c.raw_m),
                       cone_edge=int(c.edge),cone_error="")
-    except error as exc:
+    except ERRORS as exc:
         result.update(cone=0.,cone_score=0.,cone_raw=0.,cone_edge=0,cone_error=type(exc).__name__)
     try:
         q=native_profile.predict(image,g.sun,g.view,g.width,g.center,g.shell)
         d,s=float(q["depth_m"]),float(q["score"])
         need(-3<=d<=3 and 0<=s<np.inf,"native")
+        pos,neg=q["branches"] or ("skip","skip")
         result.update(native=d,native_score=s,status=q["status"],converged=int(q["converged"]),
-                      winner=int(q["winner_converged"]),native_error="")
-    except error as exc:
+                      winner=int(q["winner_converged"]),native_error="",
+                      flat0=q["initial_flat_status"],flat=q["flat_status"],pos=pos,neg=neg,
+                      at_gain=int(q["at_gain_bound"]),at_depth=int(q["at_depth_bound"]),
+                      negative_fraction=float(q["negative_fraction"]),evals=int(q["evals"]))
+    except ERRORS as exc:
         result.update(native=0.,native_score=0.,status="error",converged=0,winner=0,
-                      native_error=type(exc).__name__)
+                      native_error=type(exc).__name__,flat0="error",flat="error",pos="error",neg="error",
+                      at_gain=0,at_depth=0,negative_fraction=0.,evals=0)
     return result
