@@ -6,11 +6,12 @@ import itertools
 import time
 import json
 import numpy as np
-from scipy.optimize import least_squares
+from scipy.optimize import least_squares, minimize
 from engine import Trial,SHIFTS,axes,ROOT,NAMES,MATS,LAWS,RATIOS
 
 LO,HI = np.array([0.,-.8,-2]),np.array([1.,.8,2])
 TOL = 1e-9
+RETRY = []
 SETS = (slice(0,49),slice(49,85),slice(0,85))
 
 
@@ -55,6 +56,18 @@ def fit(data,nodes=5):
             sol = least_squares(lambda p:centered(p,0),seed,jac=lambda p:centered(p,1),
                                 bounds=(LO,HI),method="dogbox",ftol=1e-12,xtol=1e-12,
                                 gtol=1e-13,max_nfev=100)
+            if not sol.success:
+                RETRY.append((ss.start,ss.stop,seed.tolist()))
+                sol = least_squares(lambda p:centered(p,0),seed,jac=lambda p:centered(p,1),
+                                    bounds=(LO,HI),method="trf",ftol=1e-12,xtol=1e-12,
+                                    gtol=1e-13,max_nfev=500)
+            if not sol.success:
+                RETRY.append(("powell",ss.stop,seed.tolist()))
+                sol = minimize(lambda p:float(np.mean(centered(p,0)**2)),seed,
+                               bounds=list(zip(LO,HI)),method="Powell",
+                               options={"xtol":1e-11,"ftol":1e-13,"maxiter":500})
+                grad = centered(sol.x,1).T@centered(sol.x,0)
+                sol.optimality = max(abs(sol.x-np.clip(sol.x-grad,LO,HI)))
             if not sol.success:
                 raise RuntimeError(sol.message)
             p = sol.x.copy()
