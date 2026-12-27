@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,microtype}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\atanh}{\operatorname{artanh}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\dist}{dist}
+\title{A cubic transition for the cost of\\interpolating a finite record}
+\author{Working proof R151}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Prescribe arbitrary samples of modulus at most one at the integers from $-R$ to $R$.
+The interpolant is bandlimited, and its maximum amplitude is charged
+on the whole real line. Write $\ell=\log\log R$.
+At a bandwidth deficit of $(2/\pi)\ell/R$, the usual positive density of
+auxiliary zeros falls to zero at the centre of a conformal strip.
+We obtain the logarithmic correction to the peak cost up to a bounded
+error, uniformly for perturbations of order $\ell^{1/3}/R$.
+A local redistribution of zeros preserves the logarithmic potential
+to bounded error. Half-integer placement then permits a direct count of
+sample residues. This is a mathematical worst-case statement.
+\end{abstract}
+
+\section{Statement}
+For $B>0$ use the space of bounded continuous functions on $\R$
+with distributional Fourier transform supported on $[-B,B]$,
+in the convention $e^{-ix\xi}$. Consider data $d=(d_n)_{-R\le n\le R}$
+over the real or complex scalars, where $R$ is an integer.
+Use either the full data space or its odd subspace, in the latter case
+requiring odd output. Take either the supremum over $\|d\|_\infty\le1$
+of the infimum of $\|g\|_\infty$ over exact interpolants, or the infimum
+of the norm of a linear right inverse of sampling. Write $\mathcal M_R(B)$
+for any of these eight choices. All logarithms are natural.
+
+\begin{theorem}\label{thm}
+Let $L=\pi/2$, $\kappa=1/L$, $\ell=\log\log R$ and $r=\ell^{1/3}$.
+For every fixed $C_0$, uniformly for $|t-\kappa\ell|\le C_0 r$,
+\[
+ \mathcal M_R(\pi-t/R)=\kappa\log(R/r)+O_{C_0}(1).
+\]
+\end{theorem}
+
+Thus at $t=\kappa\ell$ the cost lies \emph{below} $\kappa\log R$
+by $(\kappa/3)\log\ell+O(1)$. No limiting additive constant is asserted.
+The width in the theorem is a proven range of uniformity, without
+an assertion of maximality. We construct a real linear upper bound and
+one real odd obstruction. Complexifying the real columns preserves
+the row sum bound. Projecting onto the odd part is contractive.
+For the obstruction, taking the real part of a complex interpolant preserves
+the data and symmetric spectral support. These observations suffice for
+all eight cases.
+
+For the lower bound we use $|g(x+iy)|\le\|g\|_\infty e^{B|y|}$.
+Indeed convolve with the inverse transform of a smooth cutoff equal
+to one near the closed band, supported in $[-B-\eta,B+\eta]$.
+Two integrations by parts give an entire extension bounded by
+$C_\eta(1+|y|)^2 e^{(B+\eta)|y|}\|g\|_\infty$.
+Apply the maximum principle on upper half-disks to
+$g(z)e^{i(B+2\eta)z}/(1-i\epsilon z)$, first letting the radius
+tend to infinity and then $\epsilon,\eta$ decrease to zero.
+Reflection gives the other half-plane.
+
+\input{mesh}
+\input{upper}
+\input{lower}
+\end{document}

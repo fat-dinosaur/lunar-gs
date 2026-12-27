@@ -1,0 +1,97 @@
+\section{Upper bound}
+Take $A=(1+1/\ell)R$ and $\alpha=\kappa$. Then
+$|d_*-\kappa|=O(r^{-2})$, $D=1$. For each $n$ take the shift
+$\theta$ so that $v=\atanh(n/A)$ is a node of the corresponding
+product $J$. Define the analytic window
+\[
+ H_n(z)=\frac{J(u)}{2J'(v)\tanh((u-v)/2)},\qquad H_n(n)=1 .
+\]
+At any point of the slit plane all remaining factors are bounded by
+one in modulus. By \eqref{cancel} and \eqref{real},
+\begin{equation}\label{K}
+ |H_n(z)|\le K e^{-\delta|\Im z|},\qquad
+ K=C e^\ell/r.
+\end{equation}
+
+\subsection*{Absolute row sums}
+For real $|x|\le R+R/(2\ell)$ now write $u=\atanh(x/A)$,
+$s=x/A$, $b_x=A(1-s^2)h(u)$. Then
+$R/\ell^2\lesssim b_x\lesssim R/r$.
+If $|x-n|\le c_1b_x$ with $c_1$ sufficiently small, the local
+scales $h(u)$ and $h(v)$ are comparable and
+$|u-v|\lesssim h(u)|x-n|/b_x$. Indeed $u-v$ is estimated
+by the derivative of $\atanh$, and $h$ has uniformly bounded derivative.
+By \eqref{local},
+\[
+ H_n(x)=1+O(|x-n|/b_x).
+\]
+Thus the contribution of these $n$ to the absolute sum of
+$\sinc(\pi(x-n))H_n(x)$ is at most $\kappa\log b_x+O(1)$, where
+$\sinc(y)=\sin(y)/y$. Use the bound one for the closest term,
+then the two harmonic sums. For the rest write $k=|x-n|$.
+From \eqref{real} and $2|\tanh((u-v)/2)|\ge|\tanh(u-v)|$,
+\[
+ |\sinc(\pi(x-n))H_n(x)|
+ \lesssim h(v)\left(\frac{A(1-s^2)}{k^2}+\frac1k\right).
+\]
+The second term sums to $O((1+\log\ell)/r)$.
+For the first term, if $|s|\le1/r$ then $h(u)\asymp1/r$
+and $h(v)\le1/r$. If $|s|>1/r$ and $k\le A|s|/2$ then
+$h(v)\lesssim h(u)$. In both cases the sum is bounded by a constant
+times $h(u)A(1-s^2)/b_x$. For $|s|>1/r$ and $k>A|s|/2$
+it is $O(1/(r|s|))$. Hence the entire row sum is bounded by
+$\kappa\log(R/r)+O(1)$.
+
+\subsection*{Closing the spectrum and restoring the samples}
+We include this step since the cut margin here shrinks as $1/\ell$.
+For real data of norm at most one put
+\[
+ G(x)=\sum_n d_n\sinc(\pi(x-n)),\quad a_n=(-1)^nd_n,\qquad
+ Q(z)=\frac1\pi\sum_n a_n\frac{1-H_n(z)}{z-n}.
+\]
+The poles are removable. Where $|\Re z|\le R+3R/(4\ell)$
+Cauchy's estimate along the segment from $n$ to $z$, with radius
+$R/(8\ell)$, gives $Q=O(K\ell)$ and $Q'=O(K\ell^2/R)$.
+When $|\Re z|\ge R+R/(4\ell)$ the direct sum is $O(K\log\ell)$.
+These bounds hold up to the corresponding one-sided boundary
+values, ignoring the two cut points.
+
+Let $Q_-$ be the lower boundary value, and choose a real even
+Schwartz kernel $\psi$ with smooth Fourier transform equal to one
+on $[-1/2,1/2]$ and zero outside $[-1,1]$. Define
+\[
+ W(x)=\Im\{e^{i\pi x}(\psi*Q_-)(x)\},\qquad E_0d=G-W .
+\]
+The boundary distribution of $(x-i0)^{-1}$ has transform
+$2\pi i\,{\bf1}_{\xi<0}$, as follows by integrating exponentials
+on the negative half-axis. The lower boundary distribution of
+$\sum_n a_n H_n(z)/(\pi(z-n))$ has spectrum in $\xi\le-\delta$.
+For a smooth test function compactly supported above $-\delta$,
+shift the pairing to imaginary part $-Y$. The transform of the test
+function on this line has $L^1$ norm at most
+$C(1+Y)^2 e^{(\delta-\eta)Y}$ by integration by parts,
+with $\eta>0$ given by the support gap. The other factor is bounded
+by $C_R e^{-\delta Y}/Y$ by \eqref{K}. Shift first from a line
+strictly below the real axis. Existence of the boundary follows from
+the decomposition into simple poles and bounded $Q$.
+
+Consequently for $\xi>\pi-\delta$ the transform of $W$ equals
+that of $G$, namely $\mathbf{1}_{|\xi|<\pi}\sum_n d_ne^{-in\xi}$ there.
+Indeed modulation shifts the pole term and the imaginary part divides
+by $2i$. The conjugate term is confined to negative frequencies.
+Reflection gives the other side. This is equality of distributions
+on open sets containing the old endpoints. It proves the desired
+closed support for $E_0d$.
+
+In the inner interval of the row estimate,
+$\psi*Q_-=Q+O(K\ell^2/R)=Q+o(1)$ by the derivative bound and
+Schwartz tails. Thus $E_0d$ is the windowed sample sum there up to
+$o(1)$. Outside it, $G=O(\log\ell)$ and
+$W=O(K\log\ell)=o(\log R)$ by the direct sum bound within
+distance $R/(4\ell)$ and the global bound on the remaining tail.
+At each sample, the convolution within that distance uses only real
+boundary values. The residual $|W(n)|$ is $O_j(K\ell(\ell/R)^j)$
+for every fixed positive integer $j$. For sampling $T_R$ we may
+therefore take $E=E_0(T_RE_0)^{-1}$. The Neumann series and
+$\|E_0\|=O(\log R)$ give an $o(1)$ change of operator norm.
+This proves the upper bound.

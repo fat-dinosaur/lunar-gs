@@ -1,0 +1,139 @@
+\section{Lower bound by half-integer residues}
+Now $A=R$, $\alpha=\kappa+8/r^2$ and $\theta=1/2$.
+Here $D\ell=\ell+8Lr$. The external and discrete factors in the
+product are even when the signs are chosen in symmetric pairs.
+Round $R\tanh v_j$ for $|v_j|\le2\ell$ to a nearest half-integer
+$b_j$, symmetrically across the origin. Move the corresponding
+node to $\atanh(b_j/R)$ and keep the notation $v_j$.
+The shift is $O(e^{4\ell}/R)$, covered by Lemma~\ref{mesh}.
+The smallest positive node is comparable to $1/r$ since
+$q(v)\asymp rv+\ell v^3$ for small positive $v$.
+
+Introduce the entire weight
+\[
+ w(u)=e^{-u^2}\{\sinc(ru+i)\sinc(ru-i)\}^2 .
+\]
+On the real line this is positive and comparable to
+$e^{-x^2}(1+r|x|)^{-4}$. Its logarithmic derivative there
+is $O(r+|x|)$. Throughout the strip
+$|w(x+iy)|\le C\exp(-x^2+y^2+4r|y|)$, by the integral formula
+for $\sinc$.
+
+Take $U\in[\ell-1,\ell]$ with $R\tanh U$ a half-integer and
+$U$ at distance at least $\eta/\ell$ from the nodes, for a fixed
+sufficiently small $\eta>0$. Indeed at most $O(\ell)$ nodes are
+near this interval, and the mesh of candidate preimages is
+$O(e^{2\ell}/R)$. For $|n|<R\tanh U$ put
+\[
+ u_n=\atanh(n/R),\qquad
+ d_n=(-1)^n\sgn(u_n J(u_n)).
+\]
+Use zero at the origin and on all remaining prescribed integers.
+These data are real and odd. Let $g$ be a real interpolant of
+norm $M$. It suffices to consider $M\le2\log R$.
+On the rectangle $|\Re u|\le U$, $|\Im u|\le v_*=L-1/\ell$
+integrate
+\begin{equation}\label{form}
+ \frac{u w(u)g(R\tanh u)}
+      {J(u)\sin(\pi R\tanh u)}\dd u .
+\end{equation}
+
+\subsection*{Boundary estimates}
+For nonzero $y$, bounded count discrepancy and the total variation
+of $g_y$ give
+\[
+ \log(1/|J(x+iy)|)
+ =d_*\ell\Re S+(g_y*\rho)(x)+O(g_y(0)).
+\]
+On $|y|=v_*$ the convolution is $O(1)$ by \eqref{integral}
+and $\|\rho\|_\infty=O(\ell)$. Also
+\[
+ |\Im z|=\frac{R|\sin(2y)|}{\cosh(2x)+\cos(2y)}
+ \gtrsim R e^{-2\ell}/\ell>1 .
+\]
+Hence $|g(z)/\sin\pi z|\lesssim M e^{-\delta|\Im z|}$.
+By \eqref{cancel}, the cost left after cancellation of the two
+exponential factors is bounded, and the horizontal integrals are
+$O(\exp(\ell+4Lr))$.
+
+On $x=\pm U$, $\Re S$ is bounded and the product reciprocal
+is at most $\exp(O(\ell))$. Indeed $g_y\le g_0$, and
+$g_0$ may be truncated at distance $\eta/\ell$ when summing over
+nodes, so the discrepancy loss is $O(\log\ell)$.
+For $|\Im z|\ge1$ the preceding quotient bound applies.
+Otherwise $|y|=O(e^{2U}/R)$: the alternative near $L$ is excluded
+by the distance $1/\ell$ from the upper and lower strip boundaries.
+Then $\Re z$ differs from the half-integer $R\tanh x$ by
+$O(R e^{-2U} y^2)=o(1)$. Thus the quotient is $O(M)$ here as well.
+The Gaussian makes both vertical integrals $o(1)$.
+
+\subsection*{Pairing the two sets of poles}
+Only sample points and nodes inside the rectangle contribute.
+The map takes no nonreal point in the strip to a real number.
+Write $I=\{j:|v_j|<U\}$ and set
+\[
+ W_j=\frac{|v_j|w(v_j)}{|J'(v_j)|},\qquad P=\sum_{j\in I}W_j.
+\]
+Node residues have modulus at most $M W_j$ since
+$|\sin\pi b_j|=1$. Every nonzero sample residue is positive, equal to
+\[
+ \frac{|u_n|w(u_n)}{\pi R\sech^2 u_n\,|J(u_n)|}.
+\]
+The origin contributes nothing. For a sufficiently small fixed
+$\epsilon>0$ take disjoint windows
+$|n-b_j|\le T_j$, where
+\[
+ T_j=\epsilon R\sech^2 v_j\, h(v_j).
+\]
+They lie within the rectangle: adjacent nodes have distance at least
+a constant times their local mesh, and at the sides $h\asymp1/\ell$.
+Also $\min T_j\gtrsim R e^{-2\ell}/\ell\to\infty$.
+Within a window, writing $k=|n-b_j|$, the sample residue is
+\[
+ \frac{W_j}{\pi k}\{1+O(k/T_j)\}.
+\]
+Indeed $|u_n-v_j|\lesssim h(v_j) k/T_j$ and
+$(R\tanh u)'=R\sech^2u$ has bounded relative variation per unit
+distance on the real line. Apply \eqref{local} to the divided
+product. The logarithmic derivative of $|u|w(u)$ is bounded by
+$O(1/h(v_j))$ there, since $|v_j|\gtrsim1/r$ and
+$|v_j|\le\ell$. These estimates hold even in the first window,
+which stays away from zero by taking $\epsilon$ sufficiently small.
+
+Summing the error \emph{with} the factor $1/k$ costs $O(W_j)$.
+The two half-integer harmonic sums then give at least
+$W_j(\kappa\log T_j-O(1))$. Also
+\begin{align*}
+ \log T_j &\ge \log(R/r)-C\big(1+|v_j|+\log(1+r|v_j|)\big),\\
+ P &\asymp e^{D\ell}/r^2,\\
+ \sum_{j\in I}W_j\big(1+|v_j|+\log(1+r|v_j|)\big)
+ &\lesssim e^{D\ell}/r^2.
+\end{align*}
+For the first line use $\sech v\ge e^{-|v|}$ and
+$h(v)\ge r^{-1}/(1+r^2v^2)$. For the lower mass bound take the
+first positive node in \eqref{real}. For the upper bounds,
+$W_j\lesssim e^{D\ell}h(v_j)|v_j| e^{-v_j^2}(1+r|v_j|)^{-4}$.
+Replace each width $h(v_j)$ by integration over a disjoint
+interval about the node of length comparable to this width.
+The factors vary by bounded ratios on these short intervals.
+Substitution $s=r|v|$ now gives a finite integral after removal
+of $e^{D\ell}/r^2$ because
+$s(1+s+\log(1+s))/(1+s)^4$ is integrable.
+
+By the residue theorem and positivity at unused samples,
+\[
+ P\{\kappa\log(R/r)-O(1)\}\le MP+O(e^{\ell+4Lr}).
+\]
+The last term is $o(P)$ by the choice of $\alpha$. This proves the
+lower bound, and hence Theorem~\ref{thm}.
+\hfill$\square$
+
+\paragraph{Scope and provenance.}
+This draft builds on the strip formulation, product construction
+and spectral repair in the internal notes R136, R143 and R146.
+The use of a direct sample-residue count after moving zeros to
+half-integers was suggested in a separate mathematical discussion.
+The local mass redistribution, variable mesh estimates and the
+critical window require the additional arguments given here.
+No historical priority, numerical performance or consequence for
+measured terrain is asserted.
