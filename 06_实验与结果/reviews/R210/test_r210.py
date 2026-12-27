@@ -7,6 +7,7 @@ import boxes
 import coarse
 import decision
 import field
+import offset
 
 
 def observation(g, x, y, j, sign):
@@ -63,6 +64,9 @@ class Checks(unittest.TestCase):
         self.assertEqual(coarse.certify(), json.loads((boxes.HERE/"coarse.json").read_bytes()))
         with self.assertRaises(ArithmeticError):
             coarse.design(".5", ".75", "1")
+
+    def test_offset(self):
+        self.assertEqual(offset.certify(), json.loads((boxes.HERE/"offset.json").read_bytes()))
 
     def test_fixed_row(self):
         atoms = json.loads((boxes.HERE/"row0.json").read_bytes())
