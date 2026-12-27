@@ -10,7 +10,7 @@ $\gamma$ 为白高斯律，$X$ 为 $Y\sim\nu$ 的赢家向量。可先合并重�
 
 ## 1. 随机格点的概率账
 
-$\nu$ 对 Lebesgue 的密度为 $\max_i\phi_d(y-x_i)/J_x$，为正、有限二阶矩且绝对可积的对数期望有限。取有限 Borel 分割 $C_j$，舍弃零质量格，用 $p_j,y_j,V_j$ 记格概率、条件均值和条件协方差。先截去二阶矩不超过 $\varepsilon^2/2$ 的尾部，余下细分到格直径不超过 $\varepsilon/\sqrt2$。条件均值是格内最佳常数，故 $\sum p_j\operatorname{tr} V_j\le\varepsilon^2$。格心可重合。给定 $G\sim\gamma$ 取
+$\nu$ 对 Lebesgue 的密度为 $\max_i\phi_d(y-x_i)/J_x$，处处为正，二阶矩和密度对数的绝对期望都有限。取有限 Borel 分割 $C_j$，舍弃零质量格，用 $p_j,y_j,V_j$ 记格概率、条件均值和条件协方差。先截去二阶矩不超过 $\varepsilon^2/2$ 的尾部，余下细分到格直径不超过 $\varepsilon/\sqrt2$。条件均值是格内最佳常数，故 $\sum p_j\operatorname{tr} V_j\le\varepsilon^2$。格心可重合。给定 $G\sim\gamma$ 取
 $$
  w_j(g)\propto e^{y_j\cdot g/\varepsilon+\alpha_j},\quad E w_j(G)=p_j.
 $$
@@ -91,5 +91,5 @@ $$
 ## 4. 三处可复算的失败例
 
 - **漏掉格内项。** $d=1,x_1=0$，$\nu=\gamma$，按正负半轴分格，取 $\varepsilon=7/10$。格心 $\pm\sqrt{2/\pi}$，格内方差 $1-2/\pi<\varepsilon^2$。由对称性偏置可同取零，$\varepsilon A=(2/\pi)\operatorname{sech}^2(\sqrt{2/\pi}\,g/\varepsilon)$ 在 $g\to\infty$ 时趋零，真实条件方差却趋 $1-2/\pi$。$h(Y\mid G=g)$ 趋向半正态熵 $h(\gamma)-\log2$，故以 $A$ 直接代 $C$ 的逐点熵上界失败。
-- **双向都取最大熵。** 上例 $G\mid B$ 的对数密度二阶导数随 $g$ 变，非常方差高斯所能给出。因此最大熵比较在反向给严格上界，若把它当下界则方向错误。
+- **双向都取最大熵。** 上例 $G\mid B$ 的对数密度二阶导数随 $g$ 变，故反向条件律为非高斯。最大熵比较在此给严格上界，若把它当下界则方向错误。
 - **中心化或增长阶缺一。** 单点 $x_1\ne0$ 时 $\Delta=0$，未中心化矩非零。取一维 $\{-b,b\}$，$b>0$，有 $E_\nu|X-E_\nu X|=b$，$\Delta=\sqrt{2/\pi}\,b-\log(2\Phi(b))$。在零附近为 $b^2/\pi+O(b^3)$，在无穷远处为 $\sqrt{2/\pi}\,b-\log2+o(1)$。统一只留 $\Delta$ 或只留 $\sqrt\Delta$ 都不成立。
