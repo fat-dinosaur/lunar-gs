@@ -34,19 +34,22 @@ def _box(h, g, low, high):
     return best, -value
 
 
-def _flat(problem):
+def _flat(problem, start=0.):
     """At d=0, only the effective gain is fitted. Return d and d*k directions."""
-    state = problem.evaluate([0., 0., 0.], cone=True)
+    state = problem.evaluate([0., 0., start], cone=True)
     for _ in range(8):
         a = state.theta[2]
         da = np.clip(-state.grad[2]/max(1.e-12, state.gram[2, 2]), -.35, .35)
         target = float(np.clip(a+da, -2., 2.))
         if abs(target-a) <= 1.e-9:
             return state, "stationary"
-        trial = problem.evaluate([0., 0., target], cone=True)
-        if trial.loss >= state.loss:
+        for fraction in (1., .5, .25, .125):
+            trial = problem.evaluate([0., 0., a+fraction*(target-a)], cone=True)
+            if trial.loss < state.loss:
+                state = trial
+                break
+        else:
             return state, "roundoff" if abs(target-a) < 1.e-7 else "stall"
-        state = trial
     return state, "limit"
 
 
@@ -106,10 +109,7 @@ def _refine(problem, start, sign, fixed):
 def search(problem, fixed=None):
     require(fixed is None or 0. <= fixed <= 1., "exponent")
     flat, status0 = _flat(problem)
-    # Project the gain out of the two null directions for the diagnostics.
-    u = flat.gram[:2, 2]
-    null = flat.gram[:2, :2]-np.outer(u, u)/max(1.e-12, flat.gram[2, 2])
-    eig = np.linalg.eigvalsh(null)
+    initial_status = status0
     tol = 1.e-13*(1.+flat.loss)
     branches = []
     if flat.loss > tol:
@@ -121,15 +121,24 @@ def search(problem, fixed=None):
                 starts.insert(0, initial)
             start = min((problem.evaluate(x) for x in starts), key=lambda s: s.loss)
             branches.append(_refine(problem, start, sign, fixed))
+    # A branch hitting zero may have found a better effective gain.
+    for candidate, _ in branches:
+        if candidate.theta[0] == 0. and candidate.loss < flat.loss:
+            flat, status0 = _flat(problem, candidate.theta[2])
+    u = flat.gram[:2, 2]
+    null = flat.gram[:2, :2]-np.outer(u, u)/max(1.e-12, flat.gram[2, 2])
+    eig = np.linalg.eigvalsh(null)
     best, status = flat, "flat"
     for candidate, why in branches:
         if candidate.loss < best.loss-tol and candidate.theta[0] != 0.:
             best, status = candidate, why
     d, k, a = best.theta
-    good = status0 in ("stationary", "roundoff") and status in ("flat", "stationary")
+    selected = status0 in ("stationary", "roundoff") and status in ("flat", "stationary")
+    good = selected and all(s == "stationary" for _, s in branches)
     support = max(0., min(flat.loss-best.loss, flat.sse-best.sse))
     return dict(depth_m=float(d), score=float(np.sqrt(support/N)),
-                converged=bool(good), status=status, flat_status=status0,
+                converged=bool(good), winner_converged=selected, status=status,
+                flat_status=status0, initial_flat_status=initial_status,
                 branches=[why for _, why in branches],
                 exponent=float(k) if d != 0. else None, log_gain=float(a),
                 flat_log_gain=float(flat.theta[2]), loss=best.loss, flat_loss=flat.loss,
