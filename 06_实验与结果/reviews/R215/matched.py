@@ -105,13 +105,27 @@ def test(sg,N):
     return dict(cells=nx*ny,sign=sg,intervals_per_m=N,margin=margin.fmt()),total
 
 
+def nonempty():
+    # A constant, pure LS material satisfies even the global contrast condition.
+    for light,cam in [(s1,v1),(s2,v2),(t,v)]:
+        b = mul(1/light[2],light)
+        w = mul(1/(light[2]+cam[2]),add(light,cam))
+        need(sq(w).b<I(".71").sq().a and sq(sub(b,w)).b<I("1.20").sq().a,"LS")
+    r = I(".038")*I("1.20")/(1-I(".038")*I(".71"))
+    need(((1+r)/(1-r)).b<C.a,"nonempty")
+
+
 def run(N):
+    nonempty()
     b = (D1+D2).sq()/(4*D1*D2)
     flat = b.log()
     eps = (C-1)*I(".3")*I(2).sqrt()/20
     shift = ((1+eps)/(1-eps)).log()
     sep = sum(LIMIT)-2*shift-flat-I(".08")
     need(sep.a>0 and flat.a>0,"decision margin")
+    theta,noise = I(".0445"),I(".04")
+    need((noise+shift+flat).b<theta.a,"flat side of fixed threshold")
+    need((sum(LIMIT)-noise-shift).a>theta.b,"hill and pit side of fixed threshold")
     print("spare",sep.fmt(),flush=True)
     rows,sums = zip(test(-1,N),test(1,N),strict=True)
     need(min(sums)>0,"refine")
