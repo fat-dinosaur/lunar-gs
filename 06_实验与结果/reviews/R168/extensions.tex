@@ -1,7 +1,8 @@
 \section{Computing and protecting the test}
 \paragraph{Finite simulation.}
-Simulate $B$ independent draws of \eqref{eq:max}, also independent of the
-observed image errors. With the observed standardized statistic $T$, use
+Given $X$ and the design, simulate $B$ independent draws of
+\eqref{eq:max} jointly independent of the observed image errors and all
+auxiliary random seeds of the selector. With the observed standardized statistic $T$, use
 \[
  p_B(T)=\frac{1+\#\{b:M_P^{(b)}\ge T\}}{B+1}.
 \]
@@ -10,15 +11,17 @@ For any fixed simulated sample a rejection is an upper set of $T$.
 Theorem~\ref{t:sharp} bounds the probability of a false rejection by the
 corresponding rejection probability with a new independent $M_P$.
 A rank argument bounds this last probability by the nominal level.
-The guarantee averages over the simulation. A reused table must be
-independent of the data used by the selector, which must not see the table.
+The guarantee averages over the simulation. It need not hold at the nominal level for a particular realized table
+or jointly over repeated uses. The selector may know the cutoff if, for
+each fixed table, it still uses only $PY$ and independent auxiliary seeds.
 The Gaussian draws need only the Gram matrix
 $K_{ij}=\ell_i^\top\ell_j+r_i r_j$.
 
 \paragraph{Quantization before selection.}
 Suppose an observed $\widetilde Y$ has coordinate errors bounded by
-$\delta_j$ relative to $Y$. Subtract $b_h=\sum_j|u_{hj}|\delta_j$
-from the observed numerator.
+$\delta_j$ relative to $Y$. With $b_h=\sum_j|u_{hj}|\delta_j$, use the corrected unit
+contrast $u_h^\top\widetilde Y-b_h$. On the original numerator scale
+subtract $\norm{v_h} b_h$ and multiply the threshold by $\norm{v_h}$ as well.
 If rounding is coordinatewise before applying $A$, a safe projector is
 the coordinate projector onto all nonzero columns of $A$.
 If the bound allows arbitrary perturbations depending on the entire image,
@@ -55,7 +58,7 @@ destroy power. No camera noise scale is estimated in this note.
 \paragraph{What if the reference also carries noise?}
 For two independent Gaussian images
 $Y_v=\mu_v+\sigma_v g_v$, fix deterministic centered validation
-operators $B_{vh}$. Let $C_h=B_{1h}^\top B_{2h}$.
+operators $B_{vh}$ and fixed orthogonal projectors $P_v$. Let $C_h=B_{1h}^\top B_{2h}$.
 Suppose selection uses only $P_1Y_1$ and $P_2Y_2$. A different target
 is $\mu_1^\top C_S\mu_2$.
 For each candidate the observed minus latent inner product is
@@ -91,10 +94,15 @@ selection event \cite{fithian}, and randomized splitting \cite{rasines} solve
 related problems with different information sets or guarantees.
 Information-based leakage bounds \cite{banerjee} do not require the
 same Gaussian design. Pointwise maximization of conditional errors
-is an established strategy in adaptive tests, including the distinct
-sample-size problem in Graf et al. \cite{graf}. We make no priority claim
-for that step. The compressed Gaussian law, equality cases and
-width criterion are the specific statements to compare against prior work.
+is established in adaptive tests. Stallard et al.\ \cite[Sec.~3 and
+Appendix A, Theorem~1(i)]{stallard} already optimize the joint error over
+single selections. Graf et al.\ \cite{graf} study interim sample size changes.
+Kaas et al.\ \cite[pp.~156, 158]{kaas} use a common conditional quantile
+and give a Gaussian example with unequal residual scales for bounds on sums.
+Here nested exceedance events combine these ideas. Our shift argument
+uses the fixed Gaussian location model. We make no claim of priority for
+these tools or for the envelope. The two equality criteria in singular
+designs and the single-cutoff width criterion merit a separate comparison.
 Outside the Gaussian model orthogonal coordinates need not be independent:
 for independent symmetric signs, their sum is zero precisely when the
 absolute value of their difference is two.

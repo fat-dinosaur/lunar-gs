@@ -35,11 +35,11 @@ winner, dependence between images, and the physical validity of a match.
 \end{abstract}
 
 \section{A selected target}
-Fix a reference image. For a second image write
-$Y=\mu+\sigma\ee$ in $\R^d$, where $\ee\sim N(0,I_d)$,
-$\sigma>0$, and $\mu$ is arbitrary. All designs below are fixed or are
-functions of the reference, independent of $\ee$. Results then hold
-conditionally on the reference. A finite nonempty family $u_h$, $h\in H$,
+Condition on a reference image $X=x$. Assume
+$Y=\mu+\sigma\ee$ in $\R^d$, where $\ee\mid X\sim N(0,I_d)$,
+$\sigma>0$, and $\mu$ is arbitrary at this reference value.
+All designs below are fixed given $X$.
+Results hold under this conditional law. A finite nonempty family $u_h$, $h\in H$,
 has $\norm{u_h}=1$. A procedure observes $AY$ for a known matrix $A$,
 selects $S\in H$, and reports the contrast $u_S^\top Y$.
 Independent randomization is allowed. Put $P=A^\dagger A$, the orthogonal
@@ -236,10 +236,21 @@ Use the larger score, breaking ties toward the first.
 Each location has disjoint training and validation supports. However
 the second location wins exactly if $Z_0>0$ and $Z_1<0$.
 For $c\ge0$ the reported tail is therefore
-$\tail(c)+(1/4)\tail(c)$. A nominal $5\%$ test has size $6.25\%$.
-The worst rule in Theorem~\ref{t:sharp} has size $1-\Phi(c)^2$,
-which is $9.75\%$ at that cutoff. This distinction between the actual
-and worst selectors is material.
+$1.25\,q$, where $q=\tail(c)$. At $q=5\%$ this gives $6.25\%$ for
+the stated zero means. There are three useful alternatives.
+If only the mean of $Z_0$ changes to $t$, the risk becomes
+$q(1+\Phi(t)/2)$, approaching $7.5\%$. This is the supremum
+for this fixed rule over all three means. Indeed for
+$Z_1\sim N(-m,1)$ with $m\ge0$, its conditional exceedance probability
+given a positive sign is at most $2q$. On the positive half-line its
+density relative to a half-normal is decreasing, proportional to $e^{-mz}$.
+The positive sign occurs with probability at most $1/2$, while on
+the negative sign only the independent second test can err, at rate at
+most $q$. If the mean of $Z_1$ is positive, only that second test can err.
+At zero means, the optimal rule observing both signs selects the first
+test exactly when $Z_1>0$, also giving $1.5q$. A rule observing the
+two raw training contrasts can select it exactly when $Z_1>c$,
+attaining $1-\Phi(c)^2=9.75\%$ at the same nominal level.
 
 \input{extensions}
 \begin{thebibliography}{9}
@@ -266,5 +277,15 @@ A. C. Graf et al.
 \emph{Maximum type 1 error rate inflation in multiarmed clinical
 trials with adaptive interim sample size modifications}.
 \href{https://doi.org/10.1002/bimj.201300153}{doi:10.1002/bimj.201300153}.
+\bibitem{stallard}
+N. Stallard, C. U. Kunz, S. Todd, N. Parsons and T. Friede.
+\emph{Flexible selection of a single treatment incorporating short-term
+endpoint information in a phase II/III clinical trial}.
+Statistics in Medicine 34 (2015), 3104--3115.
+\href{https://doi.org/10.1002/sim.6567}{doi:10.1002/sim.6567}.
+\bibitem{kaas}
+R. Kaas, J. Dhaene and M. J. Goovaerts.
+\emph{Upper and lower bounds for sums of random variables}.
+Insurance: Mathematics and Economics 27 (2000), 151--168.
 \end{thebibliography}
 \end{document}
