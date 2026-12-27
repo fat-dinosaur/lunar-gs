@@ -1,0 +1,371 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=30mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_\infty}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\Lip}{Lip}
+\title{The cost of prescribing a finite block of samples\\ at and just below the Nyquist frequency}
+\author{Research note R128 \quad$\cdot$\quad working proof}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given a block of real samples of magnitude at most one, how low
+can one keep the peak between and beyond the samples?
+For bandwidth $\pi-t/R$, with $0\le t\le C$ fixed or varying,
+we obtain a worst-case peak of
+$(2/\pi)(\log R-\log\log\log R)+O_C(1)$ on prescribing the
+$2R+1$ consecutive integers centred at zero.
+A single linear extension attains the upper bound.
+Odd arrays already force the lower bound.
+The upper estimate cancels a smooth part of the cardinal sum
+without changing the samples. For the lower estimate, an array
+with order $\log\log R$ changes of sign after demodulation
+forces any successful correction to oscillate too often.
+The estimates concern a real, one-dimensional, noiseless model.
+\end{abstract}
+
+\section{Problem and result}
+Write $X_B$ for the real bounded functions on $\R$ whose
+distributional Fourier transforms are supported in $[-B,B]$.
+We use their continuous representatives and the phase
+$e^{-ix\xi}$. The norm is the supremum on the \emph{whole} real
+axis. Let $I_R=\{-R,\ldots,R\}$ and let $T_R$ denote restriction
+to $I_R$. Define
+\[
+ M_R(B)=\sup_{\norm d\le1}\ \inf_{T_Rg=d,\ g\in X_B}\norm g,
+ \qquad
+ L_R(B)=\inf_{T_RE=I}\|E\|_{\ell^\infty(I_R)\to X_B}
+\]
+where $E$ ranges over real linear maps.
+Use the superscript $\mathrm{o}$ for the corresponding constants
+with odd data and odd extensions.
+The minimum peak for given odd data is unchanged by the oddness
+requirement, by applying $g\mapsto (g(x)-g(-x))/2$.
+All logarithms are natural.
+
+\begin{theorem}\label{thm:main}
+For $0\le R(\pi-B)\le C$ and $R\to\infty$,
+\[
+ \boxed{\displaystyle
+ \mathcal M_R(B)=\frac{2}{\pi}\big(\log R-\log\log\log R\big)+O_C(1).}
+\]
+Here $\mathcal M_R$ denotes any of $M_R^{\mathrm{o}}$, $M_R$,
+$L_R^{\mathrm{o}}$ or $L_R$.
+\end{theorem}
+
+For a finite block, the samples outside $I_R$ are free. This
+freedom matters even at $B=\pi$. The truncated cardinal operator
+has norm $(2/\pi)\log R+O(1)$, as is seen by aligning the signs at
+a half-integer and summing the absolute weights. The theorem
+quantifies the unbounded, very slowly growing amount that one
+can save. The bounded remainder does not predict a detectable
+gain at any particular block length.
+
+The logarithmic scale and a multiple-peak obstruction are
+classical. In particular, Olevskii and Ulanovskii
+\cite[Sec.~4, Propositions 4.1--4.2]{OU} use alternating large
+values and zeros of a correction in related interpolation bounds.
+Here an analytic correction has no prescribed finite degree.
+We bound the size it can retain after many sign changes.
+In the reverse direction the allowed size of the correction
+limits the degree of an approximating polynomial.
+These estimates lead to the same effective count of oscillations.
+A finite-window reconstruction problem with bounded signals
+\cite{Grue} asks for uncertainty at an unsampled point.
+Here the data are prescribed first and the peak of an extension
+is minimized. We make no assertion of priority.
+
+\section{Two elementary bounds}
+Set $\sinc x=\sin(\pi x)/(\pi x)$, with value one at zero,
+and $G_d(z)=\sum_{n\in I_R} d_n\sinc(z-n)$.
+The nearest term and a harmonic sum give
+$\norm{G_d}\le C_0\log(2R)\norm d$ for an absolute $C_0$.
+
+\begin{lemma}[Growth]\label{lem:growth}
+If $f\in X_b$, then $f$ extends to an entire function with
+$|f(x+iy)|\le\norm f\cosh(by)$.
+\end{lemma}
+\begin{proof}
+For $\epsilon>0$ convolve with the inverse transform of a smooth
+cutoff equal to one near $[-b,b]$ and supported in
+$[-b-\epsilon,b+\epsilon]$. Two integrations by parts on the
+kernel give a bound $C_\epsilon\norm f(1+|y|)^2e^{(b+\epsilon)|y|}$.
+Normalize to $\norm f=1$. For the Chebyshev polynomial $T_k$,
+$T_k(f(z))e^{ik(b+2\epsilon)z}$ is bounded in the upper half-plane
+and has boundary modulus at most one by reality on $\R$.
+Divide by $1-i\sigma z$, apply the maximum principle on increasing
+half-disks and let $\sigma\downarrow0$, then $\epsilon\downarrow0$.
+Writing $2f=v+v^{-1}$ with $|v|\ge1$ gives
+$|v^k+v^{-k}|\le 2e^{kby}$ there. Taking $k$-th roots yields
+$|v|\le e^{by}$ and hence the bound. Reflection covers $y<0$.
+\end{proof}
+
+\begin{lemma}[Replacing the missing frequencies]\label{lem:repair}
+Let $\delta=t/R$, $0\le t\le C$, and $B=\pi-\delta$.
+For large $R$ there is a real linear interpolator $J_R$ into
+$X_B$ such that
+\[
+ \norm{J_Rd-G_d}\le C_1(C)t\norm d.
+\]
+In particular $\|J_R\|\le C_2(C)\log(2R)$.
+\end{lemma}
+\begin{proof}
+Take $J_Rd=G_d$ at $\delta=0$. Otherwise put $a=\cos\delta>0$
+and $\xi^{(m)}_j=\arccos(a\cos(j\pi/m))$ for $0\le j\le m$.
+Let $\ell^{(m)}_j$ be the Lagrange basis for the nodes
+$\cos\xi^{(m)}_j$. For $-1\le u\le-a$, the signs of these
+basis functions alternate at every strict exterior point.
+At the nodes, $T_m(u/a)$ takes the values $(-1)^j$.
+Consequently
+\[
+ \sum_j|\ell^{(m)}_j(u)|=|T_m(u/a)|
+ \le\cosh(m\,\operatorname{arcosh}(\sec\delta))\le\cosh(2C)
+ \quad(m=R,R-1),
+\]
+using $\operatorname{arcosh}(\sec\delta)=\int_0^\delta\sec v\,dv$.
+In the Fourier formula
+\[
+ G_d(x)=\frac1\pi\int_0^\pi
+ \left[\left(\sum_n d_n\cos(n\xi)\right)\cos(x\xi)
+       +\left(\sum_n d_n\sin(n\xi)\right)\sin(x\xi)\right]d\xi
+\]
+replace the two factors depending on $x$ on $[B,\pi]$ by
+\[
+ \sum_{j=0}^R\ell^{(R)}_j(\cos\xi)\cos(x\xi^{(R)}_j),
+ \qquad
+ \sin\xi\sum_{j=0}^{R-1}
+ \ell^{(R-1)}_j(\cos\xi)
+ \frac{\sin(x\xi^{(R-1)}_j)}{\sin\xi^{(R-1)}_j}.
+\]
+The second multiplier has no loss at small $\delta$, since
+$\sin\xi\le\sin\delta\le\sin\xi^{(R-1)}_j$ on this interval.
+The two replacements are exact at every integer $|x|\le R$
+by the polynomial identities for cosine and sine divided by
+$\sin\xi$. All new frequencies are in $[\delta,B]$.
+The interval has length $\delta$, and each original sum has
+modulus at most $(2R+1)\norm d$. This proves the estimate.
+\end{proof}
+
+\section{Lower bound from a block array}\label{sec:lower}
+Let $k=\lceil\log\log R\rceil$ and
+$\ell=\lfloor R/(8(k+1))\rfloor$. For $n>0$ set
+\[
+ a_n=(-1)^n d_n=
+ \begin{cases}
+  (-1)^i & i\ell<n\le(i+1)\ell,\quad 0\le i\le k,\\
+  0 & n>(k+1)\ell .
+ \end{cases}
+\]
+Extend $a$ and $d$ oddly and put $G=G_d$.
+At $x_j=j\ell+\tfrac12$, $1\le j\le k$, the values
+\[
+ H_j=\frac{G(x_j)}{\sin\pi x_j}
+     =\frac1\pi\sum_{n\in I_R}\frac{a_n}{x_j-n}
+     =(-1)^{j-1}\frac{2}{\pi}\log\ell+O(1)
+\]
+have alternating signs for large $R$.
+Indeed the adjacent blocks each give the same signed sum
+$\pi^{-1}\sum_{i=0}^{\ell-1}(i+1/2)^{-1}$ in magnitude.
+The remaining blocks on each side of the positive array give
+alternating sums of decreasing magnitudes with first term $O(1)$.
+This argument also applies separately to the reflected blocks,
+the nearest of which is at distance at least $\ell$.
+
+Let $g\in X_B$ be any extension with $\norm g\le 2\log R$
+(larger norms already suffice). The function
+\[
+ h(z)=\frac{g(z)-G(z)}{\sin\pi z}
+\]
+is analytic throughout the square
+$|\operatorname{Re}z|,|\operatorname{Im}z|\le R+1/2$,
+including the removable singularities at the integers.
+On the vertical sides $|\sin\pi z|=\cosh(\pi\operatorname{Im}z)$.
+On the horizontal sides it is at least $\sinh(\pi(R+1/2))$.
+Lemma~\ref{lem:growth} and the maximum principle give
+$|h|\le C_3\log R$ in the square.
+
+If $\norm g<\min_j|H_j|$, then $h(x_j)$ alternates in sign.
+There are $k-1$ distinct zeros $y_i$ between consecutive $x_j$.
+All the $x_j$ and $y_i$ lie in $[0,R/8]$.
+Divide $h$ by the disk factors $R(z-y_i)/(R^2-y_i z)$,
+of modulus one on $|z|=R$. For every $j$ we get
+\[
+ |h(x_j)|\le C_3\log R
+        \prod_i\left|\frac{R(x_j-y_i)}{R^2-x_j y_i}\right|
+ \le C_3\log R\,(8/63)^{k-1}=O(1).
+\]
+Hence in both cases $\norm g\ge(2/\pi)\log\ell-O(1)$.
+As $\log\ell=\log R-\log\log\log R+O(1)$, this proves the
+required lower bound even for odd data and every $B\le\pi$.
+
+\section{Upper bound by linear extension}
+Here $m=\lfloor(\log\log R)/4\rfloor$, $L=R/m$,
+and $R$ is large enough that $m\ge2$.
+Assume $\norm d\le1$ and put $a_n=(-1)^n d_n$.
+We will subtract the distant part of the cardinal sum using
+a bandlimited function that vanishes exactly at the prescribed sites.
+
+\subsection{Separate the two distance scales}
+Define the smooth function
+\[
+ T(x)=\frac1\pi\sum_{n\in I_R} a_n
+          \frac{x-n}{(x-n)^2+L^2}.
+\]
+Counting lattice points at distances at most $L$,
+then in successive shells, gives
+$\norm T=O(\log(2m))$. For $|x|>2R$ the sum is already $O(1)$.
+Also $|T'(x)|\le\pi^{-1}\sum_n((x-n)^2+L^2)^{-1}=O(1/L)$.
+Since $1/u-u/(u^2+L^2)=L^2/(u(u^2+L^2))$,
+\begin{equation}\label{eq:near}
+ \norm{G_d-(\sin\pi\cdot)\,T}
+   \le\frac2\pi\log L+O(1).
+\end{equation}
+The sine controls the nearest pole, the two sums up to distance
+$L$ cost at most $2\log L+O(1)$ before division by $\pi$,
+and the remaining kernel is bounded by $L^2/|u|^3$.
+
+\subsection{A polynomial on the disk}
+Write $A=4R$ and
+\[
+ S_A(z)=\sqrt{A^2-z^2},\qquad u_A(z)=\frac{z}{A+S_A(z)} .
+\]
+Use cuts along the real rays outside $(-A,A)$ and the branch
+positive at zero. Since $\operatorname{Re} S_A>0$,
+$|u_A|^2=|(A-S_A)/(A+S_A)|<1$.
+The inverse formulas are $z=2Au/(1+u^2)$,
+$S_A=A(1-u^2)/(1+u^2)$.
+On $-1\le u\le1$ consider the real function
+\[
+ F_0(u)=
+ \exp\left(\delta A\,\frac{1-u^2}{1+u^2}\right)
+ T\left(\frac{2Au}{1+u^2}\right).
+\]
+We have $\norm{F_0}=O_C(\log(2m))$ and
+$\Lip F_0=O_C(m)$ by the preceding derivative bound.
+
+There is a real polynomial $P$, linear in $F_0$ and of degree
+at most $2m-2$, for which
+\[
+ \max_{[-1,1]}|P-F_0|=O_C(1),\qquad
+ K_R:=\max_{|u|\le1}|P(u)|=o_C(\log R).
+\]
+Indeed, convolve the even periodic function $F_0(\cos\theta)$
+with the normalized Jackson kernel proportional to
+$(\sin(m\theta/2)/\sin(\theta/2))^4$.
+The integral before normalization is comparable to $m^3$ by
+restricting to $|\theta|\le1/m$ for the lower bound and using
+$O(\min(m^4,|\theta|^{-4}))$ on $[-\pi,\pi]$ for the upper bound.
+Its absolute first moment is $O(m^2)$ before normalization.
+This gives the stated approximation by an even trigonometric
+polynomial, hence by $P(\cos\theta)$. The cosine coefficients are
+$O_C(\log(2m))$. The Chebyshev recurrence gives
+$|T_j(u)|\le (1+\sqrt2)^j$ throughout the closed disk. Thus
+\[
+ K_R=O_C\big(\log(2m)(1+\sqrt2)^{2m}\big)=o_C(\log R)
+\]
+because $\log(1+\sqrt2)/2<1$.
+
+\subsection{Preserve the samples and control the whole axis}
+Take the boundary value from below of
+\[
+ F(z)=e^{-\delta S_A(z)}P(u_A(z)).
+\]
+It has modulus at most $K_R$, and is real and within $O_C(1)$
+of $T$ throughout $(-A,A)$.
+For use here and in the companion problem we record the spectral step.
+
+\begin{lemma}[Carrier]\label{lem:carrier}
+If $p$ is analytic on a neighbourhood of the closed disk,
+bounded by $K$ there on the disk and real on $(-1,1)$, let
+$F$ be the lower boundary value of $e^{-\delta S_A}p(u_A)$.
+Let $\psi$ be a nonnegative even Schwartz function of integral one
+and Fourier support in $[-1,1]$. For $0\le\delta<1$,
+\[
+ W(x)=\operatorname{Im}\left(e^{i\pi x}(\psi*F)(x)\right)
+ \ \in X_{\pi-\delta},\qquad \norm W\le K.
+\]
+For any integer $n$ with $|n|\le R<A$, and each $N>0$,
+$|W(n)|\le C_N K(1+A-R)^{-N}$.
+\end{lemma}
+\begin{proof}
+Such a kernel is obtained by squaring and normalizing a real
+even Schwartz function of half the bandwidth.
+For $z=x+iy$ one has
+$|y|\le\operatorname{Re}S_A(z)\le\sqrt{A^2+y^2}$
+by squaring. In particular the analytic function in the lower
+half-plane has modulus at most $Ke^{-\delta|y|}$.
+Its boundary transform is supported in $(-\infty,-\delta]$.
+To see this, test against a smooth function supported on a
+compact subset of $(-\delta,\infty)$. Shift the real integral
+of $F$ times the Fourier transform of the test to height $-Y$.
+There the latter factor has integrable norm at most
+$C(1+Y)^2e^{(\delta-c)Y}$ for some $c>0$, by two integrations
+by parts. Shift first from just below the real axis, where the
+integral converges to the boundary pairing by bounded convergence
+with an integrable majorant. The shifted integral tends to zero.
+Convolution and modulation now give positive spectrum in
+$[\pi-1,\pi-\delta]$, and taking the imaginary part includes
+its reflection. At an integer only the tail $|u|\ge A-R$ of
+the convolution can contribute an imaginary part, since $F$ is
+real on $(-A,A)$. This proves the lemma.
+\end{proof}
+
+Apply Lemma~\ref{lem:carrier} with $p=P$.
+For $|x|\le2R$ the error in replacing $\psi*F$ by $T(x)$ is
+$O_C(1)$. Indeed $|u|<2R$ uses the approximation on the real
+segment and the variation of $T$ costs at most
+$\norm{T'}\int |u|\psi(u)\,du$. The remaining tail contributes
+$O_N((K_R+\norm T)R^{-N})$. Define the linear extension
+\[
+ Ed=J_R d-W+J_R(T_RW).
+\]
+It is exact on $I_R$, and the last term has norm $o_C(1)$ by
+Lemmas~\ref{lem:repair} and \ref{lem:carrier}.
+On $[-2R,2R]$, \eqref{eq:near} yields
+$|Ed|\le(2/\pi)\log L+O_C(1)$.
+Outside this interval $G_d=O(1)$, so
+$|Ed|\le O_C(1)+K_R=o_C(\log R)$, below the same upper bound
+for large $R$. Since $\log L=\log R-\log\log\log R+O(1)$,
+this proves the upper bound in Theorem~\ref{thm:main}.
+Taking the odd part of this linear extension on odd data
+finishes the proof.
+
+\section{Scope}
+The correction concerns the worst prescribed array.
+In particular, a single alternating array on the positive
+integers with odd reflection need not be extremal.
+The proof does not furnish a limit for the bounded remainder,
+and the constants depend on the bound for $R(\pi-B)$.
+The construction proves an operator norm estimate in exact
+arithmetic. Its polynomial extrapolation can be poorly conditioned.
+No numerical stability or physical terrain claim follows.
+
+\begin{thebibliography}{9}
+\bibitem{OU}
+A. Olevskii and A. Ulanovskii.
+On irregular sampling and interpolation in Bernstein spaces.
+\emph{Trudy Mat. Inst. Steklova} \textbf{303} (2018), 193--208
+(in Russian).
+\href{https://www.mathnet.ru/eng/tm3958}{Publisher record}.
+English translation, \emph{Proc. Steklov Inst. Math.}
+\textbf{303} (2018), 178--192.
+\href{https://doi.org/10.1134/S0081543818080151}{DOI}.
+\bibitem{Grue}
+K. E. Grue.
+Optimal reconstruction of bandlimited bounded signals.
+\emph{IEEE Trans. Inform. Theory} \textbf{31} (1985), 594--601.
+\href{https://doi.org/10.1109/TIT.1985.1057083}{DOI}.
+\end{thebibliography}
+\end{document}
