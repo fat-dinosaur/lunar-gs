@@ -29,7 +29,7 @@ def require(ok, label):
 
 
 def lf(path):
-    return path.read_bytes().replace(b"\n", b"\n")
+    return path.read_bytes().replace(b"\r\n", b"\n")
 
 
 def certificate():
