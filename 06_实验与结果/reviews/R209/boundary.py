@@ -30,7 +30,7 @@ def check():
     centres.sort()
     sep = min(b-a for a,b in zip(centres, centres[1:]))
     require(sep == 5 and len(centres) == 6, "six side bands")
-    # Bound the mirrored old halves, before reflection, in H third coordinates.
+    # H-versus-flat halves pulled into P third coordinates, before reflection.
     require(34+F(".735")+F(".5")+F(".049")*F(".735") < 36, "seed radius")
     require(36+6*F(".42") < 40, "ground radius")
     require((2*(-box(40).sq()/2048).exp()).lo > S*F(".85"), "height")
