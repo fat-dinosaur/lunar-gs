@@ -107,7 +107,10 @@ def compute():
     ids={r["case"] for r in bad}
     rays=keyed("products","case")
     require(len(rays)==384 and {k for (k,),r in rays.items() if int(r["obstructed"])}==ids, "R123")
-    require({k for k, in keyed("stop","case")}==stop and len(stop)==342, "stop")
+    guard=keyed("stop","case")
+    require({k for k, in guard}==stop and len(stop)==342, "stop")
+    require(all(guard[k,]["why"]==scores[k,"strict"]["why"] for k in stop), "stop reasons")
+    require({guard[k,]["why"] for k in ids}=={"risk"}, "attenuated stops outside risk stage")
     truth=keyed("truth","case","target")
     require(len(truth)==3*len(stop) and set(truth)=={(k,t) for k in stop for t in ("joint","pct","mm")},
             "R124")
