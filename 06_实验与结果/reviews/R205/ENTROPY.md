@@ -1,6 +1,6 @@
 # 反查式 (18) · 分布、条件熵和极限
 
-审查 [R197 第 435–582 行](../R197/main.tex#L435-L582)。固定任意有限族 $x_i\in\mathbb R^d$，不同于主问题中的单位向量族。令
+审查 [R197 第 435–582 行](https://github.com/fat-dinosaur/lunar-gs/blob/91deb3436059a5f51fc2d8d0db3ee4961216aef6/06_实验与结果/reviews/R197/main.tex#L435-L582)。固定任意有限族 $x_i\in\mathbb R^d$，不同于主问题中的单位向量族。令
 $$
  H(y)=\max_i(x_i\cdot y-|x_i|^2/2),\quad
  J_x=E_\gamma e^H,\quad d\nu=e^H d\gamma/J_x,\quad

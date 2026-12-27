@@ -1,10 +1,10 @@
 # 逐族、最坏与达到 · 反查式 (1)–(13)
 
-沿用 [R197 符号表](../R197/main.tex#L51-L78)。有限非空单位向量族 $A$ 可随 $c\ge1$ 改变，$G$ 为白高斯，$M=\max_i a_i\cdot G$，$V=EM,\ L=cV,\ R=P(M>c)/Q(c),\ J=E e^{cM-c^2/2}$。$Q$ 是标准正态右尾。$D_-,D_+,D$ 分别在 $L\le K$ 取 $(J-R)_+,(R-J)_+,|R-J|$ 的上确界。以下常数均与点数、维数、相关结构及非空保留集的质量无关。
+沿用 [R197 符号表](https://github.com/fat-dinosaur/lunar-gs/blob/91deb3436059a5f51fc2d8d0db3ee4961216aef6/06_实验与结果/reviews/R197/main.tex#L51-L78)。有限非空单位向量族 $A$ 可随 $c\ge1$ 改变，$G$ 为白高斯，$M=\max_i a_i\cdot G$，$V=EM,\ L=cV,\ R=P(M>c)/Q(c),\ J=E e^{cM-c^2/2}$。$Q$ 是标准正态右尾。$D_-,D_+,D$ 分别在 $L\le K$ 取 $(J-R)_+,(R-J)_+,|R-J|$ 的上确界。以下常数均与点数、维数、相关结构及非空保留集的质量无关。
 
 ## 1. 比较和随机子集
 
-[第 145–239 行](../R197/main.tex#L145-L239) 的两类近似最大函数都可直接微分。令 $s_i=e^{p z_i}/\sum_j e^{p z_j}$。异指标的二阶导数，平滑最大值给 $-p s_i s_j$，指数型平滑最大值 $F$ 给 $(1-p)F s_i s_j$。Hessian 行和分别为零和 $F_i$。后一式的方差平移导数抵消对角修正，得到 $-\sum_{ij}(d_{ij}^2)'E F_{ij}/4$。在独立的标准输入上分部积分，不必逆协方差矩阵。取 $p\to\infty$ 时族固定。相同长度时，用相关参数的高斯插值给 Lipschitz 最大值的矩母函数上界，平滑梯度为向量的凸组合。任意有限组补一坐标到同半径 $T$ 后沿该坐标减 $T$，余坐标有界且附加坐标趋零。平移不变性给出 $\log\mathcal J(x)\le w(x)$。上述比较对有限集合本身有效，不能把距离积分擅改为到凸包的距离。
+[第 145–239 行](https://github.com/fat-dinosaur/lunar-gs/blob/91deb3436059a5f51fc2d8d0db3ee4961216aef6/06_实验与结果/reviews/R197/main.tex#L145-L239) 的两类近似最大函数都可直接微分。令 $s_i=e^{p z_i}/\sum_j e^{p z_j}$。异指标的二阶导数，平滑最大值给 $-p s_i s_j$，指数型平滑最大值 $F$ 给 $(1-p)F s_i s_j$。Hessian 行和分别为零和 $F_i$。后一式的方差平移导数抵消对角修正，得到 $-\sum_{ij}(d_{ij}^2)'E F_{ij}/4$。在独立的标准输入上分部积分，不必逆协方差矩阵。取 $p\to\infty$ 时族固定。相同长度时，用相关参数的高斯插值给 Lipschitz 最大值的矩母函数上界，平滑梯度为向量的凸组合。任意有限组补一坐标到同半径 $T$ 后沿该坐标减 $T$，余坐标有界且附加坐标趋零。平移不变性给出 $\log\mathcal J(x)\le w(x)$。上述比较对有限集合本身有效，不能把距离积分擅改为到凸包的距离。
 
 原宽度赢家均值记为 $m$，并列按序，重复向量可先合并。两点计算给 $\operatorname{diam} A\le\sqrt{2\pi} V$。$V=0$ 只剩一条方向，$R=J=1$，以下用 $V>0$。对子集质量假设，令 $r=s/c,\ k=Q(1)/2,\ \lambda=kr/V$，定义
 $$
@@ -24,7 +24,7 @@ $$
 
 ## 2. 正侧的原证明
 
-[第 241–280 行](../R197/main.tex#L241-L280) 取 $u=m/|m|$，$m$ 是 $A$ 中各点的凸组合，$|a_i-u|\le2|a_i-m|$。$V$ 足够小时 $|m|>0,\ \rho_i=a_i\cdot u\ge1/2$。切向 $x_i=c(a_i-\rho_i u)$ 长度至多 $CL$，宽度至多 $L$。给定垂轴分量 $Y$，取使 $z=(c-X\cdot Y/c)/\rho$ 最小的索引。所有 $\rho_i>0$，所以对原高斯律 $R=E Q(z)/Q(c)$。该选择一般不同于指数赢家。任意子集上 $\mu_i=E[e^H\mathbf1_{\{i(Y)=i\}}]$ 的和仍至多 $\mathcal J(x_B)$，再以投影收缩和比较定理上界为 $\exp(c w(A_B))$。全体和至多 $J$。
+[第 241–280 行](https://github.com/fat-dinosaur/lunar-gs/blob/91deb3436059a5f51fc2d8d0db3ee4961216aef6/06_实验与结果/reviews/R197/main.tex#L241-L280) 取 $u=m/|m|$，$m$ 是 $A$ 中各点的凸组合，$|a_i-u|\le2|a_i-m|$。$V$ 足够小时 $|m|>0,\ \rho_i=a_i\cdot u\ge1/2$。切向 $x_i=c(a_i-\rho_i u)$ 长度至多 $CL$，宽度至多 $L$。给定垂轴分量 $Y$，取使 $z=(c-X\cdot Y/c)/\rho$ 最小的索引。所有 $\rho_i>0$，所以对原高斯律 $R=E Q(z)/Q(c)$。该选择一般不同于指数赢家。任意子集上 $\mu_i=E[e^H\mathbf1_{\{i(Y)=i\}}]$ 的和仍至多 $\mathcal J(x_B)$，再以投影收缩和比较定理上界为 $\exp(c w(A_B))$。全体和至多 $J$。
 
 从 $z=c\rho-U/(c\rho)$ 展开 $(z+s)^2$，得到
 $$
@@ -39,7 +39,7 @@ $$
 
 ## 3. 负侧的三个不同索引
 
-[第 303–390 行](../R197/main.tex#L303-L390) 有三个容易混用的分布。
+[第 303–390 行](https://github.com/fat-dinosaur/lunar-gs/blob/91deb3436059a5f51fc2d8d0db3ee4961216aef6/06_实验与结果/reviews/R197/main.tex#L303-L390) 有三个容易混用的分布。
 
 1. $m$ 始终由原数组在未倾斜高斯下的宽度赢家定义。
 2. 截断用原数组的指数贡献，$L\ge1$ 时 (A) 取 $\delta=0$，$s=c r_0$，$r_0^2=(8/k)(V/c)\log(1/V)$。损失至多 $k^{-1} e^L V^4$，因为保留赢家时最大值不变。$L<1$ 不截断。空集时直接结束。$V>v_0$ 的负侧只用 $J\le e^L\le v_0^{-2}e^L V^2$。
@@ -60,7 +60,7 @@ $$
 
 ## 4. 式 (13) 的方向与余项
 
-[第 392–433 行](../R197/main.tex#L392-L433) 的切向指数赢家只给出一个越线候选，因而 $R\ge R_I\ge E_\gamma Q(z)/Q(c)$。写 $d_i=1/\rho_i-1,\ B_i=c^2d_i(1+d_i),\ S=U+B_i=X\cdot Y-c^2d_i$。则 $0\le B_i\le|X|^2$，$z=c-S/c$，
+[第 392–433 行](https://github.com/fat-dinosaur/lunar-gs/blob/91deb3436059a5f51fc2d8d0db3ee4961216aef6/06_实验与结果/reviews/R197/main.tex#L392-L433) 的切向指数赢家只给出一个越线候选，因而 $R\ge R_I\ge E_\gamma Q(z)/Q(c)$。写 $d_i=1/\rho_i-1,\ B_i=c^2d_i(1+d_i),\ S=U+B_i=X\cdot Y-c^2d_i$。则 $0\le B_i\le|X|^2$，$z=c-S/c$，
 $$
  (c^2-z^2)/2=H+c^2d_i^2/2-S^2/(2c^2).
 $$
@@ -112,7 +112,7 @@ $$
 
 ## 7. 下界达到和最坏预算
 
-[第 584–637 行](../R197/main.tex#L584-L637) 固定 $c,L>0$，令 $N_n$ 为独立标准正态的最大值，$m_n=EN_n$。$N_n$ 在共同概率空间上几乎处处趋无穷，减第一项后非负递增，故 $m_n\to\infty$。取 $r_n=L/(c m_n)$，对充分大 $n$ 有 $r_n<1$。令
+[第 584–637 行](https://github.com/fat-dinosaur/lunar-gs/blob/91deb3436059a5f51fc2d8d0db3ee4961216aef6/06_实验与结果/reviews/R197/main.tex#L584-L637) 固定 $c,L>0$，令 $N_n$ 为独立标准正态的最大值，$m_n=EN_n$。$N_n$ 在共同概率空间上几乎处处趋无穷，减第一项后非负递增，故 $m_n\to\infty$。取 $r_n=L/(c m_n)$，对充分大 $n$ 有 $r_n<1$。令
 $$
  a_i=\sqrt{1-r_n^2}\,e_0+r_n e_i,\quad
  M_n=\sqrt{1-r_n^2}\,G_0+r_n N_n .

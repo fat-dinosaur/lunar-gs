@@ -18,12 +18,12 @@ $$
 
 |原稿定位|建议保留的短证或限定|
 |---|---|
-|[式 (6)–(7)](../R197/main.tex#L223-L239)|写明 $t=\pm1/L$ 时指数上界 $1+\eta+\eta/L$，负缩放使用高斯反射。|
-|[正侧积分](../R197/main.tex#L262-L279)|写出 $(sb-b^2/2)_+\le s|b|$，保留 $b=0$ 时的 $Q(c)/\phi(c)$。|
-|[式 (10)](../R197/main.tex#L371-L390)|补零质量后，对原子集先取与保留集的交，再用距离比较和宽度单调性。|
-|[式 (12)–(13)](../R197/main.tex#L395-L418)|标出 $S=X\cdot Y-c^2d_i$，说明有符号项先积分再舍弃。|
-|[式 (15)–(18)](../R197/main.tex#L454-L557)|明确只对固定分区下的高斯密度乘归一化指数权用热流证明。可写联合密度比 $w_{B(y)}(g)/p_{B(y)}$，使边缘、条件独立及两熵相减可直接核查。|
-|[逼近族](../R197/main.tex#L586-L616)|可写 $D_-(c,L)\ge[e^L-Q(c-L/c)/Q(c)]_+$。固定 $L$ 时括号内未必为正。|
+|[式 (6)–(7)](https://github.com/fat-dinosaur/lunar-gs/blob/91deb3436059a5f51fc2d8d0db3ee4961216aef6/06_实验与结果/reviews/R197/main.tex#L223-L239)|写明 $t=\pm1/L$ 时指数上界 $1+\eta+\eta/L$，负缩放使用高斯反射。|
+|[正侧积分](https://github.com/fat-dinosaur/lunar-gs/blob/91deb3436059a5f51fc2d8d0db3ee4961216aef6/06_实验与结果/reviews/R197/main.tex#L262-L279)|写出 $(sb-b^2/2)_+\le s|b|$，保留 $b=0$ 时的 $Q(c)/\phi(c)$。|
+|[式 (10)](https://github.com/fat-dinosaur/lunar-gs/blob/91deb3436059a5f51fc2d8d0db3ee4961216aef6/06_实验与结果/reviews/R197/main.tex#L371-L390)|补零质量后，对原子集先取与保留集的交，再用距离比较和宽度单调性。|
+|[式 (12)–(13)](https://github.com/fat-dinosaur/lunar-gs/blob/91deb3436059a5f51fc2d8d0db3ee4961216aef6/06_实验与结果/reviews/R197/main.tex#L395-L418)|标出 $S=X\cdot Y-c^2d_i$，说明有符号项先积分再舍弃。|
+|[式 (15)–(18)](https://github.com/fat-dinosaur/lunar-gs/blob/91deb3436059a5f51fc2d8d0db3ee4961216aef6/06_实验与结果/reviews/R197/main.tex#L454-L557)|明确只对固定分区下的高斯密度乘归一化指数权用热流证明。可写联合密度比 $w_{B(y)}(g)/p_{B(y)}$，使边缘、条件独立及两熵相减可直接核查。|
+|[逼近族](https://github.com/fat-dinosaur/lunar-gs/blob/91deb3436059a5f51fc2d8d0db3ee4961216aef6/06_实验与结果/reviews/R197/main.tex#L586-L616)|可写 $D_-(c,L)\ge[e^L-Q(c-L/c)/Q(c)]_+$。固定 $L$ 时括号内未必为正。|
 
 ## 原文证据及依赖
 
