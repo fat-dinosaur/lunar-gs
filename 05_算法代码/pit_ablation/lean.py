@@ -126,11 +126,14 @@ def batch_inputs(batch):
 def standalone(batch, method):
     t0 = perf_counter()
     cells = batch_inputs(batch)
+    ti = perf_counter()
     fr = frames(batch[0], method)
+    tf = perf_counter()
     obs = np.column_stack([fit.pixels(fr, p) for p in batch])
     losses = np.empty((len(fit.DEPTH), len(batch)))
-    timing = np.zeros(4)
-    timing[0] = perf_counter()-t0
+    timing = np.zeros(5)
+    timing[0] = ti-t0+perf_counter()-tf
+    timing[4] = tf-ti
     for i, depth in enumerate(fit.DEPTH):
         t = perf_counter()
         ops = [prepare(f, depth, batch[0].shape, method) for f in fr]

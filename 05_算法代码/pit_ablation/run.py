@@ -72,7 +72,7 @@ def equal(a, b, stats):
     stats["max_matrix_delta"] = max(stats["max_matrix_delta"], err)
 
 
-def fit_group(batch, audit, *, detailed):
+def fit_group(batch, audit, *, detailed, width):
     """No group/label access. detailed only adds diagnostics and the height comparator."""
     cells = lean.batch_inputs(batch)
     pair = batch[0]
@@ -81,10 +81,16 @@ def fit_group(batch, audit, *, detailed):
     methods = lean.METHODS if detailed else MAIN
     curves = {m: {key: np.empty((len(fit.DEPTH), len(batch))) for key in FIELDS} for m in methods}
     positions = []
+    padded = {m: np.empty_like(curves[m]["loss"]) for m in MAIN if width and m != "tangent"}
     minimal = {m: lean.frames(pair, m) for m in methods} if detailed else {}
     for k, d in enumerate(fit.DEPTH):
         ops = fit.design(fr, pair, d)
         inspect = detailed and d in (-1., 0., 3.)
+        if detailed:
+            const = vstack([o.gauss.base*.5 for o in ops]).tocsr()
+            control = fit.solve(const, np.full((const.shape[0], 1), .2))
+            check(control["loss"][0] < 1.e-18, "constant profile")
+            audit["flat_loss_max"] = max(audit["flat_loss_max"], float(control["loss"][0]))
         for j, op in enumerate(ops):
             rec, brute = diag.sample(op, pair.shape, d, exhaustive=inspect)
             positions.append(dict(index=k, view=j+1, **rec))
@@ -110,7 +116,20 @@ def fit_group(batch, audit, *, detailed):
                 sol = fit.solve(a, y[:, ids])
                 for key in FIELDS:
                     curves[m][key][k, ids] = sol[key]
-    return curves, positions
+                if m in padded:
+                    # No extra observations. Fill only the registered six positions.
+                    rhs = np.zeros((len(y), width), order="F")
+                    slots = np.arange(6)*(width//12)+(width//2)*int(obs.law == "ls")
+                    rhs[:, slots] = y[:, ids]
+                    padded[m][k, ids] = fit.solve(a, rhs)["loss"][slots]
+    return curves, positions, padded
+
+
+def check_width(g, width, padded, curves, tab):
+    same = {m: sum(digest(loss[:, j]) == tab[g, *s, m]["curve_sha"]
+                   for j, s in enumerate(SCAN)) for m, loss in padded.items()}
+    delta = max(diag.maxabs(curves[m]["loss"]-p) for m, p in padded.items())
+    return dict(group=g, width=width, per_method=len(SCAN), matched=same, max_delta=delta)
 
 
 def finish(g, curves, tab, audit):
@@ -192,18 +211,23 @@ def run(trial):
     tab = reference()
     audit = dict(archive_sha_lf=sha256(FILE.read_bytes().replace(b"\r\n", b"\n")).hexdigest(),
                  max_archive_delta=dict.fromkeys(("depth", *FIELDS), 0.), max_matrix_delta=0.,
-                 fixture=diag.fixture(), spectra=[], brute=[], empty_range=[1681, 0],
+                 fixture=diag.fixture(), flat_loss_max=0., spectra=[], brute=[], width_checks=[],
+                 empty_range=[1681, 0],
                  normal_bound_max=dict.fromkeys(MAIN, 0.),
                  curve_total=dict.fromkeys(lean.METHODS, 0), curve_same=dict.fromkeys(lean.METHODS, 0))
     clock = dict(input_and_hash_s=[], fit_with_checks_s=[],
-                 order=["total_s", "setup_s", "geometry_s", "photometry_s", "solve_s"])
+                 order=["total_s", "pack_s", "geometry_s", "photometry_s", "solve_s", "frames_s"])
     rows, geometry = [], []
     for g in range(1 if trial else 8):
         t = perf_counter()
         batch = inputs(g, tab)
         clock["input_and_hash_s"].append(perf_counter()-t)
         t = perf_counter()
-        curves, positions = fit_group(batch, audit, detailed=g == 0)
+        width = {0: 24, 4: 12}.get(g, 0)
+        curves, positions, padded = fit_group(batch, audit, detailed=g == 0, width=width)
+        if width:
+            audit["width_checks"].append(check_width(g, width, padded, curves, tab))
+            print("padding check", audit["width_checks"][-1], flush=True)
         rows.extend(finish(g, curves, tab, audit))
         geometry.extend(dict(group=g, **rec) for rec in positions)
         clock["fit_with_checks_s"].append(perf_counter()-t)
@@ -219,6 +243,12 @@ def run(trial):
     if trial:
         print(audit["max_archive_delta"], audit["max_matrix_delta"], audit["fixture"])
         return {}
+    check({(r["group"], r["law"], r["rotate"], r["noise"], r["world"]) for r in rows} ==
+          {(g, *s) for g in range(8) for s in SCAN}, "input keys")
+    check({(r["group"], r["view"], r["index"]) for r in geometry} ==
+          set(product(range(8), (1, 2), range(33))), "geometry keys")
+    check(all(np.isfinite(v) for r in rows+geometry for v in r.values() if not isinstance(v, str)),
+          "nonfinite audit values")
     agg = summarize(rows, geometry)
     print("worlds", agg["worlds"], flush=True)
     return {"predictions.csv": rows, "locations.csv": geometry, "checks.json": audit,
@@ -240,6 +270,10 @@ def compare(x, y):
 
 
 def save(objects, record):
+    if record:
+        for key, obj in objects.items():
+            check(not (HERE/key).exists(), "record exists")
+            json.dumps(obj, allow_nan=False)
     for name, obj in objects.items():
         path = HERE/name
         if record:
