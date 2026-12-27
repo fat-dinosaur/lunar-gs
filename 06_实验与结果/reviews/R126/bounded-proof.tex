@@ -1,0 +1,205 @@
+% Optional replacement of the proof of edge:fixed, edge.tex lines 681--838.
+\begin{proof}
+Write \(P=(2/\pi)\log R\). All estimates below are uniform for
+\(0<t=R\delta\le C\) as \(R\to\infty\). We may assume \(\delta<1\).
+
+\emph{A finite interpolation formula.}
+For \(N\in\{R,2R\}\) and real data \(d_1,\ldots,d_N\), let
+\(G_d(x)=\sum_{0<|n|\le N}d_n\sin(\pi(x-n))/(\pi(x-n))\),
+where \(d_{-n}=-d_n\) and removable values are understood.
+We first construct a real odd interpolant \(J_Nd\in X_B\) with
+\[
+ \|J_Nd-G_d\|_\infty\le K_C t^2\|d\|_\infty,\qquad
+ \|J_Nd\|_\infty\le (P+K_C)\|d\|_\infty .
+\]
+Set \(m=N-1,\ c=\cos\delta,\ s_j=\cos(j\pi/m)\),
+\(\theta_j=\arccos(cs_j)\), \(0\le j\le m\).
+Let \(\ell_j\) be the Lagrange polynomials at the \(s_j\).
+For \(w>1\) the sign of \(\ell_j(w)\) is \((-1)^j\).
+Interpolation of the Chebyshev polynomial \(T_m\) thus gives
+\(\sum_j|\ell_j(w)|=T_m(w)\) for \(w\ge1\), including the endpoint.
+For \(0\le u\le\delta\) replace \(\sin(x(\pi-u))\) by
+\[
+ D_x(u)=\sin u\sum_{j=0}^m
+       \ell_j(\cos u/c)\,\frac{\sin(x(\pi-\theta_j))}{\sin\theta_j}.
+\]
+Indeed \(\sin(n(\pi-u))/\sin u\) is a polynomial of degree
+\(n-1\) in \(\cos u\), with the value at \(u=0\)
+understood by continuity. Hence the replacement is exact for
+\(1\le n\le N\) at \(x=n\). The frequencies are in
+\([\delta,\pi-\delta]\) and \(\sin\theta_j\ge\sin\delta\), so
+\[
+ |D_x(u)|\le T_m(\sec\delta)
+   =\cosh(m\operatorname{arcosh}(\sec\delta))=O_C(1)
+\]
+on the entire real axis. Here
+\(\operatorname{arcosh}(\sec\delta)=\int_0^\delta\sec v\,dv\).
+With \(Y(\xi)=2\sum_{n=1}^N d_n\sin(n\xi)\), set
+\[
+ (J_Nd)(x)=\frac1\pi\int_0^B Y(\xi)\sin(x\xi)\,d\xi+
+          \frac1\pi\int_0^\delta Y(\pi-u)D_x(u)\,du .
+\]
+Undoing the replacement gives \(G_d\) by integrating the product
+of two sines. The error estimate follows from
+\(|Y(\pi-u)|\le N(N+1)u\|d\|_\infty\).
+Separating a nearest integer in the cardinal sum and summing the
+reciprocal distances on both sides costs at most
+\((1+2\pi^{-1}\sum_{j=1}^{2N+1}(j-1/2)^{-1})\|d\|_\infty\).
+This gives the second estimate.
+
+\emph{The reference profile.}
+For \(n\ne0\) put \(w_n=\operatorname{sgn}(n)
+ \min(1,(2-|n|/R)_+)\), and set \(w_0=0\).
+Take \(d_n=(-1)^{n-1}w_n\) for \(1\le n\le 2R\).
+Write \(G=G_d\), \(g_0=J_{2R}d\) and
+\[
+ H(z)=-\frac1\pi\sum_{0<|n|\le2R}\frac{w_n}{z-n},
+ \qquad G(z)=\sin(\pi z)H(z).
+\]
+We need
+\begin{align}
+ g_0(x)&=\frac2\pi\log_+\!\frac{R}{1+|x|}\sin(\pi x)+O_C(1)
+                  &&(x\in\mathbb R),\label{edge:ref}\\
+ |H(z)|&=O(1)
+                  &&(|\operatorname{Re}z|\ge R/2,\
+                     \operatorname{dist}(z,\mathbb Z)\ge1/2).\label{edge:far}
+\end{align}
+Here \(\log_+ v=\max(0,\log v)\).
+For \(0\le x\le R/2\), omit a nearest integer \(k\) in the
+first of the sums of \(1/(n-x)\) and \(1/(n+x)\), \(1\le n\le R\).
+With \(h_0=0\) and \(h_j\) the harmonic numbers, these sums are
+\(h_{R-k}-h_{\max(0,k-1)}+O(1)\) and \(h_{R+k}-h_k+O(1)\).
+Moving \(x\) to \(k\) costs a convergent sum of inverse squares.
+Both equal \(\log(R/(1+x))+O(1)\). The taper and the omitted
+term after multiplication by the sine cost \(O(1)\).
+
+For \(z=x+iy\) in \eqref{edge:far}, write \(z=k+r\) with \(k\)
+a nearest integer to \(x\). Replace \(w_{k\pm j}\) by \(w_k\)
+for \(1\le j\le R/4\), at total cost \(O(1)\) since the local
+weight differences are at most \(j/R\). The paired sum is bounded by
+\[
+ 2|r|\sum_{j\ge1}(3j^2/4+y^2)^{-1}=O(1).
+\]
+The distant terms cost \(O(1)\) by absolute values. The central
+term is bounded under the distance constraint or, on the real
+axis, after multiplication by the sine. This proves both estimates
+by symmetry and the bound for \(J_{2R}d-G\).
+
+\emph{Upper bound.}
+Let \(S_a(z)=\sqrt{a^2-z^2}\) be positive on \((-a,a)\), with
+cuts on the exterior real rays. Squaring gives
+\(|y|\le\operatorname{Re}S_a(x+iy)\le\sqrt{a^2+y^2}\).
+Take \(a=R+\sqrt R\) and the lower boundary value
+\(F(x)=\exp(-\delta S_a(x-i0))\). It has modulus at most one,
+is real in \([-a,a]\), and \(F(-x)=\overline{F(x)}\).
+Its distributional Fourier support is contained in
+\((-\infty,-\delta]\). Indeed, for a smooth compactly supported
+test function with frequencies above \(-\delta+c_0\), \(c_0>0\),
+shift the pairing with its Fourier transform down by \(iY\).
+The analytic factor is bounded by \(e^{-\delta Y}\), and two
+integrations by parts give an \(L^1\) bound
+\(O((1+Y)^2e^{(\delta-c_0)Y})\) for the shifted transform.
+The shift may start just below the real line, passing to the
+boundary by dominated convergence.
+
+Choose a nonnegative even Schwartz kernel \(\psi\) of mass one
+with spectrum in \([-1,1]\) by squaring and normalizing a real
+even Schwartz function of half the bandwidth. Then
+\(W(x)=\operatorname{Im}(e^{i\pi x}(\psi*F)(x))\) is real odd
+and has norm at most one. Its spectrum lies in \([\pi-1,B]\)
+and its reflection. Put \(\epsilon_R=\int_{|u|>\sqrt R}\psi(u)\,du
+=O(R^{-3})\). For \(|x|\le R\) the convolution truncated to
+\(|u|\le\sqrt R\), normalized by \(1-\epsilon_R\), is real
+and lies in \([e^{-\delta a},1]\). Denote it by \(b(x)\).
+Hence \(W(x)=b(x)\sin(\pi x)+O(\epsilon_R)\) there.
+Subtract \(J_R((W(n))_{n=1}^R)\) from \(W\) to obtain \(U\) with zero
+samples. The cost in uniform norm is \(O_C(\epsilon_R\log R)\).
+
+Set \(D=P/(1+e^{-\delta a})\). The coefficient of the sine
+in \eqref{edge:ref} lies in \([0,P]\), and its distance from
+\(Db(x)\) is at most \(D\) because \(P-De^{-\delta a}=D\).
+Outside the sample interval \(g_0=O_C(1)\) and
+\(\|U\|_\infty\le1+O_C(\epsilon_R\log R)\).
+Thus \(g_0-DU\) interpolates with norm at most
+\(D+O_C(1)=P/(1+e^{-t})+O_C(1)\).
+
+\emph{A lower bound by direct subtraction of the poles.}
+For real \(f\in X_b\) we use
+\begin{equation}\label{edge:cosh}
+ |f(x+iy)|\le\|f\|_\infty\cosh(by).
+\end{equation}
+For a nonzero \(f\) normalize its norm to one. A smooth frequency cutoff
+equal to one near \([-b,b]\) and supported in
+\([-b-\epsilon,b+\epsilon]\) gives by convolution an entire
+extension bounded by \(C_\epsilon(1+|y|)^2 e^{(b+\epsilon)|y|}\)
+by two integrations by parts. Apply the maximum principle on upper
+half-disks to \(T_n(f(z))e^{in(b+2\epsilon)z}/(1-i\sigma z)\).
+First let the radius tend to infinity, then \(\sigma,\epsilon\)
+tend to zero, to get \(|T_n(f(z))|\le e^{nby}\) for \(y\ge0\).
+Writing \(2f(z)=v+v^{-1}\), \(|v|\ge1\), and using
+\(2T_n(f(z))=v^n+v^{-n}\) gives \(|v|\le e^{by}\) as \(n\to\infty\).
+Reflection finishes the proof of \eqref{edge:cosh}.
+
+Put \(A=R+1/2,\ h=R^{3/5},\ a_*=\sqrt{A^2+h^2}\),
+\(T(z)=S_{a_*}(z)-h\). Use the domain
+\[
+ \Omega_*=\{\operatorname{Re}T>0\}
+          =\{x+iy: |x|<A\sqrt{1+y^2/h^2}\}.
+\]
+Indeed the two descriptions agree by squaring, and the cuts and
+branch points lie outside the closure. If \(g\in X_B\) is any odd
+interpolant of norm \(M\), the function
+\[
+ V(z)=e^{\delta T(z)}\frac{g(z)}{\sin\pi z}-H(z)
+       +\frac1\pi\sum_{0<|n|\le R}
+          \frac{\operatorname{sgn}(n)(e^{\delta T(n)}-1)}{z-n}
+\]
+is holomorphic in this domain. The residues at the nonzero sample
+points cancel exactly, and oddness removes the pole at zero.
+
+On the boundary \(|x|=A+d\), where \(0\le d\le Ay^2/(2h^2)\).
+For \(|y|<1/2\) and \(R\) large, \(d<1/2\) and the squared distance
+to the integers is at least \(1/4-d+y^2\ge1/4\). For larger
+\(|y|\) this distance bound is automatic. Also
+\[
+ |\sin\pi z|^2=\cosh^2(\pi y)-\sin^2(\pi d)
+   \ge\cosh^2(\pi y)(1-O(R^{-2/5}))
+\]
+because \(y^4/\cosh^2(\pi y)\) is bounded.
+The first term of \(V\) therefore has modulus at most
+\((1+O(R^{-2/5}))M\) by \eqref{edge:cosh}, and \(H\) is bounded by
+\eqref{edge:far}. For \(1\le n\le R\),
+\[
+ 0\le e^{\delta T(n)}-1\le K_C\delta\sqrt{A^2-n^2}
+                   \le K_C\sqrt{(A-n)/R}.
+\]
+The last sum in \(V\) costs at most
+\(K_C R^{-1/2}\sum_{n=1}^R(A-n)^{-1/2}=O_C(1)\).
+
+For fixed \(R\), going to infinity in this domain forces
+\(|y|\to\infty\). Since \(\operatorname{Re}T\le |y|+a_*\),
+\eqref{edge:cosh} makes \(V\) bounded there. Apply the maximum
+principle to \(V/(1+\sigma S_{a_*})\) on the domain cut by
+disks of increasing radius. The denominator has modulus at least
+one and tends to infinity on the circular arcs for fixed \(\sigma>0\).
+Then send \(\sigma\downarrow0\). Thus
+\(|V(1/2)|\le(1+O(R^{-2/5}))M+O_C(1)\).
+
+At \(s=1/2\), \(H(s)=P+O(1)\). In the last sum of \(V\) the weight
+\(e^{\delta T(n)}-1\) may be replaced by \(e^{\delta T(s)}-1\)
+at cost \(O_C(1)\), since
+\[
+ \delta |T(n)-T(s)|=\frac{\delta(n^2-s^2)}
+ {S_{a_*}(s)+S_{a_*}(n)}=O_C(n^2/R^2)
+\]
+and the denominators in the sum are comparable to \(|n|\).
+The terms of \(H\) with \(|n|>R\) cost only \(O(1)\) here. Hence
+\[
+ V(s)=e^{\delta T(s)}(g(s)-P)+O_C(1),\qquad
+ e^{\delta T(s)}P\le(e^{\delta T(s)}+1+O(R^{-2/5}))M+O_C(1).
+\]
+Dividing, using \(\delta T(s)=t+O_C(R^{-2/5})\) and
+\(P R^{-2/5}=O(1)\), gives the desired lower bound.
+Finally \(M_R/P\to1\) for bounded t by \eqref{edge:max},
+so \(M_R/M_R^{\rm alt}\to1+e^{-\tau}\) when \(t\to\tau\).
+\end{proof}
