@@ -2,6 +2,16 @@
 
 [预登记](../../protocols/E040_东向亮差.md) · [开发记录](../../records/E040/README.md)。在项目工作树根目录使用 PowerShell 7、py312 和单线程。全流程离线。
 
+## 统一命令
+
+在项目根目录按下节设置单线程后运行，使用空目录或上次相同内容的目录。
+
+```powershell
+& 'D:\conda\miniconda3\Scripts\conda.exe' run --no-capture-output -n py312 python -B tools/lunar.py reproduce E040 --out local/rehearsal/E040/replay
+```
+
+从公开逐窗分位数重算判据。75 行是 15 窗各 5 个位移，每档 59,535 对，主判据分母为 15 窗。输出目录保留清单中的 windows.csv，另写字节相同的 trials.csv 供统一命令核对，别名不属于原清单。 这里只执行公开回放，不读观测缓存。入口先核对原清单及其输入、输出散列，保持预登记和原证据字节不变。
+
 ## 公开复核
 
 ```powershell
