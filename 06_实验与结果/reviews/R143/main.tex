@@ -1,0 +1,525 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert_\infty}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\MM}{\mathcal M}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\sinc}{sinc}
+\title{A transition constant for interpolation on a finite block\\
+at and above the Nyquist bandwidth}
+\author{R143 \quad Independent working proof}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We obtain matching bounds to additive $o(1)$ for the worst
+interpolation norm on consecutive integers. For window radius $R$
+and bandwidth $\pi+h$, the effective excess bandwidth in the
+logarithmic formula is $h+(2/\pi R)\log\log R$. A variable phase
+provides both a linear operator and an alternating residue test.
+The latter uses a different data array for different windows.
+The proof includes odd data, complex scalars and the closed critical
+endpoint. We make no claim of priority.
+\end{abstract}
+
+\section{Statement and proof strategy}
+Let $X_B$ consist of bounded continuous functions on $\R$ with
+distributional Fourier support in $[-B,B]$, with Fourier phase
+$e^{-ix\xi}$. Use either real or complex scalars throughout.
+For an integer $R$ let $T_R$ restrict to $I_R=\{-R,\ldots,R\}$.
+The two costs are
+\[
+ M_R(B)=\sup_{\norm d\le1}\inf_{\substack{g\in X_B\\T_Rg=d}}\norm g,
+ \qquad L_R(B)=\inf_{\substack{E\text{ linear into }X_B\\ T_RE=I}}
+                 \|E\|_{\infty\to\infty}.
+\]
+The output norm is on the whole real axis. A superscript $\mathrm o$
+requires both the data and their extensions to be odd about zero.
+All logs are natural. Write
+\[
+ \ell=\log\log R,\qquad
+ \HH(s)=\frac2\pi\left(\log\frac1s+\gamma+\log8\right)\quad(s>0),
+\]
+where $\gamma$ is Euler's constant.
+
+\begin{theorem}\label{thm}
+For every sequence $R\to\infty$, $h=h_R\ge0$ with $h\to0$,
+each of $M_R,L_R,M_R^{\mathrm o},L_R^{\mathrm o}$ satisfies
+\begin{equation}\label{eq:answer}
+ \boxed{\displaystyle
+ \MM_R(\pi+h)=\HH\left(h+\frac{2\ell}{\pi R}\right)+o(1).}
+\end{equation}
+\end{theorem}
+It suffices to give a real linear upper bound for unrestricted data
+and a lower bound from real odd data, allowing arbitrary extensions.
+Indeed, real parts preserve real data. A real linear extension with
+cardinal functions $e_n$ has norm $\sup_x\sum_n|e_n(x)|$, unchanged
+under complexification. The odd part of an extension preserves odd
+data without increasing the norm.
+
+We first work uniformly for $0\le Rh\le C\ell$, $C$ fixed.
+Put $D=R/\ell$. With fixed $\alpha>0$ and $A$ comparable to $R$,
+use the phase
+\begin{equation}\label{eq:phase}
+ \Phi(z)=hz+\alpha\ell\,b_A(z),\qquad
+ b_A(z)=\artanh(z/A)=\tfrac12\operatorname{Log}\frac{A+z}{A-z}.
+\end{equation}
+Use the principal logarithm with cuts on the exterior real rays.
+The fractional linear map preserves the upper and lower half-planes,
+so $|\Im b_A|<\pi/2$, with the sign of $\Im z$.
+The absolute imaginary part on the exterior banks is $\pi/2$.
+The price of a numerator oscillating with this phase is
+$e^{\alpha\pi\ell/2}$, to be compared to $\log R=e^\ell$.
+The reciprocal oscillation in the lower bound receives the inverse
+factor. The central derivative is $h+\alpha\ell/A$. We approach
+$A=R$ and $\alpha=2/\pi$ from opposite sides in the two arguments.
+
+\section{Auxiliary identities}
+Use $\sinc t=\sin(t)/t$, including its removable value.
+For $N\ge2$ put $s_N=\pi/N$. We need the sharp identity
+\begin{equation}\label{eq:grid}
+ \sup_{x\in\R}\sum_{n\in\Z}
+   |\sinc(\pi(x-n))\sinc(s_N(x-n))|
+ =C_N:=\frac1N\sum_{r=0}^{N-1}\csc\frac{(r+1/2)\pi}{N}
+ =\HH(s_N)+o(1).
+\end{equation}
+For $0<x<1$, group $n$ modulo $N$ and use the partial fractions
+$\sum_{k\in\Z}(v-k)^{-2}=\pi^2\csc^2(\pi v)$.
+The resulting expression is
+\[
+  \frac{\sin(\pi x)}{N}\sum_{r=0}^{N-1}\csc\frac{\pi(x+r)}N.
+\]
+Set
+$t=\pi(1/2-x)/N$, $t_r=(r+1/2)\pi/N$. The last sum with its
+prefactor is $N^{-1}\sum_r\cos(Nt)/\sin(t_r-t)$.
+Each summand before division by $N$ equals
+$(-1)^r\sin(N(t-t_r))/\sin(t-t_r)$.
+Expanding the sine quotient, the coefficient at
+$|k|\le N-1$, $k\equiv N-1\pmod 2$, is
+\[
+ N^{-1}\sum_r(-1)^r e^{-ikt_r}
+       =\frac{1}{N\cos(k\pi/(2N))}>0.
+\]
+The maximum is at $t=0$. Integer $x$ give one.
+For the asymptotic subtract
+$(1/v+1/(1-v))/\pi$ from $\csc(\pi v)$ on $0<v<1$.
+The remainder extends continuously and has integral
+$(2/\pi)\log(2/\pi)$. The subtracted terms contribute
+$(2/\pi)(\log N+\gamma+2\log2)+o(1)$ by harmonic summation.
+This proves \eqref{eq:grid}. In particular the truncated double
+sinc series with $N=\lceil\pi/h\rceil$ gives
+\begin{equation}\label{eq:gridupper}
+ L_R(\pi+h)\le\HH(h)+o(1)\qquad(h>0,\ h\to0)
+\end{equation}
+without any condition on $R$. The spectral support follows by
+writing each sinc as an average of exponentials.
+
+For $\norm d\le1$ write $a_n=(-1)^n d_n$ and
+\[
+ G(z)=\sum_{n\in I_R}d_n\sinc(\pi(z-n))
+   =\frac{\sin\pi z}{\pi}\sum_{n\in I_R}\frac{a_n}{z-n}.
+\]
+It interpolates exactly, has bandwidth $\pi$, and has norm
+$O(\log R)$ by separating a nearest integer. Also, for $f\in X_B$,
+\begin{equation}\label{eq:growth}
+ |f(x+iy)|\le \norm f e^{B|y|}.
+\end{equation}
+Indeed, convolving with the inverse transform of a smooth cutoff
+equal to one near the closed band and supported within distance
+$\delta$ gives an entire representative with bound
+$C_\delta \norm f(1+|y|)^2 e^{(B+\delta)|y|}$ by two integrations
+by parts. In the upper half-plane apply the maximum principle on
+half-disks to $f(z)e^{i(B+2\delta)z}/(1-i\sigma z)$.
+Let the radius tend to infinity, then $\sigma,\delta\downarrow0$.
+The lower half-plane follows by reflection.
+
+\section{Upper bound by a variable phase}\label{sec:upper}
+Fix $0<\epsilon<1/2$, $0<\alpha<2/\pi$ and $A=(1+\epsilon)R$.
+Constants may depend on $C,\epsilon,\alpha$.
+For real data define in the lower half-plane
+\begin{equation}\label{eq:carrier}
+ F(z)=\frac1\pi\sum_{n\in I_R}a_n
+        \frac{1-\sinc(\Phi(z)-\Phi(n))}{z-n}.
+\end{equation}
+All apparent poles inside $(-A,A)$ are removable. The function
+there is real. We claim
+\begin{equation}\label{eq:carrierbound}
+ |F(x+iy)|\le K_R e^{h|y|}\quad(y<0),\qquad
+ K_R=O\big((1+\log\ell)e^{\alpha\pi\ell/2}\big)=o(\log R).
+\end{equation}
+For $|\Re z|\le(1+3\epsilon/4)R$ the derivative of $\Phi$
+has modulus at most $H=O(1/D)$, by
+$b_A'(z)=A/(A^2-z^2)$, also on the segment from $n$ to $z$.
+Use
+\[
+ |1-\sinc w|\le e^{|\Im w|}\min(2,|w|^2/6),
+\]
+obtained by integrating $1-\cos(sw)$ over $0\le s\le1$.
+The exponential is at most $e^{h|y|+\alpha\pi\ell/2}$.
+After removing it, the terms with $|z-n|\le D$ cost
+$O(\sum |z-n|/D^2)=O(1)$. The rest cost $O(1+\log(R/D))$
+by reciprocal summation, counting those with $|x-n|\le D$
+separately. Outside the stated strip all denominators are
+$\gtrsim_\epsilon R$, giving the same bound.
+
+On the real portion of this strip,
+\begin{equation}\label{eq:deriv}
+ |F'(x)|=O((1+\log\ell)/D)=o(1).
+\end{equation}
+In fact the derivative of each summand costs $O(D^{-2})$ up to
+distance $D$, by $|\sinc'(t)|\le |t|/3$ for real $t$.
+Farther away use $O(1/(D|x-n|)+1/|x-n|^2)$.
+
+Take a fixed even nonnegative Schwartz function $\psi$ of integral
+one with spectrum in $[-1,1]$, obtained by squaring and normalizing
+a real even Schwartz function of half this bandwidth. Use the
+lower boundary values of $F$ (the two cut endpoints are immaterial).
+Then
+\[
+ W(x)=\Im\big(e^{i\pi x}(\psi*F)(x)\big)
+ \in X_{\pi+h},\qquad \norm W\le K_R .
+\]
+Indeed the boundary spectrum of $F$ lies in $(-\infty,h]$.
+For a test supported in a compact subset of $(h,\infty)$ shift
+the pairing with its Fourier transform to height $-Y$.
+The transform has $L^1$ norm there at most
+$C(1+Y)^2 e^{-(h+c)Y}$ for some $c>0$ by two integrations by
+parts. Vertical edges vanish for each fixed $Y$. Start just
+below the real axis and pass to the boundary by dominated
+convergence using \eqref{eq:carrierbound}. Letting $Y$ tend to
+infinity gives zero. The convolution and modulation give support
+in $[\pi-1,\pi+h]$, with its reflection added by taking imaginary parts.
+
+Since $F$ is real on $(-A,A)$, $W(n)=O_j(K_R R^{-j})$ at every
+prescribed site for every fixed $j>0$, by the tail of $\psi$.
+Consequently
+\[
+ Ed=G-W+\sum_{n\in I_R}W(n)\sinc(\pi(\,\cdot-n))
+\]
+is an exact real linear extension and the last term has norm
+$o(1)$. For $|x|\ge(1+\epsilon/2)R$, $|G(x)|=O_\epsilon(1)$,
+so $|Ed(x)|=o(\log R)$, well below the target bound.
+For $|x|\le(1+\epsilon/2)R$ the derivative estimate
+\eqref{eq:deriv} and the convolution tail at $\epsilon R/4$ give
+$\psi*F=F+o(1)$ uniformly. Thus here
+\begin{equation}\label{eq:local}
+ Ed(x)=\sum_{n\in I_R} d_n \sinc(\pi(x-n))
+                     \sinc(\Phi(x)-\Phi(n))+o(1).
+\end{equation}
+
+On this interval and all segments to prescribed sites,
+$\Phi'\asymp 1/D$ and $|\Phi''|=O(\ell/R^2)$.
+Put $N_x=\lceil\pi/\Phi'(x)\rceil$, so that
+$0\le\Phi'(x)-s_{N_x}=O(D^{-2})$. For $|x-n|\le MD$ with
+$M=\ell^{1/4}$, replace $\Phi(x)-\Phi(n)$ by $s_{N_x}(x-n)$.
+The total absolute error is at most
+\[
+ O\left(\sum_{0<|x-n|\le MD}
+        \left(\frac{\ell |x-n|}{R^2}+\frac1{D^2}\right)\right)
+       =O(M^2/\ell+M/D)=o(1),
+\]
+by the Lipschitz bound for real sinc and the first reciprocal
+factor. The original terms at larger distances have total modulus
+$O(\sum_{|x-n|>MD}D/|x-n|^2)=O(1/M)$ by the lower derivative
+bound. Complete the absolute sum of the replacement kernel to
+the whole lattice. Equations \eqref{eq:grid} and \eqref{eq:local}
+now yield
+\begin{equation}\label{eq:up}
+ L_R(\pi+h)\le \HH\left(h+\frac{\alpha\ell}{(1+\epsilon)R}\right)+o(1).
+\end{equation}
+Here $\HH(s_{N_x})=\HH(\Phi'(x))+o(1)$ uniformly and
+$\Phi'(x)\ge\Phi'(0)$. The integer $N_x$ was used only for
+comparison and does not enter the interpolation operator.
+
+\section{A residue test in a smaller slit plane}\label{sec:res}
+For the reverse bound take fixed $0<\epsilon<1/2$,
+$\alpha>2/\pi$ and $A=(1-\epsilon)R$ in \eqref{eq:phase}.
+Let $t_j\in(-A,A)$ be the unique solution of $\Phi(t_j)=j\pi$
+for each $j\in\Z$. Define
+\begin{align*}
+ S(z)&=\sqrt{A^2-z^2},\qquad u(z)=\frac z{A+S(z)},\\
+ Q(z)&=(1-u(z)^2)^m(1+u(z)^2)^2,\qquad
+ w_j=\frac{Q(t_j)}{\Phi'(t_j)}.
+\end{align*}
+The square root is positive inside the real interval and has the
+same cuts as $b_A$. Take $m=\lfloor\eta\ell\rfloor$ for a fixed
+$\eta>0$ so small that
+\begin{equation}\label{eq:margin}
+  1+\eta\log2<\alpha\pi/2 .
+\end{equation}
+In the slit plane, $|u|^2=|(A-S)/(A+S)|<1$ and
+$1+u^2=2Au/z$ by continuation. Thus
+\begin{equation}\label{eq:Q}
+ |Q(z)|\le 4\cdot 2^m\min(1,A^2/|z|^2),\qquad
+ 0<Q(t)\le4e^{-mt^2/(4A^2)}\quad(-A<t<A).
+\end{equation}
+All the weights are positive. Uniformly in $0\le Rh\le C\ell$,
+\begin{equation}\label{eq:weights}
+ \sum_j\frac1{\Phi'(t_j)}=O(R),\qquad
+ W_*:=\sum_j w_j\gtrsim R/\sqrt\ell,\qquad
+ w_0=O(D).
+\end{equation}
+Indeed, for $j>0$ the derivative increases to the right, giving
+$1/\Phi'(t_j)\le(t_j-t_{j-1})/\pi$. For $|t|\le A/\sqrt\ell$,
+$Q(t)$ is bounded below by a positive constant,
+$\Phi'(t)\asymp 1/D$, and there are $\gtrsim\sqrt\ell$ nodes.
+
+Take any real data of norm at most one and a real extension
+$g\in X_{\pi+h}$ with $\norm g\le2\log R$. Larger norms already
+suffice for the intended lower bound. Put
+\[
+ U(z)=\frac{g(z)-G(z)}{\sin\pi z},\qquad B_*=R+1/2 .
+\]
+The poles on $I_R$ are removable. Equation \eqref{eq:growth}
+bounds $U$ by $O(\log R)e^{h|y|}$ on $|y|\ge1$ and on
+$x=\pm B_*$. The maximum principle in the intervening rectangle
+gives $|U|\le O(\log R)$ on $|x|\le B_*,\, |y|\le1$.
+This also holds up to $|y|\le D$ there because $hD\le C$.
+In particular, Cauchy's estimate gives
+\begin{equation}\label{eq:shift}
+ \sup_{|x|\le A+1}|U'(x)|=O(\log R/D)=o(1).
+\end{equation}
+
+\begin{lemma}\label{lem:res}
+Uniformly for these data and extensions,
+\[
+ \left|\sum_{j\in\Z}(-1)^j w_j U(t_j)\right|=o(W_*).
+\]
+\end{lemma}
+\begin{proof}
+Integrate
+\[
+ \mathcal F(z)=\frac{U(z)Q(z)}{\sin\Phi(z)}.
+\]
+There are no nonreal zeros of the denominator, by the sign of
+$\Im\Phi$. Inside $(-A,A)$ the residues are exactly the summands.
+Their series converges absolutely by \eqref{eq:weights}.
+
+For fixed $R$ take a square $|x|,|y|<X$, $X>2R$, keeping only
+the part where $|x|< B_*$ or $|y|>1$. This excludes every
+possible remaining pole of $U$. Slit the real axis from $A$ to
+$B_*$ and from $-B_*$ to $-A$, retaining both banks.
+Remove small disks at the two branch points with common radius
+$\rho\downarrow0$ chosen by $\Phi(A-\rho)=\pi(k+1/2)$,
+$k\to\infty$. On $|z-A|=\rho$ the real part of $\Phi$ differs
+from this value by $O_R(\rho)$, since
+$\Re b_A(z)=\frac12\log(|A+z|/|A-z|)$.
+The same holds with opposite sign at $-A$. Thus the denominator
+on the small arcs has modulus at least $1/2$ eventually.
+The arcs contribute zero in the limit, since $U,Q$ are bounded
+there for fixed $R$. Bank integrals can first be taken just off
+the cut and passed to their continuous one-sided limits away
+from these disks. These contours enclose a finite set of poles
+before passage to the limit.
+
+On the banks $|\Im b_A|=\pi/2$. On the short vertical segments
+$|x|=B_*$, $|y|\le1$ and the wings $|x|\ge B_*$, $|y|=1$,
+\[
+ |\Im b_A|\ge\pi/2-O_\epsilon(1/R)
+\]
+by the distances to the branch points and the formula for $b_A'$.
+In particular $|\sin\Phi|\ge\sinh|\Im\Phi|$ supplies a factor
+comparable from below to
+$\exp(h|y|+\alpha\pi\ell/2-O_\epsilon(\ell/R))$.
+By \eqref{eq:Q}, the combined integral over these parts is at most
+\[
+ O_\epsilon\left(R\log R\,2^m
+          e^{-\alpha\pi\ell/2+O_\epsilon(\ell/R)}\right)
+       =o(R/\sqrt\ell)
+\]
+by \eqref{eq:margin}. The outer square pieces vanish as
+$X\to\infty$ for fixed $R$. In fact $|z|>A$ implies
+$|\Im b_A|\ge\pi/4$ off the cuts since the real part of
+$(A+z)/(A-z)$ is negative. The exponential in the bound for
+$U$ is canceled and $Q=O_R(X^{-2})$. Now apply the residue theorem
+and \eqref{eq:weights}. This argument works also for $h=0$.
+\end{proof}
+
+Fix $0<q<1$ so close to one that
+\[
+ -\eta\log(1-u(qA)^2)>3 .
+\]
+The value $u(qA)=q/(1+\sqrt{1-q^2})$ is independent of $R$.
+Hence
+\begin{equation}\label{eq:tail}
+ \sum_{|t_j|>qA} w_j=O(R e^{-3\ell}),\qquad
+ \sum_j w_j(t_j/A)^2=O(R/m)=o(W_*).
+\end{equation}
+For the first estimate use monotonicity of $|u|$ and the first
+sum in \eqref{eq:weights}. For the second, use
+\eqref{eq:Q} and $\sup_{v\in\R}v^2e^{-mv^2/4}=O(1/m)$.
+The retained interval may be very close to the cut endpoints,
+but $q$ stays fixed. Only the residue \emph{sum} is truncated.
+The factor $e^{-3\ell}$ pays for a full $O(\log R)$ error.
+
+\section{An odd array with the required local peaks}\label{sec:data}
+Choose another fixed $q'$ with $q<q'<1$ and let $J$ be the
+largest index with $t_J\le q'A$. For $1\le j\le J$ put
+\[
+ x_j=\lfloor t_j\rfloor+1/2,\qquad
+ x_{-j}=-x_j,\qquad x_0=1/2.
+\]
+For positive integers $n$ in $(x_j,x_{j+1})$, $0\le j<J$,
+set $a_n=(-1)^j$. Set all remaining positive samples and
+$a_0$ to zero and extend oddly. Put $d_n=(-1)^n a_n$.
+The spacings in this compact portion of the phase are comparable
+to $D$ and $J=O(\ell)$. Thus the construction is inside $I_R$
+for large $R$. Even when $t_j$ is integral the jump is made
+at a half-integer and no sample at that crossing is lost.
+Only the central sample is set to zero within the array.
+
+\begin{lemma}\label{lem:peaks}
+At each retained node $|t_j|\le qA$, set
+$D_j=\pi/\Phi'(t_j)$. Uniformly,
+\begin{equation}\label{eq:peaks}
+ (-1)^{j+1}\frac{G(x_j)}{\sin\pi x_j}
+   =\HH(\Phi'(t_j))+o(1)+O(1)\mathbf 1_{\{j=0\}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First, the sum of $a_n$ over any interval of integers is $O(D)$.
+The unrounded positive block lengths $t_{k+1}-t_k$ decrease
+with $k$ and are $O(D)$. Alternating sums of complete blocks
+therefore cost $O(D)$, rounding costs $O(J)=o(D)$, and two
+partial blocks cost $O(D)$. Reflection gives the full assertion.
+
+For the local calculation temporarily set $a_0=-1$. This places
+a jump at $x_0=1/2$ and makes the adjacent blocks
+$(x_{-1},x_0)$ and $(x_0,x_1)$ opposite. For every retained $j$
+the two sides, after multiplication by $(-1)^{j+1}$ and the
+denominator sign, now both begin positive and then alternate.
+Fix an integer $K\ge2$. For $1\le k\le K$ all required
+neighbours are present for large $R$ because $q'>q$. On the
+fixed larger interval $\Phi'\asymp 1/D$ and
+$|\Phi''|=O(\ell/R^2)$, so
+\[
+ |x_{j\pm k}-x_j|=kD_j+O_{q',C,\alpha,\epsilon}(k^2 D/\ell+1).
+\]
+This follows by Taylor expansion at $t_j$, with an $O(1)$
+rounding error. In particular the relative errors tend uniformly
+to zero for fixed $K$. On either side of $x_j$, through $K$
+complete blocks, the signed reciprocal sum is
+\[
+ \log D_j+\gamma+2\log 2+
+ \sum_{k=1}^{K-1}(-1)^k\log\frac{k+1}{k}+o_K(1).
+\]
+Indeed the reciprocal distances start at $1/2$, and the partial
+sum through an integral distance $l$ is
+$\sum_{r=0}^{l-1}(r+1/2)^{-1}=\log l+\gamma+2\log2+O(1/l)$.
+Beyond these blocks the interval-sum bound and summation by
+parts give $O(D/(KD_j))=O(1/K)$ uniformly as $R\to\infty$.
+First send $R$ to infinity, then $K$ to infinity.
+The alternating sum of log ratios tends to $\log(2/\pi)$,
+since its exponential through $2l$ terms is
+$\prod_{k=1}^{l}(2k-1)(2k+1)/(2k)^2$ by pairing, and the
+product tends to $2/\pi$ by Wallis' formula. Multiplying by $2/\pi$ for the two sides
+and the cardinal denominator gives $\HH(\pi/D_j)$.
+Restoring $a_0=0$ changes the result by $1/(\pi |x_j|)$,
+which is $O(1/D)$ except for $j=0$. This proves the lemma.
+\end{proof}
+
+For any admissible real $g$ with norm at most $2\log R$ use
+\eqref{eq:shift} to evaluate $U$ at the rounded points.
+Because $|\sin\pi x_j|=1$, Lemma~\ref{lem:peaks} gives
+\[
+ (-1)^j U(t_j)\ \ge\
+ \HH(\Phi'(t_j))-\norm g-o(1)-O(1)\mathbf 1_{\{j=0\}}
+ \qquad (|t_j|\le qA).
+\]
+The denominator $\sin\pi z$ is used to move the \emph{correction}
+by half a lattice spacing, never the interpolant $g$ on its own.
+On the retained nodes,
+\[
+ 0\le\log\frac{\Phi'(t_j)}{\Phi'(0)}
+       \le -\log(1-t_j^2/A^2)=O_q(t_j^2/A^2).
+\]
+Multiply by $w_j$, sum, and divide by $W_*$. The loss at zero is
+$O(w_0/W_*)=o(1)$. The derivative variation costs $o(1)$ by
+\eqref{eq:tail}. Both the omitted $U$ terms and the omitted
+central comparison value cost at most
+$O(R e^{-3\ell}\log R/W_*)=o(1)$.
+Applying Lemma~\ref{lem:res} proves
+\begin{equation}\label{eq:low}
+ M_R^{\mathrm o}(\pi+h)
+   \ge\HH\left(h+\frac{\alpha\ell}{(1-\epsilon)R}\right)-o(1).
+\end{equation}
+No periodic continuation or change of allowed endpoint is involved.
+
+\section{Passing to the limits}\label{sec:limits}
+Write $\kappa=2/\pi$. For $0\le Rh\le C\ell$ the estimates
+\eqref{eq:up} and \eqref{eq:low} sandwich the answer.
+For every fixed $c>0$,
+\[
+ |\HH(h+c\ell/R)-\HH(h+\kappa\ell/R)|
+       \le \kappa |\log(c/\kappa)|.
+\]
+First take $R\to\infty$ with the auxiliary constants fixed.
+Then approach $\alpha=\kappa$ from the respective sides and
+send $\epsilon\downarrow0$. This gives \eqref{eq:answer}
+uniformly in this range, including $h=0$.
+
+For $Rh/\ell\to\infty$ use \eqref{eq:gridupper}.
+For a lower bound fix $T>0$ and take
+\[
+ R'=\left\lfloor T h^{-1}\log\log(1/h)\right\rfloor .
+\]
+Eventually $R'\le R$, since $1/h<R$ and $Rh/\ell\to\infty$.
+Also $\ell'=\log\log R'\sim\log\log(1/h)$ and
+$R'h/\ell'\to T$. The costs are nondecreasing with the
+window radius at fixed bandwidth, by padding data with zeros
+and restricting the interpolation requirement. This also
+works for odd data and linear maps. Thus
+\[
+ \MM_R(\pi+h)\ge \MM_{R'}(\pi+h)
+   =\HH(h)-\kappa\log(1+\kappa/T)+o_T(1).
+\]
+Send $T\to\infty$. In this range $\HH(h)$ differs from
+the right-hand main term of \eqref{eq:answer} by $o(1)$.
+Every sequence of ratios has a bounded subsequence or a
+subsequence tending to infinity, and the argument applies to
+every subsequence. This proves Theorem~\ref{thm}.
+
+\begin{corollary}
+At zero excess bandwidth the constant term inside the braces is
+$\gamma+\log(4\pi)$:
+\[
+ \MM_R(\pi)=\frac2\pi\big(\log R-\log\log\log R
+                                    +\gamma+\log(4\pi)\big)+o(1).
+\]
+For positive $h\to0$ one has
+\begin{equation}\label{eq:gap}
+ \HH(h)-\MM_R(\pi+h)
+   =\frac2\pi\log\left(1+\frac{2\log\log R}{\pi Rh}\right)+o(1).
+\end{equation}
+In particular transfer of the full-grid constant to additive $o(1)$
+holds if and only if $Rh/\log\log R\to\infty$.
+\end{corollary}
+
+For completeness, the full-grid formula $\HH(h)+o(1)$ itself
+follows by using the finite-block lower bound at
+$R=\lceil h^{-2}\rceil$, padding with zeros. For the upper bound
+use the double sinc sum of \eqref{eq:grid} with
+$N=\lceil\pi/h\rceil$. For each fixed $h$ this converges locally
+uniformly by the inverse-square tail. The uniform bound on its
+partial sums permits passage against Schwartz tests, hence the
+closed spectral constraint. The even kernel preserves oddness.
+
+\paragraph{Context.}
+This argument uses the cardinal and growth ideas recorded in R128
+and R132 and the double sinc computation in R137. The periodic
+array in R137 may admit additional modes exactly at a closed
+endpoint. Our lower bound uses changing block lengths and weights
+on all the phase zeros inside the cuts. It applies to the worst
+array problem and gives no lower bound for that specified array.
+All statements concern one-dimensional noiseless interpolation.
+\end{document}
