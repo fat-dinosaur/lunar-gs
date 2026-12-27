@@ -1,0 +1,330 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=30mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathbb D}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_\infty}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\Lip}{Lip}
+\title{What can directional error bounds certify\\ about the amplitude of a terrain update?}
+\author{Research note R129 \quad$\cdot$\quad working proof}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An update can improve two global errors while attenuating terrain
+detail. We ask what can be inferred from simultaneous linear bounds
+on an unknown detail vector and an interval for its norm.
+One unmeasured direction suffices to replace the annulus by
+a convex radius constraint without changing the worst case.
+We derive conic tests for a prescribed gain in metres, characterize
+both orientations, and give a converse to an obstruction for a
+continuous family of certificates.
+The result is deterministic conditional on the inequalities.
+An adversarial vector in this set need not arise from the observation
+process.
+\end{abstract}
+
+\section{Information after observing a grid}
+Let $E$ be a finite dimensional real Euclidean space,
+$u\in E$ an unknown signal, $q$ a baseline and $v=Vw$ an update.
+All quantities except the signal and its functionals can be fixed
+after observing the data, provided the bounds used below hold
+simultaneously. Set
+\[
+ r=\|u\|,\qquad B_q=\frac{u^\top q}{r},\qquad
+ J=u^\top v,\qquad p=q+v/2,\qquad G=r^2-u^\top p .
+\]
+For $r>0$ the signed change in alignment is $J/r$.
+We ask for a reduction in absolute amplitude error
+\[
+ \Delta=|B_q-r|-|B_{q+v}-r|\ge \eta,\qquad \eta>0 .
+\]
+At $r=0$ define $\Delta=0$. For $r>0$, the identity
+$|s+t|-|s-t|=2\operatorname{sgn}(st)\min(|s|,|t|)$ gives
+\begin{equation}\label{eq:clip}
+ r\Delta=\operatorname{sgn}(JG)\min(|J|,2|G|).
+\end{equation}
+First require aligned amplitude to increase, as in E027.
+For $r>0$ a positive gain threshold then holds exactly when
+$J\ge\eta r$ and $G\ge\eta r/2$.
+At a zero threshold this equivalence can fail since $J=0$ gives
+zero improvement even for negative $G$.
+
+Write
+\[
+ P=\{x\in E:A^\top x\ge a\},\qquad
+ \mathcal U=\{u\in P:l\le\|u\|\le U\},\qquad 0\le l\le U,\quad 0<U<\infty .
+\]
+Inequalities are componentwise. Assume $\mathcal U\ne\varnothing$,
+$\operatorname{rank} A<\dim E$ and $v\in\operatorname{range}A$.
+Columns of $A$ represent measured linear functionals.
+Dependent columns and equalities written as opposite inequalities
+are allowed. The rank condition supplies an unmeasured direction
+in the \emph{actual signal space}. We need no restriction on $q$.
+
+\section{An exact test in the original units}
+Define, for $c\in E$,
+\[
+ D(c)=\min_{x\in P,\ \|x\|\le U} c^\top x,\qquad
+ m_\eta(p)=\min_{\substack{x\in P,\ l\le s\le U\\\|x\|\le s}}
+             \{s^2-\eta s/2-p^\top x\}.
+\]
+Both optimizations have compact convex feasible sets.
+
+\begin{theorem}\label{thm:test}
+The assertion $J\ge0$ and $\Delta\ge\eta$ for every
+$u\in\mathcal U$ is equivalent to
+\begin{equation}\label{eq:test}
+ D(v)\ge\eta U,\qquad m_\eta(p)\ge0 .
+\end{equation}
+If the orientation is free, the alternative pair
+\begin{equation}\label{eq:negative}
+ D(-v)\ge\eta U,\qquad D(p)\ge U^2+\eta U/2
+\end{equation}
+is also allowed. In particular, one of the two pairs has to
+hold uniformly over the set.
+The exact dual values are
+\begin{align}
+ D(c)&=\sup_{z\ge0}\{a^\top z-U\|c-Az\|\},\label{eq:alignment}\\
+ m_\eta(p)&=\sup_{z\ge0}\left\{a^\top z+
+     \min_{l\le s\le U}\big[s^2-s(\|p+Az\|+\eta/2)\big]\right\}.
+ \label{eq:meter}
+\end{align}
+Each constraint uses its own dual vector. The minimizing radius
+in \eqref{eq:meter} is $(\|p+Az\|+\eta/2)/2$ clipped to $[l,U]$.
+\end{theorem}
+\begin{proof}
+Take $x\in P$ with $\|x\|\le s$. Choose $0\ne h\in\ker A^\top$
+and orient it so $p^\top h\ge0$.
+The ray $x+\lambda h$, $\lambda\ge0$, reaches the sphere of radius
+$s$. This preserves every measured inner product, including
+$v^\top x$, and can only increase $p^\top x$.
+Thus every value of $J$ on the ball intersected with $P$ occurs
+on the outer sphere, where the required magnitude is largest.
+This image is an interval. If it contains zero, neither a uniform
+positive gain nor either pair of tests is possible, including
+when $0\in\mathcal U$. Otherwise its sign is fixed.
+For the positive sign, complete at each $s$ to obtain the exact
+minimum of $G-\eta r/2$ as $m_\eta(p)$. For the negative sign
+we need $p^\top u\ge r^2+\eta r/2$. Complete at $U$ using the
+opposite orientation of $h$ to minimize the left side while
+maximizing the right side. This proves the two assertions.
+
+For the dual formulas write either problem as minimizing a
+continuous convex function $f(y)$ over a compact convex set $K$
+with additional inequalities $a-A^\top x\le0$, where $x$ is
+the vector component of $y$. For $a\in\R^m$ the set
+\[
+ \{(a-A^\top x,f(y)):y\in K\}+\R_+^{m+1}
+\]
+is closed by compactness and convex by convexity of $f$.
+A point $(0,\beta)$ with $\beta$ strictly below the optimum
+admits strict separation from this set. The separating coefficients
+are nonnegative by upward closure. The last is positive by
+feasibility, so normalize it to one. The remaining vector $z$
+gives $\min_K [f(y)+z^\top(a-A^\top x)]>\beta$.
+Letting $\beta$ increase to the optimum and using weak duality
+gives equality of values. Minimizing the linear term on a ball
+of radius $U$ or $s$ gives \eqref{eq:alignment} and \eqref{eq:meter}.
+\end{proof}
+
+For computation one can avoid a search over the radius. We have
+\[
+ \max_{l\le s\le U}(sd-s^2)
+ =\min_{\alpha,\beta\ge0}
+ \left[\tfrac14(d+\alpha-\beta)^2-\alpha l+\beta U\right].
+\]
+Complete the square after adding
+$\alpha(s-l)+\beta(U-s)$. Equality holds with
+$\alpha=(2l-d)_+$ and $\beta=(d-2U)_+$.
+The left hand side is nondecreasing in $d$. Introducing
+$d\ge\|p+Az\|+\eta/2$ therefore gives a second-order cone
+description of finite witnesses. Each orientation can be solved
+separately. Strictly positive dual margins suffice to certify a
+gain. A supremum of zero may require a limit.
+
+\paragraph{Why the rank matters.}
+Take $A=V=e_1$ in $\R^2$, $a=1$, $w=1$, $q=0$, $l=1$, $U=2$.
+The scalar $J$ can be one even at radius two.
+The largest uniform gain is $1/2$, since $u_1\le r$ and
+$2r^2-u_1\ge u_1$. Dropping the second coordinate changes the
+answer to one, since $u\in[1,2]$ lies on the positive real axis.
+The first test in \eqref{eq:test} would still cap the gain at
+$1/2$. It can be conservative without a free direction.
+
+\paragraph{Why a supremum matters.}
+Let $A=V=e_1$ in $\R^2$, $q=e_2$, $a=l=U=w=\eta=1$.
+Only $u=e_1$ is possible and the gain is one.
+The expression under the second supremum is
+$z+1/2-\sqrt{(z+1/2)^2+1}$, strictly negative at each
+finite $z$ but tending to zero. Requiring a finite nonnegative
+witness would reject this boundary case.
+
+\section{A converse for the continuous safeguard}
+Let $L=l^2$. Drop the upper radius for this section and assume
+$P\ne\varnothing$. For an unnormalized midpoint margin define
+\[
+ m(p)=\inf_{\substack{u\in P\\\|u\|\ge l}}
+       (\|u\|^2-p^\top u).
+\]
+\begin{proposition}\label{prop:barrier}
+Under the rank condition of Theorem~\ref{thm:test},
+\begin{align}
+ m(p)
+ &=\min_{x\in P}\big[\max(L,\|x\|^2)-p^\top x\big]\label{eq:primal}\\
+ &=\sup_{z\ge0,\ 0<\theta\le1}
+    \left[(1-\theta)L+a^\top z-\frac{\|p+Az\|^2}{4\theta}\right].
+ \label{eq:gap}
+\end{align}
+In particular, $m(q)\le0$ if and only if there is an $x\in P$
+satisfying
+\begin{equation}\label{eq:barrier}
+ \|x-q/2\|\le\|q\|/2,\qquad q^\top x\ge L.
+\end{equation}
+With a finite upper radius the same geometric test holds after
+intersecting with $\|x\|\le U$.
+\end{proposition}
+\begin{proof}
+Complete $x$ at radius $\max(l,\|x\|)$ along an unmeasured
+direction, increasing $p^\top x$ if needed.
+This proves \eqref{eq:primal}, whose minimum exists by coercivity.
+Every expression on the right of \eqref{eq:gap} is a lower bound
+by completing a square.
+For a minimizer $x_*$, convex optimality for the continuous
+function $\max(L,\|x\|^2)-p^\top x$ on the polyhedron gives
+\[
+ p+Az_*=2\theta x_*,\qquad z_*\ge0,\qquad
+ z_*^\top(A^\top x_*-a)=0 .
+\]
+Here $\theta$ is the weight on the active quadratic,
+zero below $L$, one above $L$ and in $[0,1]$ at equality.
+These conditions follow from the convex hull of the active
+gradients and the normal cone generated by the negative active
+constraint normals. The square is tight when $\theta>0$.
+When $\theta=0$, $p+Az_*=0$ and the same value follows by
+holding $z_*$ fixed and sending $\theta$ to zero from above.
+Completing the square in $\|x\|^2-q^\top x\le0$ gives
+\eqref{eq:barrier}. The finite case follows by the same completion
+within the ball.
+\end{proof}
+
+The result concerns a continuous family. If $A=V$ and $a$ lists
+the lower bounds for the original alignment columns, then
+\eqref{eq:gap} is precisely the unrestricted witness formula
+underlying the E027 midpoint test before numerical padding.
+An obstruction of the form used in R125 is thus also necessary
+for a nonpositive optimum at the baseline, allowing non-strict
+inequalities. For $p=q+v/2$,
+\[
+ m(p)\le m(q)-\tfrac12\inf_{x\in P}v^\top x .
+\]
+With finite $U$ the corresponding subtraction is $D(v)/2$.
+Thus search refinement cannot remove a baseline obstruction
+while retaining positive guaranteed alignment.
+Dropping $U$ changes the problem. With $A=V=e_1$ in $\R^2$,
+$a=w=1$, $l=0$ and $q=3e_2$, the vector $e_1+1.5e_2$
+satisfies \eqref{eq:barrier}. With $U=1$ only $e_1$ remains
+and the actual gain is one.
+Without a finite upper radius a uniform positive gain in metres
+is impossible for $v\in\operatorname{range} A$, since an
+unmeasured ray leaves $J$ fixed while the denominator diverges.
+
+\section{Adding error information without reusing observations}
+In the ideal arithmetic of the simulated terrain model,
+$H$ stacks the weighted residuals after local plane removal.
+Set $W=H^\top H$, $E=\operatorname{im}H$, $u=Hx$, $q=Hb$ and
+$V=HD_0$ for a physical baseline $b$ and a dictionary $D_0$.
+Overlapping positive-weight $5\times5$ windows have a common
+affine nullspace. A grid that is affine on every window must
+have the same plane on neighbours, since their intersection
+contains three noncollinear points. Connectivity gives
+$\dim E=65^2-3=4222$.
+
+Let $Q_i$ be either symmetric positive semidefinite loss operator
+used for elevation or for differences of local means.
+Both annihilate global planes. For each physical direction $d_j$
+the column
+\[
+ c_{ij}=H W^\dagger Q_i d_j\in E
+ \quad\text{satisfies}\quad
+ c_{ij}^\top Hx=d_j^\top Q_i x .
+\]
+Indeed $Q_i d_j$ is orthogonal to $\ker H$. This lift is invalid
+without the nullspace condition. Write $C_i=(c_{ij})_j$.
+If $s_{ij}$ bounds $d_j^\top Q_i(x-b)$ from below,
+append $C_i$ to $A$ and $s_{ij}+d_j^\top Q_i b$ to the
+corresponding thresholds. Include $V$ and its original alignment
+bounds. With five update columns there are at most fifteen
+constraint normals, so many free directions remain.
+For $D_0 w$ the exact worst guaranteed decrease of loss $i$ is
+\begin{equation}\label{eq:risk}
+ 2\big[D(C_iw)-q^\top C_iw\big]-w^\top D_0^\top Q_iD_0 w .
+\end{equation}
+This follows by expanding the quadratic and completing to radius
+$U$ without changing $C_i^\top u$. Constraints requiring
+\eqref{eq:risk} to exceed a fixed target are convex in $w$.
+Together with either sign branch of Theorem~\ref{thm:test},
+they give a convex design problem per orientation. Testing
+membership of the information set is a prerequisite. An empty
+set must trigger abstention rather than an improvement claim.
+
+\begin{corollary}
+Suppose the action set contains all shrinkages of each allowed
+weight and $U$ is finite. A positive uniform gain in metres
+with increasing alignment and strict improvement in both losses
+is possible if and only if
+\[
+ m_0(q)>0,\qquad \exists\,w:\quad
+ D(Vw)>0,\qquad D(C_iw)>q^\top C_iw\quad(i=0,1).
+\]
+Here $m_0$ is the finite-radius midpoint functional with $\eta=0$.
+\end{corollary}
+\begin{proof}
+Necessity follows from the two tests, the positive subtraction
+at the baseline and \eqref{eq:risk}. Conversely $m_0$ changes by
+at most $U\|\lambda Vw\|/2$ on adding $\lambda Vw/2$.
+The linear terms in \eqref{eq:risk} dominate the quadratic
+terms for sufficiently small $\lambda>0$. The alignment lower
+bound is $\lambda D(Vw)$, and introducing the gain parameter
+can lower the midpoint functional by at most $\eta U/2$.
+Choose $\eta>0$ small after choosing the step.
+\end{proof}
+Shrinking a step does not preserve preassigned positive thresholds
+such as a one-percent loss decrease or a millimetre of amplitude
+gain. Those require the full inequalities. In particular, a
+relative loss reduction with an unknown denominator requires
+additional information beyond \eqref{eq:risk}.
+
+\section{Interpretation and related work}
+The rank argument is a special case of the general use of spare
+directions in quadratic optimization. Compare the dimension
+condition in Jeyakumar and Li \cite[Theorem 2.1]{JL} and the
+epigraph approach of Wang and K{\i}l{\i}n\c{c}-Karzan
+\cite[Section 1]{WK}. The derivation here directly addresses
+the two signs of an absolute alignment change, a normalization
+in metres, and the information available in a single grid.
+We do not claim a new general duality principle.
+A worst-case vector is a witness about the stated inequalities
+alone. Additional restrictions on the signal, the observation
+or the noise may exclude it. Nor does a deterministic reduction
+turn simultaneous coverage into coverage conditional on acting.
+No empirical improvement is asserted in this note.
+
+\begin{thebibliography}{9}
+\bibitem{JL} V. Jeyakumar and G. Y. Li. Trust-region problems with
+linear inequality constraints: exact SDP relaxation, global optimality
+and robust optimization. \href{https://arxiv.org/abs/1309.3000}{arXiv:1309.3000}.
+\bibitem{WK} A. L. Wang and F. K{\i}l{\i}n\c{c}-Karzan.
+On convex hulls of epigraphs of QCQPs.
+\href{https://arxiv.org/abs/2002.01566}{arXiv:2002.01566}.
+\end{thebibliography}
+\end{document}
