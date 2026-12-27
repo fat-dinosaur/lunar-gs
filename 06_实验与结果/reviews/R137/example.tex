@@ -1,0 +1,46 @@
+\subsection*{The size of the jump for four samples per block}
+
+For $N=4$, put $u=\cos t$, $a=\cos(\pi/8)$ and $b=\sin(\pi/8)$.
+At $h=\pi/4$ the family \eqref{family} becomes
+\[
+ f_p(u)=-8pu^5+(8p+4a+4b)u^3-(p+2a+4b)u ,
+ \qquad 0\le u\le1.
+\]
+For $p=1$ the two positive stationary points are in
+$(0.3556,0.3557)$ and $(0.9303,0.9304)$, by the signs of the
+quadratic in $u^2$ given by $f_1'$. Substitution on these two
+intervals and at the endpoints gives $\norm{f_1}<1.02$.
+
+For comparison, a tighter enclosure is
+\[
+ 1.005990353438\le M_4(\pi/4)\le 1.005990353443 .
+\]
+The following rational certificate is reproducible independently
+of the search for a good coefficient. Take
+$p=0.955178342084998$ for the upper bound.
+Write the quintic on $[0,1]$ in the degree-five Bernstein basis,
+and bisect any interval whose coefficients are not all between the
+proposed bounds $\pm1.005990353443$. At each bisection use the
+left and right edges of the triangle of successive pairwise
+averages of the coefficients. Convexity gives the upper bound
+after at most 20 levels, with 39 terminal intervals. For the lower
+bound eliminate $p$ at the two values
+$u=0.358665817504176$ and $0.938999830059759$
+by the divided difference above. All displayed decimals in this
+certificate are rational numbers. For example, one can enclose
+$a,b$ to within $10^{-23}$ by successive squaring.
+An exact integer verifier is included in the companion record R139.
+
+\IfFileExists{../../visuals/endpoint/endpoint-en.pdf}{
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.97\linewidth]{../../visuals/endpoint/endpoint-en.pdf}
+\caption{Two data sets at the same endpoint, $N=4$.
+\textbf{a} The polynomial $g(x)=f_1(\cos t)$ and $H_4$ agree at
+every integer. The dotted levels mark the printed lower bound on
+the peak. \textbf{b} Reversing the data for $n<0$ gives the sequence
+in Theorem~\ref{switch}. \textbf{c} Its cardinal extension has
+opposite modulated limits. These limits force the full peak $C_4$,
+as shown in Section~\ref{repair}.}
+\end{figure}
+}{\typeout{Optional figure absent. Generate with visuals/endpoint/endpoint.py.}}

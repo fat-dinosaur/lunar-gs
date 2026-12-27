@@ -1,6 +1,6 @@
 \documentclass[a4paper,11pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,graphicx}
 \usepackage[margin=29mm]{geometry}
 \usepackage[hidelinks]{hyperref}
 \setlength{\emergencystretch}{1em}
@@ -69,7 +69,15 @@ The stated degree is \emph{at most} $p_1+q$.
 Section~\ref{finite} gives a direct counterexample for every $N\ge4$,
 without using \eqref{sharp}. The same year's note \cite{note}
 concerns a different part of \cite{B}. We refer to the printed
-statement and make no claim about priority of a correction.
+statement, also reproduced in \cite[no.~96, pp.~454--456]{collected},
+and make no claim about priority of a correction.
+
+The earlier interpolation formula \cite[pp.~1154--1156]{early}
+already exhibits the role of an extra bandwidth. The leading
+worst-case statement in \cite[p.~194, Theorem~B]{ou} concerns
+a supremum over data. It does not require that the same sequence
+be extremal up to the closed endpoint. Section~\ref{repair}
+gives a different sequence that attains this supremum exactly.
 
 \section{Reduction to an interval}\label{reduction}
 Set $t=\pi(x+1/2)/N$, $t_j=(j+1/2)\pi/N$ and
@@ -130,19 +138,38 @@ gives the last identity. In particular $A_N$ is nonnegative
 and decreasing, with $A_N(0)=C_N$.
 
 \input{finite}
+\input{example}
 \input{limit}
+\input{active}
 \input{repair}
 \begin{thebibliography}{9}
 \bibitem{B}
 S.~N.~Bernstein.
-Transfer of properties of trigonometric polynomials to entire
+The extension of properties of trigonometric polynomials to entire
 functions of finite degree (in Russian).
 \emph{Izv. Akad. Nauk SSSR Ser. Mat.} \textbf{12} (1948),
 421--444. \href{https://www.mathnet.ru/rus/im3091}{Original edition}.
 \bibitem{note}
 S.~N.~Bernstein.
-Note on the preceding paper (in Russian).
+A remark on my paper on the extension of properties of trigonometric
+polynomials to entire functions of finite degree (in Russian).
 \emph{Izv. Akad. Nauk SSSR Ser. Mat.} \textbf{12} (1948),
 571--573. \href{https://www.mathnet.ru/rus/im3097}{Original edition}.
+\bibitem{early}
+S.~Bernstein.
+\href{https://www.mathnet.ru/eng/im5258}{Sur une classe de formules d'interpolation}.
+\emph{Bull. Acad. Sci. URSS}, no.~9 (1931), 1151--1161.
+\bibitem{collected}
+S.~N.~Bernstein.
+\href{https://pyrkov-professor.ru/default.aspx?ArticleId=487&tabid=181}{Collected works},
+vol.~II (in Russian). Academy of Sciences of the USSR, 1954.
+\bibitem{ou}
+A.~Olevskii and A.~Ulanovskii.
+\href{https://www.mathnet.ru/eng/tm3958}{On irregular sampling and interpolation in Bernstein spaces}.
+\emph{Trudy Mat. Inst. Steklova} \textbf{303} (2018), 193--208.
+\bibitem{bm}
+I.~V.~Blagouchine and E.~Moreau.
+\href{https://arxiv.org/abs/2312.16657}{On a finite sum of cosecants appearing in various problems}.
+Preprint, arXiv:2312.16657, Theorem~4b.
 \end{thebibliography}
 \end{document}

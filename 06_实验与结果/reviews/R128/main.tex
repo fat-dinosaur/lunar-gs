@@ -85,7 +85,11 @@ These estimates lead to the same effective count of oscillations.
 A finite-window reconstruction problem with bounded signals
 \cite{Grue} asks for uncertainty at an unsampled point.
 Here the data are prescribed first and the peak of an extension
-is minimized. We make no assertion of priority.
+is minimized. For globally bounded lattice data, Marcun \cite[pp.~270--271]{Mar}
+studies binomial averages of translated values. Such averages are
+also closely related to a finite-difference proof of the lower
+bound. Here exterior samples may be as large as the unknown
+extension norm. We make no assertion of priority.
 
 \section{Two elementary bounds}
 Set $\sinc x=\sin(\pi x)/(\pi x)$, with value one at zero,
@@ -290,14 +294,15 @@ For use here and in the companion problem we record the spectral step.
 If $p$ is analytic on a neighbourhood of the closed disk,
 bounded by $K$ there on the disk and real on $(-1,1)$, let
 $F$ be the lower boundary value of $e^{-\delta S_A}p(u_A)$.
-Let $\psi$ be a nonnegative even Schwartz function of integral one
+Fix, independently of all data and window parameters, a
+nonnegative even Schwartz function $\psi$ of integral one
 and Fourier support in $[-1,1]$. For $0\le\delta<1$,
 \[
  W(x)=\operatorname{Im}\left(e^{i\pi x}(\psi*F)(x)\right)
  \ \in X_{\pi-\delta},\qquad \norm W\le K.
 \]
 For any integer $n$ with $|n|\le R<A$, and each $N>0$,
-$|W(n)|\le C_N K(1+A-R)^{-N}$.
+$|W(n)|\le C_{N,\psi} K(1+A-R)^{-N}$.
 \end{lemma}
 \begin{proof}
 Such a kernel is obtained by squaring and normalizing a real
@@ -322,7 +327,8 @@ the convolution can contribute an imaginary part, since $F$ is
 real on $(-A,A)$. This proves the lemma.
 \end{proof}
 
-Apply Lemma~\ref{lem:carrier} with $p=P$.
+Apply Lemma~\ref{lem:carrier} with $p=P$ and the same fixed kernel
+for all $R,t,d$.
 For $|x|\le2R$ the error in replacing $\psi*F$ by $T(x)$ is
 $O_C(1)$. Indeed $|u|<2R$ uses the approximation on the real
 segment and the variation of $T$ costs at most
@@ -362,6 +368,11 @@ On irregular sampling and interpolation in Bernstein spaces.
 English translation, \emph{Proc. Steklov Inst. Math.}
 \textbf{303} (2018), 178--192.
 \href{https://doi.org/10.1134/S0081543818080151}{DOI}.
+\bibitem{Mar}
+N.~F.~Marcun.
+\href{https://www.mathnet.ru/eng/dan29290}{Certain types of interference
+for entire functions of finite degree} (in Russian).
+\emph{Dokl. Akad. Nauk SSSR} \textbf{155} (1964), 270--272.
 \bibitem{Grue}
 K. E. Grue.
 Optimal reconstruction of bandlimited bounded signals.

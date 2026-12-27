@@ -1,0 +1,78 @@
+\section{Where the first two lobes attain the peak}\label{active}
+
+Here we specify what the two scales in the preceding section mean
+for an actual minimizer. This refinement is independent of the
+derivation of \eqref{sharp}. Use the symmetric periodic reduction,
+and write $E=C-q=\sqrt{1-y}\,[G(y)-P(y)]$, with the notation of
+\eqref{polys} and \eqref{remaining}. A lobe is a component of
+$\{t:E(t)\ne0\}$ in $[0,\pi/2]$. A point is active if $|F(t)|=M$.
+
+\begin{proposition}
+For sufficiently large $m$, the only active point in the first
+lobe is zero. The second lobe contains active points, all of which
+satisfy $Lt=(1+o(1))\sqrt{2/\log m}$.
+\end{proposition}
+
+\begin{proof}
+At an active point $|E|\ge\sqrt{M^2-1}$ and the sign of $E$ is that
+of $Fw$. Alternation and the zero count in Section~\ref{finite}
+force exactly $k$ distinct interior zeros $r_i$ in the $y$ variable.
+Each lobe contains an active point. For $b_j=\sin t_j$,
+\[
+ G(y)=\int_0^\infty\frac{d\mu(s)}{s+y},\qquad
+ d\mu(s)=\frac{1}{\pi N}\sum_j\frac{\sqrt s}{s+b_j^2}\,ds.
+\]
+This follows by substituting $s=u^2$ and using partial fractions.
+As $P$ interpolates $G$ at the $r_i$, subtraction of the interpolant
+of $(s+y)^{-1}$ under the integral gives
+\[
+ E=\sqrt{1-y}\prod_i(r_i-y)\,H(y),\qquad
+ H(y)=\int_0^\infty\frac{d\mu(s)}{(s+y)\prod_i(s+r_i)} .
+\]
+The first lobe is positive and strictly decreasing. On each later
+lobe $\log|E|$ is strictly concave in $y$. Indeed, normalizing
+the integrand of $H$ to a probability measure and putting
+$Z=1/(s+y)$ gives $(\log H)''=2\mathbb E Z^2-(\mathbb E Z)^2
+\le1/y^2$ since $0<Z\le1/y$. One factor to the left of $y$
+contributes $-1/(y-r_i)^2<-1/y^2$.
+
+Put $v_*=\sqrt{\alpha/c_0}$. The last lower bound in the preceding
+section is sharp up to $o(1)$, including at its test grid point
+$v_g=v_*+O(1/m)$. Each of its nonnegative slack terms is therefore
+$o(1)$. In particular
+\[
+ E(0)=M+o(1),\quad E(v_g/L)=-M+o(1),\quad
+ q(0)=c_0+\frac{\log c_0}{2\pi}+O(1),\qquad
+ q(v_g/L)-q(0)=-\alpha/2+o(1).
+\]
+The bound $\norm{q'''}\le L^3Q$ yields $q''(0)/L^2=-c_0+o(c_0)$.
+From \eqref{mid} and Taylor's theorem, for fixed $\lambda>0$,
+\[
+ E(\lambda v_*/L)
+ =-M+\alpha\left(\frac{\lambda^2-1}{2}-\log\lambda\right)+o(1).
+\]
+For $0\le v\le m^{-1/2}$ the last tangent in \eqref{pair} gives
+$-A_N'\ge 2N/(\sqrt m+\pi/2)^2$, whereas
+$|U_L'|+|q'|=O(L(1+Q)v)=o(L)$. Thus $E$ decreases on this interval.
+For $m^{-1/2}\le v\le2v_*$ we have $C\le c_0+O(1)$ and
+$q\ge q(0)-Qv^2/2> C$ for large $m$. Consequently the three points
+$\lambda=1-\eta,1,1+\eta$ with fixed $0<\eta<1$ are in the second
+lobe. At the two outer points $|E|$ is smaller than $M$ by a fixed
+positive amount. Strict log concavity excludes all more distant
+points of this lobe from being active.
+
+Finally put $z=Nt$ on $[0,\pi/2]$ in the $z$ variable.
+As $H_N$ is even, $A_N'(0)=-N$. Twice differentiating the tangent
+sum and summing inverse cubes of distances to its poles gives
+$|A_N''|=O(N^2)$ here. Also
+$\norm{U_L''}+\norm{q''}=O(L^2(1+Q))=o(N^2)$.
+Hence $E(t)=E(0)-z+O(z^2)$ and $F(t)=E(0)\cos z+O(z^2)$.
+Both $E$ and $F$ are nonnegative on this segment by \eqref{decomp}
+and the formula for $F$. Since $1-\cos z\ge2z^2/\pi^2$,
+$F(t)<F(0)$ for $z>0$ and large $m$. At $z=\pi/2$,
+$A_N$ has decreased by at least
+$[\cot(\pi/(4N))-\cot(\pi/(2N))]/N\ge2/\pi$
+from its last summand alone, and the change in $U_L+q$ is $o(1)$.
+Monotonicity on the first lobe excludes later active points
+there by $|F|\le\sqrt{1+E^2}$. Thus zero must be active.
+\end{proof}
