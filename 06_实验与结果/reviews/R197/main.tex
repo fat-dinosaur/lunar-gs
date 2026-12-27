@@ -1,0 +1,656 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Gaussian maxima and the Wills integral}
+\fancyhead[R]{\small Working paper}\fancyfoot[C]{\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\J}{\mathcal J}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\ga}{\gamma}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A sharp uniform error for the Wills integral\\[3pt]
+as a Gaussian tail approximation\par}
+\medskip
+{\small Working paper \quad 28 December 2026}
+\end{center}
+
+\begin{abstract}
+For a maximum of standard Gaussian variables, divide the upper tail at $c$ by
+the tail of one variable. How accurately does the Gaussian Wills integral
+at scale $c$ approximate this ratio? If $K$ bounds $c$ times the expected
+maximum, the worst absolute error is asymptotic to $e^K K^2/(2c^2)$ when
+$K\to\infty$ and $K=o(c)$. Both dimension and family size are unrestricted.
+The leading error is an overestimate by the integral. We give an exact
+criterion for uniform convergence and the limit in the transition window.
+A finite randomized coupling controls the spread of the maximizing
+vector under an exponential tilt. Its proof needs no regularity or
+existence theorem for optimal maps.
+\end{abstract}
+
+\section{Question and results}
+Let $c\ge1$ and let $A=\{a_1,\ldots,a_n\}\subset S^{d-1}$ be finite and nonempty,
+and let $G$ have standard Gaussian law $\ga_d$. This representation allows
+any jointly centered Gaussian family with unit marginal variances, including
+singular covariance matrices. Remove duplicates. Write $\phi$ for the standard
+normal density and $Q$ for its right tail. All logarithms are natural.
+We use the following notation throughout.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Definition or convention\\
+\midrule
+$M,\ V,\ L$ & $\max_i a_i\cdot G,\quad \E M,\quad cV$ respectively\\
+$R,\ J$ & $\PP(M>c)/Q(c),\quad \E\exp(cM-c^2/2)$\\
+$w(B)$ & $\E\max_i b_i\cdot G$ for a finite family $B=(b_i)$\\
+$\J(B)$ & $\E\max_i\exp(b_i\cdot G-|b_i|^2/2)$, so $J=\J(cA)$\\
+$D_-,D_+,D$ & suprema of $(J-R)_+,(R-J)_+,|R-J|$ over $cV\le K$\\
+$C,C_p$ & absolute constants, possibly depending on a displayed index $p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The suprema are over all finite dimensions and cardinalities for each $c,K$.
+Writing $B$ also for the set of its entries, completion of the square gives
+\[
+ \J(B)=\int_{\R^d}\exp\{-\pi\,\mathrm{dist}(z,B/\sqrt{2\pi})^2\}\dd z .
+\]
+In particular we take the integral over distances to a finite set itself.
+Taking its convex hull can change the answer.
+
+\begin{theorem}\label{th:budget}
+As $c\to\infty$, for any $K=K(c)\to\infty$ with $K=o(c)$,
+\begin{equation}\label{eq:asym}
+ D_-(c,K)\sim D(c,K)\sim \frac{e^K K^2}{2c^2},
+ \qquad D_+(c,K)=O(e^K K/c^2).
+\end{equation}
+For fixed $s\in\R$ and $K=2\log c-2\log\log c+s$, both $D_-$ and $D$ tend to $2e^s$ while
+$D_+$ tends to zero. For arbitrary
+$K(c)\ge0$, including oscillating budgets,
+\[
+ D(c,K)\longrightarrow0\quad\Longleftrightarrow\quad e^K K^2/c^2\longrightarrow0.
+\]
+\end{theorem}
+
+An exact averaging identity explains the comparison. Write $R(t)$ for
+the ratio at a variable threshold, keeping $A$ fixed. Integrating the
+exponential from $-\infty$ to $M$ and using Tonelli gives
+\[
+ J=\int_{\R} R(t)c\,e^{ct-c^2/2}Q(t)\dd t .
+\]
+The kernel has mass one by the single-direction case. We seek the cost
+of replacing this average by the value at the reference threshold.
+
+\newpage
+\begin{theorem}\label{th:point}
+There is an absolute $0<v_0<e^{-1}$ such that for $c\ge1$,
+\begin{align}
+ (J-R)_+ &\le C e^L V^2 &&\text{for all }A,\label{eq:neg}\\
+ (R-J)_+ &\le C e^L L/c^2 &&\text{if }V\le v_0.\label{eq:pos}
+\end{align}
+If $0<V\le v_0$ and $L\ge1$, then
+\begin{equation}\label{eq:sharp}
+ \frac{(J-R)_+}{e^L V^2}
+ \le \frac12+C\big[V^2\log(1/V)+L^{-1/7}\big].
+\end{equation}
+The coefficient $1/2$ is sharp when $V\to0$ and $L\to\infty$.
+\end{theorem}
+
+\paragraph{Quantifiers.}
+Two unit vectors at distance $\sqrt{2\pi/c}$ give $V=c^{-1/2}$ for large
+$c$, since the expected maximum of two centered Gaussian linear forms
+is their coefficient distance divided by $\sqrt{2\pi}$. Here $J\le2$ and
+the left side of \eqref{eq:sharp} tends to zero. Sharpness therefore
+requires a worst-case statement. No nesting or uniform minimum separation
+is imposed. These are results about a specified Gaussian law. They give
+no error rate for a physical sensor.
+
+\paragraph{Background and proof strategy.}
+For the nonconvex Wills comparison and the bound $\log\J(B)\le w(B)$,
+see Mourtada \cite[Proposition 3.2 and Theorem 4.1]{Mourtada}.
+The latter bound alone leaves the sign and size of the tail error open.
+We use a width estimate for randomly restricted subsets twice. First it
+controls the cost of the axial projection in the upper bound for $R$.
+Then it localizes the vectors before we expand their distances in a
+tangent plane. This expansion gives the opposite bound. Obtaining the
+factor $1/2$ requires a further estimate when $\log\J$ is close to $w$.
+
+Section~\ref{sec:center} proves that estimate by matching a finite
+partition with smooth probabilities. The construction is related to
+entropic couplings and their covariance identity
+\cite[Lemma 1]{Chewi}. It yields a trace remainder akin to the one for
+optimal transport in \cite[eq.~(20) and Lemma 8]{Cordero}.
+We use neither a limiting transport map nor a differentiability theorem
+for such maps. All estimates used below are proved here.
+
+\section{Widths and restriction to a random subset}\label{sec:width}
+
+\begin{lemma}\label{lem:width}
+The functionals $w,\J$ are translation invariant and nondecreasing
+under pairwise distance expansion. Also $\log\J(B)\le w(B)$.
+\end{lemma}
+
+\begin{proof}
+For $\J$ use the distance integral for translation invariance. For $w$
+use centering. Interpolate between independent Gaussian vectors of linear
+forms by taking their sum with coefficients $\sqrt{1-t},\sqrt t$.
+Write $C(t)$ for the covariance, $d_{ij}^2=C_{ii}+C_{jj}-2C_{ij}$.
+For $w$ apply $F=p^{-1}\log\sum_i e^{p z_i}$ to this vector.
+For $\J$ first subtract $\operatorname{diag}(C)/2$ and then apply
+$F=(\sum_i e^{p z_i})^{1/p}$, with $p>1$. The Hessian row sums
+are respectively zero and $F_i=\partial_i F$. Thus Gaussian integration
+by parts for $0<t<1$ gives, in both cases,
+\[
+ \frac{\mathrm d}{\mathrm dt}\E F
+ =-\frac14\sum_{ij}(d_{ij}^2)'\E F_{ij}\ge0
+\]
+under expansion, since the off-diagonal entries are nonpositive.
+Indeed the covariance term is $\sum C'_{ij}\E F_{ij}/2$ and the shift
+in the second case contributes $-\sum C'_{ii}\E F_i/2$.
+This calculation uses independent standard inputs, so singularity
+causes no problem. Gaussian exponential moments justify continuity
+at the endpoints and passage to $p\to\infty$.
+
+For a maximum $N$ of linear forms of norms at most $b$,
+let $G_r=rG+\sqrt{1-r^2}G'$ with $G'$ independent. Differentiating
+$\E[N(G)e^{tN(G_r)}]$ in $r$ and integrating by parts gives, for $t\ge0$,
+\[
+ \Cov(N,e^{tN})
+ =t\int_0^1\E[e^{tN(G_r)}\nabla N(G)\cdot\nabla N(G_r)]\dd r
+ \le tb^2\E e^{tN}.
+\]
+The same smooth maximum as above preserves the gradient bound.
+Integration in $t$ yields $\E e^{t(N-\E N)}\le e^{t^2 b^2/2}$,
+and expansion at zero gives $\operatorname{Var}N\le b^2$.
+This proves the claim for equal norms. In general lift each $b_i$
+to $(b_i,\sqrt{T^2-|b_i|^2})$, subtract $T$ from the last coordinate
+of every point, and let $T\to\infty$. After translation the vectors
+are bounded for the fixed finite family, so dominated convergence applies.
+\end{proof}
+
+Let $m=\E a_{i(G)}$, where $i(G)$ maximizes $a_i\cdot G$.
+Ties throughout may be settled by index. By the two-point calculation,
+$\diam A\le\sqrt{2\pi}V$. If $V=0$ only one direction remains and
+$J=R=1$. Henceforth $V>0$.
+
+\begin{lemma}\label{lem:cut}
+Put $\kappa=Q(1)/2$. Suppose fixed masses $\mu_i\ge0$ satisfy
+$\sum_{i\in H}\mu_i\le\exp((1+\delta)c\,w(A_H))$ for every nonempty
+index subset $H$, where $A_H=(a_i)_{i\in H}$ and $\delta\ge0$.
+Then for $s>0$,
+\begin{equation}\label{eq:cut}
+ \sum_{c|a_i-m|\ge s}\mu_i
+ \le\kappa^{-1}\exp\{(1+\delta)L-\kappa s^2/(2L)\}.
+\end{equation}
+In particular $\sum_i\mu_i(c|a_i-m|)^p\le C_p e^{(1+\delta)L}L^{p/2}$
+for each $p>0$.
+\end{lemma}
+
+\begin{proof}
+Take $r=s/c$, $\lambda=\kappa r/V$, and
+\[
+ D(z)=\E_G\max_i\{a_i\cdot G+\lambda(a_i-m)\cdot z\}-V .
+\]
+Keeping the original winner gives $D(z)\ge0$. For an independent
+standard normal vector $Z$, $\E D(Z)=(\sqrt{1+\lambda^2}-1)V\le
+\lambda^2 V/2$. Thus $D(Z)\le\lambda r/2$ except on a set of
+probability at most $\kappa$. On this good event the indices with
+$(a_i-m)\cdot Z\ge r$ form a subset of width at most $V-\lambda r/2$
+if nonempty. Each index with $|a_i-m|\ge r$ is selected on the good
+event with probability at least $Q(1)-\kappa=\kappa$ by the union bound.
+Average the mass bound to obtain \eqref{eq:cut}, then integrate the tail.
+\end{proof}
+
+A useful observation concerns a measurable choice $i=i(Y)$ for standard
+Gaussian $Y$ and a fixed family $x=(x_i)$. Put
+\[
+ X=x_i,\quad H=X\cdot Y-|X|^2/2,\quad
+ U=X\cdot(Y-X),\quad \dd\sigma=e^{H-L}\dd\ga .
+\]
+The measure $\sigma$ need not be a probability. For any real $t$,
+comparison with the maximum at scale $1+t$ gives
+\begin{equation}\label{eq:scale}
+ \int\exp(tU-t^2|X|^2/2)\dd\sigma
+ \le e^{-L}\J((1+t)x)\le \exp(|1+t|w(x)-L).
+\end{equation}
+In particular, if $|X|\le CL$ and $w(x)\le L+\eta$ with
+$0\le\eta\le C\min(1,L)$, taking $t=\pm1/L$ gives
+\begin{equation}\label{eq:small}
+ \int e^{|U|/L}\dd\sigma\le C,\qquad \int |U|^p\dd\sigma\le C_p L^p .
+\end{equation}
+
+\section{When the tail ratio exceeds the integral}\label{sec:positive}
+
+Assume $V\le v_0$, with $v_0$ sufficiently small throughout. Take the axis
+$u=m/|m|$, which exists since $m$ is within $\diam A$ of every $a_i$.
+Write $\rho_i=a_i\cdot u$, $x_i=c(a_i-\rho_i u)$.
+We have $|a_i-u|\le2|a_i-m|$, so $\rho_i\ge1/2$, $|x_i|\le CL$
+and $w(x)\le L$ by projection. Given the standard Gaussian component
+$Y$ perpendicular to $u$, select the index giving the least axial threshold
+\[
+ z_i=(c-x_i\cdot Y/c)/\rho_i=c\rho_i-U_i/(c\rho_i),
+ \qquad U_i=x_i\cdot(Y-x_i).
+\]
+Write $z=z_i$ at this index and use the notation of \eqref{eq:scale}.
+Then $R=\E Q(z)/Q(c)$. For any nonempty $B$ of indices,
+\[
+ \sum_{i\in B}\mu_i\le\J(x_B)\le\J(cA_B)\le e^{c w(A_B)},\qquad
+ \mu_i=\E[e^H\ind_{\{i(Y)=i\}}].
+\]
+Thus $\sum_i\mu_i\le J$, and Lemma~\ref{lem:cut} applies even though
+our index minimizes the threshold.
+
+Expanding $(z+s)^2$ gives the exact identity
+\[
+ \frac{Q(z)}{\phi(c)}
+ =e^H\int_0^\infty e^{-c\rho_i s}
+       \exp\!\left[-\frac12\left(s-\frac{U}{c\rho_i}\right)^2\right]\dd s .
+\]
+For $s\ge0$, $e^{-(s-b)^2/2}\le e^{-s^2/2}+s|b|$ by the Lipschitz
+bound for $e^{-x}$ on $x\ge0$. With $b=0$, changing variables to
+$\rho_i s$ bounds the integral by $Q(c)/(\rho_i\phi(c))$.
+The extra integral is $|U|/(c\rho_i)^3$. Since
+$\phi(c)/Q(c)\le c+1/c$ by one integration by parts, and
+$\rho_i^{-1}-1\le |a_i-u|^2$, we obtain
+\[
+ R-J\le 4\sum_i\mu_i|a_i-m|^2+
+ \frac{Ce^L}{c^2}\int |U|\dd\sigma
+ \le \frac{Ce^L L}{c^2}
+\]
+by Lemma~\ref{lem:cut} and \eqref{eq:small}. This proves \eqref{eq:pos}.
+The integral identity requires no sign restriction on $z$.
+
+\section{When the integral exceeds the tail ratio}\label{sec:negative}
+
+The next lemma isolates the only stability estimate needed for the
+sharp constant. Its proof is in Section~\ref{sec:center}.
+
+\begin{lemma}\label{lem:stability}
+For any finite family $x$, take the index maximizing
+$H=x_i\cdot Y-|x_i|^2/2$, and set $X=x_i$,
+$\dd\nu=e^H\dd\ga/\J(x)$ and $\Delta=w(x)-\log\J(x)$.
+Then
+\[
+ \E_\nu|X-\E_\nu X|\le C(\sqrt{\Delta}+\Delta).
+\]
+\end{lemma}
+
+\noindent
+Centering is essential. The single point $x_1=1$ in dimension one has
+$w=\log\J=0$ but $\E_\nu|X|=1$. Translating all points leaves the
+deficit unchanged. We will choose the axis to center the selected vector
+under precisely this law.
+
+\subsection{Localization and choice of axis}
+
+For $V>v_0$, $J\le e^L$ gives \eqref{eq:neg}. Let $0<V\le v_0$.
+When $L\ge1$ retain only the indices
+\[
+ I=\{i:|a_i-m|\le r_0\},\qquad
+ r_0^2=(8/\kappa)(V/c)\log(1/V).
+\]
+Apply Lemma~\ref{lem:cut} to the masses of the original maximizers in
+$\J(cA)$ with $\delta=0$. On retaining a maximizer its value is unchanged.
+When $L<1$ simply retain all indices. Thus for the restricted quantities
+$J_I,R_I$, interpreted as zero for the empty family,
+\begin{equation}\label{eq:discard}
+ 0\le J-J_I\le \ind_{\{L\ge1\}}\kappa^{-1}e^L V^4,\qquad R\ge R_I .
+\end{equation}
+If $I$ is empty this already suffices.
+
+For $y$ in the convex hull of $A_I$ put $u=y/|y|$, $\rho_i=a_i\cdot u$
+and $x_i=c(a_i/\rho_i-u)$. With $d_I=\diam A_I$ one has
+$|a_i-u|\le 2d_I$, so $\rho_i\ge1-2d_I^2\ge1/2$ and $|x_i|\le CL$.
+The identity
+\[
+ \frac{|x_i-x_j|^2}{c^2}=
+ \frac{|a_i-a_j|^2}{\rho_i\rho_j}
+ +(\rho_i^{-1}-\rho_j^{-1})^2
+\]
+and $|\rho_i-\rho_j|\le 2d_I|a_i-a_j|$
+(subtract $(a_i+a_j)/2$ from $u$ in the scalar product)
+show that distances relative to $cA_I$ increase by a factor between
+$1$ and $1+\delta$, where $\delta=C d_I^2$. Hence
+\begin{equation}\label{eq:eta}
+ J_I\le\J(x),\quad w=w(x)\le L+\eta,\qquad
+ \eta=\delta L\le
+ \begin{cases}
+ C V^2\log(1/V),& L\ge1,\\
+ C V^2 L,& L<1 .
+ \end{cases}
+\end{equation}
+The cutoff matters because the unlocalized product $V^2L$ need not vanish.
+
+Let $\mu_i(y)$ be the unnormalized contribution of index $i$ to $\J(x)$
+as a maximizer. These masses are continuous in $y$. Indeed use a single
+ambient standard Gaussian, ignore its axial component, and apply dominated
+convergence with envelope $\exp(CL|G|)$. The $x_i$ remain distinct, so
+at each fixed $y$ the ties have probability zero. Choose a fixed point of
+\[
+ y\longmapsto
+ \frac{\sum_{i\in I}\mu_i(y)a_i/\rho_i}{\sum_{i\in I}\mu_i(y)/\rho_i}.
+\]
+The numerator is then parallel to $u$ and its dot product with $u$
+is $\J(x)$. Thus $\sum_i\mu_i(y)x_i=0$.
+
+For completeness, apply the fixed point argument on the simplex of
+coefficients of $y=\sum p_i a_i$, writing $F(p)$ for the normalized
+coefficients on the right. On successive barycentric subdivisions label
+each vertex $p$ by an $i$ with $p_i>F_i(p)$ unless it is already fixed.
+Only indices in its face can occur. There is an odd number of fully
+labelled small simplices. Indeed, count incidences of facets carrying all
+labels except the last, modulo two. Interior facets count twice, and the
+outer count is odd by induction on the face opposite the last vertex,
+starting with a point. A small simplex contributes once if fully labelled
+and zero or twice otherwise. The mesh tends to zero since the distance between barycenters
+of nested faces of a $k$-simplex is at most $k/(k+1)$ times its diameter.
+A subsequential limit of fully labelled simplices has $p_i\ge F_i(p)$
+for all $i$, hence equality.
+
+\subsection{A second moment with its leading coefficient}
+
+Fix this axis and use Lemma~\ref{lem:stability}'s notation on the tangent
+space. In particular $\E_\nu X=0$. With $\sigma$ as in \eqref{eq:scale},
+put $q=e^{-L}\J(x)$ and $M_p=\int |X|^p\dd\sigma$. Then
+\[
+ \sigma=q\nu,\qquad q\le e^{\eta-\Delta}.
+\]
+For $L\ge1$, the masses $\mu_i$ (zero off $I$) satisfy the subset
+hypothesis of Lemma~\ref{lem:cut} by the upper distance bound and
+Lemma~\ref{lem:width}. For two independent indices $i,j$ distributed
+according to $\mu_i/\J(x)$, Jensen's inequality gives, for $p\ge1$,
+\begin{equation}\label{eq:moment}
+ M_p\le q\E|x_i-x_j|^p
+ \le 2^p(1+\delta)^p e^{-L}\sum_i\mu_i |c(a_i-m)|^p
+ \le C_p L^{p/2}.
+\end{equation}
+No lower bound on $q$ is needed. Lemma~\ref{lem:stability} now gives
+\begin{equation}\label{eq:four}
+ M_1\le C e^{\eta-\Delta}(\sqrt{\Delta}+\Delta)\le C,\qquad
+ M_4\le M_1^{4/7}M_8^{3/7}\le C L^{12/7}.
+\end{equation}
+
+For each tangent input $Y$, keep its maximizing index in $H$, and write
+\[
+ d_i=1/\rho_i-1,\quad B_i=c^2d_i(1+d_i),\quad S=U+B_i .
+\]
+Then $0\le B_i\le |X|^2=c^2d_i(2+d_i)$. For this one candidate the
+required axial threshold and the associated quadratic difference are
+\begin{equation}\label{eq:z}
+ z=c/\rho_i-X\cdot Y/c=c-S/c,\qquad
+ (c^2-z^2)/2=H+c^2d_i^2/2-S^2/(2c^2).
+\end{equation}
+In particular $R_I\ge\int Q(z)/Q(c)\dd\ga(Y)$ under the original
+tangent Gaussian law. The function
+$f(z)=\log(Q(z)/\phi(z))=\log\int_0^\infty e^{-zs-s^2/2}\dd s$
+is decreasing and convex on the entire line by H\"older's inequality.
+Its supporting line at $c$, \eqref{eq:z}, and $e^a\ge1+a$ imply
+\[
+ Q(z)/Q(c)\ge e^H\{1-S^2/(2c^2)-f'(c)S/c\}.
+\]
+Moreover $\E_\nu U=(\mathrm d/\mathrm dt)\log\J(tx)|_{t=1}\ge0$
+by distance monotonicity. Differentiation is valid by absence of ties
+and an integrable linear times exponential envelope for fixed $x$.
+Consequently $\int S\dd\sigma\ge0$. Using \eqref{eq:discard}
+and $\J(x)\ge J_I$ gives
+\begin{equation}\label{eq:loss}
+ e^{-L}(J-R)_+\le
+ \ind_{\{L\ge1\}}\kappa^{-1}V^4+\frac{1}{2c^2}\int S^2\dd\sigma .
+\end{equation}
+
+For $L<1$ we have $|X|\le CL$, so \eqref{eq:small} bounds the integral
+by $CL^2$. For $L\ge1$, use \eqref{eq:scale} at $t=\pm1$. With
+$Z=(|U|-w-|X|^2/2)_+$, this yields
+$\sigma\{Z>s\}\le2e^{\eta-s}$ for $s>0$. Therefore
+\[
+ \|S\|_{L^2(\sigma)}
+ \le w\sqrt q+\tfrac32\sqrt{M_4}+2e^{\eta/2}
+ \le (L+\eta)e^{\eta/2}+C L^{6/7}.
+\]
+Substitution in \eqref{eq:loss} proves \eqref{eq:neg} and
+\eqref{eq:sharp}. The weaker bound $M_4=O(L^2)$ from
+\eqref{eq:moment} alone suffices for \eqref{eq:neg}. The improvement
+in \eqref{eq:four} makes the coefficient of $L$ in the last norm
+at most $1+o(1)$, which accounts for the sharp upper constant.
+
+\section{A centered estimate by finite randomization}\label{sec:center}
+
+We prove Lemma~\ref{lem:stability}. Here $Y$ has law $\nu$ in $\R^d$,
+$X$ is the maximizing vector evaluated at $Y$, and $G$ has law $\ga_d$.
+Dimension zero is trivial. Let $h$ denote differential entropy, and
+$\HH(\nu\mid\ga_d)=\E_\nu H-\log\J(x)$ relative entropy. All fixed
+marginal entropies and second moments are finite by Gaussian decay.
+For \emph{any} coupling of $G,Y$, expanding a square gives
+\begin{equation}\label{eq:split}
+\begin{aligned}
+ \Delta={}&\E[\max_j x_j\cdot G-X\cdot G]
+       +\tfrac12\E|Y-G-X|^2\\
+       &+\HH(\nu\mid\ga_d)-\tfrac12\E|Y-G|^2 .
+\end{aligned}
+\end{equation}
+The first term is nonnegative. We construct couplings for which the
+last line controls the oscillation of $\E[Y\mid G]-G$. Only finite
+probability matching and Gaussian integration will be used.
+
+\subsection{An entropy estimate for the reverse conditional law}
+
+For a random vector $W$ of smooth density $p$ let
+$\mathcal I(W)=\E|\nabla\log p(W)|^2$. The densities needed here
+are standard Gaussian densities times a positive constant and a finite
+softmax weight (a normalized exponential of affine functions). For any
+$\eps>0$ we claim
+\begin{equation}\label{eq:fish}
+ h(W)\ge \tfrac d2\log(2\pi e\eps)+\tfrac12(d-\eps\mathcal I(W)).
+\end{equation}
+This is the tangent form of the classical entropy and Fisher information
+inequality. We include the heat calculation to specify the exact version
+used here. See also \cite[pp.~10--15]{Rioul} for the score and
+entropy identities.
+
+Let $N$ be an independent standard Gaussian and $W_t=W+\sqrt t\,N$.
+Differentiating the convolution in either factor identifies the score
+at $W_t$ as the conditional expectation of either $\nabla\log p(W)$
+or $-N/\sqrt t$ given $W_t$. Combine these with respective weights
+$\eps/(\eps+t)$ and $t/(\eps+t)$. Independence and Jensen give
+\[
+ 2\,\frac{\mathrm d}{\mathrm dt}h(W_t)=\mathcal I(W_t)
+ \le\frac{\eps^2\mathcal I(W)+td}{(\eps+t)^2}.
+\]
+The equality follows by differentiating the entropy integral using
+the heat equation and integrating by parts. Indeed $p$ is bounded
+below by $a e^{-b(1+|z|^2)}$ for some $a,b>0$, and $p$ and its first
+two derivatives are bounded above in absolute value by a Gaussian
+envelope. These bounds persist on compact time intervals by convolution,
+so the differentiation and the boundary terms are justified.
+Integrate to $T$, using
+$h(W_T)\ge h(\sqrt T N)=\frac d2\log(2\pi eT)$ by conditioning on $W$.
+The bound integrates to
+$d\log(1+T/\eps)+(\eps\mathcal I(W)-d)T/(\eps+T)$.
+Letting $T\to\infty$ proves \eqref{eq:fish}.
+
+\subsection{Matching a partition}
+
+Fix $0<\eps<1$. Partition the space of $Y$ into finitely many disjoint
+cells with probabilities $p_j>0$ and conditional means $y_j$. Write $B$
+for the cell label. Require $\E|Y-y_B|^2\le\eps^2$, which follows by
+first putting the tail of small second moment into one cell and then
+subdividing a large box. Choose offsets $\alpha_j$ so that
+\begin{equation}\label{eq:soft}
+ w_j(g)=\frac{\exp(y_j\cdot g/\eps+\alpha_j)}
+                 {\sum_k\exp(y_k\cdot g/\eps+\alpha_k)},
+ \qquad \E w_j(G)=p_j .
+\end{equation}
+To see existence, minimize
+$\E\log\sum_k\exp(y_k\cdot G/\eps+\alpha_k)-\sum p_k\alpha_k$.
+The objective is unchanged by a common shift. With $\max\alpha_j=0$
+it is bounded below by $-\sum p_j\alpha_j$, so sublevel sets in this
+normalization are compact. An unrestricted minimum has the stated
+gradient equations.
+
+Given $G$, draw $B$ with probabilities $w_j(G)$ and then draw $Y$
+from its original conditional law in that cell, independently of $G$
+given $B$. This preserves both marginals. Define the conditional mean
+$T(G)=\E[Y\mid G]=\sum_j w_j(G)y_j$ and the matrices
+\[
+ A_0=DT(G)=\eps^{-1}\Cov(y_B\mid G),\qquad
+ C_0=\eps^{-1}\Cov(Y\mid G)=A_0+D_0.
+\]
+The Jacobian follows by differentiating \eqref{eq:soft}. The conditional
+variance identity gives $D_0\succeq0$ and $\E\tr D_0\le\eps$.
+Each cell law has positive definite covariance by absolute continuity.
+For a fixed finite partition $C_0$ is thus bounded above and bounded
+away from singularity. Also
+\begin{equation}\label{eq:trace}
+ \E\tr A_0=\E[G\cdot T(G)]=\E[G\cdot Y]\le\sqrt{d\E|Y|^2}.
+\end{equation}
+The equality uses Gaussian integration by parts. In particular
+$\E|Y-T(G)|^2=\eps\E\tr C_0\to0$ for this fixed problem.
+
+\subsection{The entropy remainder and a rotation}
+
+Put $b_\eps=\frac d2\log(2\pi e\eps)$. Comparing each conditional
+density to the Gaussian of the same mean and covariance gives
+\[
+ h(Y\mid G)\le b_\eps+\tfrac12\E\log\det C_0
+\]
+by nonnegativity of relative entropy. In the other direction,
+$G\mid Y$ has the law of $G\mid B$ because $Y$ determines its cell.
+The conditional density given $B=j$ is $\phi_d(g)w_j(g)/p_j$, with
+score $-g+(y_j-T(g))/\eps$. The cross term vanishes on averaging first
+over $B$ given $G$. Thus the average Fisher information is
+$d+\E\tr A_0/\eps$. Applying \eqref{eq:fish} cell by cell gives
+\[
+ h(G\mid Y)\ge b_\eps+\tfrac12(d-\eps d-\E\tr A_0).
+\]
+All conditional entropies are finite, since the dependence goes through
+a finite label and both marginal entropies are finite. Subtract the
+two inequalities using $h(Y)-h(G)=h(Y\mid G)-h(G\mid Y)$. Expanding
+the Gaussian log density and using \eqref{eq:trace} yields
+\begin{align*}
+ \HH(\nu\mid\ga_d)-\tfrac12\E|Y-G|^2
+ &=\E\tr A_0-d-h(Y)+h(G)\\
+ &\ge \tfrac12\E[\tr C_0-d-\log\det C_0]
+       -\tfrac12(\eps d+\E\tr D_0).
+\end{align*}
+Consequently \eqref{eq:split} implies
+\begin{equation}\label{eq:matrix}
+ \E|Y-G-X|^2+\E[\tr C_0-d-\log\det C_0]\le 2\Delta+\eps(d+1).
+\end{equation}
+
+For $s>0$, integrating $1-1/s$ from $1$ gives
+$s-1-\log s\ge (s-1)^2/(2+2|s-1|)$. Sum over eigenvalues, bounding
+each denominator by $2+2\|C_0-\Id\|_{\HS}$, where $\HS$ denotes the
+Hilbert--Schmidt norm. By convexity of $t^2/(2+2t)$ on $t\ge0$,
+\eqref{eq:matrix} gives
+\[
+ \E\|A_0-\Id\|_{\HS}
+ \le \eps+\E\|C_0-\Id\|_{\HS}
+ \le\eps+2a+\sqrt{2a},\qquad a=2\Delta+\eps(d+1).
+\]
+For $F(g)=T(g)-g$, take an independent copy $G'$ and rotate along
+$G_t=G\cos t+G'\sin t$. The velocity is standard normal and independent
+of $G_t$. Hence
+\[
+ \E|F(G)-\E F(G)|\le\E|F(G)-F(G')|
+ \le\int_0^{\pi/2}\E|DF(G_t)\dot G_t|\dd t
+ \le \tfrac\pi2\E\|A_0-\Id\|_{\HS}.
+\]
+Finally, $X-F(G)=(X-Y+G)+(Y-T(G))$. Its mean norm is at most
+$\sqrt a+(\eps\E\tr C_0)^{1/2}$. Adding twice this bound to the
+preceding display and letting $\eps\downarrow0$ proves
+Lemma~\ref{lem:stability}. This limit is taken separately for each finite
+problem. All dimension-dependent errors disappear before any supremum
+over families is taken.
+
+\section{Sharpness and the transition window}\label{sec:window}
+
+Fix $c,L>0$. Let $N_n$ be the maximum of $n$ independent standard
+normals, with $m_n=\E N_n\to\infty$ by monotone convergence after
+subtracting the first variable. For sufficiently large $n$ set
+\[
+ r=\frac{L}{c m_n},\qquad a_i=\sqrt{1-r^2}\,e_0+r e_i,\qquad 1\le i\le n,
+\]
+using orthonormal coordinates. This has $cV=L$ exactly. By the
+exponential and variance bounds in Lemma~\ref{lem:width}'s proof,
+$r(N_n-m_n)\to0$ in mean square and
+$1\le\E e^{cr(N_n-m_n)}\le e^{c^2r^2/2}$. The common coordinate is
+independent of $N_n$. It follows that
+\[
+ J=e^{L-c^2r^2/2}\E e^{cr(N_n-m_n)}\longrightarrow e^L,\qquad
+ R\longrightarrow Q(c-L/c)/Q(c).
+\]
+In particular $D_-(c,L)$ is at least the difference of these two
+limits. There is no uniform approximation in $n$ to justify here.
+For any prescribed positive accuracy a finite family suffices at each
+$c,L$.
+
+For $0<L<c^2$, integrate $t<\phi(t)/Q(t)\le t+1/t$ from $c-L/c$
+to $c$. This gives
+\[
+ \log\frac{Q(c-L/c)}{Q(c)e^L}
+ =-\frac{L^2}{2c^2}+\theta,\qquad
+ 0\le\theta\le-\log(1-L/c^2).
+\]
+If $L\to\infty$ and $L=o(c)$, the last upper bound is $o(L^2/c^2)$.
+The limiting difference is therefore asymptotic to $e^L L^2/(2c^2)$.
+Taking $L=K$ proves the required lower bound and establishes sharpness
+in Theorem~\ref{th:point}.
+
+For $K\to\infty$ and $K=o(c)$, \eqref{eq:neg} covers $L\le K/2$
+with a contribution $O(e^{-K/2})$ relative to $e^K K^2/c^2$.
+For $K/2<L\le K$, \eqref{eq:sharp} is uniform since $V\le K/c\to0$.
+Equation~\eqref{eq:pos} bounds the positive part throughout.
+Since $D=\max(D_-,D_+)$, this proves \eqref{eq:asym}.
+
+In the stated window $e^K K^2/c^2\to4e^s$. For a general nonnegative
+budget, $e^K K^2/c^2\to0$ implies $K=o(c)$, so \eqref{eq:neg} and
+\eqref{eq:pos} imply $D\to0$ (use $e^K K\le e$ for $K\le1$).
+Conversely, if $e^K K^2/c^2\ge b>0$ along a subsequence, take a fixed
+$s$ with $4e^s<b$. On this subsequence the window budget is eventually
+at most $K$, by monotonicity of $x\mapsto e^x x^2$ on $x\ge0$.
+The corresponding lower limit of $D$ is at least $2e^s>0$.
+This completes Theorem~\ref{th:budget}.
+
+\paragraph{Scope.}
+We have not optimized the positive error, the absolute constant in
+\eqref{eq:neg}, or the rate of approach in \eqref{eq:sharp}. The
+construction uses arbitrarily many directions. A size constraint could
+change the worst case. No priority claim is intended.
+
+\begin{thebibliography}{9}\small
+\bibitem{Chewi}
+S.~Chewi and A.-A.~Pooladian.
+An entropic generalization of Caffarelli's contraction theorem via
+covariance inequalities. \href{https://arxiv.org/pdf/2203.04954v1}{arXiv:2203.04954v1}, 2022.
+\bibitem{Cordero}
+D.~Cordero-Erausquin.
+Transport inequalities for log-concave measures, quantitative forms,
+and applications. \href{https://arxiv.org/pdf/1504.06147v2}{arXiv:1504.06147v2}, 2016.
+\bibitem{Mourtada}
+J.~Mourtada.
+Universal coding, intrinsic volumes, and metric complexity.
+\href{https://arxiv.org/pdf/2303.07279v2}{arXiv:2303.07279v2}, 2025.
+\bibitem{Rioul}
+O.~Rioul. Information theoretic proofs of entropy power inequalities.
+\href{https://arxiv.org/pdf/0704.1751v2}{arXiv:0704.1751v2}, 2010.
+\end{thebibliography}
+\end{document}
