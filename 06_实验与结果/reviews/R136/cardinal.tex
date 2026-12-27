@@ -1,0 +1,65 @@
+\section{Two cardinal estimates}
+
+Use $\sinc x=\sin(\pi x)/(\pi x)$, with value one at zero, and put
+\[
+ G_d(x)=\sum_{|n|\le R}d_n\sinc(x-n),\qquad a_n=(-1)^n d_n .
+\]
+A nearest term and a harmonic sum give
+$\norm{G_d}=O(\log R)\norm d$. For any integer $N\ge2$ define
+\[
+ K_N(x)=\sinc x\,\sinc(x/N),\qquad
+ C_N=\frac1N\sum_{j=0}^{N-1}\csc\frac{\pi(j+1/2)}{N}.
+\]
+The bandwidth of $K_N$ is $\pi+\pi/N$.
+The following facts also identify the constant in \eqref{target}.
+
+\begin{lemma}\label{kernel}
+We have
+\[
+ \sup_x\sum_{n\in\Z}|K_N(x-n)|=C_N
+ =\frac2\pi\{\log N+\gamma+\log(8/\pi)\}+O(N^{-2}).
+\]
+For $\epsilon=(-1)^{N+1}$, a trigonometric polynomial on
+$\R$ with $P(x+N)=\epsilon P(x)$ and frequencies
+$r\pi/N$, $|r|\le N-1$, is determined by its first $N$ integer
+samples. The value $P(-1/2)$ is a linear combination of these
+samples with weights $(-1)^j/[N\sin(\pi(j+1/2)/N)]$.
+\end{lemma}
+
+\begin{proof}
+The signed frequency indices are $-(N-1),-(N-3),\dots,N-1$.
+Their exponentials are orthogonal on $0,\ldots,N-1$.
+The interpolation kernel obtained by summing them and dividing
+by $N$ is $\sin(\pi x)/(N\sin(\pi x/N))$, which proves the
+weight formula. For $0<x<1$, grouping translates of $K_N$ by
+residue class modulo $N$ and using the partial fractions of
+$\pi^2\csc^2(\pi z)$ gives
+\[
+ \sum_n|K_N(x-n)|=\frac{\sin\pi x}{N}
+     \sum_{j=0}^{N-1}\csc\frac{\pi(j+x)}{N}.
+\]
+This equals the value at $-x$ of the polynomial interpolating
+$(-1)^j$ for $0\le j<N$. In the coordinate $t=\pi(x'+1/2)/N$
+of the polynomial argument $x'$, its coefficient of $e^{irt}$
+is $1/[N\cos(r\pi/(2N))]$, by a geometric sum. All coefficients
+are positive, so the peak is at $x'=-1/2$. Continuity and
+periodicity of the absolute sum finish the first identity.
+
+Subtract $\pi^{-1}(1/u+1/(1-u))$ from $\csc(\pi u)$.
+The remainder has removable endpoints and its integral on
+$[0,1]$ is $(2/\pi)\log(2/\pi)$. Its midpoint rule has error
+$O(N^{-2})$. The subtracted terms contribute
+$(2/\pi)(2H_{2N}-H_N)$ with $H_n=\sum_{j=1}^n j^{-1}$.
+Expansion of these numbers proves the claim.
+Compare the difference of cosecant sums at $2N$ and $N$ in
+\cite[Theorem~4b]{BM}.
+\end{proof}
+
+We will also use $|f(x+iy)|\le\norm f e^{B|y|}$ for $f\in X_B$.
+Convolution with a smooth Fourier cutoff equal to one near the
+band and supported in $[-B-\delta,B+\delta]$ gives an entire
+extension bounded by $C_\delta(1+|y|)^2 e^{(B+\delta)|y|}$
+by two integrations by parts. Apply the maximum principle on
+upper half-disks to
+$f(z)e^{i(B+2\delta)z}/(1-i\rho z)$ and let their radii grow,
+then let $\rho,\delta\downarrow0$. The lower half-plane is identical.

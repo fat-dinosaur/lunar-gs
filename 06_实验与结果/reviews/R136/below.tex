@@ -1,0 +1,115 @@
+\section{Approach from below}\label{below}
+
+Here we include a one-sided extension in which the bandwidth is
+slightly \emph{smaller} than $\pi$. The same constant survives
+throughout a shrinking fraction of the transition scale.
+
+\begin{theorem}\label{belowthm}
+If $t\ge0$, $t=o(\ell)$, then for the same choices of scalars
+and data,
+\[
+ \mathcal M_R(\pi-t/R)
+ =\frac2\pi\big(\log R-\log\log\log R+\gamma+\log(4\pi)\big)+o(1).
+\]
+\end{theorem}
+
+The lower estimate follows from Theorem~\ref{main} by monotonicity.
+For the upper bound we must repair the missing band. An error
+bounded by a constant in this repair would already be too large.
+We first repair on a \emph{longer} block, then absorb the resulting
+smooth change into the approximation in Section~\ref{upper}.
+
+\begin{lemma}\label{repair}
+Put $\delta=t/R$. There is a real linear map $d\mapsto Jd$
+into $X_{\pi-\delta}$ agreeing with the zero extension of $d$
+to the integers $|n|\le2R$ and satisfying
+\[
+ \norm{Jd-G_d}\le C_3 t e^{4t}\norm d .
+\]
+For $V_d(z)=(Jd-G_d)(z)/\sin\pi z$ and $|z|\le3R/2$ we have
+\[
+ |V_d(z)|+R|V_d'(z)|\le C_4 t e^{4t}\norm d .
+\]
+\end{lemma}
+\begin{proof}
+For $\delta=0$ take $Jd=G_d$. Otherwise put $a=\cos\delta$ and
+$\xi_{mj}=\arccos(a\cos(j\pi/m))$, $0\le j\le m$.
+Let $l_{mj}$ be the Lagrange basis for the nodes $\cos\xi_{mj}$.
+On $-1\le u\le-a$ the basis signs alternate at exterior points,
+so interpolation of the Chebyshev polynomial $T_m(u/a)$ gives
+\[
+ \sum_j|l_{mj}(u)|
+ =|T_m(u/a)|\le\cosh(m\operatorname{arcosh}(\sec\delta))
+ \le e^{4t}\qquad(m=2R,2R-1),
+\]
+using $\operatorname{arcosh}(\sec\delta)=\int_0^\delta\sec y\,dy$.
+In the formula
+\[
+ G_d(x)=\frac1\pi\int_0^\pi
+ \sum_{|n|\le R}d_n\{\cos n\xi\cos x\xi+\sin n\xi\sin x\xi\}\,d\xi
+\]
+replace $\cos x\xi$ on $[\pi-\delta,\pi]$ by
+$\sum_j l_{mj}(\cos\xi)\cos(x\xi_{mj})$ for $m=2R$.
+Replace $\sin x\xi$ there by
+$\sin\xi\sum_j l_{mj}(\cos\xi)\sin(x\xi_{mj})/\sin\xi_{mj}$
+for $m=2R-1$. These replacements are exact for integer $|x|\le2R$
+by the polynomial identities for cosine and sine divided by sine.
+The new frequencies are admissible and
+$\sin\xi\le\sin\delta\le\sin\xi_{mj}$. The bound on the change
+follows from the length of the replaced interval.
+The quotient $V_d$ is analytic in the square of half-side
+$2R+1/2$. Bound it on the boundary by the growth estimate
+at bandwidth $\pi$ applied to the difference, then use the
+maximum principle and Cauchy's estimate.
+\end{proof}
+
+\begin{proof}[Proof of the upper estimate in Theorem~\ref{belowthm}]
+Take the same $A=R(1+1/\ell)$ as in Section~\ref{upper}, and put
+\[
+ v=\left(\frac{t+\log\ell}{\ell}\right)^{1/4},\quad
+ \Omega=\frac2\pi(1-v)\ell,\quad b=\frac2\pi(1-2v)\ell,\quad
+ N=\lceil\pi A/b\rceil .
+\]
+Use the same $T$ with $\sigma=\pi/N$. Apply Lemma~\ref{approx} to
+\[
+ f(u)= e^{\delta A\sech u}\,(V_d+T)(A\tanh u)
+\]
+for real unit data. On $|\Im u|\le v$ one has $|\tanh u|\le1$
+for large $R$, so Lemma~\ref{repair} applies. The integral formula
+for $T$ bounds $|T(z)|+A|T'(z)|$ by
+$O(\ell^2)\exp(\sigma|\Im z|)$.
+Since $|\sech(x+iy)|\le\sec y\,\sech x$, the hypotheses hold
+with $H=O(\ell^3 e^{C_5t})$ and the indicated $b$.
+Now $b\tan v-\Omega v\le-c\ell v^2$, and
+$\ell v^2/(t+\log\ell)\to\infty$. Hence the approximation error
+is $o(1)$, while the bound on $P$ in the strip is
+$O(\ell^4 e^{C_5t+(1-v)\ell})=o(\log R)$.
+
+Put $S(z)=\sqrt{A^2-z^2}$ with the branch positive at zero.
+Then $S(A\tanh u)=A\sech u$ and $\Re S(z)\ge|\Im z|$, the
+latter by squaring. Thus
+\[
+ F(z)=e^{-\delta S(z)}P(u(z))
+\]
+satisfies \eqref{Fbound} with $h=-\delta$ and $K=o(\log R)$.
+On $(-A,A)$ it is real and differs from $V_d+T$ by $o(1)$.
+The real derivative of $V_d+T$ there is $o(1)$ by the two
+estimates above. Apply Lemma~\ref{return} and use
+\[
+ Ed=Jd-W+J(T_RW).
+\]
+The same convolution estimate as in Section~\ref{upper} applies
+on $|x|\le(A+R)/2$, integrating the derivative only within
+$(-A,A)$ and using the uniform boundary bound for the tail.
+The last term costs $o(1)$ since $\|J\|=O(\log R)$ and the
+sample error is $O(K((A-R)/2)^{-2})$. On that inner interval
+$Ed=G_d-\sin\pi x\,T(x)+o(1)$.
+Outside it the reference sum costs $O(\log\ell)$ and the
+repair $O(te^{4t})=o(\log R)$. Applying Lemma~\ref{kernel} and
+$N\sim\pi^2 R/(2\ell)$ completes the proof.
+\end{proof}
+
+The argument does not address fixed positive limits of
+$t/\ell$. In particular the coefficient of $h$ in
+\eqref{target} should not be extrapolated through the critical
+point on that scale without a separate argument.

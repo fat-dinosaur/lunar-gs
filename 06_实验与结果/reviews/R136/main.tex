@@ -1,0 +1,109 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,graphicx}
+\usepackage[margin=29mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert_\infty}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\atanh}{atanh}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\sgn}{sgn}
+\setlength{\emergencystretch}{2em}
+\title{The cost of a finite block of samples\\at the critical bandwidth and above}
+\author{Working manuscript R136 \quad$\cdot$\quad internal proof for review}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How large a peak is needed on the whole real line to interpolate
+arbitrary unit data at $2R+1$ consecutive integers? We obtain
+an asymptotic formula with vanishing additive error for bandwidth
+$\pi+h$ as $R\to\infty$ and $h\downarrow0$, including $h=0$.
+To this precision, leaving the exterior samples free acts like
+an extra bandwidth $(2/\pi)R^{-1}\log\log R$.
+The critical value also persists for a bandwidth deficit
+$o(R^{-1}\log\log R)$. The same formula applies to the optimal linear operator and to odd
+data. The upper bound uses a change of variable to approximate
+a missing correction on a horizontal strip. The lower bound uses
+the same strip to place sign changes on a nonuniform grid.
+\end{abstract}
+
+\section{Peak and bandwidth}
+Use the Fourier phase $e^{-ix\xi}$. Let $X_B$ consist of bounded
+continuous functions on $\R$ with distributional Fourier support
+in $[-B,B]$. The scalars are real or complex. Write $T_R$ for
+restriction to the integers in $[-R,R]$, where $R$ is a positive
+integer. Put
+\[
+ M_R(B)=\sup_{\norm d\le1}\inf_{\substack{g\in X_B\\T_Rg=d}}\norm g,
+ \qquad L_R(B)=\inf_{T_RE=I}\|E\|_{\ell^\infty\to X_B}.
+\]
+Here $E$ is linear and the output norm is on the whole real axis.
+A superscript $\mathrm{o}$ restricts both input and output to odd
+functions. Write $\mathcal M_R$ for any of the four constants
+$M_R,L_R,M_R^{\mathrm{o}},L_R^{\mathrm{o}}$. All logarithms are
+natural. Let $\ell=\log\log R$ and let $\gamma$ be Euler's constant.
+
+\begin{theorem}\label{main}
+Uniformly as $R\to\infty$, $h\ge0$ and $h\to0$,
+\begin{equation}\label{target}
+ \boxed{\displaystyle
+ \mathcal M_R(\pi+h)
+ =\frac2\pi\left(\log\frac{R}{Rh+(2/\pi)\ell}+\gamma+\log8\right)+o(1).}
+\end{equation}
+\end{theorem}
+
+In particular, at $h=0$ the answer is
+\[
+ \frac2\pi\big(\log R-\log\log\log R+\gamma+\log(4\pi)\big)+o(1).
+\]
+The truncated cardinal sum alone costs $(2/\pi)\log R+O(1)$,
+as seen by aligning its signs at a half-integer. If instead
+$Rh/\ell\to\infty$, the answer is
+$(2/\pi)(\log(1/h)+\gamma+\log8)+o(1)$. The intermediate regime
+$Rh/\ell\to a$ removes exactly $(2/\pi)\log(1+\pi a/2)+o(1)$
+from the critical cost for every fixed $a\ge0$. The theorem does
+not assert a numerical stability bound for a reconstruction
+algorithm, nor does it estimate an unknown surface from images.
+
+\paragraph{Context.}
+Bernstein's cardinal kernels and alternating blocks
+\cite{early,B} underlie the full-lattice problem. See also
+\cite[Theorem~B and Section~4]{OU} for interpolation and
+localization by periodization. The leading logarithm for the
+full lattice and the double sinc kernel are classical. We study
+the effect of leaving \emph{both} tails of the data unconstrained
+while charging the peak on the entire line.
+Internal notes R128 and R132 give the estimate with a bounded
+remainder. The proof below is independent of their results.
+In particular it never requires that a prescribed infinite block
+array stay extremal when an additional frequency enters the closed
+band. The new estimates to check against earlier work are the
+finite-block transition and its additive constant. We make no
+claim of bibliographic priority.
+
+\paragraph{Reduction.}
+It suffices to give a real linear upper construction on all
+data and a lower obstruction from real odd data. On odd input take
+the odd part of the output. Complexification of a real linear map
+preserves its norm here, since at each real point its evaluation
+is a row of real coefficients whose norm is the sum of their
+absolute values. Taking the real part preserves the lower bound.
+We first treat $0\le Rh\le C\ell$ for any fixed $C$, then the
+range $Rh/\ell\to\infty$. The subsequence principle gives the
+joint assertion.
+
+\input{cardinal}
+\input{upper}
+\input{lower}
+\input{far}
+\input{below}
+\input{references}
+\end{document}

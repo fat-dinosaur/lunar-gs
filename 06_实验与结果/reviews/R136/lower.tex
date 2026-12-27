@@ -1,0 +1,163 @@
+\section{A matching odd obstruction}\label{lower}
+
+We continue to assume $0\le Rh\le C\ell$. For the lower bound put
+\[
+ A=R+\tfrac12,\qquad \beta=\ell^{1/3},\qquad
+ \omega=\frac2\pi(\ell+\ell^{3/4}),\qquad
+ q(u)=hA\tanh u+\omega u .
+\]
+Define $q(u_j)=j\pi$, $x_j=A\tanh u_j$, for all $j\in\Z$.
+The $u_j$ are real and unique. In fact $\Im\tanh u$ has the sign
+of $\Im u$ throughout the strip off the real axis.
+Take
+\[
+ a_n=\sgn\sin q(\atanh(n/A)),\qquad d_n=(-1)^n a_n
+ \quad (0<n\le R).
+\]
+Use the sign immediately to the right at a zero. Extend oddly,
+setting $a_0=d_0=0$. For $j>0$ put $b_j=\lceil x_j\rceil-1/2$,
+$b_{-j}=-b_j$, and $b_0=1/2$. These half-integers locate jumps
+between the data, up to the missing sample at the origin.
+
+\subsection*{Testing every available correction}
+Let $g$ be any real interpolant. It suffices to consider
+$\norm g\le2\log R$. The quotient
+\[
+ V(z)=\frac{g(z)-G_d(z)}{\sin\pi z}
+\]
+is analytic in the slit plane used above, since the interior
+poles are removable. In $|\Re z|\le A$ or $|\Im z|\ge1$ we have
+\begin{equation}\label{growth}
+ |V(z)|\le C_2\log R\,e^{h|\Im z|}.
+\end{equation}
+For $|\Im z|\ge1$ use the growth estimate and divide by the sine.
+On $\Re z=\pm A$ its modulus is $\cosh(\pi\Im z)$. The maximum
+principle in the remaining rectangle proves \eqref{growth}.
+
+Choose $U\in[\ell-1,\ell]$ with $q(U)$ an odd multiple of $\pi/2$.
+Use the finite set $J=\{j:|u_j|<U\}$, and put
+\[
+ p_j=\frac{e^{-\beta u_j^2}}{q'(u_j)},\qquad P=\sum_{j\in J}p_j.
+\]
+Here $q'$ on $\R$ lies between positive constant multiples of
+$\ell$, with constants allowed to depend on $C$. Comparing a
+Gaussian sum with its integral gives
+\begin{equation}\label{weights}
+ P\asymp_C\beta^{-1/2},\quad
+ \frac{p_0}{P}=O_C(\sqrt\beta/\ell),\quad
+ \sum_{j\in J,\ |u_j|\ge r}p_j/P=O_C(e^{-\beta r^2/2}).
+\end{equation}
+For the last bound split the weight into two equal Gaussian factors.
+
+\begin{lemma}\label{residue}
+Uniformly over these interpolants,
+\[
+ \frac1P\sum_{j\in J} p_j(-1)^j V(b_j)=o(1).
+\]
+\end{lemma}
+\begin{proof}
+Integrate $e^{-\beta u^2} V(A\tanh u)/\sin q(u)$ on the
+rectangle $|\Re u|\le U$, $|\Im u|\le v=\pi/2-1/\ell$.
+On a horizontal side, $z=A\tanh u$ has
+\[
+ |\Im z|=\frac{A\sin(2v)}{\cosh(2\Re u)+\cos(2v)}
+   \ge c A e^{-2\ell}/\ell>1,\qquad
+ |\Im q|=h|\Im z|+\omega v .
+\]
+Thus the combined horizontal integrals are
+$O(P\log R\exp(\beta v^2-\omega v))=o(P)$.
+On the vertical sides $\Re q(\pm U+iy)=q(\pm U)+O(hAe^{-2U})$,
+so $|\sin q|\ge c\exp(|\Im q|)$. Estimate \eqref{growth} applies
+there as well. For $|y|\le\pi/4$ one has $|\Re z|\le A$ and for
+$\pi/4\le|y|\le v$ one has $|\Im z|>1$ by the same formula.
+The vertical integrals are $O(\log R\exp(-\beta(U^2-v^2)))=o(P)$.
+The residues therefore give the assertion with $x_j$ for $b_j$.
+
+For $j\in J$ the distance of $x_j$ from the nearer slit is
+at least $cAe^{-2\ell}$. On circles of radius
+$\rho=c'A e^{-2\ell}/\ell$ about the segment joining $x_j$
+and $b_j$, estimate \eqref{growth} is $O_C(\log R)$ since
+$h\rho=O_C(1)$. Cauchy's estimate bounds the translation error
+by $O_C((\log R)/\rho)=o(1)$.
+\end{proof}
+
+\subsection*{The local peaks and their constant}
+Write
+\[
+ H_j=\frac{(-1)^{j+1}G_d(b_j)}{\sin\pi b_j},\quad
+ D_j=\frac{\pi A}{hA+\omega\cosh^2u_j},\qquad
+ B_*=\frac2\pi\big(\log D_0+\gamma+\log(8/\pi)\big).
+\]
+In this section $D_0$ denotes the local sample-block length at
+zero. In particular $D_0\asymp_C R/\ell$. For $X(s)=A\tanh u$
+where $q(u)=\pi s$, $X'(s)=\pi A/(hA+\omega\cosh^2u)$.
+It is even and decreasing for $s>0$. The logarithm of this
+derivative changes by at most $2|\Delta u|$. Hence for
+$j\in J$, $1\le r\le m=\lfloor\ell^{1/3}\rfloor$,
+\begin{equation}\label{distances}
+ |b_{j\pm r}-b_j|=rD_j(1+O_C(r/\ell))+O(1).
+\end{equation}
+Even the smallest $D_j$ here exceeds $c_C R e^{-2\ell}/\ell$.
+The adjacent blocks considered below fit inside the data interval,
+since $|u_{j\pm r}|\le\ell+O_C(m/\ell)$ leaves distance
+$\gg1$ from the ends in the original coordinate.
+
+\begin{lemma}\label{peaks}
+For $j\in J$, $|u_j|\le \ell^{-1/12}$, $j\ne0$,
+we have $H_j=B_*+o(1)$ uniformly.
+For $j=0$ the error is $O(1)$.
+For all $j\in J$ we have
+$H_j\ge B_*-O_C(1+\log\ell+|u_j|)$.
+\end{lemma}
+
+\begin{proof}
+The signed sum to evaluate is
+\[
+ \pi H_j=(-1)^{j+1}\sum_{n=-R}^R\frac{a_n}{b_j-n}.
+\]
+Temporarily put $a_0=-1$, so the jump at $b_0$ is between
+$0$ and $1$. This changes $\pi H_j$ by at most $1/|b_j|$,
+which is $O_C(1/D_0)$ except at $j=0$.
+The adjacent blocks then contribute positively on both sides.
+The first block on either side has length at least $cD_j$.
+The harmonic sum on that block contributes at least
+$\log D_j-O(1)$, and the absolute sum on the rest of that side
+is at most $\log(2R/D_j)+O(1)$. As
+$\log(D_0/D_j)\le 2|u_j|$, this gives the uniform lower estimate.
+
+For the central indices, $D_j/D_0=1+o(1)$. On either side
+write $L_r=|b_{j\pm r}-b_j|$. The first $m$ successive blocks
+start with the positive sign and alternate. Use
+$\sum_{k=0}^{L-1}(k+1/2)^{-1}=\log L+\gamma+2\log 2+O(1/L)$
+and \eqref{distances}. The contribution on that side equals
+\begin{align*}
+ &\log D_j+\gamma+2\log 2+
+   \sum_{r=1}^{m-1}(-1)^r\log\frac{r+1}{r}
+   +O_C(m^2/\ell+m/D_0)\\
+ &\hspace{1cm}=\log D_0+\gamma+\log(8/\pi)+o(1),
+\end{align*}
+by Wallis' product.
+
+To justify discarding the remaining blocks, the sum of $a_n$
+over \emph{any} subinterval is $O_C(D_0)$. Indeed the corresponding
+integral has this bound after setting $x=X(s)$, since
+$\sgn\sin\pi s$ has a bounded primitive and $X'$ has total
+variation at most $2D_0$. The sum differs from the integral
+by $O(1)$ per piece, including a possible endpoint or tie.
+There are $O_C(1+\ell\log R)=o(D_0)$ pieces in $[-R,R]$,
+as $\atanh(R/A)=O(\log R)$. Summation by parts starting at
+distance $L_m\asymp mD_0$ now gives a tail of size $O_C(1/m)$.
+Restoring the origin proves the lemma.
+\end{proof}
+
+Since $\beta\ell^{-1/6}=\ell^{1/6}$, \eqref{weights} makes the
+weighted loss from noncentral nodes $o(1)$ even after multiplying
+by $O_C(1+\ell)$. The one exceptional central node also costs $o(1)$.
+Lemmas~\ref{residue} and \ref{peaks} imply
+\[
+ \norm g\ge
+ \frac1P\sum_{j\in J}p_j(-1)^{j+1}\frac{g(b_j)}{\sin\pi b_j}
+ =\frac1P\sum_{j\in J}p_j H_j+o(1)\ge B_*-o(1).
+\]
+As $D_0=\pi A/(hA+\omega)$, this proves the lower bound
+in \eqref{target} throughout $0\le Rh\le C\ell$.

@@ -1,0 +1,37 @@
+\section{From the transition to the full grid}
+
+Suppose now $h\to0$ and $Rh/\ell\to\infty$. With
+$N=\lceil\pi/h\rceil$, interpolation by $K_N$ has bandwidth
+at most $\pi+h$, so Lemma~\ref{kernel} proves the upper bound
+$(2/\pi)\{\log(1/h)+\gamma+\log8\}+o(1)$.
+
+For any fixed $D>0$ set
+$r=\lfloor D\log\log(1/h)/h\rfloor$.
+Eventually $r\le R$ since $1/h<R$ and $Rh/\ell\to\infty$.
+Also $rh/\log\log r\to D$. Transfer the odd test data
+on $[-r,r]$ to $[-R,R]$ by filling the remaining sites with zeros.
+Any extension still meets all the smaller block constraints.
+Hence the lower bound already proved gives
+\[
+ \mathcal M_R(\pi+h)\ge
+ \frac2\pi\left(\log\frac1h+\gamma+\log8
+       -\log\left(1+\frac2{\pi D}\right)\right)+o_D(1).
+\]
+Subtract the proposed main term, take the lower limit, then send
+$D\to\infty$. This completes the proof of Theorem~\ref{main}.
+
+\begin{corollary}
+For data on the entire integer lattice the four corresponding
+constants equal $(2/\pi)(\log(1/h)+\gamma+\log8)+o(1)$ as
+$h\downarrow0$. The finite cost differs from this full-grid
+cost by $o(1)$ if and only if $Rh/\ell\to\infty$.
+\end{corollary}
+\begin{proof}
+For the full lattice use the same kernel, with series converging
+locally uniformly by quadratic decay. Its uniform absolute sum
+allows passage to the distributional limit with unchanged spectral
+support. For the lower bound use the finite odd arrays with
+$R=\lceil h^{-2}\rceil$ extended by zeros. The difference assertion
+follows by subtracting \eqref{target}. For instance,
+$h=\sqrt\ell/R$ gives $Rh\to\infty$ but the difference diverges.
+\end{proof}

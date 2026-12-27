@@ -1,0 +1,136 @@
+\section{Compressing a correction in a strip}\label{upper}
+
+Fix $0\le hR\le C\ell$, and take real data of norm at most one.
+The plan is to emulate a slightly wider double sinc operator only
+where the peak could be large. Consider the change of variable
+\[
+ A=R(1+1/\ell),\qquad
+ u(z)=\atanh(z/A)=\tfrac12\log((A+z)/(A-z)).
+\]
+It maps the plane cut along the two real rays outside $(-A,A)$
+to $|\Im u|<\pi/2$. Its inverse is $z=A\tanh u$. The width of
+this strip will determine the coefficient of $\ell$ in \eqref{target}.
+
+\begin{lemma}[Approximating a derivative]\label{approx}
+Let $0<v<1/4$ and let $f$ be analytic near $|\Im u|\le v$,
+bounded by $H$ on the real axis. Suppose
+\[
+ |f'(x+iy)|\le H\sech x\,e^{b\tan|y|}
+       \quad (|y|\le v)
+\]
+with $b\ge0$. For $\Omega\ge1$ there is an entire $P$, depending
+linearly on $f$, such that
+\begin{align*}
+ \sup_{\R}|P-f|&\le D=C_1 H\frac{\exp(b\tan v-\Omega v)}{\Omega v},\\
+ \sup_{|\Im u|\le\pi/2}|P|&\le H+D+C_1 H\Omega e^{\pi\Omega/2}.
+\end{align*}
+This operation commutes with conjugation on the real axis.
+\end{lemma}
+
+\begin{proof}
+Put $D_f=\widehat{f'}$. Shifting to height $-v\sgn\xi$ gives
+$|D_f(\xi)|\le\pi H\exp(b\tan v-v|\xi|)$. On the real line
+one also has $|D_f|\le\pi H$. Set
+\[
+ P(u)=f(0)+\frac1{2\pi}\int_{-\Omega}^\Omega
+       D_f(\xi)\frac{e^{i\xi u}-1}{i\xi}\,d\xi .
+\]
+The integrand has a removable singularity. Fourier inversion of
+$f'$ and integration from zero to $u\in\R$ bound the error by
+the indicated high-frequency tail. Integrate $P'$ vertically
+from the real line for the second estimate.
+\end{proof}
+
+Choose
+\[
+ \Omega=\frac2\pi(\ell-\ell^{3/4}),\qquad
+ b=\frac2\pi(\ell-2\ell^{3/4}),\qquad
+ N=\left\lceil\frac\pi{h+b/A}\right\rceil,\qquad \sigma=\frac\pi N.
+\]
+All choices are for sufficiently large $R$. In particular
+$\sigma/(h+2\ell/(\pi R))\to1$.
+The identity
+\[
+ G_d(x)-\sin\pi x\,T(x)=\sum_{|n|\le R} d_n K_N(x-n)
+\]
+holds with
+\[
+ T(x)=\frac1\pi\sum_{|n|\le R}a_n
+       \frac{1-\sinc((x-n)/N)}{x-n}
+     =\int_{-\sigma}^\sigma e^{isx}\,d\mu(s),
+\]
+where
+\[
+ d\mu(s)=\frac{\sgn s}{2\pi i}(1-|s|/\sigma)
+              \sum_{|n|\le R}a_n e^{-isn}\,ds .
+\]
+This follows by integrating $(1-s/\sigma)\sin(s(x-n))$ on
+$[0,\sigma]$. Thus $\|\mu\|_{\mathrm{TV}}=O(R\sigma)=O_C(\ell)$
+and $\norm{T'}=O_C(\ell^2/R)$. We must subtract this correction
+while only increasing the bandwidth by $h$.
+
+For each $s$ retain its closest point $\kappa(s)$ in $[-h,h]$.
+Write $\lambda=A(s-\kappa(s))$, so $|\lambda|\le b$.
+Apply Lemma~\ref{approx} with $v=\ell^{-1/4}$ to
+$f_\lambda(u)=e^{i\lambda\tanh u}$. The derivative bound holds
+with $H=O(1+b)$ since
+$|\Im\tanh(x+iy)|\le\tan|y|$ and
+$|\sech(x+iy)|\le\sec y\,\sech x$ in this range.
+As $b\tan v-\Omega v\le-c\sqrt\ell$ for large $\ell$,
+the error decays faster than any inverse power of $\ell$.
+Let $P_\lambda$ denote the resulting function and set
+\[
+ F(z)=\int e^{i\kappa(s)z} P_\lambda(u(z))\,d\mu(s).
+\]
+This is analytic below the real axis. It has boundary values
+except possibly at $\pm A$, which can be ignored. We have
+\begin{equation}\label{Fbound}
+ |F(x+iy)|\le K e^{h|y|}\quad (y<0),\qquad
+ K=O_C(\ell^3 e^{\ell-\ell^{3/4}})=o(\log R).
+\end{equation}
+In $(-A,A)$ its boundary value is real by conjugate symmetry
+and $F(x)=T(x)+o(1)$ uniformly. Keeping $\kappa$ separately
+in this construction avoids paying the strip cost for frequencies
+already available.
+
+\begin{lemma}[Returning to the original band]\label{return}
+For $|h|<1$ let $F$ be analytic below the real line, have
+almost everywhere boundary values, and satisfy \eqref{Fbound}
+with any finite $K$. Fix a real nonnegative even Schwartz kernel
+$\psi$ of integral one with spectrum in $[-1,1]$. Then
+\[
+ W(x)=\Im\{e^{i\pi x}(\psi*F)(x)\}\in X_{\pi+h},
+ \qquad \norm W\le K .
+\]
+\end{lemma}
+\begin{proof}
+Take the normalized square of a real even Schwartz function with
+half the indicated bandwidth. The boundary transform of $F$ has
+support in $(-\infty,h]$. Indeed, for a smooth frequency test
+supported on a compact subset of $(h,\infty)$, shift the integral
+of $F$ times the Fourier transform of the test to height $-Y$.
+Two integrations by parts bound the $L^1$ norm of this transform
+there by $C(1+Y)^2e^{-(h+c)Y}$ for some $c>0$.
+Start just below the axis and use dominated convergence at the
+boundary. As $Y\to\infty$ the pairing vanishes. Convolution and
+modulation give spectrum in $[\pi-1,\pi+h]$ before taking the
+imaginary part. Positivity gives the norm estimate.
+\end{proof}
+
+Set $D_0=(A-R)/2$. For $|x|\le R+D_0$ we have
+\[
+ |(\psi*F)(x)-T(x)|
+ \le o(1)+\norm{T'}\!\int |y|\psi(y)\,dy+
+ O_C((K+\ell)D_0^{-2})=o(1).
+\]
+Indeed $|y|<D_0$ uses only $(-A,A)$. At each prescribed integer
+one has the stronger $|W(n)|=O(KD_0^{-2})$, using the reality
+of $F$ there and throughout the interval. Thus
+\[
+ Ed=G_d-W+G_{T_RW}
+\]
+is an exact real linear interpolant with last term of norm $o(1)$.
+On $|x|\le R+D_0$ Lemma~\ref{kernel} bounds the peak by
+$C_N+o(1)$. Outside, $\lvert G_d(x)\rvert=O(\log(1+R/D_0))$
+and $K=o(\log R)$, so the same peak bound holds for large $R$.
+Expanding $C_N$ proves the upper estimate.
