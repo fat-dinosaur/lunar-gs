@@ -16,7 +16,7 @@
 \newcommand{\cL}{\mathcal L}
 \newcommand{\re}{\operatorname{Re}}
 \newcommand{\im}{\operatorname{Im}}
-\newcommand{\supp}{\operatorname{supp}}
+\pagestyle{plain}
 \newcommand{\sinc}{\operatorname{sinc}}
 \newcommand{\as}{\asymp}
 \allowdisplaybreaks
@@ -26,19 +26,19 @@
 \begin{document}
 \maketitle
 \noindent
-奇样本的正弦多项式在缺带中心必为零。放开奇性后，余弦多项式在同一点已有零阶项。
-它决定最坏数据的指数首项。对一条指定数组，是否激发该项可以直接从样本核算。
-下文同时给出预先固定的线性延拓、反向检验、实数据前两项相近时的逐数组结论，
-再用单位圆上的对偶问题处理任意复相位，并单列缺口不趋零时尚能证明的范围。
+奇样本的正弦多项式在缺带中心必为零。允许偶分量后，余弦多项式在同一点的零阶项
+决定最坏代价的指数首项。本文沿用 R120 的频率换元与检验原型，
+按 R167 的独立审查补足第二尺度下界和复相位取等条件。
+结论仅限一维有限插值。证明来源和版本对照见同目录修订记录。
 
 \section{对象与量词}
-令 $R$ 为正整数，$0<B<\pi$。$X_B$ 是实或复值有界函数中分布 Fourier 谱支撑在
-$[-B,B]$ 的光滑代表元，范数取全实轴上确界。变换约定为 $\widehat f(\xi)=
-\int f(x)\ee^{-\ii x\xi}\dd x$。令 $d=(d_{-R},\ldots,d_R)$，$\norm d_\infty\le1$，
-$m(d)$ 为满足 $g(n)=d_n$ 的 $g\in X_B$ 范数下确界。
-$M$ 是 $m(d)$ 的上确界，$N$ 是把整个样本空间线性延拓到 $X_B$ 的右逆算子范数下确界。
-复数域要求复线性。下标 $\mathrm e,\mathrm o$ 表示限制到偶、奇子空间，
-输出也可要求相同奇偶性，因为对称化是压缩。设
+令 $R$ 为正整数，$0<B<\pi$，$\mathbb F=\R$ 或 $\C$。$X_B$ 取分布谱支撑在
+$[-B,B]$ 的有界 $\mathbb F$ 值函数的光滑代表元，范数取全实轴上确界。
+约定 $\widehat f(\xi)=\int f(x)\ee^{-\ii x\xi}\dd x$。对任意 $d\in\mathbb F^{2R+1}$，
+令 $m(d)=\inf\{\norm g_\infty:g\in X_B,\ g(n)=d_n\ (n\in\mathbb Z,\ |n|\le R)\}$。
+令 $M=\sup_{\norm d_\infty\le1}m(d)$，$N$ 为采样映射的 $\mathbb F$ 线性右逆的算子范数下确界。
+样本用最大模范数。除显式缩放外，下文的数组估计均限单位球，允许 $d$ 随 $R$ 变化。
+下标 $\mathrm e,\mathrm o$ 表示偶、奇子空间。因对称化是压缩，可要求输出同奇偶。设
 \[
  \begin{gathered}
  \delta=\pi-B,\qquad a=\cos(\delta/2),\qquad b=\sin(\delta/2),\qquad t=R\delta,\\
@@ -62,19 +62,19 @@ $1$ 和 $\sqrt{2/\pi}$。
  M\sim N\sim M_{\mathrm e}\sim N_{\mathrm e}\sim Q,\qquad
  M_{\mathrm o}\sim N_{\mathrm o}\sim\max\{P,E/(2\pi t)\}.
 \]
-存在同一族保奇偶性的线性右逆 $\cL$，在整个单位球上一致满足
+存在只依赖 $R,B$、保奇偶性的同一族线性右逆 $\cL$，在整个单位球上一致满足
 \begin{equation}\label{eq:sand}
  X\bigl(|\av(d)|-o(1)\bigr)\le m(d)\le\norm{\cL d}_\infty
  \le \max\{P,X|\av(d)|\}+o(Q).
 \end{equation}
 特别当 $X/P\to\infty$，两个中间量除以 $X$ 后都等于 $|\av(d)|+o(1)$。
-若进一步 $S/P\to\infty$ 且 $\sqrt t\,|\av(d)|=o(1)$，则二者除以 $S$
+若 $S/P\to\infty$ 且 $\sqrt t\,|\av(d)|\to0$，二者除以 $S$
 后都等于 $|\bv(d)|/2+o(1)$。
 \end{thm}
 
 这是加性小余项。若主模态消失，式 \eqref{eq:sand} 本身不给相对误差。
-深区 $X/P\to\infty$ 的渐近最坏数组有一个等价判据。令
-$p_n=w\ee^{-(nw)^2/2}/\sqrt{2\pi}$，则存在 $|\zeta_R|=1$ 使
+当 $X/P\to\infty$ 时，令 $p_n=w\ee^{-(nw)^2/2}/\sqrt{2\pi}$。
+此时 $m(d)/M\to1$ 当且仅当存在 $|\zeta_R|=1$ 使
 $\sum p_n|(-1)^nd_n-\zeta_R|^2\to0$。事实上取 $\zeta_R$ 为 $\av(d)$
 的相位，左侧至多 $2(\sum p_n-|\av(d)|)$，反向用 Cauchy 不等式即可。
 
@@ -82,7 +82,7 @@ $\sum p_n|(-1)^nd_n-\zeta_R|^2\to0$。事实上取 $\zeta_R$ 为 $\av(d)$
 \[
  M/\log R\longrightarrow\max\{2/\pi,\ee^s/\sqrt{2\pi}\}.
 \]
-两项相等 的位置为 $s=\frac12\log(8/\pi)$，奇类为
+两项相等的位置为 $s=\frac12\log(8/\pi)$，奇类为
 $t=\ell+\log\ell+\log 4+o(1)$。此处 $R\delta^3=o(1)$。
 一般只有 $\lambda=\delta+\delta^3/24+O(\delta^5)$，例如
 $\delta=R^{-1/3}$ 时换成 $\ee^t$ 会漏掉趋于 $\ee^{1/24}$ 的因子。
@@ -120,7 +120,7 @@ $Y_j(\xi)=\sum_{|n|\le R}d_n C_j(n\xi)$。取
  \int_0^B Y_j(\xi)C_j(x\xi)\dd\xi+
  \int_0^\delta Y_j(\pi-u)A_j(x,u)\dd u\right].
 \end{equation}
-它在各样本点精确插值。实部只作用于固定核，故复数据仍为复线性。
+它在各样本点精确插值。实部只作用于固定核，所以该延拓是复线性的。
 对 $0<\alpha\le\lambda$ 有
 \begin{equation}\label{eq:ratio}
  \left|\frac{H_j(\ee^{\ii\phi})}{H_j(\ee^{-\alpha})}\right|
@@ -251,12 +251,12 @@ $\ee^{-cv^2}/t$ 控制。指数差用两端同为高斯上界的中值估计。
 \end{equation}
 所有误差对数据与位置一致，常数暂依赖 $\eta,L$。
 
-取近最大点使 $|x|/R$ 沿子列有极限。极限不超过一时 $J_j\to0$，
-大于一时 $G=O(1)$，所以两项取最大值即可，且 $\sqrt t=o(S)$。
-将 \eqref{eq:env} 代入，再令 $\eta\downarrow0,\ L\to\infty$，
-得到式 \eqref{eq:sand} 的上界、奇空间上界和第二尺度上界。
-可对每组固定参数待上述有界误差除以相应尺度足够小后再换下一组。
-特别要求偶余项除以 $S$ 也趋零，故同一对角选择适用于全部数据。
+固定 $\eta,L$。在 $|x|\le R(1+1/\log R)$ 上，子列判据给出 $J_j=o(1)$ 一致成立。
+区外由倒距离求和得 $|G|=O(1+\log(1+2\log R))=o(P)$，故两区取最大值。
+式 \eqref{eq:master} 中三个余项均为 $o(S)$，因为 $\sqrt t=o(S)$ 且偶项仅为 $O(S/\sqrt t)$。
+先选 $\eta,L$ 使 \eqref{eq:env} 的包络损失小于 $1/k$。待内区 $\sup|J_j|$、全轴包络的
+超限量以及余项与 $S$ 的比值均小于 $1/k$ 再升档。若某档不能在 $R,t\ge n,\ \delta\le1/n$
+上最终满足，就有违反序列。这样选取的同一族算子给出定理 \ref{th:main} 的各项上界。
 
 \section{反向检验}
 \subsection{多项式、闭谱支撑与分子}
@@ -395,7 +395,7 @@ $(F_N(v)-F_N(v-\pi))/(4(1-1/N))$ 只有奇谐波，基波为 $\cos v$，
 两者在 $-\ii$ 均为一。除去 $(\ii z)^2$ 后第一式为正半轴上
 $s^{1/2}\ee^{-\epsilon s}/\Gamma(3/2)$ 与 $s\ee^{-s}$ 卷积的 Fourier
 变换再乘 $4(1+\epsilon)^{3/2}$，可直接用 Laplace 积分核对。
-其原函数近零是 $s^{5/2}$ 乘光滑函数，远处连前三阶导数均指数衰减至多差多项式因子。
+该卷积在零点附近是 $s^{5/2}$ 乘光滑函数，远处连前三阶导数均指数衰减至多差多项式因子。
 因此可在 $W^{3,1}(\R)$ 中由实光滑紧支于正半轴的 $f_1$ 逼近。
 取 $f_0=((1-\gamma^2)f_1+(1+\gamma^2)f'_1)/2$ 正好实现第二式。
 若误差为 $e$，$h_1$ 的实轴误差至多 $Ce z^2/(1+|z|)^3$，
@@ -417,7 +417,7 @@ $2\pi/\sqrt{2\pi}$，相应分子是 $T_1/\delta$。
 误差在整个单位球一致。特别取 $d_n=(-1)^{n-1}\operatorname{sgn}(n)$
 可达奇指数下界。实数据的检验也约束复插值。
 
-\section{同一偶数组可同时见证两项}
+\section{同一偶数组可同时见证两项}\label{sec:witness}
 令 $k=\lfloor R/\min(t^{1/4},\log R)\rfloor$，$s=k+1/2,\ z=2k+1/2$。
 把 $(-1)^n$ 在 $k<|n|\le2k$ 处变号，其余保持。因 $kw\to\infty$，
 $\av(d)\to1$，故第一条指数下界不变。对任一插值有
@@ -438,10 +438,10 @@ $\av(d)\to1$，故第一条指数下界不变。对任一插值有
 $O(1/k)$，共给 $4\log k+O(1)$ 的下界。$|n|>R$ 的尾和至多
 $O(k/R)\norm g_\infty$。所以
 $(2+O(k/R))\norm g_\infty\ge(4/\pi)\log k-O(1)$，而
-$\log k\sim\log R$。奇空间的同阶对数下界由 R120 第 555 行起的两点差
-直接给出（用 $s=1/2,\ z=k+1/2$，正负指标相减，在正指标上按系数符号取值，
-首个极点给 $2\log k$，第二个给 $2\log k$）。结合正向上界与
-\eqref{eq:lower}，定理 \ref{th:main} 得证。
+$\log k\sim\log R$。奇空间用 R120 第 555--593 行的两点差，取 $s=1/2,\ z=k+1/2$。
+合并正负指标时改作相减，在正指标上按系数符号取值。前 $k$ 项给 $3\log k+O(1)$，
+再到 $2k$ 另给 $\log k+O(1)$，外尾代价 $O(k^2/R^2)\norm g_\infty$。
+结合正向上界与 \eqref{eq:lower}，定理 \ref{th:main} 得证。
 
 \paragraph{纯交替不总是最坏。}
 对 $d_n=(-1)^n$，在所有上述序列上都有 $m(d)\sim X$。
@@ -453,19 +453,48 @@ $|u|\le\pi$，由两次离散分部求和得到。保留带积分至多 $O(1)$�
 中心修正仍用所有 Fourier 系数绝对和，首项至多 $(1+o(1))X$。
 结合 \eqref{eq:lower} 即得。由此在 $X=o(P)$ 时不能仅用纯交替检验对数峰。
 
-\section{实数组前两模态可比时的逐数组结论}
+\section{第二尺度与实数组的逐数组常数}
 \begin{prop}\label{pr:mix}
-设 $S/P\to\infty$，数组为实值，$\sqrt t\,|\av(d)|\to A<\infty$，
-$|\bv(d)|\to2D$。则
+沿 $R\to\infty,\ \delta\to0^+,\ t\to\infty,\ S/P\to\infty$，对单位球内的实数组，
+只要求 $\sqrt t\,|\av(d)|\to A<\infty$，$|\bv(d)|/2\to D<\infty$。则
 \[
  \frac{m(d)}S\longrightarrow F=\frac{A+\sqrt{A^2+4D^2}}2 .
 \]
 输出允许复值也相同。此处构造按极限比例选取，不宣称同一线性算子在全部比例上同时最优。
 \end{prop}
 \begin{proof}
-变号和反射可让两泛函都非负。一项为零的极限情形由 \eqref{eq:master} 和
-\eqref{eq:lower} 得到。设 $A,D>0$，取 $\gamma=D/F\in(0,1)$，
-则 $A=F(1-\gamma^2)$。置 $v=(1+\ii z)/r_z$。
+\emph{一项或两项趋零，实复共用。}
+先对任意单位球内数组令 $A_R=\sqrt t\,|\av(d)|,\ D_R=|\bv(d)|/2$。
+式 \eqref{eq:lower} 第一条直接除以 $S$ 会留下 $\sqrt t\,o(1)$，
+而 \eqref{eq:master} 只控制特定延拓。为补足下界，回到仅偶检验，
+在 \eqref{eq:num} 中保留 $U_0(q)$ 至缩放完成。固定检验时，
+\begin{equation}\label{eq:scaled-even}
+ \frac{2\sqrt t}{E}T_0(d)=U_0(q)\sqrt t\,\av(d)+O_f(t^{-1/2}).
+\end{equation}
+任给 $\varepsilon>0$，按 \eqref{eq:test} 后的逼近选定光滑仅偶检验，
+令 $h_0(-\ii)=1$（可除以该处的非零评价），使 \eqref{eq:den} 右端
+小于 $(1+\varepsilon)\pi/\sqrt{2\pi}$。因此 $R$ 充分大时，
+由 \eqref{eq:dual} 及 $2tS/E=2/\sqrt{2\pi}$，
+\[
+ |U_0(q)|A_R-O_f(t^{-1/2})
+ \le \frac{2\sqrt t}{E}\,m(d)D_0
+ \le (1+\varepsilon)\frac{m(d)}S .
+\]
+固定 $C<\infty$，在 $A_R\le C$ 上先令 $R\to\infty$，再令 $\varepsilon\downarrow0$。
+因 $U_0(q)\to1$，结合 \eqref{eq:lower} 的奇检验，得到一致下界。
+上界由 \eqref{eq:master} 与 \eqref{eq:env} 的同一对角选择给出。合写为
+\begin{equation}\label{eq:small}
+ \max(A_R,D_R)-o_C(1)\le\frac{m(d)}S
+ \le\frac{\norm{\cL d}_\infty}S
+ \le\frac PS+A_R+D_R+o_C(1).
+\end{equation}
+到此尚不需 $S/P\to\infty$。加上此条件后，若 $A_R,D_R$ 有有限极限且
+至少一个极限为零，则夹逼得到另一个极限。两者同为零时只得到 $o(S)$ 的代价。
+
+\emph{实数组的两项均非零。}
+整体变号和指标反射保范数，可逐个 $R$ 将两泛函化为非负。
+设 $A,D>0$，取 $\gamma=D/F\in(0,1)$，则 $A=F(1-\gamma^2)$。
+置 $v=(1+\ii z)/r_z$。
 在反向检验 \eqref{eq:test} 中，两半轴的组合恰为
 \[
  h_0-\ii\sigma\gamma r_z h_1=
@@ -511,21 +540,29 @@ $\bv(d)\to\sqrt{2/\pi}$。若 $A>0$，结果严格大于分开只取
 $\max(A,D)$ 的下界，也严格小于三角不等式的 $A+D$。
 一般复数组不能靠变号和反射把两个复相位同时化实，下一节另行处理。
 
+\paragraph{为何要控制对数项。}
+按 R167 的边界例，取 $t=\ell+\log\ell+\log4$，则 $S/P\to\sqrt{2\pi}$，
+而 $X/P\to\infty$。将第 \ref{sec:witness} 节的翻号偶数组在 $|n|\le k/2$ 置零。
+此时 $kw\sim t^{1/4}$，故 $A_R=O(\sqrt t\,\ee^{-c\sqrt t})\to0$，且 $D_R=0$。
+距两个极点不超过 $k/3$ 的部分都保留，其余贡献仍非负，故 $m(d)\ge(1-o(1))P$。
+由 \eqref{eq:small} 得 $m(d)/S\to1/\sqrt{2\pi}$。这表明仅凭 $X/P\to\infty$
+不能对全部数组推出两模态公式。
+
 \input{complex.tex}
 
-\section{当缺口不再趋于零}
-若只说 $t\to\infty$ 而未限定 $\delta\to0$，允许固定 $B$ 甚至 $B\to0$。
+\section{缺口有正下界时}
+本节允许固定 $B$，也允许 $B\to0^+$，始终要求 $B>0$。
 以下给出独立的阶估计和逐数组归一结论。记 $d^*_n=(-1)^n$，
 $M_*=m(d^*)$，保留精确的 $w,\lambda$。
 
 \begin{prop}\label{pr:fixed}
-对任意固定 $\delta_0>0$，在 $\delta_0\le\delta<\pi$ 上一致有
+固定 $0<\delta_0<\pi$。当 $R\to\infty$，在 $\delta_0\le\delta<\pi$ 上一致有
 \[
  M_*\as_{\delta_0} E/\sqrt R,\qquad
  M\sim N\sim M_{\mathrm e}\sim N_{\mathrm e}\sim M_* .
 \]
 存在保奇偶性的统一线性延拓，使 $m(d)$ 与其输出范数除以 $M_*$
-均为 $|\av(d)|+O_{\delta_0}(R^{-1/2})$。
+在整个单位球上一致为 $|\av(d)|+O_{\delta_0}(R^{-1/2})$。
 这里没有求出 $M_*\sqrt R/E$ 的极限。
 \end{prop}
 \begin{proof}
@@ -566,15 +603,15 @@ $O((q/a)^j E\sqrt R\,\ee^{-cR})$，这里必须在增长指数上保留 $R-j$。
 其中 $1-\cos\phi$ 的二阶零点消除求导奇性。在 \eqref{eq:tail} 取
 $H=R/a$，得核的 $L^1$ 范数为 $O(\sqrt R)$。从而 $M_*\gtrsim E/\sqrt R$。
 
-最后令 $u^*=d^*/\av(d^*)$。高斯求和的全变差估计和截尾给出
-$\av(d^*)=1+O(R^{-1/2})$。取 $u^*$ 的实偶插值 $g^*$，
-范数至多 $(1+1/R)m(u^*)$。线性映射
+高斯求和的全变差估计与截尾给出 $a_*=\av(d^*)=\norm\av=1+O(R^{-1/2})>0$。
+取 $d^*$ 的实偶插值 $g^*$，范数至多 $(1+1/R)M_*$。写 $c(d)=\av(d)/a_*$，用线性映射
 \[
- d\longmapsto\av(d)g^*+\cL_0(d-\av(d)u^*)
+ d\longmapsto c(d)g^*+\cL_0\big(d-c(d)d^*\big).
 \]
-的第二项一致为 $O(M_*/\sqrt R)$。反向将同一项从任意插值扣除，
-用 $m(\av(d)u^*)=|\av(d)|m(u^*)$ 即得逐数组双边界。
-$\norm\av=1+O(R^{-1/2})$ 保证算子范数结论。这里近最优 $g^*$ 的选取只证明存在性。
+在单位球上 $|c(d)|\le1$，余向量范数至多二且 $\av$ 为零。
+由线性缩放知第二项一致为 $O(E/R)=O(M_*/\sqrt R)$。
+反向从任意插值扣除该项，余下范数至少为 $m(c(d)d^*)=|c(d)|M_*$。
+因 $|c(d)|=|\av(d)|+O(R^{-1/2})$，逐数组和算子结论均成立。近最优 $g^*$ 只用于存在性证明。
 \end{proof}
 
 \paragraph{常数外推的具体障碍。}
@@ -589,9 +626,4 @@ $0<\xi<B/3$，则闭带允许
 这否定了对所有局部频率一律使用半因子的步骤，未否定某一特定极限常数。
 在 $\delta\to0$ 的深区，任意固定 $z$ 的驻相频率仍趋于 $\pi$，
 故这个障碍不影响定理 \ref{th:main}。
-
-\paragraph{证明来源及边界。}
-采用本仓 R120 的 $\theta,\alpha$、正弦延拓、载波估计和检验原型，定位见
-同目录说明。这里对一般数组重新核算了余弦、混合检验和两个尺度。
-仅处理一维有限插值的数学模型。未使用物理采样器、地形或任何观测。
 \end{document}
