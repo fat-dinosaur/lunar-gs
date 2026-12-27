@@ -212,7 +212,7 @@ def certificate():
     negative = {str(n):mirror_bound(s,v,cap,n) for n in (1,16,256)}
     need(negative["256"].b < I(".04").a, "whole field")
     rad = I("1.32")
-    need((box+2*a).b < rad.a, "finite footprint")
+    need((I(".50")+2*a).b < rad.a, "finite footprint")
     p,q = patch(I(32),rad,cap)
     reflected = (-s[0],s[1],s[2])
     t = lamp(s,I(".75"))
