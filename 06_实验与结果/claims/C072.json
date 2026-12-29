@@ -1,0 +1,40 @@
+{
+  "id": "C072",
+  "kind": "observation",
+  "statement": "同一状态续跑时，冻结灰度触发预言反证。保持灰度可变且略过第二次增删，局部横 4 误差下降，超米数增加。",
+  "limitations": "同一地面仿月训练对的分支干预。分支可能改变所选父核，无法解释为一般分裂因果。",
+  "checks": [
+    {
+      "run": "E067",
+      "path": [
+        "color_refuted"
+      ],
+      "value": true
+    },
+    {
+      "run": "E067",
+      "path": [
+        "topology_signal"
+      ],
+      "value": true
+    },
+    {
+      "run": "E067",
+      "path": [
+        "cases",
+        "C0S0",
+        "main_fail"
+      ],
+      "value": 5358
+    },
+    {
+      "run": "E067",
+      "path": [
+        "cases",
+        "C0S1",
+        "main_fail"
+      ],
+      "value": 5175
+    }
+  ]
+}

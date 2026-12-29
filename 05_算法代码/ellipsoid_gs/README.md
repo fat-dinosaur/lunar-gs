@@ -49,3 +49,7 @@ conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E063 --out local/c
 ## E068 从梯度到实际位移
 
 按 E065 环境用 `verify68.py` 验证内点、残留与小张量。训练 `train68.py A30_INPUT NEW_RUN`，评分归档 `archive68.py`。九组步长摘要在各自 stats.json 的 updates，几何投影与裁剪前取样。公开重放 `tools/lunar.py reproduce E068 --out local/check68`。
+
+## E067 同一第 60 步状态分支
+
+[R348](../../06_实验与结果/reviews/R348/) 中的 `train67.py A30_INPUT NEW_RUN` 在第 60 步保存参数与优化器，派生七个分支。用本目录 `archive67.py` 评分及复核。公开重放命令 `tools/lunar.py reproduce E067 --out local/check67`。
