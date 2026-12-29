@@ -3,8 +3,8 @@ from pathlib import Path
 import shutil,sys
 from statistics import mean
 from trial51 import HERE,REC,INIT,KEYS,METHODS
-from archive50 import load,save,check,read,write,manifest
-from archive49 import STRATA,COUNT,digest
+from archive50 import load,save,check,write,manifest
+from archive49 import STRATA,COUNT,digest,read
 PREVIOUS=REC/'E049/trials.csv'
 HOME=REC/'E051'
 PRIOR=('raw','T','N','M','G','oracle')
