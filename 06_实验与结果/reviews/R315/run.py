@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from budget import run_budget
 from ceiling import report
 from source import read, write_table
 from tables import collapse
@@ -25,6 +26,7 @@ def main():
         report(arrays, domain, site, stats, costs, buffers, examples)
     tables["examples"] = list(examples.values())
     summary = collapse(tables, stats, costs)
+    run_budget(buffers, summary, tables)
     print("TT / common originals", summary["TT", "D"])
     for name, rows in tables.items():
         write_table(args.out, name, rows)

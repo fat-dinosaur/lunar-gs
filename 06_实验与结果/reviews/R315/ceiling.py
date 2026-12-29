@@ -130,7 +130,8 @@ def report(a, domain, site, stats, costs, buffers, examples):
     if domain != "TT":
         return
     buffers.append(dict(site=np.full(z.size, SITES.index(site), dtype=np.int8),
-                        mult=mult, f0=fine[0], f1=fine[1], y=a["y"], x=a["x"],
+                        mult=mult, f0=fine[0], f1=fine[1],
+                        D0=np.where(fine[0], e0[0], 0.), D1=np.where(fine[1], e0[1], 0.),
                         P0=np.where(fine[0], abs(FB/p[0]-z), 0.),
                         P1=np.where(fine[1], abs(FB/p[1]-z), 0.),
                         **{k: abs(FB/b-z) for k, b in (("M", M), ("H", H), ("F", F),
