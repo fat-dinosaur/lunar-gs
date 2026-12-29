@@ -1,0 +1,43 @@
+{
+  "id": "C047",
+  "kind": "observation",
+  "statement": "POLAR Terrain 11 的六对地面照片中，传统双目初始化在相同可评格的轴向 MAE 全部低于常数深度对照，RMSE 只有四对低于该对照。",
+  "limitations": "单一实验室场景，三站两灯，参考来自有缺测的扫描，同站两灯共享扫描。仅开发对照，不是独立月面高程或高斯结果。",
+  "checks": [
+    {
+      "run": "E042",
+      "path": [
+        "mae_below_constant"
+      ],
+      "value": 6
+    },
+    {
+      "run": "E042",
+      "path": [
+        "rmse_below_constant"
+      ],
+      "value": 4
+    },
+    {
+      "run": "E042",
+      "path": [
+        "pairs"
+      ],
+      "value": 6
+    },
+    {
+      "run": "E042",
+      "path": [
+        "physical_terrains"
+      ],
+      "value": 1
+    },
+    {
+      "run": "E042",
+      "path": [
+        "split"
+      ],
+      "value": "development"
+    }
+  ]
+}

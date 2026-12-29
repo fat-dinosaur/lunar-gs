@@ -1,0 +1,55 @@
+{
+  "id": "C046",
+  "kind": "simulation",
+  "statement": "E041 自由中心在四种开发纹理中三种同时达成测深保真和纠偏判据，固定中心组为零。自由组 16 个正负 0.6 m 初偏全部改善测深，其中 13 个整窗逐格误差却上升。",
+  "limitations": "单一相机配置、相同左图的两种解析表面、特权初值与固定拓扑。按纹理配对，不推断真实月面表现或单一失效原因。",
+  "checks": [
+    {
+      "run": "E041",
+      "path": [
+        "free",
+        "passes"
+      ],
+      "value": 3
+    },
+    {
+      "run": "E041",
+      "path": [
+        "fixed",
+        "passes"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E041",
+      "path": [
+        "free",
+        "bias_n"
+      ],
+      "value": 16
+    },
+    {
+      "run": "E041",
+      "path": [
+        "free",
+        "bias_corrected"
+      ],
+      "value": 16
+    },
+    {
+      "run": "E041",
+      "path": [
+        "free",
+        "grid_up_depth_down_bias"
+      ],
+      "value": 13
+    },
+    {
+      "run": "E041",
+      "path": [
+        "textures"
+      ],
+      "value": 4
+    }
+  ]
+}
