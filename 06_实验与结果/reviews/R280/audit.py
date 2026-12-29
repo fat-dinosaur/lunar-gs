@@ -13,7 +13,7 @@ for key in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "BLIS_
 
 import numpy as np
 
-from photo import NAMES, LIGHTS, OK, compare_lamps, prepare, sample, measure, summarize, triple
+from photo import NAMES, LIGHTS, OK, HIGH, compare_lamps, prepare, sample, measure, summarize, triple
 from source import (HERE, LABEL, GEO, TOTAL, PAIRS, ROI, STRIP, SHAPE, need,
                     locks, frame, images, predictions, csv_rows)
 
@@ -57,6 +57,16 @@ def one_group(out, meta, values, codes):
     same_set = ok[:, :3].all(axis=1)
     both = same_set.all(axis=0)
     out["repeat"].append(dict(**base, **compare_lamps(values, both)))
+    if meta["layer"] in ("all", "core") and not meta["scope"].endswith("_no_q"):
+        # Post-table sensitivity requested in DENOMINATORS.md. Same hypotheses.
+        for threshold, use in (("nonflat", np.isfinite(values[:, :3]).all(axis=1)),
+                               ("strict", ((codes[:, :3] & HIGH) != 0).all(axis=1))):
+            both_alt = use.all(axis=0)
+            for j, tag in enumerate(LIGHTS):
+                for rule, mask in (("one", use[j]), ("both", both_alt)):
+                    extra = triple(values[j][:3, mask], NAMES[:3])
+                    out["sensitivity"].append(dict(**base, light=tag, match=rule,
+                                                   threshold=threshold, **extra))
     for j, tag in enumerate(LIGHTS):
         m = dict(**base, light=tag)
         scores = values[j]
@@ -163,7 +173,7 @@ def station(out, site, paths, lock, buffer, offset, start):
 def compute(paths):
     start = time.monotonic()
     lock = locks()
-    out = {k:[] for k in ("census", "full_q", "overlap", "quality", "matched", "controls", "repeat")}
+    out = {k:[] for k in ("census", "full_q", "overlap", "quality", "matched", "controls", "repeat", "sensitivity")}
     buffer = (np.empty(TOTAL, np.uint8), np.empty((2, 5, TOTAL), float), np.empty((2, 5, TOTAL), np.uint8),
               np.empty(TOTAL, np.uint8), np.empty(TOTAL, bool))
     offset = 0
