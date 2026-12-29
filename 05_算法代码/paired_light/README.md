@@ -7,7 +7,7 @@
 ```powershell
 $src = '05_算法代码/paired_light'
 conda run -n py312 python -B -X utf8 "$src/check59.py"
-conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E059 --out local/e59/replay1
+conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E059
 ```
 
 以下路径由调用者绑定，分别为 E042 的 run 目录，E046 的 predictions 目录，E051 的 run 目录与空白本地输出目录的上级。评分时 `$polar` 包含 run 与 eval 两个子目录。
@@ -23,3 +23,17 @@ conda run -n py312 python -B -X utf8 "$src/archive59.py" archive "$out/scores.js
 逐项表的 area 为全域 full、双肯定地形 lower、可能地形上界 upper。pair 中 U 按站内并集只计一次，方向指标若需原层，优先 30°，其余两行的原层归各自的灯。U 的原层仅辅助检查，正式方向比较用 30 与 270。M 的并集 MAE 按站等权检查，同时给出逐址合并。方向表按六对等权。汇总中的 q、none、both 等站内机会数只读 union 分支，pair 分支重复计数。
 
 raw、pc 为各起点的原始及单灯平面精修，best 是按参考择优。L、R 依次优先两灯。b、s、g、r、w 按亮度、对比度、水平差分、相关、差分乘非负相关平方选灯。前缀 p 表示选中后用原 PC。M 对 pw 的近解平均。F、H 继承 E046。Xm、Xp、Ym、Yp 表示第二灯整份输入在像平面左、右、上、下移一格，back 为边缘或两灯失解处回退次数。y 方向只用当前带的中间 64 行，不借带外估计。
+
+## E060 原生双灯对照
+
+[预案](../../06_实验与结果/protocols/E060_多灯立体.md) · [结果](../../06_实验与结果/records/E060/) · [R288 十路接口](../../06_实验与结果/reviews/R288/CPU.md)。增加 OpenCV，单线程。先运行 check60.py 检查方向和输入，使用未占用的输出目录。
+
+```powershell
+conda run -n py312 python -B -X utf8 "$src/check60.py"
+conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E060 --out local/e60/replay1
+conda run -n py312 python -B -X utf8 "$src/trial60.py" "$polar/run" "$e46" "$out/run" "$out60/run"
+conda run -n py312 python -B -X utf8 "$src/measure60.py" "$polar" "$out/run" "$out60/run" "$out60/scores.json"
+conda run -n py312 python -B -X utf8 "$src/archive60.py" archive "$out60/scores.json" "$out60/public"
+```
+
+N、D 取两灯精修值中近、远者。N0 取原始视差大的，N1 至 N96 仅在两灯精修视差差大于对应数值时才选近，其余用 M。D4 反向选，edge 见预案。R288 的 post、late 另在 PC 候选上运行得到 pcpost、pclate。原生的拒答保持可查，三套评分共用站内并集。标有 `native_` 的指标只看各自原生有值处，`common_` 是 22 法交集。列名中 edge 的计数只由原视差是否有一个在 64 至 65 px 决定。small、mid、severe 的分组是改后轴深误差的三档，delta 为相对单灯 PC 的 MAE 贡献量，单位 mm。

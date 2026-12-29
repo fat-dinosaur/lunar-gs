@@ -1,0 +1,63 @@
+{
+  "id": "C065",
+  "kind": "observation",
+  "statement": "E060 在同一双肯定地形站内并集上，分歧超过 4 px 选近的 N4 超米数 3,884，旧联合 H 为 4,139。N4 未通过原细层保护。纳入完整区域后超米排序翻转。",
+  "limitations": "同一人工地形和配准扫描，分区为读图判断。两灯在名义同一像面，结果不代表月面或独立场地。",
+  "checks": [
+    {
+      "run": "E060",
+      "path": [
+        "areas",
+        "lower",
+        "union",
+        "N4",
+        "gross"
+      ],
+      "value": 3884
+    },
+    {
+      "run": "E060",
+      "path": [
+        "areas",
+        "lower",
+        "union",
+        "H",
+        "gross"
+      ],
+      "value": 4139
+    },
+    {
+      "run": "E060",
+      "path": [
+        "areas",
+        "full",
+        "union",
+        "N4",
+        "gross"
+      ],
+      "value": 14061
+    },
+    {
+      "run": "E060",
+      "path": [
+        "areas",
+        "full",
+        "union",
+        "H",
+        "gross"
+      ],
+      "value": 13732
+    },
+    {
+      "run": "E060",
+      "path": [
+        "areas",
+        "lower",
+        "pair",
+        "N4",
+        "fine_bad"
+      ],
+      "value": 267
+    }
+  ]
+}
