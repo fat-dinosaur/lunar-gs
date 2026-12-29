@@ -18,6 +18,7 @@ SUPPORTS = (
     *(tuple(range(n)) for n in (4, 5, 9)),
     *((0, k, k + 1, 2*k + 1) for k in (2, 4, 16, 100)),
     (0, 1, 2, 6), (0, 10, 11, 12), (0, 10, 11, 12, 13), (0, 9, 10, 11),
+    (0, 3, 4, 18), (0, 3, 5, 8), (0, 4, 6, 9),
 )
 
 
@@ -284,13 +285,31 @@ def algebra():
     return dict(sorted(counts.items()))
 
 
+def crowded():
+    groups = {"strict": [], "tight": []}
+    for large in range(2, 13):
+        for small in range(2, large+1):
+            for h in range(1, small):
+                xs = [0, large, large+h, large+h+small]
+                l, a = weights(xs)
+                assert (a == l) == (large*(small-h) <= h*h)
+                groups["tight" if a == l else "strict"].append(xs)
+    res = {}
+    for key, cases in groups.items():
+        span = min(xs[-1] for xs in cases)
+        res[key] = dict(count=len(cases), shortest=[xs for xs in cases if xs[-1] == span])
+    assert res["tight"]["shortest"] == [[0, 3, 5, 8]]
+    assert res["strict"]["shortest"] == [[0, 2, 3, 5]]
+    return res
+
+
 def main():
     if not __debug__:
         raise RuntimeError("需启用断言")
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true")
     args = parser.parse_args()
-    report = dict(fixtures=fixtures(), algebra=algebra())
+    report = dict(fixtures=fixtures(), algebra=algebra(), crowded=crowded())
     if args.write:
         OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
     else:

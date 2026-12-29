@@ -32,14 +32,14 @@ $$
 \end{cases}}
 $$
 
-**每个合格实例严格小于这个上确界。** 任意给定有限动态范围上限是否给出更小的显式公式，这里不作断言。
+**至少三址时，每个合格实例严格小于这个上确界。** 任意给定有限动态范围上限是否给出更小的显式公式，这里不作断言。
 
 ## 2　下界与交点
 
 记 $H_a(X,Y)=1/(a/X+(1-a)/Y)$。用全局两端作 B、C，选择紧邻 C 且离 C 较近的那一侧内点 A，使 $A=\lambda B+(1-\lambda)C$。两真行在 B、C 的深度取 $(2,2),(\varepsilon,4)$，旧行取
 $(2,(1-\lambda)/(1/v-\lambda/2))$，其中 $v=H_\lambda(\varepsilon,4)$。取充分小的 $\varepsilon>0$。全行由逆深度插值，皆正。第一真行恒为 2，第二真行在 $[\varepsilon,4]$，C 宽为 2，故 $r=1$。旧行在 B、A 分别与某真行相同。
 
-误差限 $t<4$ 下，令 $s=\min(t,\theta)<2$。保护与误差要求 $w_B\ge2-s,\ w_A\le v+s,\ w_C\ge4-t$，于是
+取满足 $t<4$ 且 $s=\min(t,\theta)<2$ 的误差限。保护与误差要求 $w_B\ge2-s,\ w_A\le v+s,\ w_C\ge4-t$，于是
 
 $$
 H_\lambda(2-s,4-t)\le v+s.
@@ -67,15 +67,15 @@ $$
 
 第一式只检验两个自变量均正的情形。若 $T\le\theta$，$(s,t,u)$ 全取 $T$。若 $T>\theta$，所选端取 $T$，其余两端取 $\theta$。这是把其余限制端朝不利方向收紧。两个方向可以分别交换外端并同步交换权和偏移。
 
-置 $c=2-s,\ d=2-t,\ C_0=\max(c,d),\ D_0=\min(c,d)$。下文用到
+置 $c=2-s,\ d=2-t,\ C_0=\max(c,d),\ D_0=\min(c,d)$。有 $0<C_0\le1,\ -1\le D_0,\ 1\le u\le3$。下文用到
 
 $$
-\begin{aligned}
-&0<C_0\le1,\quad -1\le D_0,\quad 1\le u\le3,\\
-&d>0\ \Longrightarrow\ H_\lambda(d,2+c)\le u, \tag{2}\\
-&D_0\ge0\ \Longrightarrow\
+d>0\ \Longrightarrow\ H_\lambda(d,2+c)\le u, \tag{2}
+$$
+
+$$
+D_0\ge0\ \Longrightarrow\
 u/C_0\ge K=\min(3,1/\sqrt\lambda)>2(1-\lambda). \tag{3}
-\end{aligned}
 $$
 
 先证 $H_\lambda(C_0,2+D_0)\le u$。三端同取 $T$ 或仅外端取 $T$ 时就是分界等式。仅 A 取 $T$ 时，$H_\lambda(2-\theta,4-T)=\theta$，第二自变量从 $4-T$ 增至 $4-\theta$ 时始终不小于第一自变量，偏导至多 $1-\lambda<1$。若 $0<d=D_0<C_0=c$，则 $H_\lambda(c,2)\le u=2-c$，故 $(1-\lambda)c^2\le4\lambda(1-c)$。据此
@@ -176,7 +176,7 @@ $$
 
 若 $d\le0$，从 $Y=0$ 对应的非负 $m$ 开始，$J=b(m+u)(m+e)>0$，故所有正输入通过。若 $d>0,b\ge\lambda$，(2) 正好给 $J(0)\ge0$，故 $m>0$ 时严格。至此已覆盖所有 $b\ge\lambda$ 的情形。
 
-## 7　小权端靠近另一内点时
+## 7　中间点 A 靠近内部地址 B 时
 
 以下 $b<\lambda$。先设 $b\le z^2$。此时 $(s_0-1)m\le\sqrt b\,m<w+1$，故只检验 $p=s_0m,\ q=g_m(p)=\lambda s_0m$。因 $H(p,q)=m$，切平面上界给
 $$
