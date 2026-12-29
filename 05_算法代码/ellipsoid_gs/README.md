@@ -32,3 +32,8 @@ conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E063 --out local/c
 ```
 
 原封存档可用 `archive62.py score POLAR RUN NEW_JSON` 和 `archive62.py archive RUN JSON NEW_DIR` 完整核算，E063 同理。重新训练的新场另行登记，不得覆盖原封存。其评分用 [R333](../../06_实验与结果/reviews/R333/) 和新预测清单。小表复算只验证分母、覆盖、谱系与判据，无法代替重新训练和独立扫描。
+
+
+## E064 训练约束
+
+在上述已核对的训练环境中，`verify64.py` 运行几何条件矩、梯度及遮挡数值小例。执行 `train64.py A30_INPUT NEW_RUN` 一次计算八臂。评分与归档命令同上，脚本换成 `archive64.py`。公开小表用 `tools/lunar.py reproduce E064 --out local/check64`。

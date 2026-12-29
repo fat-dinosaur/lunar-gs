@@ -1,0 +1,49 @@
+{
+  "id": "C069",
+  "kind": "observation",
+  "statement": "T11 A_30 开发对上，条件视差训练 C 对 A 通过，对中心视差 D 未通过，八臂没有一个同时达到三项末期门槛。",
+  "limitations": "只评固定的原双目有解主域及原细层。实拍地面仿月场，不外推到其他地形、月面或其他权重与优化时长。",
+  "checks": [
+    {
+      "run": "E064",
+      "path": [
+        "cases",
+        "C",
+        "main_fail"
+      ],
+      "value": 5299
+    },
+    {
+      "run": "E064",
+      "path": [
+        "cases",
+        "D",
+        "main_fail"
+      ],
+      "value": 5162
+    },
+    {
+      "run": "E064",
+      "path": [
+        "gates",
+        "A"
+      ],
+      "value": true
+    },
+    {
+      "run": "E064",
+      "path": [
+        "gates",
+        "D"
+      ],
+      "value": false
+    },
+    {
+      "run": "E064",
+      "path": [
+        "any_joint"
+      ],
+      "value": false
+    }
+  ]
+}
