@@ -1,0 +1,113 @@
+{
+  "id": "C061",
+  "kind": "observation",
+  "statement": "E056 在 60,121 个初始超米位置中，新双目图像两候选有 14,059 个命中 1 px，原两候选有 3,075 个，右图错采 24 行有 503 个。旧 photo 救回组命中 12,803/47,126，低于 65% 门槛。",
+  "limitations": "开发场地，存在好候选不等于能选对。超百块完整内区仅 109 条且集中于一块。图像候选的 1 m 命中低于原两候选，未证明真实月面或高斯特有收益。",
+  "checks": [
+    {
+      "run": "E056",
+      "path": [
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E056",
+      "path": [
+        "gates",
+        "rescued"
+      ],
+      "value": false
+    },
+    {
+      "run": "E056",
+      "path": [
+        "stats",
+        "T",
+        "gross",
+        "n"
+      ],
+      "value": 60121
+    },
+    {
+      "run": "E056",
+      "path": [
+        "stats",
+        "T",
+        "gross",
+        "one"
+      ],
+      "value": 14059
+    },
+    {
+      "run": "E056",
+      "path": [
+        "stats",
+        "old",
+        "gross",
+        "one"
+      ],
+      "value": 3075
+    },
+    {
+      "run": "E056",
+      "path": [
+        "stats",
+        "X",
+        "gross",
+        "one"
+      ],
+      "value": 503
+    },
+    {
+      "run": "E056",
+      "path": [
+        "stats",
+        "T",
+        "rescued",
+        "n"
+      ],
+      "value": 47126
+    },
+    {
+      "run": "E056",
+      "path": [
+        "stats",
+        "T",
+        "rescued",
+        "one"
+      ],
+      "value": 12803
+    },
+    {
+      "run": "E056",
+      "path": [
+        "stats",
+        "T",
+        "inside",
+        "n"
+      ],
+      "value": 109
+    },
+    {
+      "run": "E056",
+      "path": [
+        "stats",
+        "T",
+        "gross",
+        "meter"
+      ],
+      "value": 33040
+    },
+    {
+      "run": "E056",
+      "path": [
+        "stats",
+        "old",
+        "gross",
+        "meter"
+      ],
+      "value": 47126
+    }
+  ]
+}
