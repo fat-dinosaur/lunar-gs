@@ -57,3 +57,7 @@ conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E063 --out local/c
 ## E069 对每条射线的合成输出施加约束
 
 运行 `verify69.py` 校验门和梯度，然后 `train69.py A30_INPUT NEW_RUN`。本机生成的训练权重、支持和原始观测只在本机留存。封存后 `archive69.py` 按 R333 评分。公开重放 `tools/lunar.py reproduce E069 --out local/check69`。
+
+## E070 三站两灯独立重训
+
+`train70.py POLAR/run/inputs NEW_RUN` 逐对产生 D、G、U 及 F，核对全部文件指纹封存后，`archive70.py archive POLAR NEW_RUN NEW_PUBLIC` 才能读入扫描。公开 CPU 重放 `tools/lunar.py reproduce E070 --out local/check70`。保留 B 站空分母。
