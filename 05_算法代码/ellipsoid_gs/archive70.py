@@ -59,8 +59,12 @@ def measure(polar,run):
         scene=assemble(pair,prior,ref,masks(station)['lower'])
         root=run/view
         with np.load(root/'prior.npz',allow_pickle=False) as obs:
-            need(np.array_equal(obs['raw'],np.where(scene.s,scene.original,0.)),'same stereo solve')
+            eligible=scene.s & scene.vl
+            eligible[:,:368]=False  # same valid-left support as train70.acquire
+            need(np.array_equal(obs['raw'],np.where(eligible,scene.original,0.)),'same stereo solve')
+            need(not (bands()['pooled'] & scene.s & ~eligible).any(),'support loss inside test')
             gate=obs['gate'].astype(float)
+            need(np.isfinite(gate).all() and ((gate>=0) & (gate<=1)).all() and not gate[~eligible].any(),'weights')
         output.extend(layer_stats(scene,scene.start,None,'SGBM',view))
         for m in ('D','G','U','F'):
             path=root/'F.npz' if m=='F' else root/m/'final_view.npz'
