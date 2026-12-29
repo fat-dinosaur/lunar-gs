@@ -151,7 +151,7 @@ def run(stage):
         print(stage, len(rows), "/", len(inputs), flush=True)
     if stage == "pred":
         assert not before
-    assert not any(k.endswith("generator") for k in sys.modules)
+    assert {k for k in sys.modules if k.endswith("generator")} <= {"numpy.random._generator", "numpy.random.bit_generator"}
     put(ROOT / (stage + ".json"), rows)
     put(ROOT / (stage + "_timing.json"), elapsed)
 
