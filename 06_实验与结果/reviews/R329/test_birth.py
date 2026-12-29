@@ -186,6 +186,32 @@ class R329Test(unittest.TestCase):
                     self.assertAlmostEqual(ref[b.SLOPES2.index(angle[5, u])],
                                            min(ref), delta=5e-8)
 
+    def test_same_marginals_do_not_identify_depth_variance(self):
+        # q=(δu,δv,d δZ/Z)。同一眼内的椭圆相同，跨眼项不相同。
+        j = np.array([[1, 0, 0], [0, 1, 0], [1, 0, 1], [0, 1, 0]])
+        first = np.diag([4, 1, 1])
+        second = np.array([[4, 0, -1.5], [0, 1, 0], [-1.5, 0, 4]])
+        self.assertGreater(np.linalg.eigvalsh(second).min(), 0)
+        a, c = (j @ m @ j.T for m in (first, second))
+        assert_array_equal(a[:2, :2], c[:2, :2])
+        assert_array_equal(a[2:, 2:], c[2:, 2:])
+        self.assertEqual((a[0, 2], c[0, 2]), (4, 2.5))
+
+    def test_equivalent_filter(self):
+        # 只有在按斜率取最小之前，三点视差卷积才是体积分的等价解释。
+        (left, right, _, _), _ = synthetic(1)
+        separable = []
+        for d in (64, 140, 367):
+            sheet = np.array([
+                [oracle(left, right, 420, 25, d+i, g, False)
+                 for g in (-1, -.5, 0, .5, 1)] for i in (-1, 0, 1)])
+            volume = [oracle(left, right, 420, 25, d, g, True)
+                      for g in (-1, -.5, 0, .5, 1)]
+            weights = np.array([1, 4, 1])/6
+            assert_allclose(volume, weights @ sheet, atol=1e-14, rtol=0)
+            separable.append(min(volume) - weights @ sheet.min(axis=1))
+        self.assertGreater(max(separable), 1e-6)
+
     def test_streaming(self):
         rng = np.random.default_rng(329)
         cost = rng.integers(0, 8, (304, 13, 19)).astype("f")
