@@ -85,19 +85,19 @@ def collect():
             "checks.json":json.dumps(controls,sort_keys=True,indent=2,allow_nan=False)+"\n"}
 
 
-def compare(old,new):
+def compare(old,new,key=""):
     if isinstance(new,dict):
         need(old.keys()==new.keys(),"keys")
         for k in old:
-            compare(old[k],new[k])
+            compare(old[k],new[k],k)
     elif isinstance(new,list):
         for a,b in zip(old,new,strict=True):
-            compare(a,b)
-    elif isinstance(new,str) and (not new or not new[0].isdigit() and new[0]!="-"):
+            compare(a,b,key)
+    elif key in ("case","method","n","failed","edge") or new=="":
         need(old==new,(old,new))
     else:
         # Bound floating-point ordering differences in the tiny Hessian check.
-        close(float(old),float(new),1e-6 if abs(float(new))>30 else 1e-9)
+        close(float(old),float(new),1e-6 if key=="zncc_hessian_info" else 1e-9)
 
 
 def main():
