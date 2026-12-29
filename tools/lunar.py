@@ -502,6 +502,28 @@ def experiment(args):
     return 0
 
 
+def show_handoff(project):
+    """Show the current handoff without treating the historical backlog as orders."""
+    management = ROOT / "00_项目管理"
+    roles = (management / "会话分工与协作规则.md").read_text(encoding="utf8")
+    roster = re.findall(r"^\|[ \t]*(\d{2})[ \t]*\|", roles, re.MULTILINE)
+    if sorted(roster) != sorted(project["owners"]):
+        raise ValueError("会话分工与 PROJECT.yaml 负责人不一致，请先核对。")
+    schedule = (management / "科研任务调度.md").read_text(encoding="utf8")
+    sections = re.findall(r"^## 当前调度[ \t]*$(.*?)(?=^## |\Z)", schedule, re.M | re.S)
+    if len(sections) != 1 or not sections[0].strip():
+        raise ValueError("调度状态缺失，请先核对主工作区授权与实际任务。")
+    print("先读主工作区 AGENTS.md，核对授权、时间与额度。此命令只读，不会恢复科研。")
+    print(project["question"])
+    print(sections[0].strip())
+    print("00_项目管理/接续说明.md → 总体研究路线.md → 当前研究进度.md → 科研任务调度.md")
+    print("任务表中未验收的历史事项（不代表已派发）")
+    for task in project["tasks"]:
+        if task["state"] != "verified":
+            print(task["id"], task["owner"], task["state"], task["scope"],
+                  task.get("next", task["check"]))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -520,10 +542,7 @@ def main():
     if args.command == "resume":
         project = read_plan()
         validate_tasks(project)
-        print(project["question"])
-        for t in project["tasks"]:
-            if t["state"] != "verified":
-                print(t["id"], t["owner"], t["state"], t["scope"], t.get("next",t["check"]))
+        show_handoff(project)
         return 0
     if args.command == "report":
         check_claims()

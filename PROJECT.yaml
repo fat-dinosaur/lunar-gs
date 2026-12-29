@@ -1,9 +1,9 @@
 schema: 1
-# 2026-12-29 自 R230 恢复上游重建与验证，旧测高保持关闭。
+# 仅登记研究证据。授权与停止边界读 AGENTS.md，当前人员与待裁决项读调度表。
 name: lunar-gs
-question: 高斯泼溅何时能辨认真实月面起伏，何时会将亮度变化误判为地形？
+question: 如何由多视角观测生成几何可信的完整三维高斯椭球场，并用独立评价与观测设计界定其适用范围？
 entry: tools/lunar.py
-owners: ['00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15']
+owners: ['00','01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16']
 milestones:
   - {id: v0.1, goal: 换机后可以离线重跑几何与模拟验证}
   - {id: v0.2, goal: 区分真实起伏与相同外观的平地}
@@ -20,6 +20,15 @@ milestones:
   - {id: v0.13, goal: 三视观测设计和混合材料下的可辨条件与失败边界}
   - {id: v0.14, goal: 分解高斯训练中的纠偏与保真，实拍立体初值及有限窗整数证书}
   - {id: v0.15, goal: 训练顺序的几何干预与初值保真、双灯强对照及扫描可见层争议}
+  - {id: v0.16, goal: 有限步长与大错}
+  - {id: v0.17, goal: 修复错点与保留正确读数}
+  - {id: v0.18, goal: 原有精度退化的来源}
+  - {id: v0.19, goal: 照片中的精细对应}
+  - {id: v0.20, goal: 新机位与错误定位}
+  - {id: v0.21, goal: 多光照条件下的精度}
+  - {id: v0.22, goal: 从照片生成可检查的完整三维高斯场}
+  - {id: v0.23, goal: 完整场与简单对照的几何增量}
+  - {id: v0.24, goal: 监督视差干预和独立重锁}
   - {id: v1.0, goal: 经核验的论文和公开研究归档}
 tasks:
   - {id: T07, owner: '00', state: verified, scope: tools, depends: [], check: check, evidence: tools/lunar.py}
@@ -29,7 +38,7 @@ tasks:
   - {id: T11, owner: '04', state: verified, scope: 04_月球数据, depends: [], check: review, evidence: 04_月球数据/orbit/README.md}
   - {id: T12, owner: '05', state: verified, scope: 05_算法代码, depends: [], check: check, evidence: 05_算法代码/splat_demo/measurements.json}
   - {id: T13, owner: '06', state: verified, scope: 06_实验与结果, depends: [], check: check, evidence: 06_实验与结果/protocols/评价接口.md}
-  - {id: T14, owner: '07', state: review, scope: 07_毕业论文, depends: [], check: private, next: 私稿已并入 E034 至 E040，接手先看私库交接与证据固定版本}
+  - {id: T14, owner: '07', state: review, scope: 07_毕业论文, depends: [], check: private, next: 接手先核对私库交接与正文固定的公库证据版本}
   - {id: T15, owner: '08', state: planned, scope: 08_汇报与答辩, depends: [], check: private, next: 保留开题双格式草稿，按正式节点核对}
   - {id: T16, owner: '09', state: verified, scope: 06_实验与结果, depends: [], check: review, evidence: 06_实验与结果/reviews/R001/README.md}
   - {id: T17, owner: '10', state: verified, scope: 06_实验与结果, depends: [], check: review, evidence: 06_实验与结果/reviews/R004/README.md}
@@ -59,7 +68,7 @@ tasks:
   - {id: E020, owner: '00', state: verified, scope: 04_月球数据, depends: [E014], check: review, evidence: 06_实验与结果/replication/E020_phantoms/outcome.md}
   - {id: E021, owner: '00', state: verified, scope: 06_实验与结果, depends: [E018], check: reproduce, evidence: 06_实验与结果/records/E021/manifest.json}
   - {id: E022, owner: '00', state: verified, scope: 06_实验与结果, depends: [E020], check: review, evidence: 06_实验与结果/records/E022/manifest.json}
-  - {id: E023, owner: '00', state: review, scope: 01_基础知识, depends: [E018], check: review, next: 按接续说明复核 R166 过渡带和文献先例}
+  - {id: E023, owner: '00', state: review, scope: 01_基础知识, depends: [E018], check: review, next: 按 E023 工作稿和 R166 复核过渡带及文献先例}
   - {id: E024, owner: '00', state: verified, scope: 06_实验与结果, depends: [E019], check: reproduce, evidence: 06_实验与结果/records/E024/manifest.json}
   - {id: E025, owner: '00', state: verified, scope: 06_实验与结果, depends: [E022], check: reproduce, evidence: 06_实验与结果/records/E025/manifest.json}
   - {id: E026, owner: '00', state: verified, scope: 06_实验与结果, depends: [E025], check: reproduce, evidence: 06_实验与结果/records/E026/manifest.json}
