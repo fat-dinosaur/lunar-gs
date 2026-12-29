@@ -69,3 +69,7 @@ conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E063 --out local/c
 ## E072 只干预观测项
 
 先运行 `verify72.py`。再以 `train72.py A30_INPUT NEW_RUN` 生成 D、G、P、M、R 和图上对照，核对 [E072 的预测清单与响应](../../06_实验与结果/records/E072/)后，使用 `archive72.py score POLAR NEW_RUN NEW_SCORES` 和 `archive72.py archive NEW_RUN NEW_SCORES NEW_PUBLIC`。公开重放 `tools/lunar.py reproduce E072 --out local/check72`。响应针对抽中的高权重位置。
+
+## E073 由双目照片重新确定二级椭球中心
+
+先执行 [R354](../../06_实验与结果/reviews/R354/) 的初场生成与指纹核验，再按 [E073](../../06_实验与结果/records/E073/) 的三臂命令运行。三种训练使用同一后端，重锁的核包含新估计的亚像素视差。使用 `check73.py POLAR NEW_RUN` 逐带复算。公开表格复核 `tools/lunar.py reproduce E073 --out local/check73`。
