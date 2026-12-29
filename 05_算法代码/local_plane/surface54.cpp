@@ -71,6 +71,24 @@ bool influence54(const Patch &p, const Fit54 &fit, double *z) {
         for(int k=0;k<3;++k) corr[k]+=p.s[i].w*r[i]*(j[i][k]-mj[k]);
     }
     if(vr<1e-8) return false;
+    // Invert regularized H using the existing three-column solver.
+    double inv[3][3]={};
+    for(int k=0;k<3;++k) {
+        State tmp=fit.state;
+        std::fill(tmp.grad,tmp.grad+3,0.);
+        tmp.grad[k]=-1;
+        Vec v=p.update(tmp,3.e-8);
+        for(int i=0;i<3;++i) inv[i][k]=v[i];
+    }
+    if(tr*(inv[0][0]+inv[1][1]+inv[2][2])>1.e7) return false;
+    // Form the influence columns first. Multiplying two inverse matrices
+    // around an already formed Gram matrix can give negative variances.
+    auto accumulate=[&](const double vec[],double dst[][3]) {
+        double projected[3]={};
+        for(int j=0;j<3;++j) for(int u=0;u<3;++u) projected[j]+=inv[j][u]*vec[u];
+        gram(dst,projected);
+    };
+    double cov[3][3]={};
     double wj[3]={},wl[3]={},wr[3]={},M[3][3]={},kernel[140][3]={};
     for(int i=0;i<p.n;++i) {
         for(int k=0;k<3;++k)
@@ -86,26 +104,16 @@ bool influence54(const Patch &p, const Fit54 &fit, double *z) {
             l[k]=(j[i][k]-wj[k]-left[i]*wl[k])*p.s[i].w/std::sqrt(p.vl);
             v[k]=(j[i][k]-wj[k]-r[i]*wr[k])*p.s[i].w/std::sqrt(vr);
         }
-        gram(M,l);
+        accumulate(l,M);
         const double a=frac[i],q=a*a,t=q*a;
         const double taps[]={-.5*a+q-.5*t,1-2.5*q+1.5*t,.5*a+2*q-1.5*t,-.5*q+.5*t};
         for(int k=0;k<4;++k) addvec(kernel[ix[i]+k],v,taps[k]);
     }
-    for(auto &row:kernel) gram(M,row);
-    // Invert regularized H using the existing three-column solver.
-    double inv[3][3]={},cov[3][3]={};
-    for(int k=0;k<3;++k) {
-        State tmp=fit.state;
-        std::fill(tmp.grad,tmp.grad+3,0.);
-        tmp.grad[k]=-1;
-        Vec v=p.update(tmp,3.e-8);
-        for(int i=0;i<3;++i) inv[i][k]=v[i];
-    }
+    for(auto &row:kernel) accumulate(row,M);
     const double scale=.003*.003+fit.state.loss*vr*p.vl/(vr+p.vl);
     int count=8;
     for(int i=0;i<3;++i) for(int k=i;k<3;++k) {
-        for(int u=0;u<3;++u) for(int v=0;v<3;++v)
-            cov[i][k]+=inv[i][u]*M[std::max(u,v)][std::min(u,v)]*inv[k][v]*scale;
+        cov[i][k]=M[k][i]*scale;
         if(!std::isfinite(cov[i][k])) return false;
         z[count++]=cov[i][k];
     }
