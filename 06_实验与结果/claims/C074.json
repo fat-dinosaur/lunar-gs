@@ -1,0 +1,48 @@
+{
+  "id": "C074",
+  "kind": "observation",
+  "statement": "T11 A_30 在合成射线加入观测约束后，G 通过预定三项联合目标，但相对均值和置乱的空间权重严格比较未通过。",
+  "limitations": "原细层由训练初值与参考共同定义。单开发对上的约束取舍不等于独立几何发现和泛化。",
+  "checks": [
+    {
+      "run": "E069",
+      "path": [
+        "primary"
+      ],
+      "value": true
+    },
+    {
+      "run": "E069",
+      "path": [
+        "joint",
+        "G"
+      ],
+      "value": true
+    },
+    {
+      "run": "E069",
+      "path": [
+        "spatial_supported"
+      ],
+      "value": false
+    },
+    {
+      "run": "E069",
+      "path": [
+        "cases",
+        "G",
+        "main_fail"
+      ],
+      "value": 5337
+    },
+    {
+      "run": "E069",
+      "path": [
+        "cases",
+        "G",
+        "outside_fail"
+      ],
+      "value": 7136
+    }
+  ]
+}

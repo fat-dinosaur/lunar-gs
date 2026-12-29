@@ -53,3 +53,7 @@ conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E063 --out local/c
 ## E067 同一第 60 步状态分支
 
 [R348](../../06_实验与结果/reviews/R348/) 中的 `train67.py A30_INPUT NEW_RUN` 在第 60 步保存参数与优化器，派生七个分支。用本目录 `archive67.py` 评分及复核。公开重放命令 `tools/lunar.py reproduce E067 --out local/check67`。
+
+## E069 对每条射线的合成输出施加约束
+
+运行 `verify69.py` 校验门和梯度，然后 `train69.py A30_INPUT NEW_RUN`。本机生成的训练权重、支持和原始观测只在本机留存。封存后 `archive69.py` 按 R333 评分。公开重放 `tools/lunar.py reproduce E069 --out local/check69`。
