@@ -80,8 +80,29 @@ def split_check():
     print(f"peak composite error at g=0.5 {delta:.9f}, coincident Beer T={exp(-tau*g):.9f}")
 
 
+def literature_check():
+    # Isolated, coincident, unfiltered N=2 relocation, old width 1.
+    a = 0.75
+    b = 1-sqrt(1-a)
+    ratio = a/(2*b-b*b/sqrt(2))
+    mass1 = ratio*(2*b-b*b/sqrt(2))/a
+    mass2 = ratio**2*(2*b-b*b/2)/a
+    assert isclose(mass1, 1) and not isclose(mass2, 1)
+    print(f"MCMC width={ratio:.9f} integrated 1D={mass1:.9f} 2D={mass2:.9f}")
+    # Independent scalar implication of the pinned Vol3DGS conversion
+    # pair, with positive scales, identity activation roundtrip, no clips.
+    factor = 0.99
+    adjusted = 1-sqrt(1-factor*a)/factor
+    assert 0 < adjusted < 0.99999
+    child_fraction = log1p(-factor*adjusted)/log1p(-factor*a)
+    assert 0 < child_fraction < 0.5 < 1.6*child_fraction
+    print(f"Vol3DGS scalar child/original density for same size={child_fraction:.9f}"
+          f" or shrunk={1.6*child_fraction:.9f}")
+
+
 if __name__ == "__main__":
     ray_check()
     gradient_check()
     signed_direction_check()
     split_check()
+    literature_check()
