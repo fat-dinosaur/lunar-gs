@@ -1,0 +1,57 @@
+{
+  "id": "C051",
+  "kind": "observation",
+  "statement": "在一处 POLAR 实验室地形，两种灯位均使用。以两套单灯结果的可评并集作同域比较，联合代价加回退在三站都过了相对两种优先填补方案的判据。与按置信度融合相比仅两站过线，C 站多覆盖 9927 格，误差不超过 2 像素的格数却少 7753。",
+  "limitations": "同格假设仅有补充边缘对齐检查支持，原特征检验未过。三站不是三个独立地形。新增覆盖与命中差在完整扫描支持域统计，不将缺测全称为阴影。",
+  "checks": [
+    {
+      "run": "E046",
+      "path": [
+        "physical_terrains"
+      ],
+      "value": 1
+    },
+    {
+      "run": "E046",
+      "path": [
+        "passes",
+        "PH"
+      ],
+      "value": 3
+    },
+    {
+      "run": "E046",
+      "path": [
+        "passes",
+        "SH"
+      ],
+      "value": 3
+    },
+    {
+      "run": "E046",
+      "path": [
+        "passes",
+        "FH"
+      ],
+      "value": 2
+    },
+    {
+      "run": "E046",
+      "path": [
+        "stations",
+        "C",
+        "H_extra"
+      ],
+      "value": 9927
+    },
+    {
+      "run": "E046",
+      "path": [
+        "stations",
+        "C",
+        "H_over_F_hits"
+      ],
+      "value": -7753
+    }
+  ]
+}
