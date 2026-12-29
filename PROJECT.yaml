@@ -18,6 +18,7 @@ milestones:
   - {id: v0.11, goal: 未知反射与平地误触发的独立核验}
   - {id: v0.12, goal: 选峰后复核的像元依赖、几何设计与可验证的条件界}
   - {id: v0.13, goal: 三视观测设计和混合材料下的可辨条件与失败边界}
+  - {id: v0.14, goal: 分解高斯训练中的纠偏与保真，实拍立体初值及有限窗整数证书}
   - {id: v1.0, goal: 经核验的论文和公开研究归档}
 tasks:
   - {id: T07, owner: '00', state: verified, scope: tools, depends: [], check: check, evidence: tools/lunar.py}
@@ -75,3 +76,5 @@ tasks:
   - {id: E038, owner: '00', state: verified, scope: 05_算法代码/dense_check, depends: [E036], check: reproduce, evidence: 06_实验与结果/records/E038/manifest.json}
   - {id: E039, owner: '12', state: verified, scope: 06_实验与结果/replication/E039, depends: [E038], check: reproduce, evidence: 06_实验与结果/records/E039/manifest.json}
   - {id: E040, owner: '12', state: verified, scope: 06_实验与结果/replication/E040, depends: [E038], check: reproduce, evidence: 06_实验与结果/records/E040/manifest.json}
+  - {id: E041, owner: '00', state: verified, scope: 05_算法代码/stereo_gs, depends: [E003, E012], check: reproduce, evidence: 06_实验与结果/records/E041/manifest.json}
+  - {id: E042, owner: '00', state: verified, scope: 05_算法代码/polar, depends: [], check: reproduce, evidence: 06_实验与结果/records/E042/manifest.json}
