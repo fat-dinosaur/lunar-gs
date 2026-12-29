@@ -1,0 +1,102 @@
+{
+  "id": "C060",
+  "kind": "observation",
+  "statement": "E055 在 60,121 个初始超米位置上，即使看扫描从 3×3 有效交点挑最优，也仅 839 个回到一米内。换簇主方法在 1,144 次更换中救回 21 个却新增 220 个。",
+  "limitations": "单场地同域开发。固定 E054 圆核收缩面元与原始覆盖。理想选择器不可部署，未重做上游匹配，无法给出新候选或独立地形的上限。",
+  "checks": [
+    {
+      "run": "E055",
+      "path": [
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E055",
+      "path": [
+        "mutual_passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E055",
+      "path": [
+        "stats",
+        "raw",
+        "gross",
+        "n"
+      ],
+      "value": 60121
+    },
+    {
+      "run": "E055",
+      "path": [
+        "stats",
+        "O9",
+        "gross",
+        "gross"
+      ],
+      "value": 59282
+    },
+    {
+      "run": "E055",
+      "path": [
+        "stats",
+        "OA",
+        "gross",
+        "gross"
+      ],
+      "value": 59246
+    },
+    {
+      "run": "E055",
+      "path": [
+        "stats",
+        "N",
+        "flip",
+        "n"
+      ],
+      "value": 1144
+    },
+    {
+      "run": "E055",
+      "path": [
+        "stats",
+        "raw",
+        "flip",
+        "gross"
+      ],
+      "value": 40
+    },
+    {
+      "run": "E055",
+      "path": [
+        "stats",
+        "N",
+        "flip_gross",
+        "gross"
+      ],
+      "value": 19
+    },
+    {
+      "run": "E055",
+      "path": [
+        "stats",
+        "N",
+        "flip",
+        "new_gross"
+      ],
+      "value": 220
+    },
+    {
+      "run": "E055",
+      "path": [
+        "stats",
+        "N",
+        "all",
+        "gross"
+      ],
+      "value": 60378
+    }
+  ]
+}
