@@ -49,7 +49,7 @@ def mean(a):
 
 
 def mm(x):
-    return finite(1000*x) if x is not None else None
+    return finite(1000.*float(x)) if x is not None else None
 
 
 def bands():
