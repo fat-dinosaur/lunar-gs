@@ -21,3 +21,11 @@ python -B 05_算法代码/local_plane/archive50.py archive local/e50/newrun loca
 ```
 
 E051 的命令为 `trial51.py LIB E042/run E044/run/predictions FRESH_DIR --threads 3`。线程只并行独立方法。预测锁定后评分与训练分进程。不要用替换归档哈希的方式让另一次实验通过。工作区各自选择新的本地目录，不发布动态库、原数据或逐像素状态。
+
+E052 的程序沿用 E051 原双目起点。编译用 `pwsh -NoProfile -File 05_算法代码/local_plane/build52.ps1 -Output local/e52/localbuild`。接着按下列顺序，预测完成先把指纹保存并锁定，才运行评分。E042_ROOT 下已有 run、eval 等目录。评分器核对冻结指纹，在不同编译器上请独立建档对比。
+
+```text
+trial52.py local/e52/localbuild/bounded.dll E042_ROOT/run E052_TRAIN --threads 3
+score52.py E042_ROOT E049_TRAIN E052_TRAIN FRESH_SCORES
+archive52.py archive FRESH_SCORES FRESH_DIR
+```

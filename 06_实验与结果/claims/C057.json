@@ -1,0 +1,54 @@
+{
+  "id": "C057",
+  "kind": "observation",
+  "statement": "E052 在 POLAR 地形 11 实拍上，双窗允许更新检验合格的 519,603 条记录中只有 75,731 条覆盖参考，预设主方法未通过全部门槛。",
+  "limitations": "有限往复位移模型，配准扫描为参考。区间内保护是条件命题，不能保证对范围外的真实地形有效。",
+  "checks": [
+    {
+      "run": "E052",
+      "path": [
+        "forecasts"
+      ],
+      "value": 396
+    },
+    {
+      "run": "E052",
+      "path": [
+        "gates",
+        "S",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E052",
+      "path": [
+        "stats",
+        "S",
+        "all",
+        "eligible"
+      ],
+      "value": 519603
+    },
+    {
+      "run": "E052",
+      "path": [
+        "stats",
+        "S",
+        "all",
+        "covered"
+      ],
+      "value": 75731
+    },
+    {
+      "run": "E052",
+      "path": [
+        "stats",
+        "S",
+        "all",
+        "violation"
+      ],
+      "value": 0
+    }
+  ]
+}
