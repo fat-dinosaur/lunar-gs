@@ -37,3 +37,15 @@ conda run -n py312 python -B -X utf8 "$src/archive60.py" archive "$out60/scores.
 ```
 
 N、D 取两灯精修值中近、远者。N0 取原始视差大的，N1 至 N96 仅在两灯精修视差差大于对应数值时才选近，其余用 M。D4 反向选，edge 见预案。R288 的 post、late 另在 PC 候选上运行得到 pcpost、pclate。原生的拒答保持可查，三套评分共用站内并集。标有 `native_` 的指标只看各自原生有值处，`common_` 是 22 法交集。列名中 edge 的计数只由原视差是否有一个在 64 至 65 px 决定。small、mid、severe 的分组是改后轴深误差的三档，delta 为相对单灯 PC 的 MAE 贡献量，单位 mm。
+
+
+## E061　双目到秩二面元
+
+两灯独立匹配后合并，只需 E042 影像与标定。评分才加载 E059、E060 既定对照和扫描。下列 $out61 是未使用过的新目录。预测需与封存逐项一致才能评分。轻量复算使用已经公布的表，不执行 GPU。
+
+```powershell
+conda run -n py312 python -B -X utf8 "$src/trial61.py" "$polar/run" "$out61/run"
+conda run -n py312 python -B -X utf8 "$src/score61.py" "$polar" "$out/run" "$out60/run" "$out61/run" "$out61/scores.json"
+conda run -n py312 python -B -X utf8 "$src/archive61.py" archive "$out61/scores.json" "$out61/public"
+conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E061 --out local/e61/replay1
+```

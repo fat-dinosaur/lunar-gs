@@ -1,0 +1,58 @@
+{
+  "id": "C066",
+  "kind": "observation",
+  "statement": "T11 两灯秩二面元的主读出改善原细层局部高差，未通过并集、保护及核归因联合要求。",
+  "limitations": "开发场同站扫描参考。秩二不等于完整三维高斯场，轴深不等于月面高程。",
+  "checks": [
+    {
+      "run": "E061",
+      "path": [
+        "areas",
+        "lower",
+        "union",
+        "G",
+        "gross"
+      ],
+      "value": 3841
+    },
+    {
+      "run": "E061",
+      "path": [
+        "areas",
+        "lower",
+        "union",
+        "C",
+        "gross"
+      ],
+      "value": 3836
+    },
+    {
+      "run": "E061",
+      "path": [
+        "areas",
+        "lower",
+        "checks",
+        "relief"
+      ],
+      "value": true
+    },
+    {
+      "run": "E061",
+      "path": [
+        "areas",
+        "lower",
+        "checks",
+        "kernel"
+      ],
+      "value": false
+    },
+    {
+      "run": "E061",
+      "path": [
+        "geometry",
+        "n"
+      ],
+      "value": 1744128
+    }
+  ]
+}
