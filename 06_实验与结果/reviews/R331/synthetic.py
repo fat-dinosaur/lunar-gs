@@ -81,9 +81,7 @@ def random_scene():
             s, h = pair.fit.covariance, pair.fit.delta
             ctr = np.sum((truth-s)*h)/np.sum(h*h)
             _, j = project(pair.mean, C, R, intr)
-            back = np.linalg.pinv(j[0])
-            prior = np.trace(back@(screen[0]-psf[0])@back.T)/2*I
-            a = pair.fit.match_prior(prior, rho_limit=LIMIT)
+            a = pair.fit.lateral_prior(j[0], screen[0], psf=psf[0], rho_limit=LIMIT)
             clipped += abs(a) == LIMIT
             sp = pair.fit.at(a)
             triple = three.fit.covariance

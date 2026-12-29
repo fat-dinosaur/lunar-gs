@@ -22,6 +22,8 @@ class Reject(ValueError):
 
 
 def _finite(x):
+    if np.iscomplexobj(x):
+        raise Reject("complex data")
     a = np.asarray(x, dtype=float)
     if not np.isfinite(a).all():
         raise Reject("non-finite input or result")
@@ -184,6 +186,16 @@ class Recovery:
             return 0.
         t = np.sum((s-self.covariance)*self.delta)/np.sum(self.delta**2)
         return float(np.clip(t, -rho_limit, rho_limit))
+
+    def lateral_prior(self, J, screen, *, psf, rho_limit):
+        """A weak isotropic reference using only one eye's transverse scales."""
+        j = _finite(J)
+        _need(j.shape == (2, 3) and np.linalg.matrix_rank(j) == 2, "Jacobian rank")
+        measured = _cov(screen, 1, 2)[0]-_blur(psf, 1)[0]
+        _need(np.linalg.eigvalsh(measured)[0] > 0, "non-SPD deblurred reference")
+        back = np.linalg.pinv(j)
+        prior = np.trace(back@measured@back.T)/2*np.eye(3)
+        return self.match_prior(prior, rho_limit=rho_limit)
 
     def extra_view(self, J, screen, *, psf, budget_px2):
         """Bounds for rho from one additional view. Intersect with (-1,1).
