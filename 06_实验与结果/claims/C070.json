@@ -1,0 +1,40 @@
+{
+  "id": "C070",
+  "kind": "observation",
+  "statement": "T11 A_30 固定双目下的条件厚度与图像块组合在原细层误差越过预登记的 16 mm 否证线，四臂均未过联合目标。",
+  "limitations": "同一开发场内的反证，不裁决跨场优劣、创新性或超米修复的物理原因。",
+  "checks": [
+    {
+      "run": "E065",
+      "path": [
+        "refuted"
+      ],
+      "value": true
+    },
+    {
+      "run": "E065",
+      "path": [
+        "any_joint"
+      ],
+      "value": false
+    },
+    {
+      "run": "E065",
+      "path": [
+        "cases",
+        "PDSA",
+        "main_fail"
+      ],
+      "value": 5215
+    },
+    {
+      "run": "E065",
+      "path": [
+        "cases",
+        "D",
+        "main_fail"
+      ],
+      "value": 5199
+    }
+  ]
+}

@@ -37,3 +37,7 @@ conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E063 --out local/c
 ## E064 训练约束
 
 在上述已核对的训练环境中，`verify64.py` 运行几何条件矩、梯度及遮挡数值小例。执行 `train64.py A30_INPUT NEW_RUN` 一次计算八臂。评分与归档命令同上，脚本换成 `archive64.py`。公开小表用 `tools/lunar.py reproduce E064 --out local/check64`。
+
+## E065 厚度与双目补丁
+
+训练和评分沿用 E064 次序，入口换为 `verify65.py`、`train65.py`、`archive65.py`。在封存后执行 `diagnose65.py RUN POLAR NEW_JSON` 才按扫描参考划分门值和核形状。梯度来自训练时记录。公开重放命令 `tools/lunar.py reproduce E065 --out local/check65`，不重算二级诊断。
