@@ -39,6 +39,24 @@ def gradient_check():
           *[tuple(round(v, 8) for v in g) for g in (pinned, agree, conflict)])
 
 
+def signed_direction_check():
+    # Two screen contributions per eye: (x,0) and (0,2).
+    r = 0.25
+    rows = []
+    for x in (1, -1):
+        # The left screen sum is always (1,2). Reflect only the right x.
+        dot = x + 4 - r*r*x
+        projected_product = -r*r*x
+        dcc_norm = sqrt(x*x + 1)/2
+        abs_norm = sqrt(x*x+4)
+        gcr = abs_norm/(abs(x)+2)  # unregularized for this diagnostic
+        rows.append((dot, projected_product, dcc_norm, abs_norm, gcr))
+        print(f"world_dot={dot:.4f} axial_product={projected_product:.4f}")
+    assert all(row[0] > 0 for row in rows)
+    assert rows[0][1] < 0 < rows[1][1]
+    assert rows[0][2:] == rows[1][2:]
+
+
 def split_check():
     # 1D axial marginal of a unit Gaussian. Other axes are untouched.
     for t in (sqrt(2/pi), sqrt(3/4), 0.95):
@@ -65,4 +83,5 @@ def split_check():
 if __name__ == "__main__":
     ray_check()
     gradient_check()
+    signed_direction_check()
     split_check()
