@@ -41,3 +41,7 @@ conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E063 --out local/c
 ## E065 厚度与双目补丁
 
 训练和评分沿用 E064 次序，入口换为 `verify65.py`、`train65.py`、`archive65.py`。在封存后执行 `diagnose65.py RUN POLAR NEW_JSON` 才按扫描参考划分门值和核形状。梯度来自训练时记录。公开重放命令 `tools/lunar.py reproduce E065 --out local/check65`，不重算二级诊断。
+
+## E066 路径和置信度
+
+与 E063 复用同一训练流程。用 `starts66.py paired A30_INPUT NEW_STARTS` 代替 `starts.py`。八个独立训练进程各用 `train.py A30_INPUT NEW_RUN/ARM --init NEW_STARTS/ARM.npz --arm adaptive`。ARM 依次为 paths、local、both_paths、both_local、geo_paths、geo_local、alpha_paths、alpha_local。封存用 `starts66.py seal NEW_STARTS NEW_RUN`，核对原始起点散列。公开重放入口 `tools/lunar.py reproduce E066 --out local/check66`。
