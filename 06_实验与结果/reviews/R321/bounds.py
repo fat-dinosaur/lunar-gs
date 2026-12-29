@@ -41,3 +41,12 @@ def limits(a, b, both, overlap=None):
         return fixed(start)
 
     return -maximize(0), maximize(2)
+
+
+def switch_limits(total, p, h, changed):
+    """门内仅 k 个原来取远，给出取近相对 M 的可达超限净减少数。"""
+    if not (0 <= changed <= total and min(p, h) >= 0 and p+h <= total):
+        raise ValueError("实际换解数或单坏数越界")
+    lo = max(0, changed - (total - p)) - min(changed, h)
+    hi = min(changed, p) - max(0, changed - (total - h))
+    return lo, hi

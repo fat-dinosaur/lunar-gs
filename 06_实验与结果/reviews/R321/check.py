@@ -6,7 +6,7 @@ import math
 import sys
 from pathlib import Path
 
-from bounds import limits
+from bounds import limits, switch_limits
 
 HERE = Path(__file__).resolve().parent
 E60 = HERE.parents[1] / "records/E060"
@@ -75,6 +75,8 @@ def summary(folder):
         check(int(v["M_bad"]) - int(v["bad"]) == int(v["fixed"]) - int(v["new"]) == int(s["gain_vs_M"]), "净减少")
         if v["method"] != "N0":
             check(int(v["changed"]) + int(v["M_near"]) == paired, "门内数")
+            switch = switch_limits(paired, int(s["P"]), int(s["H"]), int(v["changed"]))
+            check(switch == (int(s["switch_low"]), int(s["switch_high"])), "换解锐界")
         def margin(i):
             return tuple(sum(int(v[k+j if i == 0 else j+k]) for j in "NGD") for k in "NGD")
         a, b = margin(0), margin(1)
@@ -100,7 +102,24 @@ def summary(folder):
     print("rows", len(obs), "bounds", len(stats))
 
 
+def verify_guard(folder):
+    rows = read(folder / "guard.csv")
+    obs = {(v["station"], v["area"]): v for v in read(folder / "observed.csv")
+           if v["t_mm"] == "1000" and v["method"] == "edge"}
+    check(len(rows) == 12, "距离核查记录数")
+    for row in rows:
+        v = obs[row["station"], row["area"]]
+        for key in ("q", "gate", "changed"):
+            check(int(v[key]) == int(row[key]), key)
+        check(float(row["archive_max_mm"]) <= 1, "归档数值误差")
+        check(abs(float(row["B_m"]) - (float(row["fb_m_px"])/65.8000001 - 1.001)) < 1e-8, "距离门")
+        check(int(row["gate_safe"]) <= int(row["gate_far_deep"]), "安全门")
+        check(int(v["new"]) <= int(row["changed"]) - int(row["changed_safe"]), "受保护仍新错")
+    print("guard", len(rows))
+
+
 if __name__ == "__main__":
     directory = Path(sys.argv[1]) if len(sys.argv) == 2 else HERE
     summary(directory)
+    verify_guard(directory)
     cross(directory)

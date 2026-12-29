@@ -10,7 +10,7 @@ for var in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "O
     os.environ[var] = "1"
 
 import numpy as np
-from bounds import limits
+from bounds import limits, switch_limits
 
 HERE = Path(__file__).resolve().parent
 REC = HERE.parents[1] / "records"
@@ -83,6 +83,7 @@ def read_station(s, run, polar, locks):
             p = f[f"p{j}"]
             need(np.array_equal(d, strip(packet["disparity_px"]), equal_nan=True), "原解不符")
             active = np.isfinite(d)
+            need((d[active] >= 64).all(), "低于锁定搜索下限")
             need(np.array_equal(np.isfinite(p), active), "PC 支持不符")
             need((np.abs(p[active] - d[active]) < .8000001).all(), "PC 步长")
             raw_z.append(strip(packet["depth_m"]).astype(float))
@@ -249,7 +250,36 @@ def derive(row):
         r_ind = (both - a[1]) * (both - b[1]) / both
     else:
         g = r_ind = None
-    return dict(result, ind_gain=g, ind_double_bad=r_ind)
+    low = high = None
+    if row["method"] != "N0":
+        low, high = switch_limits(both, P, H, int(row["changed"]))
+        need(low <= result["gain_vs_M"] <= high, "相对 M 的界错")
+    return dict(result, ind_gain=g, ind_double_bad=r_ind, switch_low=low, switch_high=high)
+
+
+def edge_guard(s, f, z, zt, areas, fb, gates, out, e):
+    tol = .001
+    bound = fb / 65.8000001 - 1 - tol
+    margin = []
+    for j in (0, 1):
+        d = f[f"d{j}"]
+        valid = areas["full"] & np.isfinite(d)
+        margin.append(float(np.max(abs(z[j][valid] - fb/d[valid]))))
+    need(max(margin) <= tol, "归档换算超过 1 mm")
+    far = np.fmax(e["p0"], e["p1"])
+    for area in ("lower", "full", "other", "band"):
+        roi = areas[area]
+        gate = gates["edge"] & roi
+        change = gate & (out["edge"] != out["M"])
+        safe = zt < bound
+        need((far[gate & safe] > 1).all(), "受保护远解未超米")
+        need((far[change] == e["M"][change]).all(), "换解原值不同")
+        yield dict(station=s, area=area, fb_m_px=fb, B_m=bound, archive_max_mm=max(margin)*1000,
+                   q=count(roi), q_safe=count(roi & safe), gate=count(gate),
+                   gate_safe=count(gate & safe), gate_far_deep=count(gate & (far > 1)),
+                   changed=count(change), changed_safe=count(change & safe),
+                   worsened=count(change & (abs(e["edge"]) > abs(e["M"]))),
+                   worsened_safe=count(change & safe & (abs(e["edge"]) > abs(e["M"]))))
 
 
 def pooled(rows):
@@ -261,7 +291,7 @@ def pooled(rows):
         if k not in out:
             out[k] = dict(station="ABC", **dict(zip(keys, k, strict=True)))
         group = out[k]
-        for a in (*CELLS, "gate", "fixed", "new"):
+        for a in (*CELLS, "gate", "fixed", "new", "changed"):
             group[a] = group.get(a, 0) + row[a]
     return list(out.values())
 
@@ -278,11 +308,12 @@ def main(run, polar, dest):
     need(not dest.exists(), "请指定未占用的输出目录")
     locks = verify_locks(run)
     sys.path.insert(0, str(R278))
-    obs, fine, quartiles = [], [], []
+    obs, fine, quartiles, guards = [], [], [], []
     for s in "ABC":
         f, z, dt, zt, areas, fb = read_station(s, run, polar, locks)
         gates, out = decisions(f)
         e = errors(f, z, zt, fb, out)
+        guards.extend(edge_guard(s, f, z, zt, areas, fb, gates, out, e))
         paired = areas["lower"] & gates["N0"]
         score = np.minimum(f["w0"], f["w1"])
         q1 = float(np.quantile(score[paired], .25, method="linear"))
@@ -299,7 +330,8 @@ def main(run, polar, dest):
         del f, z, dt, zt, areas, gates, e, out
     stats = [derive(v) for v in obs + pooled(obs)]
     dest.mkdir(parents=True)
-    for name, rows in (("observed", obs), ("bounds", stats), ("fine", fine), ("quartiles", quartiles)):
+    for name, rows in (("observed", obs), ("bounds", stats), ("fine", fine), ("quartiles", quartiles),
+                       ("guard", guards)):
         write(dest / (name + ".csv"), rows)
 
 

@@ -1,8 +1,17 @@
 """R321 独立遍历有限列联，不调用评分代码。"""
 
-from itertools import combinations_with_replacement, product
+from itertools import combinations, combinations_with_replacement, product
 
-from bounds import limits
+from bounds import limits, switch_limits
+
+
+def switches():
+    for n in range(10):
+        for m in combinations_with_replacement((-1, 0, 1), n):
+            for k in range(n+1):
+                values = [sum(part) for part in combinations(m, k)]
+                if switch_limits(n, m.count(1), m.count(-1), k) != (min(values), max(values)):
+                    raise AssertionError((m, k))
 
 
 def exhaustive(n):
@@ -73,6 +82,7 @@ def examples():
 
 
 if __name__ == "__main__":
+    switches()
     correlated_examples()
     examples()
     for n in range(1, 7):
