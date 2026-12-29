@@ -113,6 +113,7 @@ def record(suite, scene, at, group):
 def inspect(suite, seals, selected):
     points = defaultdict(list)
     counter = defaultdict(list)
+    relax = defaultdict(list)
     choices = []
     for i, key, _, p, truth, _ in examples(suite):
         fb = float(p[0])*float(p[1])
@@ -130,6 +131,18 @@ def inspect(suite, seals, selected):
                     d = float(data[a][v, u])
                     sample[a] = d, seed, d-y, abs(seed-y), abs(fb/d - fb/y)
                 count = sum(map(int, truth["visible"][:, v, u]))
+                if count == 1:
+                    q = float(t["q"][v, u])
+                    side = t["side"][v, u].tolist()
+                    for c in (.003, 0.):
+                        for far in (True, False):
+                            value = abs(seed-y)
+                            for j, unary in enumerate(side):
+                                d = 2+j/2
+                                if (d < seed or not far) and unary+c < q+1.e-12:
+                                    value = min(value, abs(d-y))
+                            for scene in (str(i), "pool"):
+                                relax[scene, c, far].append(value)
                 points[i, ("neither", "one", "both")[count]].append(sample)
                 points[i, "all"].append(sample)
                 if truth["edge"][v, u]:
@@ -171,6 +184,12 @@ def inspect(suite, seals, selected):
                             counter[scene, "rescued"].append(item)
     audit_scores(suite, points)
     audit_pairs(suite, points)
+    for row in read(HERE / "bounds.csv"):
+        if row["suite"] == suite:
+            values = relax.pop((row["scene"], float(row["fee"]), bool(int(row["far_only"]))))
+            match(row, "min_px", mean(values))
+            match(row, "min_bad", sum(x > 1 for x in values))
+    assert not relax
     n = max(k for k, _ in points) + 1
     return [record(suite, i, label, counter[i, label]) for i in [*range(2, n), "pool"]
             for label in ("near", "miss", "rescued")], choices

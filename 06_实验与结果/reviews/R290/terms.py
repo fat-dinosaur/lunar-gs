@@ -1,9 +1,33 @@
 """Post-score replay of frozen R286 costs without importing the renderer or scorer."""
 import numpy as np
 
-from predict import anonymous, frozen
+from predict import anonymous, frozen, stereo
 from storage import CACHE, HERE, digest, peak, read
 from R286 import solver
+
+
+def alternative(unary, center):
+    """Check the recurrence with both axes traversed explicitly and clamped neighbors."""
+    total = np.zeros_like(unary)
+    d = np.arange(unary.shape[2])
+    prev, nxt = np.maximum(d-1, 0), np.minimum(d+1, len(d)-1)
+    for axis in range(2):
+        for step in (-1, 1):
+            line = None
+            for i in range(unary.shape[axis])[::step]:
+                index = (i, slice(None)) if axis == 0 else (slice(None), i)
+                if line is None:
+                    line = unary[index]
+                else:
+                    jump = np.abs(center[index]-last)
+                    cap = .012 + .043*np.exp(-20*jump)
+                    minimum = line.min(axis=1)
+                    same = np.minimum(line, (minimum+cap)[:, None])
+                    nearby = np.minimum(line[:, prev], line[:, nxt])+.008
+                    line = unary[index]+(np.minimum(same, nearby)-minimum[:, None])
+                last = center[index]
+                total[index] += line
+    return total/4
 
 
 def terms(frames, p):
@@ -13,6 +37,9 @@ def terms(frames, p):
     c = old.image_costs(frames)
     joint = old.paths(c.mean(0), center)
     side = np.stack([old.paths(a, center) for a in c])
+    separate = [stereo.pair_cost(center, frames[i], s) for i, s in ((1, 1), (2, -1))]
+    for u, ref in zip(separate+[(separate[0]+separate[1])/2], [*side, joint], strict=True):
+        np.testing.assert_allclose(alternative(u, center), ref, rtol=0, atol=1.e-13)
     cover = []
     for i, s in enumerate((1, -1)):
         modes = old.modes_from(side[i], 2)
