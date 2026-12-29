@@ -28,11 +28,14 @@ def committed(name, revision="HEAD"):
 
 def opened():
     assert __debug__
-    for name in ("PLAN.md", "predict.py", "identity.json", "seal.py"):
+    committed("predict.py", "8525d637b0650dfd57d8fc3117d5f73cde3b78b5")
+    committed("recovered.json", "8525d637b0650dfd57d8fc3117d5f73cde3b78b5")
+    for name in ("PLAN.md", "identity.json", "seal.py"):
         committed(name, "d424db242e015636b69eaf0048bdf4fc6d0999bf")
     for name in ("predictions.json", "intake.json", "score.py", "check/recount.py"):
         committed(name)
     seals = json.loads((HERE/"predictions.json").read_text(encoding="ascii"))
+    assert seals["donors"] == json.loads((HERE/"recovered.json").read_text(encoding="ascii"))
     assert seals["identity"] == lock() and seals["program"] == sha(HERE/"predict.py")
     assert seals["intake"] == sha(HERE/"intake.json")
     rows = json.loads((HERE/"intake.json").read_text(encoding="utf8"))["cases"]
