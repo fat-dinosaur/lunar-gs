@@ -1,0 +1,57 @@
+{
+  "id": "C050",
+  "kind": "simulation",
+  "statement": "E045 在 8 个相同纹理上作 1,536 条交叉训练。不学习单核不透明度，其余全自由时，平地与凹坑中心排序干预差仍为全自由的约 96% 与 97%。学习灰度在凹坑上其余 8 种参数搭配中均增加该差值。",
+  "limitations": "不同因素强烈交互，固定不透明度不固定像面贡献。排序干预差量化两种初偏的方向不平衡，不等于总体测深损失。重复使用 E043 数据。未检验真实月面。",
+  "checks": [
+    {
+      "run": "E045",
+      "path": [
+        "fits"
+      ],
+      "value": 1536
+    },
+    {
+      "run": "E045",
+      "path": [
+        "partial_grid_fits"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E045",
+      "path": [
+        "textures"
+      ],
+      "value": 8
+    },
+    {
+      "run": "E045",
+      "path": [
+        "factors",
+        "flat",
+        "opacity_off_fraction"
+      ],
+      "value": 0.9608759926426796
+    },
+    {
+      "run": "E045",
+      "path": [
+        "factors",
+        "pit",
+        "opacity_off_fraction"
+      ],
+      "value": 0.9739970612702838
+    },
+    {
+      "run": "E045",
+      "path": [
+        "factors",
+        "pit",
+        "C",
+        "positive"
+      ],
+      "value": 8
+    }
+  ]
+}
