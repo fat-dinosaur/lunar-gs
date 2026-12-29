@@ -45,3 +45,7 @@ conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E063 --out local/c
 ## E066 路径和置信度
 
 与 E063 复用同一训练流程。用 `starts66.py paired A30_INPUT NEW_STARTS` 代替 `starts.py`。八个独立训练进程各用 `train.py A30_INPUT NEW_RUN/ARM --init NEW_STARTS/ARM.npz --arm adaptive`。ARM 依次为 paths、local、both_paths、both_local、geo_paths、geo_local、alpha_paths、alpha_local。封存用 `starts66.py seal NEW_STARTS NEW_RUN`，核对原始起点散列。公开重放入口 `tools/lunar.py reproduce E066 --out local/check66`。
+
+## E068 从梯度到实际位移
+
+按 E065 环境用 `verify68.py` 验证内点、残留与小张量。训练 `train68.py A30_INPUT NEW_RUN`，评分归档 `archive68.py`。九组步长摘要在各自 stats.json 的 updates，几何投影与裁剪前取样。公开重放 `tools/lunar.py reproduce E068 --out local/check68`。

@@ -1,0 +1,47 @@
+{
+  "id": "C073",
+  "kind": "observation",
+  "statement": "同一开发场上，逆解更新 N 的局部高差误差下降，超米数从 D 的 5105 增至 6780。九臂没有同时通过几何目标。",
+  "limitations": "仅 T11 A_30 同场开发。增加的错误数与缩小的位移同时发生，不能证明单一因果。",
+  "checks": [
+    {
+      "run": "E068",
+      "path": [
+        "cases",
+        "N",
+        "main_fail"
+      ],
+      "value": 6780
+    },
+    {
+      "run": "E068",
+      "path": [
+        "cases",
+        "D",
+        "main_fail"
+      ],
+      "value": 5105
+    },
+    {
+      "run": "E068",
+      "path": [
+        "any_joint"
+      ],
+      "value": false
+    },
+    {
+      "run": "E068",
+      "path": [
+        "K_vs_J"
+      ],
+      "value": false
+    },
+    {
+      "run": "E068",
+      "path": [
+        "N_vs_H"
+      ],
+      "value": false
+    }
+  ]
+}
