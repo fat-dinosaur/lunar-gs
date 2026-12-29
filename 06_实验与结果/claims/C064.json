@@ -1,0 +1,63 @@
+{
+  "id": "C064",
+  "kind": "observation",
+  "statement": "E059 在 POLAR 11 双肯定地形原有解的六对方向记录上，双灯选择 M 使超米数从 47,893 降至 8,244，原细层中 572 条转超米。并集按站内地址只计一次，M 剩 5,254，旧双灯 H 剩 4,139。联合要求未通过。",
+  "limitations": "同一人工地形开发场，双灯共用扫描，两个读图模型分区。没有认证完全同射线或月球高程精度。",
+  "checks": [
+    {
+      "run": "E059",
+      "path": [
+        "areas",
+        "lower",
+        "pair",
+        "M",
+        "n_g"
+      ],
+      "value": 47893
+    },
+    {
+      "run": "E059",
+      "path": [
+        "areas",
+        "lower",
+        "pair",
+        "M",
+        "gross"
+      ],
+      "value": 8244
+    },
+    {
+      "run": "E059",
+      "path": [
+        "areas",
+        "lower",
+        "pair",
+        "M",
+        "fine_bad"
+      ],
+      "value": 572
+    },
+    {
+      "run": "E059",
+      "path": [
+        "areas",
+        "lower",
+        "union",
+        "M",
+        "gross"
+      ],
+      "value": 5254
+    },
+    {
+      "run": "E059",
+      "path": [
+        "areas",
+        "lower",
+        "union",
+        "H",
+        "gross"
+      ],
+      "value": 4139
+    }
+  ]
+}

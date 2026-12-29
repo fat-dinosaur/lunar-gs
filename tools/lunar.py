@@ -32,7 +32,7 @@ PUBLIC = {
 
 # A development-only dataset has no evaluation fold. Do not invent one to
 # satisfy the legacy contract used by locked population experiments.
-DEVELOPMENT = {"E041": "simulation", "E042": "observation", "E043": "simulation", "E044": "observation", "E045": "simulation", "E046": "observation", "E047": "simulation", "E049": "observation", "E050": "simulation", "E051": "observation", "E052": "observation", "E053": "observation", "E054": "observation", "E055": "observation", "E056": "observation", "E057": "observation", "E058": "observation"}
+DEVELOPMENT = {"E041": "simulation", "E042": "observation", "E043": "simulation", "E044": "observation", "E045": "simulation", "E046": "observation", "E047": "simulation", "E049": "observation", "E050": "simulation", "E051": "observation", "E052": "observation", "E053": "observation", "E054": "observation", "E055": "observation", "E056": "observation", "E057": "observation", "E058": "observation", "E059": "observation"}
 
 def development_protocol(study):
     p = EX/"protocols"/(study+".json")
@@ -134,6 +134,9 @@ def replay_development(study,target):
         args=["replay",str(target)]
     elif study=="E058":
         script=SRC.parent/"cross_view"/"archive58.py"
+        args=["replay",str(target)]
+    elif study=="E059":
+        script=SRC.parent/"paired_light"/"archive59.py"
         args=["replay",str(target)]
     else:
         raise ValueError(f"{study}: see the record for replay instructions")
