@@ -3,9 +3,9 @@ from audit import (GROUPS, H, HERE, REC, W, argparse, arrays, checked, count, cv
                    extremum, json, largest, load, nearest, np, Path, require)
 
 
-def cross_station(polar, k):
+def cross_station(polar, k, pose="pooled"):
     """Existing nearest left returns at A, transferred using the frozen photo pose."""
-    transform = np.array(load(REC/'E042/poses.json')['B']['pooled']['transform'])
+    transform = np.array(load(REC/'E042/poses.json')['B'][pose]['transform'])
     z, = arrays(checked(polar/'eval/A.npz', load(REC/'E042/scores.json')['A']['reference_sha256']),
                 'depth_m')
     y, x = np.nonzero(np.isfinite(z))
