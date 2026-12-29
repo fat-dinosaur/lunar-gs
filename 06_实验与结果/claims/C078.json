@@ -1,0 +1,84 @@
+{
+  "id": "C078",
+  "kind": "observation",
+  "statement": "T11 A_30 的 SG-ZER 与 Global 终场均在主域全答且无超米，SG-ZER 原细层封顶误差比 FilterOnly 低 59.674 mm，但未达到 65 mm，也未比 Global 少 1,500 个失败。",
+  "limitations": "一对已披露照片上的开发对照。初始已答率不同，三臂核预算和后续生灭不同。零超米不能证明精细几何达标。",
+  "checks": [
+    {
+      "run": "E073",
+      "path": [
+        "forecast"
+      ],
+      "value": false
+    },
+    {
+      "run": "E073",
+      "path": [
+        "gates",
+        "fine"
+      ],
+      "value": false
+    },
+    {
+      "run": "E073",
+      "path": [
+        "gates",
+        "vs_filter"
+      ],
+      "value": true
+    },
+    {
+      "run": "E073",
+      "path": [
+        "gates",
+        "vs_global"
+      ],
+      "value": false
+    },
+    {
+      "run": "E073",
+      "path": [
+        "cases",
+        "zer_init",
+        "main_missing"
+      ],
+      "value": 43534
+    },
+    {
+      "run": "E073",
+      "path": [
+        "cases",
+        "zer_final",
+        "main_fail"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E073",
+      "path": [
+        "cases",
+        "global_final",
+        "main_fail"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E073",
+      "path": [
+        "cases",
+        "filter_final",
+        "main_fail"
+      ],
+      "value": 978
+    },
+    {
+      "run": "E073",
+      "path": [
+        "cases",
+        "zer_final",
+        "fine_n"
+      ],
+      "value": 50703
+    }
+  ]
+}
