@@ -30,9 +30,74 @@ PUBLIC = {
 }
 
 
+# A development-only dataset has no evaluation fold. Do not invent one to
+# satisfy the legacy contract used by locked population experiments.
+DEVELOPMENT = {"E041": "simulation"}
+
+def development_protocol(study):
+    p = EX/"protocols"/(study+".json")
+    obj = read_json(p)
+    roles = obj.get("roles", {})
+    ids = roles.get("development", [])
+    if (obj.get("id") != study or obj.get("kind") != DEVELOPMENT[study]
+            or obj.get("split") != "development" or set(roles) != {"development"}
+            or not isinstance(ids, list) or not ids
+            or any(not isinstance(k, str) or not k.strip() or k.strip()!=k for k in ids)
+            or len(set(k.casefold() for k in ids)) != len(ids)):
+        raise ValueError(f"{study}: invalid development-only contract")
+    if obj["kind"] == "simulation" and any(not re.fullmatch(r"texture-(?:0|[1-9][0-9]*)",k) for k in ids):
+        raise ValueError("noncanonical synthetic seed")
+    return p
+
+
+def verify_development(folder):
+    study = folder.name
+    p = development_protocol(study)
+    row = read_json(folder/"manifest.json")
+    inputs, outputs = row["inputs"], row["outputs"]
+    if (folder != RECORDS/study or row["id"] != study or row["kind"] != DEVELOPMENT[study]
+            or row.get("run",{}).get("split") != "development"
+            or set(outputs) != {"trials.csv","summary.json"}
+            or p.relative_to(ROOT).as_posix() not in inputs
+            or not any(k.startswith("06_实验与结果/protocols/"+study) and k.endswith(".md") for k in inputs)
+            or row["dirty_inputs"] is not False or not re.fullmatch("[0-9a-f]{7,40}",row["revision"])):
+        raise ValueError(f"{study}: incomplete or mislabeled development record")
+    for base, group in [(ROOT,inputs),(folder,outputs)]:
+        for name,h in group.items():
+            f = base/name
+            if (f.resolve()!=f or not f.is_relative_to(base) or f.is_relative_to(ROOT/"local")
+                    or digest(f)!=h):
+                raise ValueError(f"{study}: changed {name}")
+    with (folder/"trials.csv").open(encoding="utf8",newline="") as f:
+        if sum(1 for _ in csv.DictReader(f))!=row["rows"] or row["rows"]<1:
+            raise ValueError(f"{study}: unexpected row count")
+    return row
+
+
+def replay_development(study,target):
+    verify_development(RECORDS/study)
+    local=ROOT/"local"
+    if (not target.is_relative_to(local) or target==local or target.exists() or
+            any(target.is_relative_to(local/d) for d in
+                ("worktrees","observations","external","thesis","05_私人记录"))):
+        raise ValueError("use a fresh directory below local/")
+    if study=="E041":
+        script=SRC.parent/"stereo_gs"/"archive41.py"
+        args=["replay",str(target)]
+    else:
+        raise ValueError(f"{study}: see the record for replay instructions")
+    subprocess.run([sys.executable,"-B",str(script),*args],cwd=ROOT,check=True)
+    close_tree(read_json(RECORDS/study/"summary.json"),read_json(target/"summary.json"),atol=0,rtol=0)
+    compare_trials(RECORDS/study/"trials.csv",target/"trials.csv",atol=0,rtol=0)
+    print(study, "development, public table replay only. No retraining or new observations.")
+    return 0
+
+
 def verify_record(folder):
     folder = Path(folder)
     study = folder.name
+    if study in DEVELOPMENT:
+        return verify_development(folder)
     if study not in PUBLIC:
         return verify_standard_record(folder)
     expected, table, count, commit = PUBLIC[study]
@@ -180,7 +245,7 @@ def check_claims():
 def check(light=False):
     validate_tasks(read_plan())
     for p in sorted((EX/"protocols").glob("E[0-9][0-9][0-9].json")):
-        config(p.stem)
+        development_protocol(p.stem) if p.stem in DEVELOPMENT else config(p.stem)
     for p in sorted(RECORDS.glob("E[0-9][0-9][0-9]")):
         verify_record(p)
     check_claims()
@@ -194,6 +259,10 @@ def check(light=False):
 
 
 def experiment(args):
+    if args.id in DEVELOPMENT:
+        if args.command!="reproduce" or not args.out:
+            raise ValueError("use reproduce with a new --out or see the study-specific training guide")
+        return replay_development(args.id, (ROOT/args.out).resolve())
     if args.id in PUBLIC:
         dest = ROOT/args.out if args.out else ROOT/"local/04_训练输出"/args.id
         return replay_public(args.id, dest.resolve())
