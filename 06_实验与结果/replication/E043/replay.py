@@ -70,6 +70,38 @@ def compare(rows, seeds, world, field, metric):
     return means, signs, strong, ranges, by_seed
 
 
+def secondary(rows, group, arm):
+    biased = [rows[s, i, arm] for s in group for i in (0, 2, 3, 5)]
+    changes = [fmean(r["N_"+k]-r["start_"+k] for r in biased)
+               for k in ("disk", "band", "bg", "window")]
+    print("  biased: error, MAE changes (m), worse windows / total",
+          fmean(abs(r["N"]) for r in biased), changes,
+          sum(r["N_window"] > r["start_window"] for r in biased), len(biased))
+    for s in group:
+        for i in range(6):
+            r = rows[s, i, arm]
+            if not passing(r, i):
+                print("  failed: seed case error increase (m)", s, i, abs(r["N"])-abs(r["start"]))
+
+
+def sensitivity(rows, group, world):
+    def values(arm, field, name="D"):
+        return [pair(rows, s, world, arm, field)[name] for s in group]
+
+    print("world", world)
+    for arm in ("N", "R"):
+        print("  R minus N readout of D (m) after training", arm,
+              fmean(values(arm, "R"))-fmean(values(arm, "N")))
+    dn, dr = values("N", "N"), values("R", "R")
+    print("  own readout: signs, gap (m)", sum(a > 0 > b for a, b in zip(dn, dr)), fmean(dn)-fmean(dr))
+    diffs = [a-b for a, b in zip(values("N", "identity", "h"), values("R", "identity", "h"))]
+    print("  h_N minus h_R (m): min, max, positive count", min(diffs), max(diffs), sum(d > 0 for d in diffs))
+    for field, metric in (("identity", "shifted"), ("N", "D"), ("R", "D")):
+        cases = compare(rows, group, world, field, metric)[-1]
+        print("  failed signs", field, metric, [(c["seed"], c["N"], c["R"])
+                                                  for c in cases if not c["N"] > 0 > c["R"]])
+
+
 def report(rows):
     print("group world field statistic | D_N D_R D_N2 D_M gap noise (m) | paired strong")
     for label, group in SERIES.items():
@@ -82,9 +114,12 @@ def report(rows):
                                            for k, x in ranges.items()})
                 for case in cases:
                     print(" ", case["seed"], *(f"{case[k]:.7f}" for k in means))
+        for world in (0, 1):
+            sensitivity(rows, group, world)
         for arm in ARMS:
             keep = [s for s in group if all(passing(rows[s, i, arm], i) for i in range(6))]
             print(label, arm, "joint N success:", len(keep), keep)
+            secondary(rows, group, arm)
             print("  correct flat window MAE (m):", fmean(rows[s, 1, arm]["N_window"] for s in group))
             for i in (0, 2, 3, 5):
                 vals = [rows[s, i, arm] for s in group]
