@@ -1,0 +1,51 @@
+{
+  "id": "C058",
+  "kind": "observation",
+  "statement": "E053 在 POLAR 地形 11 的同域开发条带上，两套预定换峰方法均未通过各自联合目标。统一 96 px 门槛的原细层和米级分歧优于二者，但原细层仍劣于原始双目。",
+  "limitations": "B96 为多种预定对照之一，另列看扫描才算出的受约束最优阈值。候选替换实验没有检验其他地形或高斯合成质量。",
+  "checks": [
+    {
+      "run": "E053",
+      "path": [
+        "forecasts"
+      ],
+      "value": 900
+    },
+    {
+      "run": "E053",
+      "path": [
+        "gates",
+        "N",
+        "passes_N"
+      ],
+      "value": false
+    },
+    {
+      "run": "E053",
+      "path": [
+        "gates",
+        "C",
+        "passes_C"
+      ],
+      "value": false
+    },
+    {
+      "run": "E053",
+      "path": [
+        "stats",
+        "B96",
+        "all",
+        "gross"
+      ],
+      "value": 24673
+    },
+    {
+      "run": "E053",
+      "path": [
+        "diagnostic",
+        "thresholds"
+      ],
+      "value": 343318
+    }
+  ]
+}

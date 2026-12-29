@@ -29,3 +29,11 @@ trial52.py local/e52/localbuild/bounded.dll E042_ROOT/run E052_TRAIN --threads 3
 score52.py E042_ROOT E049_TRAIN E052_TRAIN FRESH_SCORES
 archive52.py archive FRESH_SCORES FRESH_DIR
 ```
+
+[E053](../../06_实验与结果/records/E053/) 使用 E051 同一库。用 SciPy 搜索锚点，用 OpenCV 计算反向 SGBM。先跑 `check53.py` 和 `check_sweep53.py` 核对规则，预测完全封存、代码与依赖指纹确认后，再将参考交给独立评分进程。最后一步重新归档前须核对本地事后搜索与原始记录的一致性。新数据另行登记，不能覆盖原研究。以下脚本均在本目录。
+
+```text
+trial53.py LIB E042_ROOT/run E044_PREDICTIONS E053_TRAIN --threads 3
+score53.py E042_ROOT E044_PREDICTIONS E049_TRAIN E053_TRAIN FRESH_SCORES
+archive53.py archive FRESH_SCORES FRESH_DIR
+```
