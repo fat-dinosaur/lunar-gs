@@ -93,8 +93,10 @@ def prepare():
     from stereo import gray8, predict, rectify
     import numpy as np
 
+    # Pass ASCII paths to imread even if the Windows checkout path is non-ASCII.
+    os.chdir(ROOT)
     for terrain in TERRAINS:
-        folder = CACHE / terrain
+        folder = (CACHE / terrain).relative_to(ROOT)
         raw, run = folder / "raw", folder / "run"
         require(not run.exists(), "use a fresh run directory")
         (run / "inputs").mkdir(parents=True)
