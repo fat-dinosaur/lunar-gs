@@ -45,7 +45,11 @@ Compare-InitFile "$out/run/predictions.json" 'predictions.json'
 ~~~powershell
 Invoke-InitPython "$code/score.py" "$polar/run" "$out/run" "$polar/eval" "$out/scores.json"
 Compare-InitFile "$out/scores.json" 'scores.json'
+Invoke-InitPython "$code/diagnose.py" "$polar/run" "$out/run" "$polar/eval" "$out/diagnosis.json"
+Compare-InitFile "$out/diagnosis.json" 'diagnosis.json'
 ~~~
+
+最后两行是[首评后追加的失败诊断](../../06_实验与结果/protocols/E044_诊断.md)，不参与预测。主评分表中的形状统计采用右、下相距 16 px 的所有同域有向边，强变化边按参考绝对视差变化 ≥ 4 px 选取，仅在评分阶段使用。
 
 ## 给高斯重建的接口
 

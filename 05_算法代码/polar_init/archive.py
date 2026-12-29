@@ -72,7 +72,8 @@ def build():
     previous = load(SOURCE.parent / 'E042/scores.json')
     forecasts = load(SOURCE / 'predictions.json')['views']
     scores = load(SOURCE / 'scores.json')
-    if set(scores) != set(keys) or set(forecasts) != set(keys):
+    diagnosis = load(SOURCE / 'diagnosis.json')
+    if any(set(source) != set(keys) for source in (scores, forecasts, diagnosis)):
         raise ValueError('Incomplete views')
     rows = []
     for key in keys:
@@ -96,6 +97,15 @@ def build():
         beat = all(photo['mae_mm'] < s[m]['mae_mm'] for m in ('edge', 'plane'))
         row = dict(id=key, reference=q, predicted=n, coverage=n/q,
                    gate=int(gate), beats_both_mae=int(beat))
+        groups = diagnosis[key]['groups']
+        radii = diagnosis[key]['radii']
+        if (sum(v['n'] for v in groups.values()) != n or sum(v['n'] for v in radii.values()) != n
+                or groups['new']['n'] != photo['new_gross']
+                or sum(v['new'] for v in radii.values()) != photo['new_gross']
+                or groups['remain']['n'] + groups['exit']['n'] != base['gross']
+                or groups['remain']['n'] + groups['new']['n'] != photo['gross']
+                or any(not 0 <= g['usable'] <= g['sampled'] <= g['n'] for g in groups.values())):
+            raise ValueError('Inconsistent post-hoc diagnosis')
         for m in METHODS:
             check(s[m], base)
             row.update({m + '_' + k: s[m][k] for k in FIELDS})
@@ -129,6 +139,7 @@ def manifest(out):
     files = [*PROTOCOL.parent.glob('E044*'), PROTOCOL.with_name('E042.json'),
              *Path(__file__).resolve().parent.glob('*.py'),
              *(ROOT / '05_算法代码/polar' / (f + '.py') for f in ('stereo', 'geometry', 'fetch')),
+             SOURCE / 'diagnosis.json',
              *(SOURCE.parent / exp / (n + '.json') for exp in ('E042', 'E044')
                for n in ('predictions', 'scores'))]
     inputs = {p.relative_to(ROOT).as_posix(): signature(p) for p in sorted(files)}
