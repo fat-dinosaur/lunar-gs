@@ -80,6 +80,24 @@ def split_check():
     print(f"peak composite error at g=0.5 {delta:.9f}, coincident Beer T={exp(-tau*g):.9f}")
 
 
+def covariance_check():
+    # Equal in both rectified projections despite different axial variances.
+    r = 0.25
+    base = (1.0, 1.0, 1.0)
+    altered = (1-r*r/2, 1.0, 1.5)
+
+    def projected(diagonal, slope):
+        x, y, z = diagonal
+        return x+slope*slope*z, y  # both off-diagonal entries are zero
+
+    assert min(altered) > 0
+    for slope in (-r, r):
+        assert projected(base, slope) == projected(altered, slope) == (1.0625, 1)
+    assert projected(base, 0) != projected(altered, 0)
+    print("matched dual-eye variances", projected(altered, r),
+          "central third eye", projected(base, 0), projected(altered, 0))
+
+
 def literature_check():
     # Isolated, coincident, unfiltered N=2 relocation, old width 1.
     a = 0.75
@@ -105,4 +123,5 @@ if __name__ == "__main__":
     gradient_check()
     signed_direction_check()
     split_check()
+    covariance_check()
     literature_check()
