@@ -53,7 +53,72 @@ class SGTest(unittest.TestCase):
         a = diagnose()
         self.assertFalse(a["bad_hard_kept"])
         self.assertEqual(a["dark_kept"], 0)
-        self.assertTrue(np.isfinite(a["max_disparity_error"]))
+        self.assertEqual((a["hard_valid"], a["soft_valid"], a["removed"]), (14, 20, 4))
+        self.assertAlmostEqual(a["max_disparity_error"], .161181625, delta=.0001)
+        self.assertGreater(a["max_disparity_error"], .15)
+
+    def test_coordinates_and_masks(self):
+        pair, _, _ = fault()
+        l, r, ml, mr = pair
+        u, v = np.array([135]), np.array([14])
+        labels = np.array([[63., 80., 155.]])
+        def scores():
+            return z.correlation((l, r, ml, mr), u, v, labels, np.zeros((1, 2)))[0]
+        assert_array_equal(np.isfinite(scores()), [False, True, False])
+        # 即使横向权为零，原提案也要求右插值的第二端有效。
+        mr[14, 59] = False
+        self.assertFalse(np.isfinite(scores()[1]))
+        mr[14, 59] = True
+        ml[11, 132] = False
+        self.assertFalse(np.isfinite(scores()[1]))
+
+    def test_valid_wrong_anchor(self):
+        # 将错锚放在两眼都能看见、相关近一的位置，单独检验中位门。
+        row, col = np.indices((35, 260))
+        img = np.where(col%2, .25, .75).astype("f")
+        mask = np.ones_like(img, bool)
+        u = np.array([160, 145, 160, 175, 145, 175, 145, 160, 175])
+        v = np.array([17, 7, 7, 7, 17, 17, 27, 27, 27])
+        h = make(u, v, np.array([130]+[80]*8), .8, img)
+        keep, rho = z.scaffold((img, img, mask, mask), h)
+        self.assertGreater(rho[0], .99)
+        assert_array_equal(keep, [False]+[True]*8)
+
+    def test_rank_deficiency(self):
+        query = (np.array([0.]), np.array([0.]))
+        line = (np.full(9, 100.), np.arange(-4, 5), np.full(9, 100.))
+        assert_allclose(z.fit(query, line)[0], [94, .35, 0, 28], atol=1e-9)
+        with self.assertRaises(ValueError):
+            z.fit(query, (np.array([]),)*3)
+        a, b = np.indices((3, 3)).reshape(2, -1)-1
+        grid = (a, b, 100+.1*a+.2*b)
+        assert_allclose(z.fit(query, grid)[0], [100, .1, .2, 8], atol=.002)
+
+    def test_low_variance(self):
+        l = np.zeros((9, 200))
+        l[1:8, 137:144] = np.arange(49).reshape(7, 7)-24
+        l = .5+l*.02/l[1:8, 137:144].std()
+        mask = np.ones_like(l, bool)
+        def rho(gain):
+            r = np.roll(l, -80, axis=1)*gain
+            return z.correlation((l, r, mask, mask), np.array([140]), np.array([4]),
+                                 np.array([[80.]]), np.zeros((1, 2)))[0, 0]
+        self.assertAlmostEqual(rho(1), .8)
+        self.assertAlmostEqual(rho(.5), np.sqrt(.4))
+
+    def test_near_double_peak(self):
+        # 同一个锚出现两个间隔为 2 的等高峰。原规则接受，扩大竞争集则拒绝。
+        l = np.full((15, 230), .5)
+        r = l.copy()
+        l[:, 197:204] = (np.arange(-3, 4)%2 == 0)
+        r[:, 95:104] = (np.arange(-5, 4)%2 == 0)
+        valid = np.ones_like(l, bool)
+        grid = np.arange(92, 109)[None, :]
+        s = z.correlation((l, r, valid, valid), np.array([200]), np.array([7]),
+                          grid, np.zeros((1, 2)))
+        self.assertEqual(s[0, 8], s[0, 10])
+        self.assertTrue(z.peak(grid, s)[2][0])
+        self.assertLess(s.max()-s[abs(grid-100) >= 2].max(), .08)
 
     def test_parabolic_peak(self):
         g = np.arange(64, 71)[None, :]
