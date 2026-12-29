@@ -15,7 +15,7 @@ PATHS=REC.parent/'reviews/R342'
 sys.path.insert(0,str(PATHS))
 import birth2
 KERNELS=('paths','local')
-NAMES=(*KERNELS,'both_paths','both_local','geo_paths','geo_local')
+NAMES=(*KERNELS,'both_paths','both_local','geo_paths','geo_local','alpha_paths','alpha_local')
 
 
 def sources():
@@ -62,9 +62,14 @@ def paired(inp,out):
     cfg['paired']=int(len(common))
     f,g=[fields['both_'+s] for s in KERNELS]
     cfg['changed_z']=int(np.count_nonzero(f['xyz'][:,2]!=g['xyz'][:,2]))
-    need(np.array_equal(f['gray'],g['gray']),'swapped appearance')
-    fields['geo_paths']={**f,'alpha':g['alpha']}
-    fields['geo_local']={**g,'alpha':f['alpha']}
+    cfg['changed_gray']=int(np.count_nonzero(f['gray']!=g['gray']))
+    cfg['changed_alpha']=int(np.count_nonzero(f['alpha']!=g['alpha']))
+    fields['alpha_paths']={**f,'alpha':g['alpha']}
+    fields['alpha_local']={**g,'alpha':f['alpha']}
+    fields['geo_paths']={**fields['alpha_paths'],'gray':g['gray']}
+    fields['geo_local']={**fields['alpha_local'],'gray':f['gray']}
+    for name,ref in [('geo_paths',g),('geo_local',f)]:
+        need(all(np.array_equal(fields[name][k],ref[k]) for k in ('gray','alpha')),'appearance')
     for name in NAMES:
         fn=out/(name+'.npz')
         np.savez(fn,**fields[name])
