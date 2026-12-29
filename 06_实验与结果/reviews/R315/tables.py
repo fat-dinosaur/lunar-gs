@@ -14,7 +14,8 @@ def station_table(tables, stats, costs):
                     row["union"] == row["both"]+row["only30"]+row["only270"], "Q")
             require(row["union"] == stats[domain, site, "D"]["addresses"], "coverage")
             for k in ("both_fine", "lock_D_infeasible", "lock_P_infeasible", "edit_floor_D",
-                      "jump_floor_D", "max_min_radius_px", "empty_intersection_0.25",
+                      "jump_floor_D", "max_min_radius_px", "empty_intersection_DP",
+                      "empty_intersection_0.25",
                       "empty_intersection_1", "empty_intersection_4", "recover_two_different",
                       "recover_two_equal", "recover_single"):
                 row[k] = r[k]
@@ -99,6 +100,7 @@ def collapse(tables, stats, costs):
         for x, y in (("D", "own_D"), ("P", "own_P"), ("DP", "own_DP"), ("DPH", "own_DPH"),
                      ("DPH", "DPH_atmost1"), ("DPH", "DPH_one_edit"), ("DPH", "DPH_px"),
                      ("DP", "D"), ("DP", "P"), ("DPH", "DP"), ("DPHM", "DPH"),
+                     ("DPH", "inter_DPH"), ("DPH", "DPH_only_both"),
                      ("DPHMF", "DPHM"), ("DPHMF", "F"), ("DPHMF", "H"), ("DPHMF", "M")):
             keys = ["fine_mean_mm", "gt1"]
             if val(y, "answers") == "single":

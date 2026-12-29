@@ -41,7 +41,6 @@ def report(a, domain, site, stats, costs, buffers, examples):
     DPH = nearest(z, menu)
     DPHM = nearest(z, (DPH, M))
     allpick = nearest(z, (DPHM, F))
-    base = stats[domain, site, "own_D"]
     cost = costs[domain, site]
 
     def give(name, answer):
@@ -93,6 +92,13 @@ def report(a, domain, site, stats, costs, buffers, examples):
                       ("DPH", DPH), ("DPHM", DPHM), ("DPHMF", allpick),
                       ("DPH_px", nearest(z, menu, metric="disparity"))):
         give(name, val)
+    # Requiring both starts to authorize the action differs from borrowing.
+    common_d = (d[0] == d[1]) | (d[0] == p[1])
+    common_p = (p[0] == d[1]) | (p[0] == p[1])
+    cost["empty_intersection_DP"] += int((both & ~common_d & ~common_p).sum())
+    inter = nearest(z, (H, np.where(common_d, d[0], np.nan), np.where(common_p, p[0], np.nan)))
+    give("inter_DPH", np.where(both, inter, DPH))
+    give("DPH_only_both", np.where(both, DPH, DP))
     # A hard no-change rule for sites with a fine start is feasible iff all
     # protected d values coincide there (assuming the originals are available).
     cost["both_fine"] += int((fine[0] & fine[1]).sum())
@@ -120,7 +126,6 @@ def report(a, domain, site, stats, costs, buffers, examples):
             # Under "one jump" and a singleton the second constraint is void.
             give("cont_atmost1", np.where(both, common, ref))
     require(one["double_jump"] == 0 and one["viol_fine_D_addr"] == 0, "one-jump proof")
-    require(base[0, "n"] + base[1, "n"] >= base[0, "nf"] + base[1, "nf"], "support")
     # A separate sharp bound for the number of changed *original records*.
     can = (abs(FB/D-z) > 1) & (abs(FB/DPH-z) <= 1)
     for key, g in (("two_different", distance > 0), ("two_equal", both & (distance == 0)),

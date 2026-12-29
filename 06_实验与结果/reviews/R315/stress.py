@@ -4,7 +4,7 @@ import numpy as np
 from source import SITES, require
 
 
-def hard_limits(w, out):
+def hard_limits(w, out, unit):
     a = w.a
     old = a["M"]
     dp = a["DP"]
@@ -34,7 +34,7 @@ def hard_limits(w, out):
                 H_used_witness=int((u & (minimal < dp)).sum())))
         # Sufficient certificate: every original fine term is protected vs PC.
         require((minimal[j] > 1).sum() <= limit and
-                1000*minimal[j].mean() < 1000*cap/(1 << 54)/int(j.sum())-1e-6,
+                1000*minimal[j].mean() < 1000*cap/unit/int(j.sum())-1e-6,
                 "station controls")
     require(np.all(minimal <= dp) and 10*a["mult"][minimal > 1].sum() <= 3*w.old, "H minimum")
 
@@ -58,7 +58,7 @@ def hard_limits(w, out):
             result[extra_ids] = expanded[extra_ids]
             cohort = (result[j] > 1).sum()
             mean = 1000*result[j].mean()
-            mean_cap = 1000*cap_sum/(1 << 54)/int(j.sum())
+            mean_cap = 1000*cap_sum/unit/int(j.sum())
             # Repeat gates only have an interpretation for the pool.
             per_pair = [1000*(result[g]-a["P"+str(t % 2)][g]).mean()
                         for t, g in enumerate(w.pair)] if group == "pool" else []

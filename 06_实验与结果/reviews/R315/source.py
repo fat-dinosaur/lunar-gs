@@ -85,7 +85,9 @@ def read(run, polar, tables):
             q, z, d = (f[k] for k in ("q", "depth_m", "disparity_px"))
         require(q.shape == z.shape == d.shape == SHAPE and q.dtype == bool and
                 q.sum() == ev[s]["q"], "reference Q")
-        lower, upper = (lambda m: (m["lower"], m["upper"]))(terrain278.masks(s))
+        terrain = terrain278.masks(s)
+        lower, upper = terrain["lower"], terrain["upper"]
+        del terrain
         original = []
         for light in LIGHTS:
             key = s + "_" + light

@@ -6,6 +6,7 @@ import hashlib
 import numpy as np
 
 from source import SITES, LIGHTS, require
+from stress import hard_limits
 
 
 UNIT = 1 << 54  # ticks per metre. Verify representability rather than round.
@@ -280,8 +281,7 @@ def run_budget(buffers, summary, out):
     data = {k: np.concatenate([b[k] for b in buffers]) for k in buffers[0]}
     buffers.clear()
     work = Budget(data, summary)
-    from stress import hard_limits
-    hard_limits(work, out)
+    hard_limits(work, out, UNIT)
     for menu in ("DP", "DPH", "DPHF", "free"):
         work.setup(menu)
         picked, before, after = work.equal_cut()
