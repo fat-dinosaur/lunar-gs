@@ -1,0 +1,51 @@
+{
+  "id": "C055",
+  "kind": "simulation",
+  "statement": "E050 在与 E047 相同的开发模拟中，预设七乘七标准化绝对平面达到两项联合判据。12/12 种纹理的正确全窗与带偏模板内同时优于单点 T，带偏全窗降到 10.15 mm。",
+  "limitations": "非高斯对照。给定光滑曲面近似初值，无大错和强遮挡。不同支撑和迭代次数，不具备等算力、真实月面或外推证据。",
+  "checks": [
+    {
+      "run": "E050",
+      "path": [
+        "fits"
+      ],
+      "value": 864
+    },
+    {
+      "run": "E050",
+      "path": [
+        "gates",
+        "PC7",
+        "joint"
+      ],
+      "value": true
+    },
+    {
+      "run": "E050",
+      "path": [
+        "gates",
+        "PC7",
+        "challenge"
+      ],
+      "value": true
+    },
+    {
+      "run": "E050",
+      "path": [
+        "gates",
+        "PC7",
+        "wins"
+      ],
+      "value": 12
+    },
+    {
+      "run": "E050",
+      "path": [
+        "diagnostics",
+        "PC7",
+        "stationary"
+      ],
+      "value": 0
+    }
+  ]
+}

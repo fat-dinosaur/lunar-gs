@@ -1,0 +1,23 @@
+# 校正双目局部平面匹配对照
+
+C++17 单线程内核，Python 3.12 + NumPy 负责输入与条件循环。E050 的模拟数据还需 SciPy。只接受可信本机编译出的动态库。与外部高斯渲染器无依赖。该对照在[独立高斯包](../terrain_splat/)之外，便于核实哪些改进来自匹配本身。
+
+## 局部计算
+
+以校正后的左目像素为中心。正视差 d 指向右图横坐标 u−d。用灰度已缩放到 0 至 1 的有效双目和以 px 表示的起始视差。窗口平面参数按半径归一，外层接口的 sx、sy 为对水平和垂直像素的导数，P 表整个面，D 表加性变化，U 二者为零。失效窗口保留原值并标原因。
+
+见[几何和光度模式](../../06_实验与结果/protocols/E050_平面.md)及[数值设置](../../06_实验与结果/protocols/E050_数值.md)。F 对右眼与左眼作差，B 先用左眼预测右眼并精确消去线性系数，C 将左右两向量分别减均值、归一。在没有增益限幅时，B 的内层残差是右向量投到常数和左向量的正交补，分母固定才可与平方相关联。C 的加权残差平方是 2−2ρ，ρ 是同权相关系数。二者空间均值和方差全用固定权重。导数中右眼采样的水平导数带负号，B 的内部增益要投影，C 的标准差也要求导。
+
+## 从源码复核
+
+从仓库根运行。示例用已激活的 py312 和 PowerShell 7，编译器目录可通过 build.ps1 的 VC、SDK 和 KitVersion 参数提供。脚本只在子进程内改编译环境。Linux 等环境可将 plane.cpp 用支持 C++17 的编译器编为共享库，改传实际路径，注意浮点差异。
+
+```powershell
+pwsh -NoProfile -File 05_算法代码/local_plane/build.ps1 -Output local/e50/localbuild
+$env:PLANE_LIB=(Resolve-Path local/e50/localbuild/plane.dll).Path
+python -B 05_算法代码/local_plane/check_plane.py -v
+python -B 05_算法代码/local_plane/trial50.py $env:PLANE_LIB local/e50/newrun
+python -B 05_算法代码/local_plane/archive50.py archive local/e50/newrun local/e50/newtables
+```
+
+E051 的命令为 `trial51.py LIB E042/run E044/run/predictions FRESH_DIR --threads 3`。线程只并行独立方法。预测锁定后评分与训练分进程。不要用替换归档哈希的方式让另一次实验通过。工作区各自选择新的本地目录，不发布动态库、原数据或逐像素状态。
