@@ -1,0 +1,47 @@
+{
+  "id": "C052",
+  "kind": "simulation",
+  "statement": "E047 同号共识在 12 种纹理中相对两序平均、等总位移对照，分别有 0 和 5 种同时改善正确初值全窗和带偏初值的模板内误差，未通过保留判据。",
+  "limitations": "在固定射线、模拟双目和规定优化器下做受控比较。移动量匹配不能消除位置与时序差异，未测试自由增密及真实月面。",
+  "checks": [
+    {
+      "run": "E047",
+      "path": [
+        "fits"
+      ],
+      "value": 576
+    },
+    {
+      "run": "E047",
+      "path": [
+        "gain",
+        "M",
+        "joint_wins"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E047",
+      "path": [
+        "gain",
+        "B",
+        "joint_wins"
+      ],
+      "value": 5
+    },
+    {
+      "run": "E047",
+      "path": [
+        "incomplete"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E047",
+      "path": [
+        "meets"
+      ],
+      "value": false
+    }
+  ]
+}

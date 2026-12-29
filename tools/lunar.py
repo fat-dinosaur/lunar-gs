@@ -32,7 +32,7 @@ PUBLIC = {
 
 # A development-only dataset has no evaluation fold. Do not invent one to
 # satisfy the legacy contract used by locked population experiments.
-DEVELOPMENT = {"E041": "simulation", "E042": "observation", "E043": "simulation", "E044": "observation", "E045": "simulation", "E046": "observation"}
+DEVELOPMENT = {"E041": "simulation", "E042": "observation", "E043": "simulation", "E044": "observation", "E045": "simulation", "E046": "observation", "E047": "simulation"}
 
 def development_protocol(study):
     p = EX/"protocols"/(study+".json")
@@ -98,6 +98,9 @@ def replay_development(study,target):
         args=[str(target)]
     elif study=="E045":
         script=SRC.parent/"stereo_gs"/"archive45.py"
+        args=["replay",str(target)]
+    elif study=="E047":
+        script=SRC.parent/"stereo_gs"/"archive47.py"
         args=["replay",str(target)]
     else:
         raise ValueError(f"{study}: see the record for replay instructions")
