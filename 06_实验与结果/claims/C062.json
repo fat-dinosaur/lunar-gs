@@ -1,0 +1,74 @@
+{
+  "id": "C062",
+  "kind": "observation",
+  "statement": "E057 的 A、B 两站在原实拍评分域 811,896 条中有 45,704 条原超米。T 池 10,276 个原超米且备选差小于 50 mm 的位置仅 20 个通过两解几何条件。主方案总共换 7 条，没有修回超米。",
+  "limitations": "单一开发场地，参考和候选可见性存在不确定。未分离人工地形与实验设施。拒绝的是特定的受限换解规则。",
+  "checks": [
+    {
+      "run": "E057",
+      "path": [
+        "T",
+        "both",
+        "coverage",
+        "all",
+        "n"
+      ],
+      "value": 811896
+    },
+    {
+      "run": "E057",
+      "path": [
+        "T",
+        "both",
+        "coverage",
+        "rescue",
+        "n"
+      ],
+      "value": 10276
+    },
+    {
+      "run": "E057",
+      "path": [
+        "T",
+        "both",
+        "coverage",
+        "rescue",
+        "eligible"
+      ],
+      "value": 20
+    },
+    {
+      "run": "E057",
+      "path": [
+        "T",
+        "both",
+        "arms",
+        "raw",
+        "gross"
+      ],
+      "value": 45704
+    },
+    {
+      "run": "E057",
+      "path": [
+        "T",
+        "both",
+        "arms",
+        "H",
+        "moves"
+      ],
+      "value": 7
+    },
+    {
+      "run": "E057",
+      "path": [
+        "T",
+        "both",
+        "arms",
+        "H",
+        "rescued"
+      ],
+      "value": 0
+    }
+  ]
+}
