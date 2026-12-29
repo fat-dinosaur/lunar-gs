@@ -32,7 +32,7 @@ def square(k, record):
     need(q(2)[2] <= q(2)[0] == q(2)[1] and q(N)[2] < q(N)[0] < q(N)[1], "order")
     lo = min(*q(0), old(0, 0))
     hi = max(*q(N), old(N, N))
-    need(lo == L[0] and hi > lo, "joint box")
+    need(lo == L[0] and hi/lo == 1+N*((1+2*e)*u+2*e), "joint box")
     if N <= 40:
         for i in range(N+1):
             truth = q(i)
