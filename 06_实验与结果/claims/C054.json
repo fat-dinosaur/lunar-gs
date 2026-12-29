@@ -1,0 +1,62 @@
+{
+  "id": "C054",
+  "kind": "observation",
+  "statement": "E049 在 POLAR 地形 11 的 1,420,202 条初始可评记录上，双序共识两种起点均未通过。原双目超过 1 m 的 60,121 条中，即使按参考取 ±0.8 px 范围内最近中心，仍有 59,502 条超过 1 m。",
+  "limitations": "单场地开发数据，人工照明，条带重复观察。可达下限仅用于有界中心视差。不可直接用于渲染输出、扫描真值判定或推断真实月面。",
+  "checks": [
+    {
+      "run": "E049",
+      "path": [
+        "fits"
+      ],
+      "value": 288
+    },
+    {
+      "run": "E049",
+      "path": [
+        "measurements"
+      ],
+      "value": 1420202
+    },
+    {
+      "run": "E049",
+      "path": [
+        "means",
+        "sgbm",
+        "center",
+        "raw",
+        "all",
+        "gross"
+      ],
+      "value": 60121
+    },
+    {
+      "run": "E049",
+      "path": [
+        "means",
+        "sgbm",
+        "center",
+        "oracle",
+        "all",
+        "gross"
+      ],
+      "value": 59502
+    },
+    {
+      "run": "E049",
+      "path": [
+        "consensus",
+        "sgbm"
+      ],
+      "value": false
+    },
+    {
+      "run": "E049",
+      "path": [
+        "consensus",
+        "photo"
+      ],
+      "value": false
+    }
+  ]
+}

@@ -32,7 +32,7 @@ PUBLIC = {
 
 # A development-only dataset has no evaluation fold. Do not invent one to
 # satisfy the legacy contract used by locked population experiments.
-DEVELOPMENT = {"E041": "simulation", "E042": "observation", "E043": "simulation", "E044": "observation", "E045": "simulation", "E046": "observation", "E047": "simulation"}
+DEVELOPMENT = {"E041": "simulation", "E042": "observation", "E043": "simulation", "E044": "observation", "E045": "simulation", "E046": "observation", "E047": "simulation", "E049": "observation"}
 
 def development_protocol(study):
     p = EX/"protocols"/(study+".json")
@@ -50,6 +50,9 @@ def development_protocol(study):
     return p
 
 
+EXTRA_TABLES = {"E049": ("coverage.csv", "traces.csv")}
+
+
 def verify_development(folder):
     study = folder.name
     p = development_protocol(study)
@@ -57,7 +60,7 @@ def verify_development(folder):
     inputs, outputs = row["inputs"], row["outputs"]
     if (folder != RECORDS/study or row["id"] != study or row["kind"] != DEVELOPMENT[study]
             or row.get("run",{}).get("split") != "development"
-            or set(outputs) != {"trials.csv","summary.json"}
+            or set(outputs) != {"trials.csv","summary.json",*EXTRA_TABLES.get(study,())}
             or p.relative_to(ROOT).as_posix() not in inputs
             or not any(k.startswith("06_实验与结果/protocols/"+study) and k.endswith(".md") for k in inputs)
             or row["dirty_inputs"] is not False or not re.fullmatch("[0-9a-f]{7,40}",row["revision"])):
@@ -102,11 +105,17 @@ def replay_development(study,target):
     elif study=="E047":
         script=SRC.parent/"stereo_gs"/"archive47.py"
         args=["replay",str(target)]
+    elif study=="E049":
+        script=SRC.parent/"stereo_gs"/"archive49.py"
+        args=["replay",str(target)]
     else:
         raise ValueError(f"{study}: see the record for replay instructions")
     subprocess.run([sys.executable,"-B",str(script),*args],cwd=ROOT,check=True)
     close_tree(read_json(RECORDS/study/"summary.json"),read_json(target/"summary.json"),atol=0,rtol=0)
     compare_trials(RECORDS/study/"trials.csv",target/"trials.csv",atol=0,rtol=0)
+    for table in EXTRA_TABLES.get(study,()):
+        if digest(RECORDS/study/table) != digest(target/table):
+            raise ValueError(f"{study}: replay mismatch in {table}")
     print(study, "development, public table replay only. No retraining or new observations.")
     return 0
 
