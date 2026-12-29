@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>三维高斯场观察器</title>
+<style>
+:root{--ink:#16334a;--muted:#52697b;--line:#d6e0e6;--teal:#006b66;--paper:#fff;--wash:#edf3f6;--dark:#0d2133;--gold:#ffbf69}
+*{box-sizing:border-box}
+body{margin:0;background:var(--wash);color:var(--ink);font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;color:inherit}
+button,select,.check{border:1px solid var(--line);border-radius:7px;padding:6px 11px;background:white;font-size:13px;cursor:pointer;white-space:nowrap}
+button:hover,select:hover,.check:hover{border-color:#56a4a2;background:#f5fbfa}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #f8a444;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+select{padding:5px 7px}
+header,footer,.row,.brand,.group,.toolbar,.controls,.strip,.pair{display:flex;align-items:center;gap:10px}
+header,footer,.row,.toolbar,.controls,.pair{justify-content:space-between}
+header,footer,main{width:min(1470px,96%);margin:auto}
+header{padding:16px 0 13px}
+.logo{color:var(--teal);flex:none}
+h1,h2,p{margin:0}
+h1{font-size:22px;letter-spacing:.6px}
+h2{font-size:16px}
+small,.muted,footer{color:var(--muted);font-size:12px}
+.source{display:inline-block;padding:3px 10px;border-radius:5px;font-size:13px;color:var(--teal);background:#daf0ea;font-weight:650}
+.demo{color:#854000;background:#ffeac7}
+.group{gap:3px}
+.group button{border-color:transparent;background:#eaf0f3}
+.group button[aria-pressed=true]{background:var(--teal)}
+.strip{gap:9px;overflow:auto;padding:2px 2px 4px}
+.strip button{flex:1 0 auto;min-width:164px;text-align:left;padding:9px 15px;border:1px solid var(--line);border-radius:10px}
+.strip b{font-size:15px}
+.strip .num{font-size:21px;font-weight:650}
+.strip button[aria-pressed=true]{background:#e1f5ef;color:#075e59;border-color:#05786f;box-shadow:inset 0 -3px #05786f}
+.strip button small{display:block}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) 337px;gap:14px;margin:10px 0 13px}
+.box{background:white;border-radius:12px;border:1px solid var(--line);min-width:0;overflow:hidden}
+.board{display:flex;flex-direction:column}
+.toolbar,.controls{padding:11px 14px;flex-wrap:wrap;gap:6px}
+.toolbar .group button{padding:6px 10px}
+.viewer{background:var(--dark);position:relative;min-height:365px;flex:none;height:clamp(378px,49vh,650px)}
+canvas{display:block;width:100%;height:100%}
+#map{position:absolute;inset:0;touch-action:none;cursor:grab}
+#map:active{cursor:grabbing}
+.float{position:absolute;pointer-events:none;left:16px;top:12px;font-size:12px;color:#cddde6;line-height:1.7}
+.float b{color:white;font-size:14px}
+.zoom{position:absolute;right:12px;bottom:12px;display:grid;gap:4px}
+.zoom button{font-size:20px;color:#fff;background:#1e3b50;border-color:#3b5566;padding:0;width:32px;height:32px}
+.zoom button:hover{background:#375a70}
+.read{position:absolute;right:15px;top:14px;font-size:12px;color:var(--gold);pointer-events:none;max-width:36%;text-align:right}
+.read,.float{border-radius:4px;background:#0d2133da;padding:1px 4px;overflow-wrap:anywhere}
+.check{display:inline-flex;align-items:center;padding:5px 9px;gap:4px}
+.check input{accent-color:var(--teal)}
+.controls .pair,.toolbar .pair{gap:6px}
+.controls label{font-size:13px}
+.scale{display:flex;align-items:center;gap:6px;font-size:12px}
+#ramp{width:80px;height:8px;border-radius:4px}
+.note{padding:1px 14px 12px;font-size:12px;color:var(--muted)}
+.detail{padding:14px 16px;display:flex;flex-direction:column;gap:7px}
+#family{display:flex;gap:5px;align-items:center;font-size:12px;flex-wrap:wrap}
+#family button{padding:2px 5px;color:var(--teal);font-size:12px}
+#siblings{font-size:12px;border-left:3px solid var(--teal);padding:6px 9px;background:#eef7f6}
+#siblings:empty{display:none}
+#render{display:none}
+#render canvas{aspect-ratio:1281/385;height:auto;background:#081722}
+#examples,.thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:12px;margin:8px 0}
+#id{font-size:15px;color:#9b470e;font-weight:650;overflow-wrap:anywhere}
+#shape{height:154px;background:#f2f6f8;border-radius:8px;cursor:grab;touch-action:none}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:13px;white-space:nowrap}
+th,td{padding:4px 2px;border-bottom:1px solid #e5ecf0}
+th{font-size:12px;font-weight:500;color:var(--muted)}
+td:first-child,th:first-child{text-align:left}
+.swatch{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+#xyz{display:flex;justify-content:space-between;font-size:13px;font-weight:600;flex-wrap:wrap;gap:4px}
+#photo{font-size:13px}
+#aux{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+#locate{width:100%;margin-top:auto;color:var(--teal);font-weight:650}
+details{padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+#compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:12px;margin-top:12px}
+#compare canvas{height:230px;border-radius:8px;background:var(--dark)}
+#compare p{padding:5px 0}
+.scroll{overflow:auto;margin-top:8px}
+.scroll td,.scroll th{padding:7px}
+footer{gap:10px;flex-wrap:wrap;padding:1px 0 20px}
+dialog{width:min(600px,95%);max-height:86vh;overflow:auto;border:none;border-radius:14px;padding:22px;color:var(--ink)}
+dialog::backdrop{background:#1024349c}
+dialog p{margin-top:13px}
+@media(max-width:1060px){.scene{grid-template-columns:minmax(0,1fr) 306px}.toolbar .group button{padding:6px 7px}.detail{padding:12px}.brand{gap:7px}}
+@media(max-width:860px){.scene{grid-template-columns:1fr}.viewer{min-height:340px}.detail{gap:7px}.strip button{padding:6px 9px;min-width:136px}.strip .num{font-size:16px}.toolbar,.controls{padding:9px}.logo{display:none}h1{font-size:18px}.strip b{font-size:13px}header{flex-wrap:wrap}.float{font-size:11px;left:10px;top:8px}.float b{font-size:12px}#shape{height:190px}.read{top:9px;right:8px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">
+<svg class="logo" width="48" height="48" viewBox="-24 -24 48 48" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+<g transform="rotate(-34)"><ellipse rx="23" ry="14"/><ellipse rx="23" ry="5"/><ellipse rx="8" ry="14"/><path d="M-20-7Q0 4 20-7" opacity=".55"/></g></svg>
+<div><h1>三维高斯场观察器</h1><small id="origin"></small></div>
+</div>
+<div class="row"><span id="source" class="source"></span><button id="help">怎么读图？</button></div>
+</header>
+<main>
+<nav class="strip" id="stages" aria-label="时点"></nav>
+<section class="scene">
+<div class="box board">
+<div class="toolbar">
+<div id="area" class="group" aria-label="抽样范围"><button data-v="near">局部</button><button data-v="wide">全场抽样</button></div>
+<div id="lens" class="group" aria-label="投影方式"><button data-v="orbit">自由正交</button><button data-v="left">左眼</button><button data-v="right">右眼</button></div>
+<div class="pair"><button id="fit" title="适配全部时点，保留方向">适配</button><button id="home">复位</button></div>
+</div>
+<div class="viewer">
+<canvas id="map" aria-label="椭球场，方向键转动或平移，加减缩放，方括号切换椭球" tabindex="0"></canvas>
+<div class="float"><b id="sample"></b><div id="view"></div></div><div class="read" id="pick"></div>
+<div class="zoom"><button id="plus" aria-label="放大">+</button><button id="minus" aria-label="缩小">−</button></div>
+</div>
+<div class="controls">
+<div class="pair">
+<label><select id="mode" aria-label="显示量"><option value="depth">轴深 Z</option><option value="gray">模型灰度</option><option value="alpha">不透明度 α</option></select></label>
+<div class="scale"><span id="lo"></span><i id="ramp"></i><span id="hi"></span></div>
+</div>
+<div class="pair"><label>轮廓 <select id="multiple"><option value="1">1σ</option><option value="2">2σ</option><option value="3">3σ</option></select></label>
+<label class="check"><input type="checkbox" id="sections" checked>三主截面</label></div>
+</div>
+<p class="note" id="hint"></p>
+</div>
+<aside class="box detail">
+<div class="row"><h2>单核放大</h2><span id="id"></span></div>
+<canvas id="shape" aria-label="选中椭球的正交放大，可拖动"></canvas>
+<div class="row"><small id="shapeLabel"></small><small>可单独拖动</small></div>
+<table><thead><tr><th>局部轴</th><th>1σ 半轴 / mm</th><th>方差 / mm²</th></tr></thead><tbody id="axes"></tbody></table>
+<div id="xyz"></div>
+<div class="pair" id="photo"></div>
+<div id="aux"></div>
+<div id="family"></div>
+<div id="siblings"></div>
+<button id="locate">在主图定位所选核</button>
+</aside>
+</section>
+<details id="render" class="box" open>
+<summary>左眼模型输出 · 固定训练窗，独立于上方观察角度</summary>
+<div class="group" id="layer"><button data-v="image">合成亮度</button><button data-v="alpha">累积 α</button><button data-v="z">输出 Z</button></div>
+<div id="examples"></div>
+<p class="muted" id="explain"></p>
+</details>
+<details id="gallery" class="box">
+<summary>并排比较 · 跟随主图视角，各时点同尺度，标尺见各图</summary>
+<div id="compare"></div>
+</details>
+<details id="stats" class="box">
+<summary>全量统计 · 坐标范围、尺度与 ID 增减</summary>
+<div class="scroll"><table><thead><tr><th>时点</th><th>总数</th><th>新增 ID</th><th>消失 ID</th><th>X / m</th><th>Y / m</th><th>Z / m</th><th>三轴中位数 / mm</th><th>α 范围</th><th>灰度范围</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p class="muted">范围按全部中心统计。只比较相邻存档里的 ID 集合，窗口进出不算增删。中间事件和梯度不能从这些快照恢复。</p>
+</details>
+</main>
+<footer><span>离线几何视图 · 轮廓表示空间核尺度，不能当作测量误差或物体边界。</span><span>左相机坐标　X 右　Y 下　Z 前　·　轴深不等于高程</span></footer>
+<dialog id="guide">
+<div class="row"><h2>从一颗椭球读到整个场</h2><button id="close">关闭</button></div>
+<p><strong>先拖动，再点一个核。</strong> 外轮廓是三维椭球的投影，内部曲线是过中心的三个主截面。右侧独立放大只改变取景，三轴同比例。半轴长度取三条标准差，平方即协方差的三个特征值。1σ 以外仍有权重。</p>
+<p><strong>换时点。</strong> 上方数字是全量核数，主图只带抽样。局部选距初始锚点最近的一批中心，全场按 ID 散列取样。切换时点保留视角、比例和所选 ID。若该 ID 缺席，橙色虚线标出画内记录它为父核的子核。可点击子核编号继续查看。只有已经导出的样本才提供参数。</p>
+<p><strong>换相机。</strong> 左、右眼按标定透视投影，虚线框为裁剪窗。只画整体位于眼前的椭球，标尺量裁剪像素。自由正交视图的标尺量投影平面长度。橙色环标记所选核，亮点是三维中心投影，未必与透视椭圆同心。</p>
+<p><strong>颜色与遮挡。</strong> 轴深色标按局部、全场分开，各取跨时点合并抽样的 2% 至 98% 分位，超界用端色。灰度和 α 为模型参数，范围 0 至 1。按中心远近叠画，透明填色、所选核亮边及小目标的虚圈便于辨读，不模拟光照、遮挡或相机成像。外轮廓不加厚极小核，主图长半轴不足 4 屏幕像素时只给所选核画截面。</p>
+<p id="calibration"></p>
+<p class="muted">拖动正交图旋转，按住 Shift 拖动平移，透视图直接平移。滚轮或加减键缩放。主图获焦后方向键调整视图，方括号键前后选核。另可双指缩放。复位恢复初始观察方向与选择。</p>
+</dialog>
+<script id="pack" type="application/json">__DATA__</script>
+<script>
+__LOGIC__
+</script>
+</body>
+</html>
