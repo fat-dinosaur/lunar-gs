@@ -13,6 +13,7 @@ from spatial import unseen, blocks
 from effects import contrast, average, root
 from tipping import breaks
 from kernel import audit_one
+from addresses import corners, ratio_range, caps, joint
 
 
 class Theory(unittest.TestCase):
@@ -73,6 +74,22 @@ class Theory(unittest.TestCase):
                 v = [s[key][0] for s in singles]
                 self.assertEqual(full[key],(min(v),max(v)))
 
+    def test_lamp_overlap(self):
+        # Enumerate ternary hits on three addresses, with blank distinct from tie.
+        options = {}
+        for v in product((None,-1,0,1),repeat=3):
+            n = 3-v.count(None)
+            if n:
+                options.setdefault((n,v.count(1),v.count(-1)),[]).append(v)
+        for u,v in product(options,repeat=2):
+            vals = []
+            for x,y in product(options[u],options[v]):
+                obs = [[t for t in pair if t is not None] for pair in zip(x,y)]
+                means = [F(sum(g),len(g)) for g in obs if g]
+                vals.append(sum(means)/len(means))
+            self.assertEqual(ratio_range([list(corners(u,v,3))]),(min(vals),max(vals)))
+        self.assertEqual(caps(5,3,4,2),(5,1,0))
+
     def test_threshold_uncertainty(self):
         # With error <= 1/2 the true hit at 1 is contained in the old 2-bin.
         vals = [F(x,2) for x in range(-5,6)]
@@ -114,6 +131,9 @@ class Tables(unittest.TestCase):
     def test_read_supply(self):
         v = index(read_bounds(self.b),("init","group","base","new"))
         self.assertEqual(v["sgbm","pooled","zero","G"]["le20mm_lo"],-87933)
+        combined = index(joint(self.b),("scope","base"))
+        self.assertGreater(combined["ABC","X"]["address_lo_pp"],4.57)
+        self.assertLess(combined["ABC","old"]["address_lo_pp"],0)
         s = supply(self.b)
         q = index(s,("pair","layer"))
         self.assertEqual(q["pooled","gross"]["T_minus_old_lo_halfpx"],1127)
