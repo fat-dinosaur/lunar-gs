@@ -3,19 +3,21 @@
 No code imports from other reviews. Binary floating point only proposes
 trial heights. All acceptance checks and saved bounds use integers.
 """
+import argparse
 import csv
 import hashlib
 import io
 import itertools
 import json
 from fractions import Fraction as Q
-from math import isqrt
+from math import factorial, isqrt
 from pathlib import Path
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-S = 2**28                  # one tick is 1/S
+BITS = 28
+S = 2**BITS                  # one tick is 1/S
 SEG = 32
 MATS = ("plain", "plus", "minus")
 FACES = dict(true=0, flat=None, up4=4, down4=-4, up8=8)
@@ -70,7 +72,7 @@ class Box:
         z, w = self.hi * b.lo, self.hi * b.hi
         low = np.minimum(np.minimum(x, y), np.minimum(z, w))
         high = np.maximum(np.maximum(x, y), np.maximum(z, w))
-        return Box(low >> 28, -((-high) >> 28))
+        return Box(low >> BITS, -((-high) >> BITS))
 
     def __truediv__(self, b):
         small(self.peak * S)
@@ -205,7 +207,12 @@ def constants():
     cameras = []
     for i, (s, v) in enumerate(zip(data["solar"], data["views"])):
         u = [x/s[2] for x in s[:2]]
-        b = [(x+y)/(s[2]+v[2]) for x, y in zip(s[:2], v[:2])]
+        # In R221 the emergence term uses view_shear, not rounded view XY.
+        b = [(s[k] + v[2]*a[i][k])/(s[2]+v[2]) for k in range(2)]
+        alt = [(s[k] + v[k])/(s[2]+v[2]) for k in range(2)]
+        for row in R:
+            x, y = num(dot(row, b)), num(dot(row, alt))
+            require((x.lo, x.hi) == (y.lo, y.hi), "first-pass decimal convention")
         for vec, lim in [(u, "1.51"), (b, "0.71"), (a[i], "0.41")]:
             require(squared(vec) < Q(lim)**2, "curvature constants")
         cameras.append([[num(dot(row, vec)) for row in R] for vec in (u, b, a[i])])
@@ -219,6 +226,33 @@ D = D.view((slice(None), None, None))
 ANCHORS = np.array([p for grid in ((-64, -44, -20, 0, 20, 44, 64),
                                     (-54, -32, -10, 10, 32, 54))
                     for p in itertools.product(grid, repeat=2)], dtype=np.int64)
+
+
+def verify_constants():
+    """Rational checks for the analytic inequalities in PROOF.md."""
+    require(0 < int(PI.lo) and Q(int(PI.hi), 18*S) < Q(".175"), "pi")
+    require(Q(4, 5)**13 * S < factorial(13) and
+            Q(4, 5)**14 * S < factorial(14), "Taylor tails")
+    require(2*Q(1, 3)**19 * S < 19*(1-Q(1, 9)), "atanh tail")
+    # Direction, gradient, Hessian, third derivative and ray contraction.
+    a, b, k, m = map(Q, ("0.41", "1.001", ".175", ".16"))
+    g, h, t = map(Q, (".161", ".029", ".005"))
+    require(m*b < g and m*b*b*k < h and m*b**3*k*k < t, "terrain")
+    delta = 1-a*g
+    speed, accel = Q("1.072"), Q(".015")
+    require(delta > 0 and 1/delta < speed and a*h/delta**3 < accel, "projection")
+    require(k*b*a/delta < Q(".08"), "cosine via residual")
+    dp, ddp = Q(".032"), Q(".0063")
+    dt, ddt = Q(".188"), Q(".0027")
+    require(h*speed < dp and t*speed**2+h*accel < ddp, "slope")
+    require(k*b*speed < dt and k*b*accel < ddt, "angles")
+    u, v, rho = Q(2), Q(".81"), Q(12, 88)
+    for size, bound in [(Q("1.51"), u), (Q(".71"), v)]:
+        require(1-size*g > 0 and size/(1-size*g) < bound, "LS")
+    L1 = (u+v)*dp + rho*dt
+    L2 = (u+v)*ddp + (u*u+v*v)*dp*dp + rho*(dt*dt+ddt) + (rho*dt)**2
+    require(L1 < Q(".116") and L2 < Q(".029") and L2+L1*L1 < Q(".05"), "curvature")
+    require(S < 10**9 and PENALTY == 4195, "tie and interpolation ticks")
 
 
 def terrain(s):
@@ -314,6 +348,27 @@ def enclose(box):
     return lower, upper, r
 
 
+def stress_chord():
+    # Endpoint norms alone cannot rule out a zero in the interior.
+    u = np.array([1, -1]*18, dtype=np.int64)*S
+    path = np.stack([u] + [-u]*SEG)
+    try:
+        enclose(Box(path, path))
+    except ValueError as exc:
+        require(str(exc) == "RMS bound", "wrong refusal")
+    else:
+        raise ValueError("ignored interior cancellation")
+    # The midpoint has norm sqrt(8), smaller than either endpoint.
+    p = np.array([3, -3, 4, -4]*9, dtype=np.int64)*S
+    q = np.array([-3, 3, 4, -4]*9, dtype=np.int64)*S
+    path = np.stack([p]+[q]*SEG)
+    lo, hi, r = enclose(Box(path, path))
+    require(lo == isqrt(8*S*S)-PENALTY and hi == isqrt(25*S*S//2)+1 and r == 0, "chord")
+    # Separate exposures can fit two different constants, a common one cannot.
+    x, y = [1]*49, [-1]*36
+    require(gram(x, x) == gram(y, y) == 0 < gram(x+y, x+y), "exposure")
+
+
 def decimal(x, places=9):
     # Print an exact, scaled integer, independent of float formatting.
     return f"{x // (10**places)}.{x % (10**places):0{places}d}"
@@ -322,9 +377,10 @@ def decimal(x, places=9):
 def cases():
     raw = source("R229/pairs.csv",
         "b00865c36dc605d22ba2c4a12bff3ded374e52393a037c03fda0b6c55254dd37")
-    chosen = [(int(r["j"]), r["material"]) for r in csv.DictReader(io.StringIO(raw))
-              if r["run"] == "locked" and r["choice"] not in ("reject", "true")]
-    require(sorted(chosen) == sorted(itertools.product(range(12), MATS)), "cases")
+    for run in ("locked", "dense"):
+        chosen = [(int(r["j"]), r["material"]) for r in csv.DictReader(io.StringIO(raw))
+                  if r["run"] == run and r["choice"] not in ("reject", "true")]
+        require(sorted(chosen) == sorted(itertools.product(range(12), MATS)), "cases")
 
 
 def batch(order, j):
@@ -345,6 +401,12 @@ def batch(order, j):
             num_lo = min(b[0] for b in bounds.values())
             den_hi = sorted(b[1] for b in bounds.values())[1] + 1
             if ph != "j":
+                # Post hoc strengthening. Even if a face is forced first,
+                # the best remaining competitor has an upper bound <= den_hi.
+                for forced in FACES:
+                    rival = min(bounds[f][1] for f in FACES if f != forced)
+                    require(rival + 1 <= den_hi, "alternative competitor")
+                    require(2*bounds[forced][0] > den_hi, "single-phase refusal")
                 ratios.append(10**9 * num_lo // den_hi)
                 out[ph+"_ratio"] = decimal(ratios[-1])
             gap12.append(bounds["up4"][0] - bounds["true"][1])
@@ -360,25 +422,33 @@ def batch(order, j):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--create", action="store_true", help="create absent table once")
+    args = parser.parse_args()
+    verify_constants()
+    stress_chord()
     cases()
     table = []
     for order in (3, 5):
         rows = [r for j in range(12) for r in batch(order, j)]
-        worst = min(rows, key=lambda r: r["max_ratio_lo"])
-        print(order, len(rows), worst["j"], worst["material"], worst["max_ratio_lo"],
+        for key in ("a_ratio", "b_ratio", "max_ratio_lo"):
+            worst = min(rows, key=lambda r: Q(r[key]))
+            print(order, key, worst[key], "j", worst["j"], worst["material"])
+            target = Q("0.520470") if key == "max_ratio_lo" else Q(1, 2)
+            require(Q(worst[key]) > target, "ratio")
+        print(order, "cases", len(rows),
               "gaps", *(min(r[k] for r in rows) for k in ("gap12", "gap23")),
               "max ticks", *(max(r[k] for r in rows) for k in ("node_radius", "ray_residual")),
               "interp", PENALTY, flush=True)
         require(len(rows) == 36, "denominator")
         require(min(min(r["gap12"], r["gap23"]) for r in rows) > 2, "rank")
-        require(Q(worst["max_ratio_lo"]) >= Q("0.520470"), "ratio")
         table.extend(rows)
     buf = io.StringIO()
     writer = csv.DictWriter(buf, fieldnames=table[0].keys(), lineterminator="\n")
     writer.writeheader()
     writer.writerows(table)
     stored = HERE / "integer_bounds.csv"
-    if stored.exists():
+    if not args.create:
         require(buf.getvalue() == stored.read_text(encoding="utf-8"), "file mismatch")
         print("integer_bounds.csv matches")
     else:
