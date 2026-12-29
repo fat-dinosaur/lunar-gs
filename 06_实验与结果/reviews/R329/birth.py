@@ -23,8 +23,10 @@ KEYS = ("left", "right", "valid_left", "valid_right", "K", "baseline_m")
 DMIN, DMAX, STEP = 64, 367, 3
 # 以下斜率用半像素为单位，平局先选正面。
 SLOPES2 = (0, -1, 1, -2, 2)
-PX = np.array([1, 2, 3, 4, 5, 4, 3, 2, 1], np.float32) / 25
-QY = np.array([1, 4, 6, 4, 1], np.float32) / 16
+PX = np.array([1, 2, 3, 4, 5, 4, 3, 2, 1]) / 25
+QY = np.array([1, 4, 6, 4, 1]) / 16
+SIGMA_P = np.sqrt(PX @ np.arange(-4, 5)**2)
+SIGMA_Q = np.sqrt(QY @ np.arange(-4, 5, 2)**2)
 H2 = 1 / 3
 SEPARATION = 4
 MIN_GRAD, MAX_COST, MIN_GAP = 0.001, 0.04, 0.06
@@ -99,7 +101,7 @@ def projected_planes(left, right, dl, dr, lo, hi, kernel):
     prev, cur = along_x(lo - 1), along_x(lo)
     for d in range(lo, hi + 1):
         nxt = along_x(d + 1)
-        yield d, cv2.addWeighted(cur, 2 / 3, cv2.add(prev, nxt), 1 / 6, 0)
+        yield d, cv2.addWeighted(cur, 1 - H2, cv2.add(prev, nxt), H2 / 2, 0)
         prev, cur = cur, nxt
 
 
@@ -198,7 +200,7 @@ def select(src, dst, tex_l, tex_r):
         ("weak_texture", np.minimum(tex_l[l], tex_r[r]) >= MIN_GRAD),
         ("high_cost", src.best[l] <= MAX_COST),
         ("ambiguous", gap_l >= MIN_GAP),
-        ("reverse_conflict", np.abs(dst.disp[r] - d) <= 1),
+        ("reverse_conflict", dst.disp[r] == d),
         ("reverse_ambiguous", gap_r >= MIN_GAP),
     ):
         info[why] = int(np.count_nonzero(keep & ~passed))
@@ -215,10 +217,10 @@ def covariance(u, v, d, slope2):
     z = F * B / d.astype(np.float64)
     xyz = np.column_stack([(u - CX) * z / F, (v - CY) * z / F, z])
     factors = np.zeros((len(z), 3, 3))
-    factors[:, 0, 0] = 2 * z / F
-    factors[:, 1, 1] = 2 * z / F
+    factors[:, 0, 0] = SIGMA_P * z / F
+    factors[:, 1, 1] = SIGMA_Q * z / F
     ray = -xyz / d[:, None]
-    factors[:, :, 1] += ray * slope2[:, None]
+    factors[:, :, 1] += ray * (slope2[:, None] * (SIGMA_Q / 2))
     factors[:, :, 2] = ray * np.sqrt(H2)
     return xyz, factors @ factors.transpose(0, 2, 1)
 
