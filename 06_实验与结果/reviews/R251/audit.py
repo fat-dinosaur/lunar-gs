@@ -51,8 +51,9 @@ def save(path, rows):
 
 def rect_count(mask, y, x, radius):
     h, w = mask.shape
-    ii = np.zeros((h+1, w+1), np.int32)
-    ii[1:, 1:] = mask.cumsum(0, dtype=np.int32).cumsum(1, dtype=np.int32)
+    dtype = np.int32 if mask.dtype == bool else np.float64
+    ii = np.zeros((h+1, w+1), dtype)
+    ii[1:, 1:] = mask.cumsum(0, dtype=dtype).cumsum(1, dtype=dtype)
     low, high = np.maximum(y-radius, 0), np.minimum(y+radius+1, h)
     left, right = np.maximum(x-radius, 0), np.minimum(x+radius+1, w)
     return ii[high, right] - ii[high, left] - ii[low, right] + ii[low, left]
@@ -217,7 +218,21 @@ def pair(key, base, corrected, init):
         check[name+'_flip1m'] = int(((old > 1) != (now > 1)).sum())
         check[name+'_flip20mm'] = int(((old <= .02) != (now <= .02)).sum())
         check[name+'_saved20mm'] = int((old <= .02).sum())
+    # R251 addendum. Raw anchor disparities are multiples of 1/16 pixel,
+    # so the integral image sums are exact in float64 at this image size.
+    vals = ds[anchor]
+    need(((vals >= 65) & (vals < 367) & (16*vals == np.rint(16*vals))).all(), 'anchor')
+    total = rect_count(np.where(anchor, ds, 0.), y, x, r)
+    mu = total / np.maximum(1, count)
+    fit = ~protect[y, x] & ~fallback[y, x]
+    limit = .75 + .35*r + .001
+    lo = np.maximum(64., mu-limit)
+    hi = np.minimum(367., mu+limit)
+    need(((lo[fit] <= dp[y, x][fit]) & (dp[y, x][fit] <= hi[fit])).all(), 'step bound')
+    lower = np.maximum(0., np.maximum(fb/hi-truth, truth-fb/lo)-.00001)
+    need((lower[fit] <= abs(p[fit])).all(), 'depth lower bound')
     return check, dict(s=abs(s), p=abs(p), near=p < 0, layer=layer, r=r, hull=hull,
+                       fit=fit, lower=lower, mean_step=mu-ds[y, x], residual=dp[y, x]-mu,
                        shift=dp[y, x]-ds[y, x], anchor=anchor[y, x], border=b,
                        protect=protect[y, x], fallback=fallback[y, x],
                        edge=(ds[y, x] < 65) | (ds[y, x] >= 367))
@@ -311,6 +326,36 @@ def support(data):
                    **{k: rounded(hist[k][i]) for k in sums})
 
 
+def addendum(key, data):
+    masks = groups(data)
+    targets = {k: masks[k] for k in ('all', 'fine', 'fine_worse', 'fine_new',
+                                      'rescued', 'new', 'both')}
+    if key in ('B_30', 'B_270'):
+        r = 4 if key == 'B_30' else 108
+        around = (data['hull'] == 3) & (data['r'] == r)
+        targets[f'fine_around_{r}'] = masks['fine'] & around
+        targets[f'fine_new_around_{r}'] = masks['fine_new'] & around
+    for name, mask in targets.items():
+        if not mask.any():
+            continue
+        fit = mask & data['fit']
+        row = dict(pair=key, group=name, n=counts(mask), fit=counts(fit))
+        for col in ('shift', 'mean_step', 'residual'):
+            a = data[col][fit]
+            row[col+'_positive'] = counts(a > 0)
+            row[col+'_negative'] = counts(a < 0)
+            row[col+'_q50_abs_px'] = rounded(np.median(abs(a))) if len(a) else ''
+            row[col+'_q95_abs_px'] = rounded(np.quantile(abs(a), .95)) if len(a) else ''
+        offset_lb = np.maximum(abs(data['residual'][fit])-.751, 0.)
+        lb, s, p = (data[k][fit] for k in ('lower', 's', 'p'))
+        yield dict(**row, mean_gt08=counts(abs(data['mean_step'][fit]) > .8),
+                   offset_lb_gt08=counts(offset_lb > .8),
+                   offset_lb_q50_px=rounded(np.median(offset_lb)) if len(lb) else '',
+                   forced_worse=counts(lb > s), forced_gross=counts(lb > 1),
+                   forced_damage_mm=rounded(1000*np.maximum(lb-s, 0.).sum()),
+                   actual_damage_mm=rounded(1000*np.maximum(p-s, 0.).sum()))
+
+
 def main(base, corrected, init, out):
     need(not out.exists(), 'fresh output required')
     exhaustive()
@@ -322,7 +367,7 @@ def main(base, corrected, init, out):
     pooled = {k: np.concatenate([samples[key][k] for key in PAIRS]) for k in samples[PAIRS[0]]}
     need(sum(row['q'] for row in checks) == 1768892 and len(pooled['s']) == 1420202,
          'pooled counts')
-    metrics, profiles, detail = [], [], []
+    metrics, profiles, detail, bounds = [], [], [], []
     for key, data in (samples | {'pooled': pooled}).items():
         for j, layer in enumerate(LAYERS):
             mask = data['layer'] == j if j else np.ones(len(data['s']), bool)
@@ -331,11 +376,13 @@ def main(base, corrected, init, out):
             if mask.any():
                 profiles.append(dict(pair=key, group=name, **profile(data, mask)))
         detail.extend(dict(pair=key, **row) for row in support(data))
+        bounds.extend(addendum(key, data))
     out.mkdir(parents=True)
     save(out/'coverage.csv', checks)
     save(out/'metrics.csv', metrics)
     save(out/'groups.csv', profiles)
     save(out/'support.csv', detail)
+    save(out/'bounds.csv', bounds)
     files = ['E042/predictions.json', 'E042/scores.json', 'E044/predictions.json',
              'E044/trials.csv', 'E049/predictions.json', 'E049/trials.csv', 'E049/coverage.csv']
     hashes = {p: digest(REC/p) for p in files}
