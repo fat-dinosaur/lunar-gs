@@ -3,7 +3,7 @@ from audit import (GROUPS, H, HERE, REC, W, argparse, arrays, checked, count, cv
                    extremum, json, largest, load, nearest, np, Path, require)
 
 
-def cross_station(polar, k, pose="pooled"):
+def cross_station(polar, k, pose="pooled", unpooled=False):
     """Existing nearest left returns at A, transferred using the frozen photo pose."""
     transform = np.array(load(REC/'E042/poses.json')['B'][pose]['transform'])
     z, = arrays(checked(polar/'eval/A.npz', load(REC/'E042/scores.json')['A']['reference_sha256']),
@@ -18,7 +18,10 @@ def cross_station(polar, k, pose="pooled"):
     np.minimum.at(result, (y[ok], x[ok]), m[2, ok])
     # cv.erode can convert +infinity to DBL_MAX. Use occupancy separately.
     has = extremum(np.isfinite(result).astype('uint8'), 1, True) > 0
-    return np.where(has, extremum(result, 1), np.nan)
+    pooled = np.where(has, extremum(result, 1), np.nan)
+    if unpooled:
+        return pooled, np.where(np.isfinite(result), result, np.nan)
+    return pooled
 
 
 def contrast(im, x, y):

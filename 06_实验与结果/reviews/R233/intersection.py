@@ -24,7 +24,9 @@ def run(polar, init):
     strong = near & a[4][1] & b[4][1]
     require(count(strong) == load(HERE/'layers.json')['strong_both'], 'strong count')
     poses = ('30', '270', 'pooled')
-    cross = np.stack([cross_station(polar, rig[0], pose)[q] for pose in poses])
+    buffers = [cross_station(polar, rig[0], pose, unpooled=True) for pose in poses]
+    cross, central = (np.stack([item[i][q] for item in buffers]) for i in (0, 1))
+    del buffers
     support = (cross < z - 1) & (abs(cross - a[0]) <= .1) & (abs(cross - b[0]) <= .1)
     out = {'strong': count(strong), 'by_pose': {}}
     for pose, mask, layer in zip(poses, support, cross):
@@ -50,7 +52,28 @@ def run(polar, init):
                      A_all_sgbm=agree.all(axis=0), A_all_photo=updated_agree.all(axis=0),
                      both_sgbm_none_photo=repeated & ~updated_agree.any(axis=0))
         out[key] = dict(new=count(new), **{k: count(new & test) for k, test in tests.items()})
+    out['pressure'] = pressure(agreement, central, frozen, q, z, a[0], b[0])
     return out
+
+
+def pressure(agreement, central, frozen, q, z, a, b):
+    """Look for a measured near point, not just membership in a wide z interval."""
+    ok = (central < z - 1) & (abs(central - a) <= .1) & (abs(central - b) <= .1)
+    same_pixel = agreement & ok.all(axis=0)
+    report = dict(A_all_center=count(same_pixel), A_all_center_largest=largest(same_pixel, q))
+    zleft = arrays(frozen, 'depth_m')[0]
+    y, x = (v[agreement] for v in np.nonzero(q))
+    for r in (1, 4, 12):
+        dy, dx = np.mgrid[-r:r+1, -r:r+1]
+        near = zleft[y[:, None] + dy.ravel(), x[:, None] + dx.ravel()]
+        candidate = near < z[agreement, None] - 1
+        for source in (a, b):
+            candidate &= abs(near - source[agreement, None]) <= .1
+        match = candidate.any(axis=1)
+        joint = same_pixel.copy()
+        joint[agreement] &= match
+        report[str(r)] = dict(B_near=count(match), joint=count(joint), largest=largest(joint, q))
+    return report
 
 
 if __name__ == '__main__':
