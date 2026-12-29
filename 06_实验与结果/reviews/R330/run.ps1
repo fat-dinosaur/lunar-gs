@@ -1,5 +1,5 @@
 # 使用独立 pwsh 进程。仅经总控排期后使用 -Allocated。
-param([ValidateSet("CPU","Train","Reload","Export","All")][string]$Stage="CPU",
+param([ValidateSet("CPU","Train","Reload","Export","Project","All")][string]$Stage="CPU",
       [ValidatePattern("^[a-z][a-z0-9_-]{0,20}$")][string]$Name="main",
       [switch]$Allocated)
 $ErrorActionPreference="Stop"
@@ -30,3 +30,4 @@ if ($Stage -in @('CPU','All')) {
 if ($Stage -in @('Train','All')) {Invoke-Stage330 'execute' @('train',$Name)}
 if ($Stage -in @('Reload','All')) {Invoke-Stage330 'execute' @('reload',$Name)}
 if ($Stage -in @('Export','All')) {Invoke-Stage330 'export' @($Name)}
+if ($Stage -in @('Project','All')) {Invoke-Stage330 'project' @($Name)}
