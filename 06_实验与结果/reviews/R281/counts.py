@@ -45,6 +45,7 @@ def metric(d, e, keep):
                 fine_err_m=float(a[fine].sum()), orig=int(before.sum()),
                 remain=int((before & after).sum()), rescued=int((before & ~after).sum()),
                 new=int((~before & after).sum()), gross=int(after.sum()),
+                fine_new=int((fine & after).sum()), mid_new=int((~fine & ~before & after).sum()),
                 delta=int(after.sum())-int(before.sum()), lt20=int((a <= .02).sum()),
                 orig20=int(orig20.sum()), keep20=int((orig20 & (a <= .02)).sum()))
 
@@ -129,6 +130,7 @@ class Audit:
                  "PC7": [(51,"sgbm","PC"),(54,"","IP")]}
         for layer in ("all","fine","mid","gross"):
             v = metric(d, e, g[layer])
+            need(v["fine_new"]+v["mid_new"]==v["new"], "origin of new errors")
             for n, init, mode in codes.get(method, [(54, "", method)]):
                 row = self.trials[n][key, init, mode, layer]
                 t = {k:v[k] for k in ("n","gross","lt20","orig20","keep20","new")}
