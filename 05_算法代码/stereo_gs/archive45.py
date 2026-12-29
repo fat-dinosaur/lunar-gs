@@ -27,7 +27,7 @@ def digest(p):
 
 def read(p):
     with p.open('r',encoding='utf8',newline='') as f:
-        return [{k:(v if k=='mode' else float(v)) for k,v in r.items() if v} for r in csv.DictReader(f)]
+        return [{k:(v if k=='mode' or k.endswith('sha256') else float(v)) for k,v in r.items() if v} for r in csv.DictReader(f)]
 
 def bounds(v):
     return [min(v),max(v)]
