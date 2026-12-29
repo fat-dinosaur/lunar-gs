@@ -1,0 +1,57 @@
+{
+  "id": "C056",
+  "kind": "observation",
+  "statement": "E051 原双目起点的 7×7 标准化平面精修在 POLAR 地形 11 六对照片上均改善原细层与全体 MAE，但 >1 m 总数增加 59，原细层未降到 13.5 mm。",
+  "limitations": "只有一个已披露场地且分层涉及扫描。两种起点的结果不同。不解释成仪器下限、良率普遍改善或高斯算法收益。",
+  "checks": [
+    {
+      "run": "E051",
+      "path": [
+        "forecasts"
+      ],
+      "value": 432
+    },
+    {
+      "run": "E051",
+      "path": [
+        "comparisons",
+        "sgbm",
+        "PC",
+        "raw",
+        "joint_wins"
+      ],
+      "value": 6
+    },
+    {
+      "run": "E051",
+      "path": [
+        "stats",
+        "sgbm",
+        "PC",
+        "all",
+        "new_gross"
+      ],
+      "value": 110
+    },
+    {
+      "run": "E051",
+      "path": [
+        "comparisons",
+        "sgbm",
+        "PC",
+        "raw",
+        "gross_change"
+      ],
+      "value": 59
+    },
+    {
+      "run": "E051",
+      "path": [
+        "goals",
+        "PC",
+        "passed"
+      ],
+      "value": false
+    }
+  ]
+}
