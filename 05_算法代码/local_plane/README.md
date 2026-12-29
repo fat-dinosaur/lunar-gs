@@ -37,3 +37,17 @@ trial53.py LIB E042_ROOT/run E044_PREDICTIONS E053_TRAIN --threads 3
 score53.py E042_ROOT E044_PREDICTIONS E049_TRAIN E053_TRAIN FRESH_SCORES
 archive53.py archive FRESH_SCORES FRESH_DIR
 ```
+
+## 上游面元实验
+
+[E054](../../06_实验与结果/records/E054/) 复用锁定的平面光度评价器。先在已有 py312、NumPy 环境中完成下述测试和预测，将输出指纹独立提交后再单独评分。示例从研究仓库根目录运行。最后两步要有本地参考。命令中的 E042_ROOT 等为输入目录，替换成实际位置。相机参数和逐格几何按实验留在本地，不提交动态库或稠密原件。
+
+```powershell
+pwsh -NoProfile -File 05_算法代码/local_plane/build54.ps1 -Output local/e54/build
+$env:PLANE_LIB=(Resolve-Path local/e50/localbuild/plane.dll).Path
+$env:SURFACE_LIB=(Resolve-Path local/e54/build/surface54.dll).Path
+python -B -m unittest discover -s 05_算法代码/local_plane -p '*54.py' -v
+python -B 05_算法代码/local_plane/trial54.py $env:SURFACE_LIB E042_ROOT/run FRESH_TRAIN --threads 3
+python -B 05_算法代码/local_plane/score54.py E042_ROOT E049_TRAIN E051_TRAIN FRESH_TRAIN NEW_SCORES
+python -B 05_算法代码/local_plane/archive54.py archive NEW_SCORES NEW_DIR
+```

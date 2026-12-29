@@ -1,0 +1,53 @@
+{
+  "id": "C059",
+  "kind": "observation",
+  "statement": "E054 地形 11 的自选高斯面元主方法未达门槛，合成后超出本格 ±0.8 px 的 10,066 条中有 1,789 条属原细层。限定最终位移的对照在原细层六对均优于 PC。",
+  "limitations": "单一地面开发场景。读出为有限支撑正权视差平均，无可见性仲裁。其他形状也有类似限幅收益，不外推为高斯独有优势或月面测高改善。",
+  "checks": [
+    {
+      "run": "E054",
+      "path": [
+        "forecasts"
+      ],
+      "value": 1044
+    },
+    {
+      "run": "E054",
+      "path": [
+        "gates",
+        "AS",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E054",
+      "path": [
+        "stats",
+        "AS",
+        "all",
+        "beyond"
+      ],
+      "value": 10066
+    },
+    {
+      "run": "E054",
+      "path": [
+        "stats",
+        "AS",
+        "fine",
+        "beyond"
+      ],
+      "value": 1789
+    },
+    {
+      "run": "E054",
+      "path": [
+        "gates",
+        "AL",
+        "wins"
+      ],
+      "value": 6
+    }
+  ]
+}
