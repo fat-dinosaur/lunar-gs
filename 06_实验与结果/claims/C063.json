@@ -1,0 +1,70 @@
+{
+  "id": "C063",
+  "kind": "observation",
+  "statement": "E058 在 POLAR T11 两站双方确定地形 770,002 条中，原超米 33,577，主投射提供 12 处差小于 50 mm 的可换提案，主决策换 234 处，未救回超米，新增 12 处。",
+  "limitations": "两名独立读图模型分区而非已知物体真值，单一开发地形和配准扫描。严格投射门改变覆盖，不能由特定路线失败推断增加观测无益。",
+  "checks": [
+    {
+      "run": "E058",
+      "path": [
+        "regions",
+        "lower",
+        "n"
+      ],
+      "value": 770002
+    },
+    {
+      "run": "E058",
+      "path": [
+        "regions",
+        "lower",
+        "gross"
+      ],
+      "value": 33577
+    },
+    {
+      "run": "E058",
+      "path": [
+        "regions",
+        "lower",
+        "methods",
+        "N",
+        "rescue"
+      ],
+      "value": 12
+    },
+    {
+      "run": "E058",
+      "path": [
+        "regions",
+        "lower",
+        "methods",
+        "N",
+        "H_move"
+      ],
+      "value": 234
+    },
+    {
+      "run": "E058",
+      "path": [
+        "regions",
+        "lower",
+        "methods",
+        "N",
+        "H_fixed"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E058",
+      "path": [
+        "regions",
+        "lower",
+        "methods",
+        "N",
+        "H_new"
+      ],
+      "value": 12
+    }
+  ]
+}
