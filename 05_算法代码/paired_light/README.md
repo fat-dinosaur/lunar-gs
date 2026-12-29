@@ -7,7 +7,7 @@
 ```powershell
 $src = '05_算法代码/paired_light'
 conda run -n py312 python -B -X utf8 "$src/check59.py"
-conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E059
+conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E059 --out local/e59/replay1
 ```
 
 以下路径由调用者绑定，分别为 E042 的 run 目录，E046 的 predictions 目录，E051 的 run 目录与空白本地输出目录的上级。评分时 `$polar` 包含 run 与 eval 两个子目录。
