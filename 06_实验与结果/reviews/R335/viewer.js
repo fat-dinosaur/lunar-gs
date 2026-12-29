@@ -290,6 +290,22 @@ function renderSingle(o){
 function selectHere(id){
   selected=id;pinned=null;redraw();
 }
+function spacing(f,o,kids){
+  const box=$('siblings');box.replaceChildren();
+  const pair=kids.length===2?kids:o&&o.parent!=='-1'?f.items.filter(k=>k.parent===o.parent):[];
+  if(pair.length!==2)return;
+  const [a,b]=pair;
+  const d=Math.hypot(...sub(a.p,b.p))*1000;
+  element('strong',box,'样本子核 #'+a.id+'、#'+b.id+' 的中心距');
+  element('div',box,'三维 '+fixed(d,2)+' mm　轴深差 '+fixed(Math.abs(a.p[2]-b.p[2])*1000,2)+' mm');
+  if(Math.min(a.p[2],b.p[2])>0){
+    const distance=base=>{
+      const uv=p=>project(sub(p,[base,0,0]),'left');
+      return fixed(Math.hypot(...sub(uv(a.p),uv(b.p))),2);
+    };
+    element('div',box,'左眼 '+distance(0)+' px　右眼 '+distance(K.baseline)+' px');
+  }
+}
 function detail(){
   const f=active(), o=f.byId.get(selected), links=$('family');
   $('id').textContent='#'+selected;
@@ -325,6 +341,7 @@ function detail(){
     if(o.parent!=='-1')link(o.parent);
   }
   const kids=children(f);
+  spacing(f,o,kids);
   if(kids.length){
     element('span',links,'本期样本子核');
     kids.slice(0,6).forEach(k=>link(k.id));
