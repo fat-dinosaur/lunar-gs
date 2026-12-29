@@ -238,6 +238,30 @@ def noise():
             "white_full_var1_if_b_tracks_noise": 0}
 
 
+def fixed_bias():
+    """Five-row geometry, scalar first coordinate, white sign noise."""
+    a, b, x, y, z = [unit(5, i) for i in range(5)]
+    j, u, c = [a, b], [sub(x, a), sub(y, b), z], [vec(1, 0)]
+    w0, w1 = joint(j, [], c)[0], joint(j, u, c)[0]
+    truth = vec(2, -1)
+    result = {}
+    for brightness in [scale(t, u[0]) for t in (0, 1, 2)]+[scale(2, x)]:
+        readings = []
+        for signs in product((-1, 1), repeat=5):
+            observed = add(add(combine(truth, j, 5), brightness), vec(*signs))
+            readings.append((dot(w0, observed), dot(w1, observed)))
+        risks = []
+        for alpha in vec(0, Q(1, 2), 1):
+            errors = [(1-alpha)*h+alpha*t-truth[0] for h, t in readings]
+            mse = sum(e*e for e in errors)/len(errors)
+            bias = dot(w0, brightness)+alpha*dot(sub(w1, w0), brightness)
+            demand(mse == bias**2+1+alpha**2)
+            risks.append(mse)
+        demand(risks[2]-risks[0] == dot(w1, brightness)**2-dot(w0, brightness)**2+1)
+        result[f"b1={brightness[0]},b3={brightness[2]}"] = risks
+    return result
+
+
 def record(name, data):
     file = Path(__file__).with_name(name)
     data = json.dumps(data, indent=2, sort_keys=True, default=str, allow_nan=False)+"\n"
@@ -250,4 +274,5 @@ def record(name, data):
 
 
 if __name__ == "__main__":
-    record("audit.json", {"exhaustive": exhaustive(), "examples": examples(), "noise": noise()})
+    record("audit.json", {"exhaustive": exhaustive(), "examples": examples(), "noise": noise(),
+                          "fixed_mse_lock_half_full": fixed_bias()})
