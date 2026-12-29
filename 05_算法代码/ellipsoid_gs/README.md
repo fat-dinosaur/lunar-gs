@@ -65,3 +65,7 @@ conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E063 --out local/c
 ## E071 体核匹配与早期传播
 
 按 R350 与 R352 生成六份初场。执行 `starts71.py paired R350_DIR R352_DIR NEW_STARTS`，核对初场指纹。逐个调用 `train.py A30_INPUT NEW_RUN/NAME --init NEW_STARTS/NAME.npz --arm adaptive`，再用 `starts71.py seal NEW_STARTS NEW_RUN`。按 R333 评分三十个视图后由 `archive71.py` 复核。公开重放 `tools/lunar.py reproduce E071 --out local/check71`。
+
+## E072 只干预观测项
+
+先运行 `verify72.py`。再以 `train72.py A30_INPUT NEW_RUN` 生成 D、G、P、M、R 和图上对照，核对 [E072 的预测清单与响应](../../06_实验与结果/records/E072/)后，使用 `archive72.py score POLAR NEW_RUN NEW_SCORES` 和 `archive72.py archive NEW_RUN NEW_SCORES NEW_PUBLIC`。公开重放 `tools/lunar.py reproduce E072 --out local/check72`。响应针对抽中的高权重位置。
