@@ -118,3 +118,29 @@ def unpack(sums, pixels, origin, anchor):
     mean = c+x*dx+y*dy
     second = a+x*(b+x*xx+y*xy)+y*(d+y*yy)
     return mean+anchor, var, second-mean.square()
+
+
+def short_plane(X, R, s, intr, pixels, *, ratio_limit, offset_floor):
+    """有限厚面基线。按唯一最短轴定法向，无厚度项。两道门限须由调用方固定。"""
+    if not (0 < ratio_limit < 1 and 0 <= offset_floor < float("inf")):
+        raise ValueError("轴比门限须严格位于 (0,1)，偏移下限为非负长度")
+    if X.ndim != 2 or X.shape[-1] != 3 or s.shape != X.shape or R.shape != (len(X), 3, 3):
+        raise ValueError("X,s 应为 N×3，R 为 N×3×3")
+    if not len(X) or not ((s > 0).all() and (X[:, 2] > 0).all()):
+        raise ValueError("需非空、正深度、正轴")
+    if not torch.allclose(R.mT @ R, torch.eye(3, device=R.device, dtype=R.dtype).expand_as(R),
+                          atol=2e-5, rtol=2e-5):
+        raise ValueError("轴须正交归一")
+    f, c = X.new_tensor(intr).reshape(2, 2)
+    v, ix = s.detach().sort(dim=1)
+    if not ((v[:, 0] <= ratio_limit*v[:, 1]).all() and (f > 0).all()
+            and torch.isfinite(s).all()):
+        raise ValueError("最短轴不明确或内参、半轴无效")
+    n = R.gather(2, ix[:, None, :1].expand(-1, 3, -1)).squeeze(-1)
+    offset = (n*X).sum(1)
+    if not (offset.abs() > offset_floor).all():
+        raise ValueError("平面距相机中心过近")
+    q = (((pixels-c)/f) @ n[:, :2].mT + n[:, 2])/offset
+    if not (torch.isfinite(q).all() and (q > 0).all()):
+        raise ValueError("该像素块含非正或无效交点")
+    return q

@@ -6,7 +6,7 @@ from pathlib import Path
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from conditional import Local, at, mixture, prepare, features, unpack
+from conditional import Local, at, mixture, prepare, features, unpack, short_plane
 
 T = lambda x: torch.tensor(x, dtype=torch.float64)
 INTR = (110., 130., 50., 30.)
@@ -166,6 +166,33 @@ def channels():
             print("features", lam, inv, "%.4g" % err)
 
 
+def finite_plane():
+    f = (1., 1., 0., 0.)
+    p = T([[-.2, .1], [0., .1], [.3, .2]])
+    X = T([[0., 0., 1.], [.5, 0., 1.5], [0., .5, 1.]])
+    R = rotation(T([[0., -math.pi/4, 0.]]*3))
+    s = T([[1., 1.5, .25], [2., .5, .2], [1., 1., .3]])
+    opt = dict(ratio_limit=.5, offset_floor=.1)
+    q = short_plane(X, R, s, f, p, **opt)
+    truth = 1-p[:, 0, None]
+    ok = worst(q, truth)
+    a, _ = at(prepare(X, R, s, f), p, inverse=True)
+    assert ok < 1e-8 and worst(a, truth) > 1.e-3
+    # 联动置换轴与轴长，法向反号，平面不变
+    order = [2, 1, 0]
+    rev = R[:, :, order].clone()
+    rev[:, :, 0] *= -1
+    assert worst(q, short_plane(X, rev, s[:, order], f, p, **opt)) < 1e-8
+    print("finite plane maximum absolute errors %.4g %.4g" %
+          (float((q-truth).abs().max()), float((a-truth).abs().max())))
+    for ss, pp in [(torch.ones_like(s), p), (s, T([[1.1, .2]]))]:
+        try:
+            short_plane(X, R, ss, f, pp, **opt)
+        except ValueError:
+            continue
+        raise AssertionError("短轴退化或背后交点未拒绝")
+
+
 def guards():
     # 非正或空覆盖不能填零
     for m, w in [(T([[0., 1.]]), T([[1., 1.]])), (T([[1., 1.]]), T([[0., 0.]]))]:
@@ -187,5 +214,6 @@ if __name__ == "__main__":
             contrast(l, inv)
     plane()
     channels()
+    finite_plane()
     guards()
     print("OK")
