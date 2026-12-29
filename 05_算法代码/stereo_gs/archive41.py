@@ -52,13 +52,14 @@ def summarize(rows):
     need(set(cache)==keys and len(rows)==len(keys),'Missing or duplicate checkpoint')
     for k,r in cache.items():
         need(abs(r['error']-abs(r['depth']-r['target']))<1e-9,'depth arithmetic')
-        need(abs(r['psnr']+10*math.log10(r['mse']))<1e-8,'PSNR')
+        need(abs(r['psnr']+10*math.log10(r['mse']))<2e-5,'PSNR float32 tolerance')
         need(r['minimum_weight']>=.1 and r['n_grid']==6400 and r['n_local']==1468
              and r['n_rim']==500 and r['n_core']==52 and r['error']==r['common_error'],
              'observed full coverage changed: retain missing cases, revise descriptive report')
         if k[3]=='fixed':
             need(r['move_xyz']==0,'frozen arm moved')
     stats={'split':'development','textures':len(SETS),'fits':len(rows)//len(STEPS),'rows':len(rows),
+           'max_psnr_check_db':max(abs(r['psnr']+10*math.log10(r['mse'])) for r in rows),
            'min_weight':min(r['minimum_weight'] for r in rows)}
     for m in MODES:
         def pair(s,a,i):
