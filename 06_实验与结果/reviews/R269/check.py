@@ -127,6 +127,31 @@ def cases():
         yield "high", str(theta), 10**power, (K, 1, 1, K - 2), u, u, Q(1, 10**power), theta
 
 
+def root_interval(worlds, base, tau, relation):
+    """Post-hoc remedy for the finite-scale cases not covered by the asymptotic formula."""
+    K, b, c, e = relation
+    a, B, C, _ = base
+    M = max(w[3] for w in worlds)
+
+    def lower_q(s):
+        return (K / (a + s) - b / (B - s) - c / (C - s)) / e
+
+    lo, hi = ONE, tau
+    assert lower_q(lo) > ONE / (M - lo)
+    assert 0 < lower_q(hi) < ONE / (M - hi)
+    for _ in range(160):
+        mid = (lo + hi) / 2
+        if lower_q(mid) > ONE / (M - mid):
+            lo = mid
+        else:
+            hi = mid
+    action = a + hi, B - hi, C - hi, ONE / lower_q(hi)
+    geometry(action, relation)
+    assert error(worlds, base, tau, action) == hi
+    assert impossible(worlds, base, tau, lo, (-K, b, c, e))
+    return lo, hi
+
+
 def evaluate(case, mode):
     family, label, scale, relation, x, y, t, tau = case
     K, b, c, e = relation
@@ -173,22 +198,22 @@ def evaluate(case, mode):
     F = ONE / candidate[3]
     if family == "negative":
         assert F < t
-        return bounds, base, None, "negative_control"
+        return bounds, base, None, "negative_control", root_interval(worlds, base, tau, relation)
     if F <= Y:
-        return bounds, base, F / t, "F_not_above_band"
+        return bounds, base, F / t, "F_not_above_band", root_interval(worlds, base, tau, relation)
     geometry(candidate, relation)
     R = error(worlds, base, tau, candidate)
     if R != M - candidate[3]:
-        return bounds, base, F / t, "near_error_larger"
+        return bounds, base, F / t, "near_error_larger", None
     signed = (-K, b, c, e)
     assert not impossible(worlds, base, tau, R, signed)
     assert impossible(worlds, base, tau, R - EPS, signed)
     assert R * t == 1 - t / F
-    return bounds, base, F / t, "certified"
+    return bounds, base, F / t, "certified", None
 
 
 def rounded(q, places=12):
-    """Round positive exact ratios to nearest, with halfs rounded upward."""
+    """Round positive exact ratios to nearest, with halves rounded upward."""
     n = (q * 10**places + Q(1, 2)) // 1
     return f"{n // 10**places}.{n % 10**places:0{places}d}"
 
@@ -197,14 +222,23 @@ def main():
     if not __debug__:
         raise RuntimeError("Assertions must be enabled")
     totals, per_family = Counter(), Counter()
-    exceptions, last = [], {}
+    exceptions, last, roots = [], {}, {}
     for case in cases():
         family, label, scale = case[:3]
         per_family[family] += 1
         result = {mode: evaluate(case, mode) for mode in MODES}
         assert result["six_wide"] == result["three_wide"]
-        for mode, (_, _, ratio, status) in result.items():
+        for mode, (_, _, ratio, status, interval) in result.items():
             totals[status] += 1
+            if interval is not None:
+                key = f"{family} {label} {scale}"
+                lower, upper = interval
+                unit = 10**12
+                low = lower * unit // 1
+                high = upper * unit // 1 + 1
+                # Group the three variants using their common outward enclosure.
+                prev_low, prev_high = roots.get(key, (low, high))
+                roots[key] = (min(low, prev_low), max(high, prev_high))
             if status not in ("certified", "negative_control"):
                 exceptions.append([family, label, scale, mode, status])
             if mode == "three_wide" and status == "certified":
@@ -218,6 +252,9 @@ def main():
         "wide_pairs_with_identical_endpoints_base_and_status": sum(per_family.values()),
         "rejected_radius_decrement_m": str(EPS),
         "outside_asymptotic_certificate": exceptions,
+        "post_hoc_radius_enclosures_m_all_three_modes": {
+            name: [rounded(Q(x, 10**12)) for x in pair] for name, pair in roots.items()
+        },
         "last_certified_three_wide_columns": ["L or 1/t for high", "F/t", "R*t"],
         "last_certified_three_wide_rounded_12_places": last,
     }
