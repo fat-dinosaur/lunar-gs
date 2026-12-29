@@ -67,9 +67,11 @@ def gates(rows, n):
     table = {(r["scene"], r["area"], r["arm"]): r for r in rows}
     def val(arm, field, area="all", i="pool"):
         return table[i, area, arm][field]
+    occlusion = [i for i in range(n) if val("none", "n", "one", i) > 0]
+    assert len(occlusion) == n - 2
     for opponent in ("none", "box2", "panel", "unseen"):
         wins = sum(val("witness", "mae_px", "one", i) < val(opponent, "mae_px", "one", i)
-                   for i in range(2, n))
+                   for i in occlusion)
         delta = val("witness", "mae_px") - val(opponent, "mae_px")
         ratio = val("witness", "mae_px", "one") / val(opponent, "mae_px", "one")
         fine = val("witness", "fine_px") - val(opponent, "fine_px")
