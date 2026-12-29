@@ -1,0 +1,17 @@
+{
+  "id": "C077",
+  "kind": "observation",
+  "statement": "在 T11 A_30 的 95 个抽中块内，仅将高权重观测增加 0.75 px，P 相对原双目视差的中位偏移为 +0.6950 px。正反干预中心响应中位数为 0.9402，达到预定强跟随条件。",
+  "limitations": "原双目不是参考真值，干预集中于已有解且高权重处。训练共享图像、初始化和空间耦合。同图复跑不是独立验证，不能据此推断其他地形的误差、信息来源比例或全部场的可辨识性。",
+  "checks": [
+    {"run": "E072", "path": ["controls", "positive", "n"], "value": 20899},
+    {"run": "E072", "path": ["controls", "positive", "prediction"], "value": "supported"},
+    {"run": "E072", "path": ["controls", "positive", "following"], "value": true},
+    {"run": "E072", "path": ["controls", "positive", "medians", "P_raw"], "value": 0.6950402147035675},
+    {"run": "E072", "path": ["controls", "positive", "medians", "response"], "value": 0.940222706687147},
+    {"run": "E072", "path": ["controls", "positive", "medians", "F_response"], "value": 0.9021047630967018},
+    {"run": "E072", "path": ["controls", "half", "following"], "value": true},
+    {"run": "E072", "path": ["cases", "G", "fine_hit_n"], "value": 3760},
+    {"run": "E072", "path": ["cases", "G", "main_fail"], "value": 5319}
+  ]
+}
