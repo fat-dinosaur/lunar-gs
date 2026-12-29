@@ -113,7 +113,7 @@ def _push(j, s):
 
 def _axes(s):
     w, r = np.linalg.eigh(s)
-    _need(w[0] > 0, "solution not SPD")
+    _need(w[0] > 64*_EPS*w[-1], "non-SPD or numerically singular solution")
     r = r[:, ::-1].copy()
     if np.linalg.det(r) < 0:
         r[:, -1] *= -1
@@ -195,17 +195,29 @@ class Recovery:
         j = _finite(J)
         _need(j.shape == (2, 3) and np.linalg.matrix_rank(j) == 2, "Jacobian rank")
         f = _cov(screen, 1, 2)[0]
-        y = f-_blur(psf, 1)[0]-j@self.covariance@j.T
+        blur = _blur(psf, 1)[0]
+        y = f-blur-j@self.covariance@j.T
         v = j@self.delta@j.T
         gain = np.linalg.norm(v)
         _need(gain > 512*_EPS*np.linalg.norm(j)**2*np.linalg.norm(self.delta),
               "extra view insensitive or numerically unresolved")
         t = float(np.sum(y*v)/gain**2)
         rem = np.linalg.norm(y-t*v)
-        _need(rem <= budget_px2, "incompatible extra view")
+        # A zero budget requests a point estimate up to arithmetic round-off.
+        # Never turn a nearly singular endpoint into an admissible singleton.
+        tol = 512*_EPS*(np.linalg.norm(f)+np.linalg.norm(blur)+np.linalg.norm(j)**2*
+                        (np.linalg.norm(self.covariance)+np.linalg.norm(self.delta)))
+        if budget_px2 == 0.:
+            _need(rem <= tol, "incompatible extra view")
+            _need(abs(t)+tol/gain < 1, "no numerically interior solution")
+            self.at(t)
+            return t, t, float(gain)
+        _need(rem <= budget_px2+tol, "incompatible extra view")
+        _need(rem <= budget_px2, "extra view on unresolved budget boundary")
         width = np.sqrt((budget_px2-rem)*(budget_px2+rem))/gain
         lo, hi = max(-1., t-width), min(1., t+width)
         _need(lo <= hi and lo < 1 and hi > -1, "no SPD kernel within budget")
+        _need(lo < 1-tol/gain and hi > -1+tol/gain, "unresolved SPD boundary")
         return float(lo), float(hi), float(gain)
 
 
@@ -251,6 +263,10 @@ def fit(J, screen, *, psf, budget_px2=0., rcond=1e-11):
     _finite(centre)
     _finite(delta)
     _axes(centre)
+    if n == 6:
+        scale = np.linalg.norm(f)+np.linalg.norm(blur)+s[0]*np.linalg.norm(ls)
+        _need(np.linalg.eigvalsh(centre)[0] > 64*_EPS*scale/s[n-1],
+              "unresolved smallest eigenvalue")
     tol = _REL*max(np.linalg.norm(f), np.linalg.norm(blur))
     err = float(np.linalg.norm(_push(j, centre)+blur-f))
     _need(err <= budget_px2+tol, "footprint residual exceeds budget")
