@@ -1,0 +1,55 @@
+{
+  "id": "C076",
+  "kind": "observation",
+  "statement": "配平初始左射线、灰度和不透明度后，面投影与体投影都得到路径收益，实装早期传播的完整场未满足预测。",
+  "limitations": "同一对实拍的初始匹配对照，后端均为完整三维高斯。一级子集覆盖、预算与完整场不同。",
+  "checks": [
+    {
+      "run": "E071",
+      "path": [
+        "gates",
+        "matched_solid"
+      ],
+      "value": true
+    },
+    {
+      "run": "E071",
+      "path": [
+        "necessity_counterexample"
+      ],
+      "value": true
+    },
+    {
+      "run": "E071",
+      "path": [
+        "forecast"
+      ],
+      "value": false
+    },
+    {
+      "run": "E071",
+      "path": [
+        "tier2"
+      ],
+      "value": false
+    },
+    {
+      "run": "E071",
+      "path": [
+        "cases",
+        "full_final",
+        "main_fail"
+      ],
+      "value": 18199
+    },
+    {
+      "run": "E071",
+      "path": [
+        "cases",
+        "hard_final",
+        "main_fail"
+      ],
+      "value": 802
+    }
+  ]
+}

@@ -61,3 +61,7 @@ conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E063 --out local/c
 ## E070 三站两灯独立重训
 
 `train70.py POLAR/run/inputs NEW_RUN` 逐对产生 D、G、U 及 F，核对全部文件指纹封存后，`archive70.py archive POLAR NEW_RUN NEW_PUBLIC` 才能读入扫描。公开 CPU 重放 `tools/lunar.py reproduce E070 --out local/check70`。保留 B 站空分母。
+
+## E071 体核匹配与早期传播
+
+按 R350 与 R352 生成六份初场。执行 `starts71.py paired R350_DIR R352_DIR NEW_STARTS`，核对初场指纹。逐个调用 `train.py A30_INPUT NEW_RUN/NAME --init NEW_STARTS/NAME.npz --arm adaptive`，再用 `starts71.py seal NEW_STARTS NEW_RUN`。按 R333 评分三十个视图后由 `archive71.py` 复核。公开重放 `tools/lunar.py reproduce E071 --out local/check71`。
