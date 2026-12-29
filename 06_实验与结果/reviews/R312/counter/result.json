@@ -1,0 +1,121 @@
+{
+  "block_and_control": {
+    "pixels": 7,
+    "unchanged_inputs_switched": 6,
+    "depth_gap_m": "9/4",
+    "tests": [
+      {
+        "texture": "unique_pair",
+        "true_px": 128,
+        "block_gt_1m": 3,
+        "photo_gt_1m": 0
+      },
+      {
+        "texture": "unique_pair",
+        "true_px": 64,
+        "block_gt_1m": 4,
+        "photo_gt_1m": 0
+      },
+      {
+        "texture": "ambiguous",
+        "true_px": 128,
+        "block_gt_1m": 3,
+        "photo_gt_1m": 3
+      },
+      {
+        "texture": "ambiguous",
+        "true_px": 64,
+        "block_gt_1m": 4,
+        "photo_gt_1m": 4
+      }
+    ],
+    "two_world_minimax_m": "9/8"
+  },
+  "transition": {
+    "plain_px": "130",
+    "plain_err_to_128_mm": 34.615384615,
+    "plain_err_to_132_mm": 33.566433566,
+    "smooth": [
+      {
+        "distance_px": 1,
+        "out_px": "658/5",
+        "err_to_128_mm": 61.550151976,
+        "err_to_132_mm": 6.631666206
+      },
+      {
+        "distance_px": 2,
+        "out_px": "656/5",
+        "err_to_128_mm": 54.87804878,
+        "err_to_132_mm": 13.303769401
+      },
+      {
+        "distance_px": 3,
+        "out_px": "654/5",
+        "err_to_128_mm": 48.165137615,
+        "err_to_132_mm": 20.016680567
+      },
+      {
+        "distance_px": 4,
+        "out_px": "652/5",
+        "err_to_128_mm": 41.411042945,
+        "err_to_132_mm": 26.770775237
+      }
+    ],
+    "equal_raw_out_px": "126",
+    "equal_raw_err_mm": 35.714285714
+  },
+  "address": {
+    "median_px": "-1/2",
+    "registered_symmetric_error_mm": 0,
+    "translated_at_first_address_max_mm": 4.385964912,
+    "translated_at_first_address_min_mm": 2.82573182
+  },
+  "shape": {
+    "all": {
+      "points": 4096,
+      "pairs": 3840,
+      "methods": {
+        "lamp0": {
+          "mae_mm": 1.096491228,
+          "h4_mm": 0.0
+        },
+        "lamp1": {
+          "mae_mm": 1.100782779,
+          "h4_mm": 0.0
+        },
+        "fused": {
+          "mae_mm": 0.095878837,
+          "h4_mm": 0.191757674
+        }
+      }
+    },
+    "biased_rows": {
+      "points": 1024,
+      "pairs": 960,
+      "methods": {
+        "lamp0": {
+          "mae_mm": 4.385964912,
+          "h4_mm": 0.0
+        },
+        "lamp1": {
+          "mae_mm": 4.403131115,
+          "h4_mm": 0.0
+        },
+        "fused": {
+          "mae_mm": 0.383515347,
+          "h4_mm": 0.767030695
+        }
+      }
+    },
+    "w0_biased_phases": [
+      "23177/65554",
+      "1/2",
+      "1/2",
+      "1/2",
+      "42377/65554",
+      "25937/49114",
+      "1/2",
+      "23177/49114"
+    ]
+  }
+}
