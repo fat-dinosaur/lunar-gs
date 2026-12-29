@@ -183,7 +183,7 @@ def score(run, calibration, scans, out):
     for pose in 'ABC':
         path = scans / f'{pose}.xyz'
         sha = digest(path)
-        if sha != items[path.name].get('sha256', sha):
+        if sha != items[path.name]['sha256']:
             raise ValueError(f'Wrong scan: {pose}')
         pair = [k for k in VIEWS if k[0] == pose]
         inputs = {k: read(run / 'inputs' / (k + '.npz')) for k in pair}

@@ -39,7 +39,7 @@ def get_member(session, entry, out):
     if len(data) != entry['size'] or f'{zlib.crc32(data):08x}' != entry['crc32']:
         raise ValueError(f'ZIP metadata mismatch for {path.name}')
     sha = hashlib.sha256(data).hexdigest()
-    if sha != entry.get('sha256', sha):
+    if sha != entry['sha256']:
         raise ValueError(f'Digest mismatch for {path.name}')
     path.write_bytes(data)
     print(path.name, sha, flush=True)
