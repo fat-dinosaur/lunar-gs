@@ -55,7 +55,8 @@ def locks():
         sub = REC / f"E0{n}"
         m = load(sub / "manifest.json")
         need(m["id"] == f"E0{n}" and not m["dirty_inputs"], "manifest")
-        checked_text(sub / "trials.csv", m["outputs"]["trials.csv"])
+        for filename in (["trials.csv","summary.json"] + (["coverage.csv"] if n==49 else [])):
+            checked_text(sub / filename, m["outputs"][filename])
         for j in (42, 44, n):
             path = REC / f"E0{j}" / ("scores.json" if j == 42 else "predictions.json")
             checked_text(path, m["inputs"][path.relative_to(ROOT).as_posix()])
@@ -82,6 +83,8 @@ class Reader:
         self.base, self.photo = base, photo
         self.runs = {n: lab / f"e{n}" / "run" for n in (49, 51, 54, 56)}
         self.data = locks()
+        self.coverage = table(REC/"E049"/"coverage.csv")
+        need(len(self.coverage)==12, "E049 pairs")
         for i in (51, 54, 56):
             need(load(self.runs[i] / "predictions.json") == self.data[i], "local prediction index")
         self.archive_count = 0
@@ -187,6 +190,12 @@ class Reader:
         data = {k: np.concatenate([c[k] for c in chunks]) for k in chunks[0]}
         need((np.diff(data["id"]) > 0).all() and np.isfinite(data["truth"]).all(),
              "ordered unique left sites")
+        for init in ("sgbm","photo"):
+            recorded, = [r for r in self.coverage if r["pair"]==key and r["init"]==init]
+            need(float(recorded["fb"])==fb and
+                 int(recorded["fixed"])==int(recorded["intersect"])==len(data["id"])
+                 and int(recorded["q"])==sum(r["q"] for r in self.strips if r["pair"]==key),
+                 "E049 coverage")
         return data, fb
 
 

@@ -24,6 +24,8 @@ def hits(d, fb):
     for name, key in (("raw", "d42"), ("photo", "dp")):
         h[name+"_px"] = abs(d[key]-d["dref"]) <= 1
         h[name+"_m"] = abs(d[name]-d["truth"]) <= 1
+    for name in ("raw","photo","T"):
+        need(not np.any(h[name+"_px"] & ~h[name+"_m"]), "pixel hit implies metre hit")
     for unit in ("px", "m"):
         o = h["old_"+unit] = h["raw_"+unit] | h["photo_"+unit]
         t = h["T_"+unit]
