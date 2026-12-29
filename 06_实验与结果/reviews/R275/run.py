@@ -4,14 +4,14 @@ from hashlib import sha256
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from tables import Bench, HERE, require
-import support
+import support, effects, reference
 
 
 def main():
     require(sys.argv[1:] in ([],["--create"]), "usage: run.py [--create]")
     b = Bench()
     print(sum(map(len,b.rows.values())), "trial rows checked")
-    for module in (support,):
+    for module in (support, effects, reference):
         for name,text in module.run(b).items():
             dest = HERE/name
             if len(sys.argv)>1 and not dest.exists():
