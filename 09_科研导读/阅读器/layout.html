@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>月面科研导读 · 在月球照片旁写下米数之前</title>
+<style>
+@@STYLE@@
+</style>
+</head>
+<body>
+<a href="#main" class="skip">跳到正文</a>
+<header>
+ <div class="head-inner">
+  <button id="menu" aria-expanded="false" aria-controls="rail">☰　目录</button>
+  <a class="insignia" href="#home" aria-label="月面科研导读首页">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#124943"/><path d="M7 21 Q12 19 15 23 Q20 29 25 23 Q28 20 33 21 M9 26 Q15 28 18 31 M31 26 Q27 28 24 31" fill="none" stroke="#efe8d7" stroke-width="1.6"/><circle cx="24" cy="11" r="4" fill="#ffd796"/></svg>
+   <strong>月面科研导读</strong>
+  </a>
+  <span id="crumb">从这里开始</span>
+  <div class="tools">
+   <button id="find" aria-label="搜索整本导读">搜索 <kbd>Ctrl K</kbd></button>
+   <button id="smaller" aria-label="减小字号">A−</button><button id="larger" aria-label="增大字号">A+</button>
+   <button id="mark">记到这里</button><button id="print">打印本章</button>
+  </div>
+ </div>
+ <div class="track"><span id="progress"></span></div>
+</header>
+<div class="shell">
+ <div id="shield" hidden></div>
+ <aside id="rail">
+  <div id="saved" hidden><small>我的书签</small><a id="jump" href="#home">继续</a><button id="clearMark">清除</button></div>
+  <nav aria-label="全书目录">@@NAV@@</nav>
+  <div class="edition">@@EDITION@@<br>截至 2026.12.28 · R230<br>@@LINK_SWITCH@@</div>
+ </aside>
+ <aside id="right"><div class="overline">这一篇</div><nav id="toc" aria-label="本篇小节"></nav><a class="top" href="#home">回到篇首 ↑</a></aside>
+ <main id="main" tabindex="-1">
+  <noscript>阅读其他章节和交互图解需要启用本地 JavaScript。也可直接打开同目录里的 Markdown 文稿。</noscript>
+  <details id="mobileToc"><summary>本篇小节</summary><nav aria-label="小屏章节导航"></nav></details>
+  @@PAGES@@
+  <div class="endnote">材料截至 R230　·　阅读不会自动同步　·　书签只存在这个浏览器里</div>
+ </main>
+</div>
+<dialog id="searchDialog" aria-labelledby="searchTitle">
+ <div class="dialog-title"><strong id="searchTitle">查找一句话，或一个编号</strong><button class="dismiss" aria-label="关闭搜索">关闭</button></div>
+ <input id="query" type="search" placeholder="试试　坑深、错位、E030、R230" aria-label="搜索词">
+ <p id="message" role="status"></p><div id="hits"></div>
+</dialog>
+<dialog id="picture" aria-label="查看原始图版">
+ <div class="dialog-title"><span id="caption"></span><div><button id="zoom">原图大小</button><button class="dismiss">关闭</button></div></div>
+ <div id="pan"><img id="fullsize" alt=""></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+"use strict";
+const samples=@@DATA@@;
+@@LABS@@
+@@JS@@
+</script>
+</body>
+</html>
