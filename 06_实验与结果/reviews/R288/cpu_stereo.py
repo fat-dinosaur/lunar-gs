@@ -187,6 +187,35 @@ def compare(left, right, valid_left, valid_right, *, include_wta=True):
         return ans
 
 
+def compare_labels(left, right, valid_left, valid_right):
+    """固定同一代价、有效域、平局规则，隔离整数标签在取最小值之前或之后合并。"""
+    with cpu_only():
+        ml, mr = _check(left, right, valid_left, valid_right)
+        x, y = _g(left), _g(right)
+        sl, sr = _support(ml, 5), _support(mr, 5)
+        # 两灯代价之和最多 2*25*31。逐视差取最小，禁止循环边界。
+        best = np.full((3,) + ml.shape, 32767, np.int16)
+        labels = np.full((3,) + ml.shape, np.nan, np.float32)
+        for k in range(D0, D1):
+            ok = sl[:, k:] & sr[:, :-k]
+            costs = []
+            for light in (0, 1):
+                a = cv.absdiff(x[light, :, k:], y[light, :, :-k])
+                np.minimum(a, CAP, out=a)
+                costs.append(cv.boxFilter(a, cv.CV_16S, (5, 5), normalize=False,
+                                          borderType=cv.BORDER_CONSTANT))
+            costs.append(costs[0] + costs[1])
+            for j, cost in enumerate(costs):
+                win = ok & (cost < best[j, :, k:])
+                np.copyto(best[j, :, k:], cost, where=win)
+                np.copyto(labels[j, :, k:], np.float32(k), where=win)
+        d0, d1, together = labels
+        picked = _select(x, y, ml, mr, d0, d1)
+        if not np.array_equal(np.isfinite(picked), np.isfinite(together)):
+            raise ArithmeticError("同一离散标签域的后选与合选支撑不一致")
+        return dict(light0=d0, light1=d1, pick=picked, together=together)
+
+
 def selfcheck():
     """小型确定性算例。无文件输入输出，不使用随机种子。"""
     rows, cols = np.indices((48, 608))
@@ -258,6 +287,25 @@ def selfcheck():
     assert angles.sum(1).argmin() != (1-np.cos(angles)).sum(1).argmin()
     rows_cost = np.array([[0, 4, 10], [10, 4, 0]])
     assert rows_cost.sum(0).argmin() not in rows_cost.argmin(1)
+    # 把上面的三标签反例落实为两眼 12 位 DN 数组。G(258,291,345) 分别为 64,68,74。
+    flat = np.full((2, 9, 424), 258, np.uint16)
+    code = np.full_like(flat, 1032)
+    for d, pair in ((96, (258, 345)), (132, (291, 291)), (180, (345, 258))):
+        code[:, :, 416-d-2:416-d+3] = np.array(pair, np.uint16)[:, None, None]
+    valid = np.ones_like(flat, bool)
+    result = compare_labels(flat, code, valid, valid)
+    expected = dict(light0=96, light1=180, pick=96, together=132)
+    assert {k: v[4, 416] for k, v in result.items()} == expected
+    assert np.isnan(result["together"][:, :D0+2]).all()
+    assert np.isnan(result["together"][:2]).all()
+    # 标签域相同，联合整数最小值处的代价绝不高于后选。
+    with cpu_only():
+        xx, yy = _g(flat), _g(code)
+        joint_cost = _score(xx, yy, valid[0], valid[0], result["together"])
+        pick_cost = _score(xx, yy, valid[0], valid[0], result["pick"])
+    assert np.all(joint_cost <= pick_cost)
+    assert joint_cost[4, 416] == 4 and pick_cost[4, 416] == 5
+    print("labels", expected, "cost", float(pick_cost[4, 416]), float(joint_cost[4, 416]))
     print("OK", "OpenCV", cv.__version__, "NumPy", np.__version__)
 
 
