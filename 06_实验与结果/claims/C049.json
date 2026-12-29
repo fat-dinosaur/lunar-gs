@@ -1,0 +1,54 @@
+{
+  "id": "C049",
+  "kind": "observation",
+  "statement": "E044 在 POLAR 同一地形、同一可评位置上，多尺度局部视差修正将六对等权的平均绝对轴向误差从约 232 降至 141 mm，绝对误差中位数的均值却从约 26.26 增至 27.05 mm。仅四对通过全部预定工程条件。",
+  "limitations": "三个站，两灯共享本站扫描，测的是投影扫描支持范围。遮挡和扫描裁剪的影响仍需分开检验。不得称为高斯收益、月面高程精度或独立地形泛化。",
+  "checks": [
+    {
+      "run": "E044",
+      "path": [
+        "engineering_gate_passed"
+      ],
+      "value": 4
+    },
+    {
+      "run": "E044",
+      "path": [
+        "pairs"
+      ],
+      "value": 6
+    },
+    {
+      "run": "E044",
+      "path": [
+        "equal_pair_means",
+        "sgbm_mae_mm"
+      ],
+      "value": 232.40894683864903
+    },
+    {
+      "run": "E044",
+      "path": [
+        "equal_pair_means",
+        "photo_mae_mm"
+      ],
+      "value": 140.57434622879063
+    },
+    {
+      "run": "E044",
+      "path": [
+        "equal_pair_means",
+        "sgbm_median_abs_mm"
+      ],
+      "value": 26.2618816842843
+    },
+    {
+      "run": "E044",
+      "path": [
+        "equal_pair_means",
+        "photo_median_abs_mm"
+      ],
+      "value": 27.045435135744125
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "C048",
+  "kind": "simulation",
+  "statement": "E043 八种新开发纹理上，仅改合成顺序后，两个真面的偏深减偏浅中心测深误差差均为 8/8 正转负。按固定正常投影读出分别为 8/8 与 7/8。双序等权损失同过保真与纠偏 4/8，单序两次为 7/8 与 8/8。",
+  "limitations": "两种固定表面，参数化初值，无增密。主检验针对原始身份分组，不等价于最终可测表面。双序有双渲染开销，单序重复在阈值附近有波动。反向排序没有物理可见性保证。",
+  "checks": [
+    {
+      "run": "E043",
+      "path": [
+        "n_fits"
+      ],
+      "value": 288
+    },
+    {
+      "run": "E043",
+      "path": [
+        "new",
+        "flat",
+        "center_error",
+        "flips"
+      ],
+      "value": 8
+    },
+    {
+      "run": "E043",
+      "path": [
+        "new",
+        "pit",
+        "center_error",
+        "flips"
+      ],
+      "value": 8
+    },
+    {
+      "run": "E043",
+      "path": [
+        "new",
+        "flat",
+        "error",
+        "flips"
+      ],
+      "value": 8
+    },
+    {
+      "run": "E043",
+      "path": [
+        "new",
+        "pit",
+        "error",
+        "flips"
+      ],
+      "value": 7
+    },
+    {
+      "run": "E043",
+      "path": [
+        "new",
+        "M",
+        "pass_count"
+      ],
+      "value": 4
+    },
+    {
+      "run": "E043",
+      "path": [
+        "new",
+        "N",
+        "pass_count"
+      ],
+      "value": 7
+    },
+    {
+      "run": "E043",
+      "path": [
+        "new",
+        "N2",
+        "pass_count"
+      ],
+      "value": 8
+    }
+  ]
+}
