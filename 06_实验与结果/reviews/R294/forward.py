@@ -64,7 +64,7 @@ def point(center, good, d, src, ctr):
     return at, src[j[keep]], d[j[keep]]/center[2, j[keep]], rr[keep]
 
 
-def raster(center, ax, ay, d, a, b, src, ctr, cap=12.):
+def raster(center, ax, ay, d, a, b, src, ctr, cap=12., *, rowmap=INDEX):
     # 角点同号，射影分式在方框上的极值可在角点取得。
     corners = np.array([center+i*ax+j*ay for i in (-1, 1) for j in (-1, 1)])
     valid = (corners[:, 2] > 0).all(axis=0)
@@ -88,7 +88,7 @@ def raster(center, ax, ay, d, a, b, src, ctr, cap=12.):
     k = np.repeat(np.arange(len(j)), totals)
     order = np.arange(len(k))-(totals.cumsum()-totals)[k]
     x, y = left[k]+order%nx[k], up[k]+order//nx[k]
-    keep = INDEX[y] >= 0
+    keep = rowmap[y] >= 0
     n, x, y = j[k[keep]], x[keep], y[keep]
     if not len(n):
         return None
@@ -108,7 +108,7 @@ def raster(center, ax, ay, d, a, b, src, ctr, cap=12.):
     inside = (rr <= 1) & (div > 0) & (source > 0)
     ctr['disk_hits'] += int(inside.sum())
     ok = inside & (target >= 64.) & (target <= 367.)
-    return n[ok], (INDEX[y[ok]]*W+x[ok]).astype('i4'), src[n[ok]], target[ok], rr[ok]
+    return n[ok], (rowmap[y[ok]]*W+x[ok]).astype('i4'), src[n[ok]], target[ok], rr[ok]
 
 
 def store(file, at, src, d, rr):
