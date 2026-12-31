@@ -73,3 +73,7 @@ conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E063 --out local/c
 ## E073 由双目照片重新确定二级椭球中心
 
 先执行 [R354](../../06_实验与结果/reviews/R354/) 的初场生成与指纹核验，再按 [E073](../../06_实验与结果/records/E073/) 的三臂命令运行。三种训练使用同一后端，重锁的核包含新估计的亚像素视差。使用 `check73.py POLAR NEW_RUN` 逐带复算。公开表格复核 `tools/lunar.py reproduce E073 --out local/check73`。
+
+## E074 固定双目下的冻结场配对
+
+在仓库根用 py312 运行 `python tools/lunar.py reproduce E074 --out local/check74`，输出目录须全新。统一入口核验开发记录与 [C079](../../06_实验与结果/claims/C079.json) 指纹，再由 [archive74.py](archive74.py) 从公开分项表重建摘要与门槛。复算保留[联合判据失败](../../06_实验与结果/records/E074/)，不重训 E073 终场。逐像素重匹配和参考计分另需经授权的密集材料，见[验收边界](../../06_实验与结果/audits/E074/INTEGRATION.md)。
