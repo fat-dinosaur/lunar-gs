@@ -133,7 +133,8 @@ def score(key, result):
                    take_v=int(result["depth"]), take_match=int(result["match"]))
     if arm == "sr":
         row.update(raw=result["raw"], se_rho=result["sd"], cross=result["z"],
-                   corrected=result["zcorr"], gate1=int(result["gate1"]),
+                   corrected=result["zcorr"], worst_chi=result["chi_max"], back=result["back"],
+                   pooled3=int(result["clipped"]), gate1=int(result["gate1"]),
                    gate2=int(result["gate2"]), gate3=int(result["gate3"]),
                    take_z=int(result["center"]), take_v=int(result["depth"]))
     return {k: format(v, ".10g") if isinstance(v, (float, np.floating)) else v

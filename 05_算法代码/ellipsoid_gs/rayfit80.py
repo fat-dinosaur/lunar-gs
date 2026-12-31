@@ -385,6 +385,7 @@ def separate(cam, obs):
     calls = steps = 0
     success = True
     total = 0.
+    per_view, back = [], 0
     for view in (0, 1):
         ix = obs.eye == view
         pts, y = obs.pixel[ix], obs.y[ix]
@@ -419,6 +420,9 @@ def separate(cam, obs):
         total += residual @ residual
         success &= bool(end.success and min(end.x-lo) > 1e-5 and min(hi-end.x) > 1e-5)
         steps += start.nfev+end.nfev
+        per_view.append(residual @ residual/(obs.noise**2*(len(y)-9)))
+        for delta in offsets:
+            back += np.count_nonzero(1+(pts+delta-end.x[:2]) @ end.x[5:] <= 0.)
         fits.append(end.x)
         scale = np.maximum(np.linalg.norm(end.jac, axis=0), 1e-15)
         _, sv, vt = np.linalg.svd(end.jac/scale, full_matrices=False)
@@ -456,10 +460,13 @@ def separate(cam, obs):
     xyz, c = geometry(cam, par)
     gate1 = (np.sqrt(var(dd))/d < .02 and 2*np.sqrt(max(cov[2, 2], cov[9, 9])) < .05
              and abs(left[1]-right[1]) < .3)
-    gate2 = gate1 and sd < .1 and z < 2.5 and chi < 2.
-    gate3 = gate2 and rho+2*sd < .95 and abs(rho)*sd/(1-rho**2) < .20
-    clear = success and abs(raw) < 1 and min(coef[1] for coef in light) > 0
+    pooled = gate1 and sd < .1 and z < 2.5 and chi < 2.
+    clipped = pooled and rho+2*sd < .95 and abs(rho)*sd/(1-rho**2) < .20
+    gate2 = gate1 and sd < .1 and z < 2.5 and max(per_view) < 2.
+    gate3 = (gate2 and abs(raw) < 1 and raw+2*sd < .95 and abs(raw)*sd/(1-raw**2) < .20)
+    clear = success and abs(raw) <= .999 and min(coef[1] for coef in light) > 0
     return dict(par=par, xyz=xyz, cov=c, light=np.array(light), converged=success,
                 interior=bool(abs(raw) < 1), steps=steps, calls=calls, read=readouts(cam, par),
                 chi=chi, raw=raw, sd=sd, z=z, zcorr=zcorr, gate1=bool(gate1), gate2=bool(gate2),
+                chi_max=max(per_view), back=back/(len(obs.y)*len(w)), clipped=bool(clipped),
                 gate3=bool(gate3), center=bool(gate1 and clear), depth=bool(gate3 and clear))
