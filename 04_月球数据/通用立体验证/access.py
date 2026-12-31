@@ -161,9 +161,16 @@ def pinned():
     data = json.loads(MANIFEST.read_text(encoding="utf8"))
     require(data["base"] == ROOT and data["protocol"] == "R366.1", "manifest identity")
     records = data["requests"]
-    require(len({(v["scene"], v["name"]) for v in records}) == len(records) and
-            all((v["scene"], v["name"]) in ORDER for v in records), "manifest scope")
-    return {(v["scene"], v["name"]): v for v in records if v["state"] == "ok"}
+    require([(v["scene"], v["name"]) for v in records] == ORDER, "manifest scope")
+    for v in records:
+        require(v["state"] == "ok" and v["http"] == 200, "manifest incomplete")
+        for k in ("sha256", "saved_sha256"):
+            require(re.fullmatch(r"[0-9a-f]{64}", v[k]), "invalid digest")
+        require(0 < v["saved_bytes"] <= v["bytes"] <= LIMIT[v["name"]], "manifest length")
+        if v["name"] != FILES[0]:
+            require(v["sha256"] == v["saved_sha256"] and v["bytes"] == v["saved_bytes"],
+                    "image data must not be modified")
+    return {(v["scene"], v["name"]): v for v in records}
 
 
 def checked_bytes(root, scene, name, pins):
@@ -204,7 +211,7 @@ def fetch(root, *, remaining=False, retry_timeouts=False):
 
     root = Path(root)
     require(root.name == "MB14", "expected MB14 directory")
-    locked = pinned() if MANIFEST.exists() else None
+    locked = pinned()  # after the initial acquisition, replays must match the public manifest
     request_log = root / "access.jsonl"
     require(not (remaining and retry_timeouts), "choose one phase")
     todo = None
@@ -213,7 +220,6 @@ def fetch(root, *, remaining=False, retry_timeouts=False):
                 "linked log")
         records = [json.loads(line) for line in request_log.read_text("utf8").splitlines()]
         todo = timed_out(records)
-        existing = {(v["scene"], v["name"]): v for v in records if v["state"] == "ok"}
         require(all(not local(root, s, f).exists() for s, f in todo), "no overwrite")
     elif remaining:
         require(not any(p.is_symlink() or p.is_junction() for p in (root, request_log)),
@@ -221,8 +227,7 @@ def fetch(root, *, remaining=False, retry_timeouts=False):
         records = [json.loads(line) for line in request_log.read_text("utf8").splitlines()]
         require([(v["scene"], v["name"]) for v in records] == ORDER[:3]
                 and all(v["state"] == "ok" for v in records), "need only complete first pair")
-        first = {(v["scene"], v["name"]): v for v in records}
-        verify_scene(root, SCENES[0], locked if locked is not None else first)
+        verify_scene(root, SCENES[0], locked)
         require(not any((root/s).exists() for s in SCENES[1:]), "no overwrite")
     else:
         root.mkdir(parents=True, exist_ok=False)
@@ -238,14 +243,12 @@ def fetch(root, *, remaining=False, retry_timeouts=False):
                 if todo is not None:
                     if (scene, name) not in todo:
                         continue
-                    geo = checked_bytes(root, scene, FILES[0], locked or existing)
+                    geo = checked_bytes(root, scene, FILES[0], locked)
                     cam, subset = camera_only(geo)
                     require(geo == subset, "expected sanitized geometry")
                 path = local(root, scene, name)
                 record = {"scene": scene, "name": name}
-                if locked is not None and (scene, name) not in locked:
-                    record["state"] = "not_pinned"
-                elif name != FILES[0] and cam is None:
+                if name != FILES[0] and cam is None:
                     record["state"] = "missing_geometry"
                 else:
                     if count:
@@ -265,10 +268,9 @@ def fetch(root, *, remaining=False, retry_timeouts=False):
                             verify_png(raw, cam)
                             saved = raw
                         record.update(saved_bytes=len(saved), saved_sha256=digest(saved))
-                        if locked is not None:
-                            require(all(record[k] == locked[scene, name][k] for k in
-                                        ("bytes", "sha256", "saved_bytes", "saved_sha256")),
-                                    "different from frozen source")
+                        require(all(record[k] == locked[scene, name][k] for k in
+                                    ("bytes", "sha256", "saved_bytes", "saved_sha256")),
+                                "different from frozen source")
                         path.parent.mkdir(exist_ok=True)
                         with path.open("xb") as f:
                             f.write(saved)

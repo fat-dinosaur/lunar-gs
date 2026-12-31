@@ -27,6 +27,12 @@ class FakeResponse:
         self.headers = headers
         self._body = body
 
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
     def iter_content(self, _):
         yield self._body
 
@@ -84,6 +90,50 @@ class Checks(unittest.TestCase):
                      raw[:42]+bytes([raw[42]^1])+raw[43:]):
             with self.assertRaises((ValueError, OSError, SyntaxError)):
                 a.verify_png(data, cam)
+
+    def test_offline_replay_contract(self):
+        # All bytes and names below are fixtures. No real cache or network access.
+        from contextlib import redirect_stdout
+        from io import StringIO
+        import requests
+        from tempfile import TemporaryDirectory
+
+        raw = FAKE+b"skip-this-line\n"
+        image = png()
+        pins = {}
+        for s, n in a.ORDER:
+            full, subset = (raw, FAKE) if n == "calib.txt" else (image, image)
+            pins[s, n] = dict(bytes=len(full), saved_bytes=len(subset),
+                              sha256=a.digest(full), saved_sha256=a.digest(subset))
+        missing = a.url(*a.ORDER[5])
+        calls = []
+
+        def send(session, endpoint, **opts):
+            self.assertFalse(opts["allow_redirects"])
+            self.assertTrue(opts["verify"])
+            calls.append(endpoint)
+            if endpoint == missing and calls.count(endpoint) == 1:
+                raise requests.exceptions.ReadTimeout
+            return FakeResponse(body=raw if endpoint.endswith(".txt") else image)
+
+        parent = Path(__file__).resolve().parent
+        with TemporaryDirectory(dir=parent, prefix="r366fixture_") as tmp, \
+             patch.object(requests.Session, "get", send), patch.object(a, "pinned", return_value=pins), \
+             patch.object(a.time, "sleep"), redirect_stdout(StringIO()):
+            path = Path(tmp).resolve() / "MB14"
+            self.assertTrue(path.is_relative_to(parent))
+            self.assertTrue(a.fetch(path))
+            self.assertFalse(a.fetch(path, remaining=True))
+            self.assertTrue(a.fetch(path, retry_timeouts=True))
+            self.assertRaises(ValueError, a.fetch, path, retry_timeouts=True)
+            self.assertEqual(calls, [a.url(*k) for k in a.ORDER]+[missing])
+            for s in a.SCENES:
+                self.assertEqual((path/s/a.GEO).read_bytes(), FAKE)
+                self.assertFalse((path/s/"calib.txt").exists())
+                self.assertEqual(a.verify_scene(path, s).width, 9)
+            bad = path/a.SCENES[0]/"im1.png"
+            bad.write_bytes(b"!" + image[1:])
+            self.assertRaises(ValueError, a.verify_scene, path, a.SCENES[0])
 
     def test_recovery_is_narrow(self):
         records = [dict(scene=s, name=n, state="ok") for s, n in a.ORDER]
