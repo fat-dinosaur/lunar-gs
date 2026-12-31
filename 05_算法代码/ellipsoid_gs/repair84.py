@@ -153,3 +153,54 @@ def repair(left, right, old, f, B, cx, cy, matcher):
     choices, _ = decide(p, matcher)
     chosen = choices["main"]
     return gs.reload_field(gs.dump(materialize(p, chosen))), chosen.take.copy()
+
+
+def _continuous_min(p, y, x, d):
+    """Minimum far-rival RMS over continuous disparity at each of three fixed slopes."""
+    dx = np.arange(-4, 5)
+    weight = np.array([1, 1, 2, 3, 6, 3, 2, 1, 1], dtype=float)/20.
+    answer = np.full(len(x), np.inf)
+    width = p.left.shape[1]
+
+    def mean(a):
+        return (a*weight).sum(axis=-1)
+
+    for s in (-.12, 0., .12):
+        knots = np.unique(np.round((np.arange(1, 20)[:, None]-s*dx).ravel(), 8))
+        knots = knots[(knots >= 2) & (knots <= 18)]
+        u = x[:, None, None] + (1.-s)*dx
+        start = np.maximum(knots[:-1], x[:, None]+4*(1.-s)-(width-1))
+        stop = np.minimum(knots[1:], x[:, None]-4*(1.-s))
+        for low, high in ((start, np.minimum(stop, d[:, None]-1.)),
+                          (np.maximum(start, d[:, None]+1.), stop)):
+            valid = low <= high
+            hi = np.maximum(low, high)
+            # R(u-t) - L = a + b*t locally, t measured from low.
+            j = np.clip(np.floor(u-(low+hi)[..., None]/2.).astype(int), 0, width-2)
+            right = p.right[y[:, None, None], j]
+            b = right-p.right[y[:, None, None], j+1]
+            a = (right-b*(u-low[..., None]-j)
+                 - p.left[y[:, None, None], x[:, None, None]+dx])
+            ma, mb, ab, bb = mean(a), mean(b), mean(a*b), mean(b*b)
+            # Interior stationary point, two boundaries of the offset and two of disparity.
+            for step in (np.zeros_like(low), hi-low,
+                         (ma*mb-ab)/np.maximum(bb-mb**2, 1.e-20),
+                         (.06*mb-ab)/np.maximum(bb, 1.e-20),
+                         (-.06*mb-ab)/np.maximum(bb, 1.e-20)):
+                t = np.clip(step, 0., hi-low)
+                z = a+b*t[..., None]
+                rms = np.sqrt(mean((z-np.clip(mean(z), -.06, .06)[..., None])**2))
+                answer = np.minimum(answer, np.where(valid, rms, np.inf).min(axis=1))
+    return answer
+
+
+def continuous(p, choice):
+    """Supplemental veto. Same held-out scanline as the main arm."""
+    take = choice.take.copy()
+    y, x = np.nonzero(take)
+    for j in range(0, len(y), 96):
+        yy, xx = y[j:j+96], x[j:j+96]
+        d = choice.proposal[yy, xx]
+        score = _profiles(p, yy, xx, d[:, None])[0][:, 0]
+        take[yy, xx] = score+.008 <= _continuous_min(p, yy, xx, d)
+    return Choice(choice.proposal, take)
