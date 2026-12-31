@@ -10,6 +10,8 @@
 
 **[E078 选锚前技术中止](audits/E078/INTEGRATION.md)**　旧核事件超过预设上限，未产生选择锁、训练或评分。仅用 `python tools/lunar.py report` 或 `check --light` 验回执，禁止将缺失结果解读为零新增。
 
+**[E079 选择后复核中止](audits/E079/INTEGRATION.md)**　`report` 和 `check --light` 分别核验两个中止记录。E079 已封存选择，重读到 `joint` 时组合判据失败，具体失败项未记录。无训练许可或成绩，`run` 与 `reproduce` 均拒绝。
+
 **[E074 冻结场配对](records/E074/)** 使用 T11 A_30 固定双目开发对。联合判据未通过。可在仓库根用 py312 运行 `python tools/lunar.py reproduce E074 --out local/check74` 到全新目录，再用 `python tools/lunar.py report` 核对 [C079](claims/C079.json)。[接入验收](audits/E074/INTEGRATION.md) 说明如何从公开表重建判定，以及哪些逐点量需要原始材料。
 
 **[R230](reviews/R230/) 是 v0.13 之后的配对核验。** 只锁零跨轴平移，R229 中仍错的 36 例全部改为真面第一、全部拒判。整段参数上[误差比下界](reviews/R230/CERTIFICATE.md)为 0.520470，原门不超过 0.5。仅限已披露的合成条件。
