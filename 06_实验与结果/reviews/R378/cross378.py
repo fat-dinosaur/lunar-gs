@@ -1,4 +1,5 @@
 """Public cross-check of two independently produced aggregate records, no data access."""
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -87,4 +88,15 @@ def compare():
 
 
 if __name__=="__main__":
+    cli=argparse.ArgumentParser()
+    cli.add_argument("--run",type=Path)
+    cli.add_argument("--polar",type=Path)
+    opt=cli.parse_args()
+    if opt.run is not None or opt.polar is not None:
+        ar.need(opt.run is not None and opt.polar is not None, "both paths required")
+        sys.path.insert(0,str(HERE))
+        import score378 as scorer
+        table=ar.table(scorer.evaluate(opt.run,opt.polar))
+        ar.need(table==(ar.HOME/"trials.csv").read_bytes(),"fresh table mismatch")
+        print("E076 sealed measurements match")
     print(json.dumps(compare(),sort_keys=True))

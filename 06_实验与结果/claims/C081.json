@@ -1,0 +1,610 @@
+{
+  "id": "C081",
+  "kind": "observation",
+  "statement": "T11 A_30 的 E076 完整场重定位未通过联合判据。volume 移动 105/13,580 颗核。相对同期 keep，第 0 步原细单点与横四误差分别降低 0.069141 和 0.001594 mm，但主域均误差增加 0.010197 mm。第 30 步两项细节分别恶化 0.257879 和 0.090545 mm，两次均未稳定胜过任何预定对手。",
+  "limitations": "一对已披露的地面仿月开发照片。image 复现初始干预，不能主张体信息独有收益。原细点受旧法筛选，模板重叠，重启有漂移，无独立参考误差硬界。不能外推其他场景、三维重建方法的一般性能或月面精度。",
+  "checks": [
+    {
+      "run": "E076",
+      "path": [
+        "action",
+        "moved"
+      ],
+      "value": 105
+    },
+    {
+      "run": "E076",
+      "path": [
+        "action",
+        "n"
+      ],
+      "value": 13580
+    },
+    {
+      "run": "E076",
+      "path": [
+        "action",
+        "left_vs_keep",
+        "both"
+      ],
+      "value": 458836
+    },
+    {
+      "run": "E076",
+      "path": [
+        "action",
+        "left_vs_keep",
+        "above_0_1_mm"
+      ],
+      "value": 44120
+    },
+    {
+      "run": "E076",
+      "path": [
+        "action",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "volume_specific"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "drift_mm",
+        "fine"
+      ],
+      "value": 0.017191086022407376
+    },
+    {
+      "run": "E076",
+      "path": [
+        "drift_mm",
+        "edge_fine"
+      ],
+      "value": 0.004253804365411895
+    },
+    {
+      "run": "E076",
+      "path": [
+        "flat",
+        "capped_mm"
+      ],
+      "value": 1.8621395879689533
+    },
+    {
+      "run": "E076",
+      "path": [
+        "cases",
+        "volume_init",
+        "main",
+        "n"
+      ],
+      "value": 75660
+    },
+    {
+      "run": "E076",
+      "path": [
+        "cases",
+        "volume_init",
+        "fine",
+        "n"
+      ],
+      "value": 50703
+    },
+    {
+      "run": "E076",
+      "path": [
+        "cases",
+        "volume_init",
+        "edge_fine",
+        "n"
+      ],
+      "value": 47778
+    },
+    {
+      "run": "E076",
+      "path": [
+        "cases",
+        "volume_init",
+        "tt",
+        "n"
+      ],
+      "value": 99156
+    },
+    {
+      "run": "E076",
+      "path": [
+        "cases",
+        "volume_init",
+        "relief",
+        "n"
+      ],
+      "value": 570604
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_init_vs_keep_init",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_init_vs_keep_init",
+        "gains_mm",
+        "fine"
+      ],
+      "value": 0.06914145365075797
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_init_vs_keep_init",
+        "gains_mm",
+        "edge_fine"
+      ],
+      "value": 0.0015941049496301929
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_init_vs_keep_init",
+        "gains_mm",
+        "main_raw"
+      ],
+      "value": -0.010196589844213122
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_init_vs_keep_init",
+        "gains_mm",
+        "tt_raw"
+      ],
+      "value": 0.06599831330359507
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_init_vs_keep_init",
+        "gains_mm",
+        "relief"
+      ],
+      "value": 0.0009264852225143727
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_init_vs_plane_init",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_init_vs_thin_init",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_init_vs_sheet_init",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_init_vs_image_init",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_init_vs_window_init",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "repeat_init_vs_keep_init",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "repeat_init_vs_plane_init",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "repeat_init_vs_thin_init",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "repeat_init_vs_sheet_init",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "repeat_init_vs_image_init",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "repeat_init_vs_window_init",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "cases",
+        "volume_init",
+        "tt",
+        "fail"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E076",
+      "path": [
+        "cases",
+        "volume_init",
+        "main",
+        "fail"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_final_vs_keep_final",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_final_vs_keep_final",
+        "gains_mm",
+        "fine"
+      ],
+      "value": -0.25787915674834494
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_final_vs_keep_final",
+        "gains_mm",
+        "edge_fine"
+      ],
+      "value": -0.09054463792672607
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_final_vs_keep_final",
+        "gains_mm",
+        "main_raw"
+      ],
+      "value": -0.04282736786714736
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_final_vs_keep_final",
+        "gains_mm",
+        "tt_raw"
+      ],
+      "value": 0.41461267102894794
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_final_vs_keep_final",
+        "gains_mm",
+        "relief"
+      ],
+      "value": 0.00881504507998443
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_final_vs_plane_final",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_final_vs_thin_final",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_final_vs_sheet_final",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_final_vs_image_final",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_final_vs_window_final",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "repeat_final_vs_keep_final",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "repeat_final_vs_plane_final",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "repeat_final_vs_thin_final",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "repeat_final_vs_sheet_final",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "repeat_final_vs_image_final",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "repeat_final_vs_window_final",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "cases",
+        "volume_final",
+        "tt",
+        "fail"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E076",
+      "path": [
+        "cases",
+        "volume_final",
+        "main",
+        "fail"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E076",
+      "path": [
+        "stability",
+        "keep",
+        "stable"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "stability",
+        "plane",
+        "stable"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "stability",
+        "thin",
+        "stable"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "stability",
+        "sheet",
+        "stable"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "stability",
+        "image",
+        "stable"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "stability",
+        "window",
+        "stable"
+      ],
+      "value": false
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "plane_final_vs_keep_final",
+        "passed"
+      ],
+      "value": true
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_final_vs_volume_init",
+        "gains_mm",
+        "fine"
+      ],
+      "value": 2.2880300758363887
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_init_vs_image_init",
+        "gains_mm",
+        "fine"
+      ],
+      "value": 0.0
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_final_vs_volume_init",
+        "gains_mm",
+        "edge_fine"
+      ],
+      "value": -0.49651194988956604
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_init_vs_image_init",
+        "gains_mm",
+        "edge_fine"
+      ],
+      "value": 0.0
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_final_vs_volume_init",
+        "gains_mm",
+        "relief"
+      ],
+      "value": -0.007499704610419489
+    },
+    {
+      "run": "E076",
+      "path": [
+        "comparisons",
+        "volume_init_vs_image_init",
+        "gains_mm",
+        "relief"
+      ],
+      "value": 0.0
+    }
+  ]
+}
