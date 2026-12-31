@@ -809,3 +809,21 @@ def reconstruct(left, right, old, f, B, cx, cy, matcher, *, sparse=True):
     accepted = _vote(pair, data, peaks, _resolve(pair, data, peaks, rev, shadow=shadow))
     result = group(pair, first, raw, score, accepted, shadow, sparse=sparse)
     return dump(result["state"]), result["source"]
+
+
+def reconstruct_local(left, right, old, f, B, cx, cy, matcher):
+    """Compact diagnostic (none_pin), frozen only after the first two trials.
+
+    Omits both the foreground visibility table and the second source of
+    witnesses. All prior-only positions are tagged 5, including any fallback
+    returned by the supplied matcher in regions with no signal.
+    """
+    blank = np.full_like(left, np.nan, dtype=float)
+    pair = Pair(np.asarray(left, float), np.asarray(right, float),
+                blank if old is None else np.asarray(old, float),
+                float(f), float(B), float(cx), float(cy))
+    pair.validate()
+    first, _, _ = matcher(pair.left, pair.right, pair.old, pair.f, pair.B, pair.cx, pair.cy)
+    raw, _, score = matcher(pair.left, pair.right, blank, pair.f, pair.B, pair.cx, pair.cy)
+    result = group(pair, first, raw, score, {"d": blank}, None, use_group=False, pin=True)
+    return dump(result["state"]), result["source"]

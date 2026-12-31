@@ -29,6 +29,11 @@ def solve(pair):
     assert np.array_equal(group["source"], check["source"])
     baseline = gs._pack(pair, first)
     pin = gs._pack(pair, group["d"], group["slope"], group["widths"])
+    payload, chosen = gs.reconstruct_local(
+        *(getattr(pair, key) for key in lab["INPUTS"]), lab["classic"])
+    saved = gs.reload_field(payload)
+    assert all(np.array_equal(saved[k], pin["state"][k]) for k in gs.field.KEYS)
+    assert np.array_equal(chosen, group["source"])
     result = {}
     for method, entry in (("classic", baseline), ("none", group), ("none_pin", pin)):
         left, right, gap, _, _, _ = lab["readback"](pair, entry["state"])
