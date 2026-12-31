@@ -91,7 +91,7 @@ def propagate(image, d, seed):
     return value
 
 
-def arc(p):
+def arc(p, *, probes=False):
     p.validate()
     old, mask = p.old, p.known
     y, x = np.indices(old.shape)
@@ -163,6 +163,12 @@ def arc(p):
     rewrite = strict & (first | (second & neighbor))
     choices.update(arc2=Choice(refined, rewrite), arc2_raw=Choice(dc, rewrite),
                    arc2_guard=Choice(refined, rewrite & avail & (x >= old)))
+    if probes:
+        # Retrospective interventions only. Keep the original acceptance masks available.
+        uncovered = available & (before > -2.) & ((rc-ro >= .10) | (ro < .50) |
+                                                  ((delta0 > .25) & (delta <= .15)))
+        choices["swap"] = Choice(refined, accept)
+        choices["no_cover"] = Choice(refined, strict & (uncovered | (second & neighbor)))
     return choices
 
 
