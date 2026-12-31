@@ -1,0 +1,51 @@
+{
+  "id": "E078",
+  "schema": "E078.failure.v1",
+  "protocol": "343f0fd6",
+  "implementation": "fc01eaef13f61261e6f7feebdf2aaae3d0eb33a7",
+  "status": "aborted_before_anchors",
+  "allow_after_native_check": false,
+  "training_allowed": false,
+  "selection": null,
+  "roles": {},
+  "candidate_lock_created": false,
+  "registered_anchor_budget": 128,
+  "actual_anchor_count": null,
+  "actual_guard_births": null,
+  "input_checks_passed": true,
+  "error": {
+    "type": "MemoryError",
+    "message": "screen event cap reached, no lossy pruning",
+    "frames": [
+      "birth78_run.py:247",
+      "birth78_run.py:65",
+      "birth78.py:35",
+      "insert78_cache.py:102"
+    ],
+    "stage": "count_old_events",
+    "event_limit": 32000000,
+    "event_count_lower_bound": 32000001,
+    "event_count_total": null,
+    "observed_peak_bytes": null,
+    "exit_code": 1
+  },
+  "raw_file_count_at_stop": 0,
+  "code": {
+    "05_算法代码/ellipsoid_gs/birth78.py": "275f5d8eb3388833077267c2f7ef603d11f3c0b45edd34a97355c5c1ae79713e",
+    "05_算法代码/ellipsoid_gs/birth78_run.py": "e97cb10d35c233745f4ae240dbd19d630f3579a14a84b76b90b24068271e94a3",
+    "05_算法代码/ellipsoid_gs/insert78.py": "8399be616fed9fb03c349c6449adc8fd7f6bcc2166066e159dbe8a4cf8f4b52e",
+    "05_算法代码/ellipsoid_gs/insert78_cache.py": "11c44ee0fc4efe93366550fe776b1ebd0a92980ebada86c03635ca8cd738f62b",
+    "05_算法代码/ellipsoid_gs/propose78.py": "849d55df4e87bbb6b813f906c9018d3a754b4a1a9a54bf52eb728230aa1d6c49",
+    "05_算法代码/ellipsoid_gs/field.py": "8fb6452290a988e711e164d221b276fcabc3fbc60fa57af203809dd054a70484",
+    "05_算法代码/ellipsoid_gs/train76_core.py": "77371c5577189291293c26d19793d3290e422f2aa4c69d9a8d3f70f7ad404989",
+    "05_算法代码/ellipsoid_gs/recenter76.py": "b8613b0ac46a7fcff0b013b6054a97cbd45569cbec65d011462b7242fa3e6542",
+    "06_实验与结果/reviews/R389/naive.py": "855fb22288c391e4036f78ad59508dd82dfe1716a82b75eeb0bb277c1f2999b8",
+    "06_实验与结果/reviews/R389/test78.py": "12882520ba0d9a2a0538928d5d01c7ca10fe5db16d7d535a4818dec0264297ca",
+    "06_实验与结果/protocols/E078.json": "8d450801de12a619a586250f9537cd261944478b133155681bff78b17e949221",
+    "06_实验与结果/protocols/E078_从照片新增椭球.md": "4e1ad41ce7a6664aadea99888ada4b42cbc298d03ce8dcecfd60ac12a7ff456a",
+    "06_实验与结果/records/E073/starts.json": "154b84ed41baa7ce9766fa4a0b9ad240925c88c8b44bc2ac88d0d8ccd6499bf4",
+    "06_实验与结果/records/E073/predictions.json": "d5944b5a8068412490f1b56682f69fe99ceef7da34f95b5bc7eec4722bca9fe7",
+    "05_算法代码/ellipsoid_gs/train_core.py": "298d458444e98858bd8106b56d80c38e1d183a98d9b2085330df752931375894",
+    "05_算法代码/stereo_gs/render41.py": "4109f82c7b55301bee3fe4830e1b18e840e4531ba7d8e8880a83f7d8d97d2905"
+  }
+}
