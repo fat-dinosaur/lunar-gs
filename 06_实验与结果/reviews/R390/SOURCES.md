@@ -6,11 +6,11 @@
 
 | 文献与定位 | 直接支持什么 | 用到这里还缺什么 |
 |---|---|---|
-| [3D Gaussian Ray Tracing，`4.3](https://research.nvidia.com/labs/toronto-ai/3DGRT/res/3dgrt_compressed.pdf#page=6) 与 [3DGUT，图 3](https://research.nvidia.com/labs/toronto-ai/3DGUT/res/3DGUT_ready_main.pdf#page=5) | 粒子在射线上响应最大处求值。各向异性下一般不同于把中心欧氏投影到射线 | 射线与某一已知粒子关联并得到单独峰值，才是本文逆问题的通道 |
-| [HTGS，`3.2 式 (13)–(15)、`3.3 式 (16)–(17)](https://graphics.tu-bs.de/upload/publications/hahlbohm2025htgs/hahlbohm2025htgs.pdf#page=6) | 在核局部空间用直线的 Plücker 坐标求最小距离平方；近层和尾部采用混合透明合成 | 几何上等价于归一化马氏最小值。直线距离本身没有给近远段约束。最终颜色也没有给逐核读数 |
-| [RaDe-GS，作者稿 v2 `3.2.1–3.2.2 式 (5)–(13)](https://arxiv.org/html/2406.01467v2#S3.SS2) | 式 (7) 的精确透视极大深度，后续在局部仿射变换的射线空间推导随像素变化的深度 | 式 (6) 的指数系数和此处 $-1/2$ 的约定需换算。极大点不受此常数影响。局部仿射投影和精确亮度函数的反演条件不同 |
-| [Volumetrically Consistent 3D Gaussian Rasterization，CVPR 2025，`4.2 式 (15)–(17)](https://openaccess.thecvf.com/content/CVPR2025/papers/Talegaonkar_Volumetrically_Consistent_3D_Gaussian_Rasterization_CVPR_2025_paper.pdf#page=4) | 沿射线配方得到峰高、峰深和一维宽度，继而计算积分、透射 | 直接给出本文前向所需的配方。最终积分一般不等于同一常数乘峰高 |
-| [R²-Gaussian，NeurIPS 2024，`4.2.1 式 (7)](https://proceedings.neurips.cc/paper_files/paper/2024/file/4f550cb7b30b59553e50cd08a9dbf068-Paper-Conference.pdf) | X 射线断层成像中的积分和协方差相关的幅度修正 | 该修正或训练结果没有证明单核点峰可以从照片中分离 |
+| [3D Gaussian Ray Tracing，§4.3](https://research.nvidia.com/labs/toronto-ai/3DGRT/res/3dgrt_compressed.pdf#page=6) 与 [3DGUT，图 3](https://research.nvidia.com/labs/toronto-ai/3DGUT/res/3DGUT_ready_main.pdf#page=5) | 粒子在射线上响应最大处求值。各向异性下一般不同于把中心欧氏投影到射线 | 射线与某一已知粒子关联并得到单独峰值，才是本文逆问题的通道 |
+| [HTGS，§3.2 式 (13)–(15)、§3.3 式 (16)–(17)](https://graphics.tu-bs.de/upload/publications/hahlbohm2025htgs/hahlbohm2025htgs.pdf#page=6) | 在核局部空间用直线的 Plücker 坐标求最小距离平方；近层和尾部采用混合透明合成 | 几何上等价于归一化马氏最小值。直线距离本身没有给近远段约束。最终颜色也没有给逐核读数 |
+| [RaDe-GS，作者稿 v2 §3.2.1–3.2.2 式 (5)–(13)](https://arxiv.org/html/2406.01467v2#S3.SS2) | 式 (7) 的精确透视极大深度，后续在局部仿射变换的射线空间推导随像素变化的深度 | 式 (6) 的指数系数和此处 $-1/2$ 的约定需换算。极大点不受此常数影响。局部仿射投影和精确亮度函数的反演条件不同 |
+| [Volumetrically Consistent 3D Gaussian Rasterization，CVPR 2025，§4.2 式 (15)–(17)](https://openaccess.thecvf.com/content/CVPR2025/papers/Talegaonkar_Volumetrically_Consistent_3D_Gaussian_Rasterization_CVPR_2025_paper.pdf#page=4) | 沿射线配方得到峰高、峰深和一维宽度，继而计算积分、透射 | 直接给出本文前向所需的配方。最终积分一般不等于同一常数乘峰高 |
+| [R²-Gaussian，NeurIPS 2024，§4.2.1 式 (7)](https://proceedings.neurips.cc/paper_files/paper/2024/file/4f550cb7b30b59553e50cd08a9dbf068-Paper-Conference.pdf) | X 射线断层成像中的积分和协方差相关的幅度修正 | 该修正或训练结果没有证明单核点峰可以从照片中分离 |
 | [Perspective Accurate Splatting，式 (5)–(7)](https://www.graphics.rwth-aachen.de/media/papers/perspective_accurate_splatting1.pdf#page=5) | 用射影二次曲线处理透视足迹 | 投影足迹的精确性本身没有给出三维轴向厚度的逆解 |
 | [Cross 与 Zisserman，ICCV 1998，原作者摘要](https://www.robots.ox.ac.uk/~vgg/publications/1998/Cross98/) | 未知一般二次曲面的两轮廓存在一参数歧义，有额外点对应时结论不同 | 已知两眼真实**峰位**在非共线时给三维中心。它与轮廓上的对应、投影椭圆的几何中心均不同。直接套用两轮廓歧义会漏掉这个信息 |
 
