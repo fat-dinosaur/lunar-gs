@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT/"tools"))
 sys.path.insert(0, str(ROOT/"05_算法代码/ellipsoid_gs"))
 import lunar
-import archive80  # Only used for the synthetic threshold tests.
+import archive80  # Frozen comparator and in-memory table checks only.
 
 HOME = lunar.RECORDS/"E080"
 R = lunar.EX/"reviews/R393"
@@ -36,19 +36,6 @@ def rows(path):
 
 def request(out, cmd="reproduce"):
     return lunar.experiment(Namespace(id="E080", out=out, command=cmd))
-
-
-def check_penalty(r):
-    n, bad, missed = (int(r[k]) for k in ("n", "gt1_answered", "missing"))
-    if not n:
-        return
-    loss = float(r["capped_mm"])
-    if loss + EPS < 1000 * (bad + missed) / n:
-        raise ValueError("capped loss below unavoidable penalty")
-    if not bad:
-        total = float(r["conditional_mae_mm"] or 0) * (n-missed) + 1000 * missed
-        if abs(loss-total/n) > EPS:
-            raise ValueError("missing penalty")
 
 
 class Registration(TestCase):
@@ -97,7 +84,7 @@ class Registration(TestCase):
                 self.assertEqual(keep, [{k: v for k, v in r.items() if v} for r in self.trials])
             for r in sheet:
                 if r["kind"] in ("score", "half"):
-                    check_penalty(r)
+                    lunar.check_e080_penalty(r)
         self.assertEqual(Counter(r["kind"] for r in self.trials), {"score": 411, "half": 405, "pair": 1397})
         self.assertEqual(len({(r["kind"], r["method"], r["band"], r["scope"], r["part"])
                               for r in self.trials}), 2213)
@@ -122,7 +109,7 @@ class Registration(TestCase):
         half = next(r for r in self.trials if (r["kind"], r["method"], r["scope"]) == ("half", "guard", "tt"))
         self.assertEqual(int(half["missing"]), 2666)
         with self.assertRaisesRegex(ValueError, "penalty"):
-            check_penalty(dict(half, capped_mm="0"))
+            lunar.check_e080_penalty(dict(half, capped_mm="0"))
 
     def test_separate_selection_and_two_eyes(self):
         candidate = lunar.read_json(HOME/"candidates.json")
@@ -383,7 +370,60 @@ class Registration(TestCase):
         self.assertEqual(sum(int(r["n"]) for r in stress[1:]), int(stress[0]["n"]))
         for r in stress:
             with self.assertRaisesRegex(ValueError, "penalty"):
-                check_penalty(dict(r, capped_mm="0"))
+                lunar.check_e080_penalty(dict(r, capped_mm="0"))
+
+    def test_penalty_bounds_and_absent_means(self):
+        empty = dict(n=0, answered=0, missing=0, gt1_answered=0, fail=0)
+        absent = dict(empty, n=2, missing=2, fail=2, capped_mm=1000)
+        partial = dict(absent, answered=1, missing=1, fail=1, conditional_mae_mm=40, capped_mm=520)
+        complete = dict(empty, n=1, answered=1, conditional_mae_mm=1000,
+                        complete_mae_mm=1000, capped_mm=1000)
+        # Answered errors 1160, 40 and 0 mm, plus one missing response.
+        clipped = dict(n=4, answered=3, missing=1, gt1_answered=1, fail=2,
+                       conditional_mae_mm=400, capped_mm=510)
+        for row in (empty, absent, partial, complete, clipped, dict(clipped, capped_mm=500)):
+            lunar.check_e080_penalty(row)
+        for row in (dict(empty, capped_mm=0), dict(absent, capped_mm=0),
+                    dict(absent, conditional_mae_mm=0), dict(partial, capped_mm=510),
+                    dict(partial, complete_mae_mm=40), dict(partial, answered=2),
+                    dict(partial, gt1_answered=2, fail=3), dict(clipped, fail=1),
+                    dict(clipped, capped_mm=499), dict(clipped, capped_mm=551),
+                    dict(clipped, conditional_mae_mm=2000, capped_mm=1001),
+                    dict(complete, complete_mae_mm=""), dict(complete, complete_mae_mm=999),
+                    dict(complete, capped_mm="nan"), dict(clipped, conditional_mae_mm="inf")):
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                lunar.check_e080_penalty(row)
+
+    def test_penalty_rejected_before_dispatch(self):
+        # Replace parsed values only. All source and output hashes still pass.
+        tables = {}
+        combined = []
+        for band in ("pooled", "480", "672", "directions"):
+            path = R/f"raw_{band}.csv"
+            tables[path] = rows(path)
+            combined.extend(archive80.parse(path.read_bytes()))
+        tables[HOME/"trials.csv"] = self.trials
+
+        def is_target(r):
+            return (r["kind"], r["method"], r["scope"]) == ("half", "guard", "tt")
+
+        changed = [dict(r, capped_mm=0) if is_target(r) else r for r in combined]
+        self.assertEqual(sum(map(is_target, changed)), 3)
+        archive80.validate(changed)  # Frozen standalone validator only.
+        reader = csv.DictReader
+        three = {R/f"raw_{band}.csv" for band in ("pooled", "480", "672")}
+        for affected in (three, *({p} for p in sorted(three | {HOME/"trials.csv"}))):
+            def fake(stream, *args, **kwargs):
+                path = Path(stream.name)
+                if path in affected:
+                    return (dict(r, capped_mm="0") if is_target(r) else r for r in tables[path])
+                return reader(stream, *args, **kwargs)
+
+            with (self.subTest(files=affected), patch.object(csv, "DictReader", fake),
+                  patch.object(lunar.subprocess, "run") as run):
+                with self.assertRaisesRegex(ValueError, "E080: .*penalty bounds"):
+                    request("local/unused")
+                run.assert_not_called()
 
     def test_public_replay_only(self):
         local = ROOT/"local"
