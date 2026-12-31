@@ -360,3 +360,92 @@ def edge_change(z, z_lo, z_hi, first, second, *, coverage_floor=0):
     if result[0] > result[1]:
         raise ArithmeticError("inconsistent joint enclosures")
     return Edge(base, result, separate, shared, fixed)
+
+
+class ActionEdge(NamedTuple):
+    status: str
+    outer: tuple | None
+    counts: tuple
+
+
+def _block(actions):
+    """Two unnormalized moments and transmittances for one action vector."""
+    ordered = sorted(actions, key=lambda r: r[0])
+    def one(j):
+        t, m = Fraction(1), Fraction(0)
+        for row in ordered:
+            m += t*row[j]*row[0]
+            t *= 1-row[j]
+        return t, m
+    return one(1), one(2)
+
+
+def action_edge(options, *, limit=256, coverage_floor=0):
+    """Enclose signed drift (pixel 2 minus 1) across joint per-kernel choices.
+
+    options[i][k] = (centre_depth, effective_alpha_1, effective_alpha_2).
+    k=0 is the old value at both pixels. Every kernel chooses ONE action.
+    Complete sorted compositing. Discrete actions only, not path interpolation.
+    limit caps the product of action counts per depth-overlap component.
+    """
+    from itertools import product
+    from math import prod
+    floor = _q(coverage_floor)
+    if not 0 <= floor < 1 or not isinstance(limit, int) or limit < 1:
+        raise ValueError("invalid coverage floor or action limit")
+    ranges = []
+    for choices in options:
+        rows = tuple(dict.fromkeys(tuple(map(_q, row)) for row in choices))
+        if not rows or any(z <= 0 or not (0 <= a <= 1 and 0 <= b <= 1) for z, a, b in rows):
+            raise ValueError("invalid kernel actions")
+        if any(a or b for _, a, b in rows):
+            depths = [row[0] for row in rows]
+            ranges.append((min(depths), max(depths), rows))
+    if not ranges:
+        return ActionEdge("missing", None, ())
+    groups, right = [], Fraction(0)
+    for l, u, rows in sorted(ranges, key=lambda x: x[:2]):
+        if l >= right:
+            groups.append([])
+        groups[-1].append(rows)
+        right = max(u, right)
+    counts = tuple(prod(map(len, g)) for g in groups)
+    if max(counts) > limit:
+        return ActionEdge("limit", None, counts)
+    tables = [[_block(choice) for choice in product(*g)] for g in groups]
+    old = _block([rows[0] for _, _, rows in ranges])
+    extrema = []
+    for j in (0, 1):
+        # A bigger permissible optical gap may make even the baseline insufficient.
+        if prod(max(r[j][0] for r in tab) for tab in tables) >= 1-floor:
+            return ActionEdge("missing", None, counts)
+        ref = old[j][1]/(1-old[j][0])
+        following, lo, hi = Fraction(0), Fraction(1), Fraction(1)
+        suffix = []
+        for tab in reversed(tables):
+            suffix.append((following, lo, hi))
+            t, m = tab[0][j]
+            following = m-ref*(1-t)+t*following
+            lo *= min(r[j][0] for r in tab)
+            hi *= max(r[j][0] for r in tab)
+        signals = []
+        l, u = Fraction(1), Fraction(1)
+        for tab in tables:
+            tail, a, b = suffix.pop()
+            t0, m0 = tab[0][j]
+            terms = []
+            for row in tab:
+                t, m = row[j]
+                gain = m-m0+(t-t0)*(ref+tail)
+                x = l*gain/(1-l*t*a)
+                y = u*gain/(1-u*t*b)
+                terms.append((min(x, y), max(x, y)))
+            signals.append(terms)
+            l *= min(r[j][0] for r in tab)
+            u *= max(r[j][0] for r in tab)
+        extrema.append(signals)
+    lower, upper = Fraction(0), Fraction(0)
+    for p, q in zip(*extrema, strict=True):
+        lower += min(y[0]-x[1] for x, y in zip(p, q, strict=True))
+        upper += max(y[1]-x[0] for x, y in zip(p, q, strict=True))
+    return ActionEdge("ok", (lower, upper), counts)

@@ -8,7 +8,7 @@ from random import Random
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]/'05_算法代码'/'ellipsoid_gs'))
-from raybox77 import raybox, edge_change, footprint, prefix_outer
+from raybox77 import action_edge, raybox, edge_change, footprint, prefix_outer
 
 
 def value(z, a):
@@ -116,6 +116,41 @@ def guards():
     print("shared", exact.outer, "separate", exact.separate)
 
 
+def actions():
+    rng = Random(375)
+    total = missing = exact = equal = 0
+    for test in range(96):
+        n = 1+test % 6
+        count = 2+(test % 4 == 0)
+        def entry(i):
+            a, b = rng.randrange(5), rng.randrange(5)
+            origin = 2+i*((test//6) % 4)
+            return (F(origin+rng.randrange(4)), F(a, 4), F(b, 4))
+        options = [[entry(j) for _ in range(count)] for j in range(n)]
+        got = action_edge(options, limit=1000)
+        gaps = []
+        for state in product(*options):
+            total += 1
+            z, p, q = zip(*state)
+            x, y = value(z, p), value(z, q)
+            gaps.append(None if x is None or y is None else y-x)
+        if None in gaps:
+            assert got.status == "missing"
+            missing += 1
+        else:
+            assert got.status == "ok"
+            truth = (min(gaps)-gaps[0], max(gaps)-gaps[0])
+            assert got.outer[0] <= truth[0] <= truth[1] <= got.outer[1]
+            if len(got.counts) == 1:
+                assert got.outer == truth
+                exact += 1
+            equal += got.outer == truth
+    assert action_edge([[(1, 1, 1), (2, 1, 1)]]*9).status == "limit"
+    assert action_edge([[(1, 1, 1), (2, F(1, 2), 1)]], coverage_floor=F(1, 2)).status == "missing"
+    print("actions groups=96, assignments", total, "missing", missing,
+          "one-block answered", exact, "equal", equal)
+
+
 def extremes():
     tiny = nextafter(0., inf)
     bad = 0
@@ -180,6 +215,7 @@ if __name__ == "__main__":
         raise RuntimeError("enable assertions")
     coverage()
     guards()
+    actions()
     extremes()
     exponent()
     print("OK")

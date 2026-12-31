@@ -9,7 +9,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]/'05_算法代码'/'ellipsoid_gs'))
 from field import Rig
 from recenter76 import project, transport, views
-from raybox77 import edge_change, footprint, raybox
+from raybox77 import action_edge, edge_change, footprint, raybox
 
 
 K = Rig(160, 48, 600., 600., 80., 24., 1.)
@@ -87,9 +87,19 @@ def pair(state, eye, first, span):
         err = max(err, float(edge.outer[0])-drift, drift-float(edge.outer[1]))
         actual.append(drift)
     assert err <= TAU
+    ends = [sample(state, eye, point, span, span) for point in (near, far)]
+    def midpoint(hit, i):
+        return (hit[2][1][i]+hit[2][2][i])/2
+    opts = [[(geometry[0][i], p[0][i], q[0][i]),
+             (ends[0][1][1][i], midpoint(ends[0], i), midpoint(ends[1], i))]
+            for i in range(3)]
+    result = action_edge(opts)
+    assert result.status == "ok"
+    assert float(result.outer[0])-TAU <= min(actual) <= max(actual) <= float(result.outer[1])+TAU
     print("eye", eye, "span", span, "fixed", edge.fixed_order, "n", len(actual),
           "excess_m %.4g" % err)
     for tag, box in (("separate", edge.separate), ("shared_intersection", edge.outer),
+                     ("blocks "+str(result.counts), result.outer),
                      ("actual", (min(actual), max(actual)))):
         print(tag, "[%.6f, %.6f] mm" % tuple(float(x)*1000 for x in box))
 
