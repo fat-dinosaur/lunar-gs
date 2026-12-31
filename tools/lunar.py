@@ -32,7 +32,7 @@ PUBLIC = {
 
 # A development-only dataset has no evaluation fold. Do not invent one to
 # satisfy the legacy contract used by locked population experiments.
-DEVELOPMENT = {"E041": "simulation", "E042": "observation", "E043": "simulation", "E044": "observation", "E045": "simulation", "E046": "observation", "E047": "simulation", "E049": "observation", "E050": "simulation", "E051": "observation", "E052": "observation", "E053": "observation", "E054": "observation", "E055": "observation", "E056": "observation", "E057": "observation", "E058": "observation", "E059": "observation", "E060": "observation", "E061": "observation", "E062": "observation", "E063": "observation", "E064": "observation", "E065": "observation", "E066": "observation", "E067": "observation", "E068": "observation", "E069": "observation", "E070": "observation", "E071": "observation", "E072": "observation", "E073": "observation", "E074": "observation", "E075": "observation", "E076": "observation"}
+DEVELOPMENT = {"E041": "simulation", "E042": "observation", "E043": "simulation", "E044": "observation", "E045": "simulation", "E046": "observation", "E047": "simulation", "E049": "observation", "E050": "simulation", "E051": "observation", "E052": "observation", "E053": "observation", "E054": "observation", "E055": "observation", "E056": "observation", "E057": "observation", "E058": "observation", "E059": "observation", "E060": "observation", "E061": "observation", "E062": "observation", "E063": "observation", "E064": "observation", "E065": "observation", "E066": "observation", "E067": "observation", "E068": "observation", "E069": "observation", "E070": "observation", "E071": "observation", "E072": "observation", "E073": "observation", "E074": "observation", "E075": "observation", "E076": "observation", "E077": "observation"}
 
 # The E074 replay depends on both the full source list and the reviewed claim.
 # The generic loops alone cannot detect a removed manifest entry or missing claim.
@@ -50,7 +50,56 @@ DEVELOPMENT_LOCKS = {
         "records/E076/manifest.json": "2eeb9a0a71dc2ff200e2466a499b59c52e53b0a185e148cc1ca3e99277170b1c",
         "claims/C081.json": "8474c19d9b9689ac26abb6040af9a72529881dc32e47e8a1e7ad7eb457dacd6e",
     },
+    "E077": {
+        "records/E077/manifest.json": "74a7bed53c0f11e255a78e5525925874a48462a954c57fb9597c0e5a09a8d5f8",
+        "claims/C082.json": "432f4ef0fc5d932e8bc1c6e18f988fb1dcaca7ba36c511c06fb496d7d13dc64d",
+    },
 }
+
+# This receipt authenticates the original protocol and code list, not a scored run.
+E078_RECEIPT = "f8dacfacb522bc7e9473ac957b7da72b4ce5c433ab031ea714092541d5350b46"
+
+
+def verify_e078_abort(project):
+    """Only the specific pre-anchor stop is admissible. No results or training."""
+    tasks = [t for t in project["tasks"] if t["id"] == "E078"]
+    if (len(tasks) != 1 or tasks[0]["state"] != "blocked" or tasks[0]["check"] != "verify_abort"
+            or tasks[0].get("evidence") != "06_实验与结果/records/E078/candidates.json"):
+        raise ValueError("E078: expected the blocked task and its failure receipt")
+    folder = RECORDS/"E078"
+    receipt = folder/"candidates.json"
+    if (folder.resolve() != folder or not folder.is_dir()
+            or set(folder.iterdir()) != {receipt} or receipt.resolve() != receipt
+            or not receipt.is_file() or digest(receipt) != E078_RECEIPT):
+        raise ValueError("E078: missing or changed failure receipt, or extra output")
+    row = read_json(receipt)
+    error = row["error"]
+    if (row["id"] != "E078" or row["schema"] != "E078.failure.v1"
+            or row["status"] != "aborted_before_anchors" or error["stage"] != "count_old_events"
+            or error["event_limit"] != 32_000_000 or error["event_count_lower_bound"] != 32_000_001
+            or error["event_count_total"] is not None or error["exit_code"] != 1
+            or row["training_allowed"] is not False or row["allow_after_native_check"] is not False
+            or row["candidate_lock_created"] is not False or row["selection"] is not None
+            or row["roles"] != {} or row["actual_anchor_count"] is not None
+            or row["actual_guard_births"] is not None or row["raw_file_count_at_stop"] != 0):
+        raise ValueError("E078: not the registered pre-anchor abort")
+    for name, expected in row["code"].items():
+        p = ROOT/name
+        if (p.resolve() != p or not p.is_relative_to(ROOT) or p.is_relative_to(ROOT/"local")
+                or not p.is_file() or digest(p) != expected):
+            raise ValueError(f"E078: missing or changed {name}")
+    if read_json(EX/"protocols/E078.json") != {
+            "id": "E078", "kind": "observation", "split": "development",
+            "roles": {"development": ["POLAR-11-A_30"]}}:
+        raise ValueError("E078: wrong development protocol")
+    return ("E078 development aborted_before_anchors: count_old_events > 32000000; "
+            "training_allowed=false; no predictions or scores.")
+
+
+def scored_folders(project):
+    # Verify the stop even if its entire record directory has disappeared.
+    print(verify_e078_abort(project))
+    return sorted(p for p in RECORDS.glob("E[0-9][0-9][0-9]") if p.name != "E078")
 
 
 def development_protocol(study):
@@ -213,6 +262,9 @@ def replay_development(study,target):
     elif study=="E076":
         script=SRC.parent/"ellipsoid_gs"/"archive76.py"
         args=["replay",str(target)]
+    elif study=="E077":
+        script=SRC.parent/"ellipsoid_gs"/"archive77.py"
+        args=["replay",str(target)]
     else:
         raise ValueError(f"{study}: see the record for replay instructions")
     subprocess.run([sys.executable,"-B",str(script),*args],cwd=ROOT,check=True)
@@ -232,6 +284,8 @@ def replay_development(study,target):
 def verify_record(folder):
     folder = Path(folder)
     study = folder.name
+    if study == "E078":
+        raise ValueError("E078: aborted before anchors, no scored record or claim")
     if study in DEVELOPMENT:
         return verify_development(folder)
     if study not in PUBLIC:
@@ -379,10 +433,14 @@ def check_claims():
 
 
 def check(light=False):
-    validate_tasks(read_plan())
+    project = read_plan()
+    validate_tasks(project)
+    folders = scored_folders(project)
     for p in sorted((EX/"protocols").glob("E[0-9][0-9][0-9].json")):
+        if p.stem == "E078":  # Both protocols already checked by verify_e078_abort.
+            continue
         development_protocol(p.stem) if p.stem in DEVELOPMENT else config(p.stem)
-    for p in sorted(RECORDS.glob("E[0-9][0-9][0-9]")):
+    for p in folders:
         verify_record(p)
     check_claims()
     env = dict(os.environ)
@@ -395,6 +453,8 @@ def check(light=False):
 
 
 def experiment(args):
+    if args.id == "E078":
+        raise ValueError(verify_e078_abort(read_plan()) + " Use report for the read-only check.")
     if args.id in DEVELOPMENT:
         if args.command!="reproduce" or not args.out:
             raise ValueError("use reproduce with a new --out or see the study-specific training guide")
@@ -582,8 +642,9 @@ def main():
         show_handoff(project)
         return 0
     if args.command == "report":
+        folders = scored_folders(read_plan())
         check_claims()
-        for p in sorted(RECORDS.glob("E[0-9][0-9][0-9]")):
+        for p in folders:
             obj = verify_record(p)
             print(obj["id"], obj["kind"], obj["rows"], obj["revision"][:10])
         for p in sorted((EX/"claims").glob("*.json")):

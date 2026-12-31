@@ -31,6 +31,7 @@ milestones:
   - {id: v0.24, goal: 监督视差干预和独立重锁}
   - {id: v0.25, goal: 固定照片下三维场的对应判断与局部起伏可信度}
   - {id: v0.26, goal: 同像场的配对判决与完整场重定位}
+  - {id: v0.27, goal: 重复训练漂移、完整场冲突与异场景几何}
   - {id: v1.0, goal: 经核验的论文和公开研究归档}
 tasks:
   - {id: T07, owner: '00', state: verified, scope: tools, depends: [], check: check, evidence: tools/lunar.py}
@@ -123,3 +124,5 @@ tasks:
   - {id: E074, owner: '00', state: verified, scope: 05_算法代码/ellipsoid_gs, depends: [E073], check: reproduce, evidence: 06_实验与结果/records/E074/manifest.json}
   - {id: E075, owner: '00', state: verified, scope: 05_算法代码/ellipsoid_gs, depends: [E073, E074], check: reproduce, evidence: 06_实验与结果/records/E075/manifest.json}
   - {id: E076, owner: '00', state: verified, scope: 05_算法代码/ellipsoid_gs, depends: [E073], check: reproduce, evidence: 06_实验与结果/records/E076/manifest.json}
+  - {id: E077, owner: '00', state: verified, scope: 05_算法代码/ellipsoid_gs, depends: [E073, E076], check: reproduce, evidence: 06_实验与结果/records/E077/manifest.json}
+  - {id: E078, owner: '00', state: blocked, scope: 05_算法代码/ellipsoid_gs, depends: [E073, E076], check: verify_abort, evidence: 06_实验与结果/records/E078/candidates.json, next: 选锚前技术中止，仅核验回执，禁止训练和评分}

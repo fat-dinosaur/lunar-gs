@@ -6,6 +6,9 @@
 |---|---|---|
 | [E075 同像场配对](records/E075/) | `python tools/lunar.py reproduce E075 --out local/check75` | 训练形状通过保序中点比较，推翻主负预报，未胜过所有简单对手。[C080](claims/C080.json) · [验收](audits/E075/INTEGRATION.md) |
 | [E076 完整场重定位](records/E076/) | `python tools/lunar.py reproduce E076 --out local/check76` | 初期细节改善未兼顾主域，后续未稳定通过。[C081](claims/C081.json) · [验收](audits/E076/INTEGRATION.md) |
+| [E077 遮挡冲突](records/E077/) | `python tools/lunar.py reproduce E077 --out local/check77` | 联合多留动作，未通过重复保护。[C082](claims/C082.json) · [验收](audits/E077/INTEGRATION.md) |
+
+**[E078 选锚前技术中止](audits/E078/INTEGRATION.md)**　旧核事件超过预设上限，未产生选择锁、训练或评分。仅用 `python tools/lunar.py report` 或 `check --light` 验回执，禁止将缺失结果解读为零新增。
 
 **[E074 冻结场配对](records/E074/)** 使用 T11 A_30 固定双目开发对。联合判据未通过。可在仓库根用 py312 运行 `python tools/lunar.py reproduce E074 --out local/check74` 到全新目录，再用 `python tools/lunar.py report` 核对 [C079](claims/C079.json)。[接入验收](audits/E074/INTEGRATION.md) 说明如何从公开表重建判定，以及哪些逐点量需要原始材料。
 
