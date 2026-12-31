@@ -106,6 +106,42 @@ class Registration(TestCase):
         self.assertEqual([i for i, (a, b) in enumerate(zip(*better.values())) if a != b],
                          [0, 1, 2, 3, 5, 6])
 
+    def test_independent_protections(self):
+        # Recompute from the public rows, without using archive76.verdict.
+        def score(role, area):
+            return self.table["score", role, area, "all"]
+
+        passed = set()
+        self.assertEqual(len(self.s["comparisons"]), 157)
+        for key, item in self.s["comparisons"].items():
+            a, b = key.split("_vs_")
+            failed = set()
+            for metric in ("fine", "edge_fine", "relief", "tt_raw", "main_raw", "tt_cap", "main_cap"):
+                area = metric.split("_")[0] if metric.endswith(("_raw", "_cap")) else metric
+                col = "capped_mm" if metric == "relief" or metric.endswith("_cap") else "complete_mae_mm"
+                left, right = (score(role, area)[col] for role in (a, b))
+                gain = float(right)-float(left) if left and right else None
+                self.assertEqual(gain, item["gains_mm"][metric])
+                if gain is None or (gain <= EPS if metric in DETAIL else gain < -EPS):
+                    failed.add(metric)
+            for area in ("tt", "main"):
+                u, v = score(a, area), score(b, area)
+                pair = self.table["pair", a, area, b]
+                if int(u["missing"]) or int(v["missing"]):
+                    failed.add(area+"_complete")
+                if int(u["gt1_answered"]) > int(v["gt1_answered"]):
+                    failed.add(area+"_bad")
+                if int(pair["introduced_gt1m"]) or int(pair["new_gt1m"]):
+                    failed.add(area+"_new")
+            if int(score(a, "fine")["fine_hits"]) < int(score(b, "fine")["fine_hits"]):
+                failed.add("fine_hits")
+            self.assertEqual(failed, set(item["failed"]), key)
+            self.assertIs(item["passed"], not failed, key)
+            if not failed:
+                passed.add(key)
+        self.assertEqual(passed, {"b6_thin_joint_vs_b6_thin_stable", "plane_local3_vs_plane_legacy",
+                                  "thin_local3_vs_thin_legacy"})
+
     def test_strict_and_missing(self):
         self.assertEqual(archive77.EPS, EPS)
         self.assertEqual(archive77.delta_test([EPS, 1.], 0.), (EPS, False))

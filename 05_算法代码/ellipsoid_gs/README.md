@@ -84,3 +84,9 @@ conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E063 --out local/c
 
 - `python tools/lunar.py reproduce E075 --out local/check75` 由 [archive75.py](archive75.py) 从公开表重建换槽预报、默认几何比较与端点诊断。[同像场配对判读](../../06_实验与结果/audits/E075/INTEGRATION.md)
 - `python tools/lunar.py reproduce E076 --out local/check76` 由 [archive76.py](archive76.py) 结合公开预测锁与 R378 预检回执，复核第 0、30 步和重复漂移。[完整场重定位判读](../../06_实验与结果/audits/E076/INTEGRATION.md)
+
+## E077 重复漂移与 E078 中止
+
+在仓库根的 py312 环境执行 `python tools/lunar.py reproduce E077 --out local/check77`，目标目录须全新。[archive77.py](archive77.py) 由公开分表和回执重建主表与判定，核对每块的两份 keep 和逐指标漂移，不重新训练。[E077 验收](../../06_实验与结果/audits/E077/INTEGRATION.md)
+
+[E078](../../06_实验与结果/audits/E078/INTEGRATION.md) 在选锚前触发旧核事件上限。仅用 `python tools/lunar.py report` 核查技术中止。统一入口拒绝该编号的 run 与 reproduce。
