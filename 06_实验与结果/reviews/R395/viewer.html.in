@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Adirondack · 双目缺口的三维位置</title>
+<style>
+*{box-sizing:border-box}
+body{background:#edf3f5;color:#12334a;font:14px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;margin:0 auto;padding:16px 2%;max-width:1510px}
+header,nav,.row,.line,.pack{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,nav,.row,.line{justify-content:space-between}
+header{margin-bottom:12px}
+a{font-weight:650;color:#006965}
+h1,h2,p{margin:0}
+h1{font-size:22px}h2{font-size:16px}p,.muted,small,footer{color:#466172;font-size:13px}
+button,select{font:inherit;border:1px solid #bbd0d8;border-radius:7px;color:#12334a;background:white;padding:5px 10px;cursor:pointer}
+button:hover,select:hover{border-color:#007470}button[aria-pressed=true]{background:#006961;color:white;border-color:#006961}
+button:focus-visible,canvas:focus-visible{outline:3px solid #df841d}
+input{accent-color:#006961}
+nav,.pane,.block{border:1px solid #cfdee3;background:#fff;border-radius:12px;padding:11px 14px}
+nav{gap:10px} .pack{gap:5px} .block{margin:11px 0}
+main,.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:11px}
+canvas{width:100%;display:block;border-radius:6px;margin:7px 0;aspect-ratio:1.4;touch-action:none;cursor:grab;background:#f1f5f7}
+canvas:active{cursor:grabbing}
+.eye{cursor:default;aspect-ratio:4;touch-action:auto;border-radius:4px}
+#ramp{width:130px;height:9px}#legend{margin:6px 2px}
+.read{font-size:13px;line-height:1.75}
+.read b,#result{color:#a33910}
+#result{font-size:17px;font-weight:650}
+.scroll{overflow-x:auto;margin:6px 0}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:13px}
+th,td{padding:3px 8px;border-bottom:1px solid #dbe5e8}
+th:first-child,td:first-child{text-align:left}th{font-weight:600;color:#32556a}
+tfoot,footer{margin-top:10px}footer{font-size:12px}strong{color:#006961}
+[hidden]{display:none!important}
+@media(max-width:820px){main,.cols{grid-template-columns:minmax(0,1fr)}nav,.pane,.block{padding:10px}h1{font-size:18px}.read{font-size:12px}button,select{padding:5px 7px;font-size:13px}}
+</style>
+<header><div><h1>补出的表面在什么位置？</h1><p>Middlebury 2014 · Adirondack-perfect　双目实拍开发对　/　R395</p></div>
+<div class="pack"><a href="main.png">高清主图</a>　<a href="main.svg">印刷版</a></div></header>
+<nav>
+<div class="pack" id="steps"><button>椭球近景</button><button>场景读数</button></div>
+<div class="pack" id="sample"></div>
+<div class="pack" id="local"><select id="choice" aria-label="核编号"></select><label><input type="checkbox" id="solo">单核</label><label id="centerLabel" hidden><input type="checkbox" id="center" checked>各自居中</label><label><input type="checkbox" id="axes">主轴</label></div>
+<div class="pack" id="worldOpts" hidden><select id="method" aria-label="预测方法"></select><label><input id="all" type="checkbox">全部深度</label></div>
+<div class="pack"><button id="minus">−</button><button id="plus">＋</button><button id="home">复位</button></div>
+</nav>
+<main>
+<section class="pane"><div class="row"><h2 id="lTitle"></h2><small id="lNote"></small></div>
+<canvas id="l" tabindex="0" aria-label="左侧三维图，方向键转动"></canvas><div id="lRead" class="read"></div></section>
+<section class="pane"><div class="row"><h2 id="rTitle"></h2><small id="rNote"></small></div>
+<canvas id="r" tabindex="0" aria-label="右侧三维图，方向键转动"></canvas><div id="rRead" class="read"></div></section>
+</main>
+<div class="line" id="legend"><p id="hint"></p><div class="pack"><span id="lo"></span><i id="ramp"></i><span id="hi"></span></div></div>
+<div id="detail" class="block">
+<div class="row"><h2 id="identity"></h2><span id="result"></span></div>
+<div class="scroll"><table id="measure"></table></div>
+<p id="flow"></p><p id="difference"></p>
+</div>
+<div id="worldText" class="block" hidden>
+<h2>同一左眼坐标，不同轴深</h2>
+<p>每轴从核心下标 2 开始隔 4 px 抽取，固定 12,288 / 196,608 个地址。两侧各用本方有效轴深反投影。显示范围默认为 1.5–3.1 m，勾选“全部深度”可容纳离群读数。标签区分有效、范围内和画内数目，后者按投影中心计，重合会遮挡。</p>
+<p>这些点是像素读数，没有补面。高斯使用正式左眼合成轴深，累计 α ≥ 0.5。此视图不画高斯中心。屏幕点大小只为可读。左参考有结构光参与并影响配准，没有独立测距保证。</p>
+</div>
+<div id="eyes" class="block">
+<div class="row"><h2>同一行的两眼实拍灰度带</h2><small>原图坐标 · 每窗 384 × 96 px · 未拉伸灰度</small></div>
+<div class="cols">
+<div><b>左眼 · 所选根的原始地址</b><canvas class="eye" width="768" height="192" id="photo0"></canvas><small id="cap0"></small></div>
+<div><b>右眼 · 由左眼读数反投影的查询列</b><canvas class="eye" width="768" height="192" id="photo1"></canvas><small id="cap1"></small></div>
+</div>
+<p>菱形为左参考，橙色圆圈为末场，方框为初场。都从相同左像素沿原行计算，位置很近时标记会重叠。右眼查询列不是新匹配，也不保证两眼共视。右窗独立取景，保留原坐标。</p>
+</div>
+<div class="block">
+<h2>读数和形状要分开看</h2>
+<p>R384 原生匹配留空 145,772 点，其中 456 点缺左参考。R387 最近补全在有参考的 145,316 个空白处都能回答，初场 8,146 点、末场 7,405 点达到 10 mm 容差；直接最近拷贝 8,024 点，同行线性插值 9,174 点。完整判定沿用 R391。</p>
+<p>A、B、C 分别取最近场第 60 步原空白有参考且有答的位置中，达标、全部、误差超过 100 mm 三组的绝对误差下中位。D 取高对比、参考起伏超过 10 mm 且抹平或判反的横四对，按参考起伏绝对值取下中位。例子只解释位置，不代表总体。</p>
+<p>近景按原根地址固定取 11 × 11 个核，初末各 121 / 196,608，未显示其余核。最近场初末 ID 固定，无分裂或删除。单核默认各自居中以比较形状，关闭“各自居中”即可看位移。两侧使用同一视角和比例。颜色范围按当前案例两期中心 Z 合定，明暗为法向示意。只对显示核求 1σ 等值面最近交点，未做透明度合成，不能替代正式 DGR。打开“主轴”后叠画选中核的三根轴，轴线可穿过遮挡。轴长和透明度不代表误差。</p>
+<p>左相机 X 向右，Y 向下，Z 向前。斜视正交，三轴同比例。标尺量投影长度。根 ID 是核心行优先序号，供者是原生视差来源。原生 d = 左列 − 右列，Z(mm) = 733423.523692 / (d + 209.059)。左参考非精确真值。仅限本机开发诊断。</p>
+</div>
+<footer id="credit"></footer>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const store=JSON.parse($('data').textContent),angles=[65,28];
+let scene,offset,span,low,high,colors,caseNo=1;
+const keys=['ref','sparse','nearest','linear','nearest0','nearest60','row60'];
+const labels=['左参考','原生匹配','最近拷贝','同行线性','最近场 0 步','最近场 60 步','同行场 60 步'];
+__PAINT__
+ const o=group[index];
+ c.count=visible;
+ if($('axes').checked){
+  const p=mv(B,o.p),x=w/2+(p[0]-ctr[0])*s,y=h/2+(p[1]-ctr[1])*s;
+  for(let j=0;j<3;j++){
+   const [dx,dy]=mv(B,o.LT[j]).map(q=>q*s);
+   ctx.beginPath();ctx.moveTo(x-dx,y-dy);ctx.lineTo(x+dx,y+dy);
+   ctx.lineWidth=4;ctx.strokeStyle='#fff';ctx.stroke();
+   ctx.lineWidth=2;ctx.strokeStyle=['#d64a19','#087259','#39369e'][j];ctx.stroke();
+  }
+ }
+ scale(ctx,s,B);
+ $(id+'Note').textContent='#'+o.id+(visible?' · 可见':' · 遮挡或画外');
+ $(id+'Read').innerHTML='<b>1σ 半轴 / mm</b>　'+fixed(o.LT.map(a=>Math.hypot(...a)),3)+
+  '<br>中心 XYZ / mm　'+fixed(o.xyz,3)+'<br>旋转 wxyz　'+fixed(o.q,3)+
+  '<br>核 α '+o.alpha.toFixed(3)+'　模型灰度 '+o.gray.toFixed(3)+
+  '<br>中心投影 / px　左 '+o.uv[0].toFixed(2)+'　右 '+o.uv[1].toFixed(2)+'　行 '+o.uv[2].toFixed(2);
+}
+function scale(ctx,s,B){
+ const unit=[2000,1000,500,200,100,50,20,10,5,2,1,.5,.2,.1,.05,.02,.01].find(u=>u*s<=156)||.01;
+ const l=unit*s;
+ ctx.fillStyle='#ffffffec';ctx.fillRect(710-l,546,l+117,42);
+ ctx.fillStyle='#153349';ctx.fillRect(723-l,565,l,3);ctx.font='bold 20px system-ui';
+ ctx.fillText(unit+' mm',730,573);
+ for(let j=0;j<3;j++){
+  const x=B[0][j],y=B[1][j];
+  ctx.fillStyle=ctx.strokeStyle=['#883e14','#00716f','#214a80'][j];
+  ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(63,63);ctx.lineTo(63+x*36,63+y*36);ctx.stroke();
+  ctx.fillText('XYZ'[j],56+x*52,70+y*52);
+ }
+}
+function unpack(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
+const clouds=Object.fromEntries(keys.map(k=>[k,new Float32Array(unpack(store.world[k]).buffer)]));
+function world(id,key,B){
+ const c=$(id),ctx=c.getContext('2d'),w=c.width=840,h=c.height=600,a=clouds[key];
+ const all=$('all').checked,s=840*zoom/(all?18200:1690),pts=[];
+ let count=0;
+ for(let j=0;j<a.length;j+=3){
+  const z=a[j+2];
+  if(!all&&(z<1500||z>3100))continue;
+  count++;
+  const [x,y,d]=mv(B,[a[j],a[j+1],z-(all?6400:2300)]);
+  const u=w/2+x*s,v=h/2+y*s;
+  if(u>=0&&u<w&&v>=0&&v<h)pts.push([d,u,v,z]);
+ }
+ ctx.fillStyle='#e0e9ed';ctx.fillRect(0,0,w,h);
+ pts.sort((x,y)=>y[0]-x[0]);
+ for(const [,x,y,z] of pts){
+  ctx.fillStyle='rgb('+color(z).map(Math.round).join(',')+')';ctx.fillRect(x-1.35,y-1.35,2.7,2.7);
+ }
+ scale(ctx,s,B);
+ $(id+'Title').textContent=labels[keys.indexOf(key)]+' · 反投影';
+ $(id+'Note').textContent='画内 '+pts.length.toLocaleString('en-US');
+ $(id+'Read').textContent='抽样 12,288 点　有效 '+a.length/3+'　范围内 '+count+'　画内 '+pts.length;
+ c.count=pts.length;
+}
+function photo(p,eye){
+ const crop=store.groups[caseNo].photos[eye],cv=$('photo'+eye),c=cv.getContext('2d'),raw=unpack(crop.data);
+ const im=c.createImageData(768,192);
+ for(let y=0;y<192;y++)for(let x=0;x<768;x++){
+  const a=raw[(y>>1)*384+(x>>1)],k=4*(y*768+x);im.data.set([a,a,a,255],k);
+ }
+ c.putImageData(im,0,0);
+ const v=(p.uv[1]-crop.y+.5)*2;
+ c.strokeStyle='#ffffffa8';c.setLineDash([5,6]);c.beginPath();c.moveTo(0,v);c.lineTo(768,v);c.stroke();c.setLineDash([]);
+ const off=[];
+ for(const k of eye?[0,4,3]:[1]){
+  const q=eye?p.right[k]:p.uv[0];if(q==null)continue;
+  const u=(q-crop.x+.5)*2;
+  if(u<0||u>=768){off.push(labels[k]);continue;}
+  c.beginPath();
+  if(k===0){c.moveTo(u,v-13);c.lineTo(u+13,v);c.lineTo(u,v+13);c.lineTo(u-13,v);c.closePath();}
+  else if(k===3)c.rect(u-6,v-6,12,12);else c.arc(u,v,10,0,Math.PI*2);
+  c.lineWidth=5;c.strokeStyle='#0f2638';c.stroke();c.lineWidth=2.7;
+  c.strokeStyle=k===0?'#6affdf':k===3?'#fff':'#ffab34';c.stroke();
+ }
+ $('cap'+eye).textContent='原列 '+crop.x+'–'+(crop.x+383)+'　行 '+crop.y+'–'+(crop.y+95)+(off.length?'　画外 '+off.join('、'):'');
+}
+function detail(){
+ const p=store.groups[caseNo].points[index],o=scene.nearest0[index],z=p.z;
+ const delta=z[0]===null?null:z[5]-z[0];
+ $('identity').textContent='#'+o.id+' · 左原址 ('+p.uv.join(', ')+') px · '+(z[1]==null?'原空白':'原有答');
+ $('result').textContent=delta==null?'无参考':('60 步单点偏差 '+(delta>=0?'+':'')+delta.toFixed(2)+' mm　'+(Math.abs(delta)<=10?'达标':'超差'));
+ const row=(title,values,digits)=>'<tr><td>'+title+'</td>'+values.map((x,k)=>'<td>'+(x===null?(k===0?'无参考':'未答'):x.toFixed(digits))+'</td>').join('')+'</tr>';
+ $('measure').innerHTML='<thead><tr><th>原址读数</th>'+labels.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+
+   row('轴深 / mm',z,2)+row('右查询列 / px',p.right,2)+row('横四轴深差 / mm',p.gap,2)+'</tbody>';
+ const g=p.gap[0],t=p.gap[5];
+ const tip=g===null?'缺少端点参考。':Math.abs(g)<=10?'参考起伏未超过 10 mm，不计入抹平或判反分母。':
+  t===null?'末场缺答。':g*t<=0?'末场将这段起伏抹平或判反。':'末场保留了方向，幅度需另看。';
+ $('difference').textContent='横四取同一行列 '+(p.uv[0]+4)+' 减列 '+p.uv[0]+'。'+tip;
+ const source=o.donor;
+ $('flow').textContent='根核 · 出生步 0 · 无父核　最近供者 #'+source+' ('+(1184+source%512)+', '+(802+Math.floor(source/512))+') px　原址累计 α 为 0 步 '+p.alpha[0].toFixed(4)+'，60 步 '+p.alpha[1].toFixed(4)+'。表内是左眼原址读数，不随核中心移动。';
+ photo(p,0);photo(p,1);
+}
+function update(){
+ pending=false;const B=basis();
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===state));
+ for(const id of ['detail','eyes','local','sample'])$(id).hidden=!!state;
+ $('worldText').hidden=$('worldOpts').hidden=!state;
+ if(state){
+  colors=store.ramp;low=1500;high=3100;
+  world('l','ref',B);world('r',$('method').value,B);
+  $('lo').textContent='Z ≤ 1.5';$('hi').textContent='≥ 3.1 m';
+  $('hint').textContent='拖动同步旋转 · 滚轮缩放 · 相同色阶与取景 · 端点以外颜色饱和';
+ }else{
+  const group=store.groups[caseNo];
+  ({scene,span,offset}=group);colors=store.colors;[low,high]=group.lim.map(x=>x/1000);
+  $('lo').textContent='中心 Z　'+group.lim[0];$('hi').textContent=group.lim[1]+' mm';
+  const k=Math.min(1,Math.max(0,zoom-1));
+  let ctr=mv(B,offset.map((v,j)=>v*(1-k)+scene.nearest0[index].p[j]*k));
+  const fixedShape=$('solo').checked&&$('center').checked;
+  $('centerLabel').hidden=!$('solo').checked;
+  if($('solo').checked){
+   const a=scene.nearest0[index],b=scene.nearest60[index];
+   ctr=mv(B,a.p.map((v,j)=>(v+b.p[j])/2));
+   const r=Math.max(...[...a.LT,...b.LT].map(v=>Math.hypot(...v)));
+   span=1.7*((fixedShape?0:Math.hypot(...sub(a.p,b.p)))+2*r);
+  }
+  $('lTitle').textContent='最近场 · 初始 0 步';$('rTitle').textContent='最近场 · 训练 60 步';
+  paint('l','nearest0',B,fixedShape?mv(B,scene.nearest0[index].p):ctr);
+  paint('r','nearest60',B,fixedShape?mv(B,scene.nearest60[index].p):ctr);
+  $('hint').textContent=fixedShape?'单核各自居中 · 同比例 · 位置差已隐藏 · 取消居中可查看位移':'拖动同步旋转 · 滚轮缩放 · 点击选核 · 两侧均为 1σ 正交几何';
+  if(detail.last!==caseNo+'-'+index){detail();detail.last=caseNo+'-'+index;}
+ }
+ $('ramp').style.background='linear-gradient(to right,'+colors.map(a=>'rgb('+a.join(',')+')').join(',')+')';
+}
+function draw(){if(!pending){pending=true;requestAnimationFrame(update);}}
+function resize(f){zoom=Math.min(16,Math.max(.42,zoom*f));draw();}
+function choose(k){
+ caseNo=k;
+ [...$('sample').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===caseNo));
+ $('choice').replaceChildren();
+ store.groups[k].scene.nearest0.forEach((o,i)=>$('choice').add(new Option('#'+o.id+(i===0?' · 例核':''),i)));
+ index=0;$('solo').checked=false;reset();
+}
+store.sites.forEach((title,k)=>{
+ const b=document.createElement('button');b.textContent='ABCD'[k]+' '+title;b.onclick=()=>choose(k);$('sample').append(b);
+});
+for(let j=1;j<keys.length;j++)$('method').add(new Option(labels[j],keys[j]));
+$('method').value='nearest60';
+buttons.forEach((b,i)=>b.onclick=()=>{state=i;reset();if(state){az=.85;el=.22;}});
+$('choice').onchange=e=>{index=+e.target.value;draw();};
+$('axes').onchange=$('method').onchange=$('all').onchange=draw;
+$('center').onchange=$('solo').onchange=()=>{zoom=1;draw();};
+$('home').onclick=()=>{if(state){$('all').checked=false;buttons[1].click();}else{$('axes').checked=false;choose(caseNo);}};
+$('plus').onclick=()=>resize(1.32);$('minus').onclick=()=>resize(1/1.32);
+for(const c of [$('l'),$('r')]){
+ let start=null;
+ c.onpointerdown=e=>{start=[e.clientX,e.clientY,az,el];c.setPointerCapture(e.pointerId);};
+ c.onpointermove=e=>{
+  if(!start)return;
+  az=start[2]+.009*(e.clientX-start[0]);el=start[3]+.009*(e.clientY-start[1]);draw();
+ };
+ c.onpointerup=e=>{
+  if(!state&&start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<3){
+   const r=c.getBoundingClientRect(),k=c.owners[Math.floor((e.clientY-r.top)*600/r.height)*840+Math.floor((e.clientX-r.left)*840/r.width)];
+   if(k>=0){index=k;$('choice').value=k+'';draw();}
+  }
+  start=null;
+ };
+ c.onpointercancel=()=>start=null;
+ c.onwheel=e=>{e.preventDefault();resize(Math.exp(-e.deltaY*.001));};
+ c.onkeydown=e=>{
+  const step={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+  if(step){az+=.12*step[0];el+=.12*step[1];draw();e.preventDefault();}
+ };
+}
+for(const text of store.credit){const p=document.createElement('p');p.textContent=text;$('credit').append(p);}
+choose(1);
+</script></html>

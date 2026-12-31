@@ -42,6 +42,8 @@ def main():
     emit('audit.json',raw)
     if args.check:
         require((HERE/'audit.json').read_bytes()==raw,'audit differs')
+    from viewer395 import build
+    emit('observer.html',build(data))
     for name,content in products(data):
         emit(name,content)
 
