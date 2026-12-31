@@ -1,5 +1,12 @@
 # 实验与结果
 
+**固定照片开发回放**　在仓库根的 py312 环境中运行下列命令，输出目录须全新。公开表可复核汇总与判定，不能替代逐点计分。
+
+| 实验 | 复算入口 | 判读 |
+|---|---|---|
+| [E075 同像场配对](records/E075/) | `python tools/lunar.py reproduce E075 --out local/check75` | 训练形状通过保序中点比较，推翻主负预报，未胜过所有简单对手。[C080](claims/C080.json) · [验收](audits/E075/INTEGRATION.md) |
+| [E076 完整场重定位](records/E076/) | `python tools/lunar.py reproduce E076 --out local/check76` | 初期细节改善未兼顾主域，后续未稳定通过。[C081](claims/C081.json) · [验收](audits/E076/INTEGRATION.md) |
+
 **[E074 冻结场配对](records/E074/)** 使用 T11 A_30 固定双目开发对。联合判据未通过。可在仓库根用 py312 运行 `python tools/lunar.py reproduce E074 --out local/check74` 到全新目录，再用 `python tools/lunar.py report` 核对 [C079](claims/C079.json)。[接入验收](audits/E074/INTEGRATION.md) 说明如何从公开表重建判定，以及哪些逐点量需要原始材料。
 
 **[R230](reviews/R230/) 是 v0.13 之后的配对核验。** 只锁零跨轴平移，R229 中仍错的 36 例全部改为真面第一、全部拒判。整段参数上[误差比下界](reviews/R230/CERTIFICATE.md)为 0.520470，原门不超过 0.5。仅限已披露的合成条件。
