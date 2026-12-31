@@ -301,6 +301,15 @@ def replay(*, candidates_px, eligible, fallback_px, selected, outputs):
         changed = (actual != base) & ~(np.isnan(actual) & np.isnan(base))
         result[key] = dict(n=h*w, chosen=len(y), fallback=count(idx == -1),
                            changed=count(changed), missed=count(~np.isfinite(actual)))
+    ai = selected["field"]
+    for key in ARMS[2:]:
+        bi = selected[key]
+        both = (ai >= 0) & (bi >= 0)
+        result[key]["versus_field"] = dict(both_candidates=count(both),
+            different_index=count(both & (ai != bi)),
+            different_value=count(both & (outputs["field"] != outputs[key])),
+            field_only_fallback=count((ai < 0) & (bi >= 0)),
+            control_only_fallback=count((ai >= 0) & (bi < 0)), both_fallback=count((ai < 0) & (bi < 0)))
     return result
 
 
@@ -343,7 +352,17 @@ def compare(panel, outputs):
         add = tt & ~np.isfinite(other) & np.isfinite(chosen)
         lost = tt & np.isfinite(other) & ~np.isfinite(chosen)
         errors = abs(chosen[add]-panel.z[add])
-        transitions[name] = dict(newly_answered=count(add), lost=count(lost),
+        same = tt & np.isfinite(other) & np.isfinite(chosen)
+        ea, eb = abs(chosen[same]-panel.z[same]), abs(other[same]-panel.z[same])
+        da = abs(outputs["field"][same].astype(float)-panel.d[same])
+        db = abs(outputs[name][same].astype(float)-panel.d[same])
+        good_a, good_b = (ea <= 1.) & (da <= 1.), (eb <= 1.) & (db <= 1.)
+        transitions[name] = dict(both_answered=count(same), gained_fine=count(good_a & ~good_b),
+                                 lost_fine=count(~good_a & good_b), closer=count(ea < eb),
+                                 farther=count(ea > eb), equal=count(ea == eb),
+                                 fixed_gt1m=count((ea <= 1.) & (eb > 1.)),
+                                 introduced_gt1m=count((ea > 1.) & (eb <= 1.)),
+                                 newly_answered=count(add), lost=count(lost),
                                  new_gt1m=count(errors > 1.), new_mae_mm=mean(errors, 1000.),
                                  max_new_mm=float(errors.max()*1000) if errors.size else None)
         gates[name+"/new_holes"] = not np.any(lost)

@@ -8,6 +8,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import score359 as s
+from sampling359 import audit_samples
 import examples359 as ex
 
 
@@ -186,6 +187,52 @@ class Protocol(unittest.TestCase):
                     self.assertAlmostEqual(item["capped_mm"],1000*sum(charged)/len(seq))
 
 
+class Sampling(unittest.TestCase):
+    def test_exposure(self):
+        L,R = np.zeros((1,18)),np.zeros((1,18))
+        L[0,15:18] = [0., .5, 1.]
+        R[0,5:11] = [1., 0., .25, .5, 0., 1.]
+        valid = np.ones_like(L,bool)
+        g = {k: np.array([[0. if k=="zero" else -1.,0.]]) for k in s.ARMS if k!="zer"}
+        taps = {k: np.array([[[0.,0.],[.5,.5],[1.,1.]]]) for k in g}
+        taps["zero"] = np.array([[[0.,.25],[.5,.5],[1.,0.]]])
+        kw = dict(left=L,right=R,valid_left=valid,valid_right=valid.copy(),
+                  centers_xy=np.array([[16,0]]), offsets_xy=np.array([[-1,0],[0,0],[1,0]]),
+                  d_px=np.array([8.]), gradients=g, samples=taps)
+        self.assertEqual(audit_samples(**kw)["common_taps"],3)
+        kw["valid_right"][0,10]=False
+        for k in ("field","depth","ablation"):
+            taps[k][0,2]=np.nan
+        row=audit_samples(**kw,policy="native")
+        self.assertEqual((row["common_taps"],row["unequal_native_taps"]),(2,1))
+        with self.assertRaises(ValueError):
+            audit_samples(**kw)
+        taps["zero"][0,2]=np.nan
+        self.assertEqual(audit_samples(**kw)["common_taps"],2)
+        taps["field"][0,0,1]=.01
+        with self.assertRaises(ValueError):
+            audit_samples(**kw)
+
+    def test_positive_taps(self):
+        im=np.array([[0.,.5,1.]])
+        valid=np.ones_like(im,bool)
+        g={k:np.zeros((1,2)) for k in s.ARMS if k!="zer"}
+        a=np.array([[[1.,.25]]])
+        kw=dict(left=im,right=im,valid_left=valid.copy(),valid_right=valid,
+                centers_xy=np.array([[2,0]]),offsets_xy=np.array([[0,0]]),
+                d_px=np.array([1.5]),gradients=g,samples={k:a for k in g})
+        self.assertEqual(audit_samples(**kw)["common_taps"],1)
+        valid[0,0]=False
+        with self.assertRaises(ValueError):
+            audit_samples(**kw)
+        kw["d_px"][0]=1.
+        a[0,0,1]=.5
+        self.assertEqual(audit_samples(**kw)["common_taps"],1)
+        kw["d_px"][0]=3.
+        a[:]=np.nan
+        self.assertEqual(audit_samples(**kw)["no_shared_tap_rows"],1)
+
+
 class Critique(unittest.TestCase):
     def test_examples(self):
         v = ex.rounded(ex.make())
@@ -237,6 +284,7 @@ class Critique(unittest.TestCase):
         row=s.replay(**pack)
         self.assertEqual(row["field"]["changed"],5)
         self.assertEqual(row["zero"]["missed"],1)
+        self.assertEqual(row["zero"]["versus_field"]["control_only_fallback"],5)
         for group,key,pos,val in (
                 ("selected","field",(0,0),-2), ("selected","field",(0,0),1),
                 ("outputs","field",(0,1),np.nextafter(11.,12.)),
@@ -294,6 +342,7 @@ class Critique(unittest.TestCase):
         b=np.full_like(ref,10.)
         r=assess(ref,ref,b)
         self.assertEqual(r["screen"],"conditional_gain")
+        self.assertEqual(r["transitions_tt"]["zer"]["closer"],1)
         self.assertEqual(assess(ref,ref,b,bound=None)["screen"],"nominal_only")
         self.assertEqual(assess(ref,ref,b,bound=.1)["screen"],"noise_unresolved")
         self.assertEqual(assess(ref,b,b)["screen"],"fail")
