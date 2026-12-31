@@ -158,6 +158,7 @@ def decide(items):
 
 def classify(scene, mode="joint", **limits):
     """Return complete evidence for all actions, even after an admissible keep."""
+    scene.unchanged()
     members = []
     for i in range(-1, len(scene.case["options"])):
         group = []
@@ -175,6 +176,7 @@ def classify(scene, mode="joint", **limits):
 
 def validate_report(scene, report, external=None):
     """Revalidate every certificate without making any optimisation call."""
+    scene.unchanged()
     mode = report["mode"]
     members = report["members"]
     check(len(members) == len(scene.case["options"])+1, "incomplete menu")
@@ -187,9 +189,10 @@ def validate_report(scene, report, external=None):
 
 
 def field(scene, report):
-    """Build a field.py compatible initializer only for decisive shared-colour results."""
+    """Build a field.py compatible initializer only for decisive full joint reports."""
+    check(report["mode"] == "joint" and report["index"] is not None, "no joint write")
+    scene = Scene(scene.unchanged())
     validate_report(scene, report)
-    check(report["mode"] != "separate" and report["index"] is not None, "no shared write")
     c, k = scene.case, report["index"]
     rows = list(c["old"])
     choice = next(t for t in report["members"][k+1] if t["status"] == "feasible")

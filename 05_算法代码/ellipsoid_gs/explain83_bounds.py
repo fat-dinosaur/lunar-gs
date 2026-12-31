@@ -2,6 +2,7 @@
 
 All parsed binary64 numbers denote exact dyadics. No inference from a solver status.
 """
+from copy import deepcopy
 from fractions import Fraction as Q
 from math import isfinite
 from functools import lru_cache
@@ -116,7 +117,9 @@ def combine(rows, profiles, bg, alpha):
 
 class Scene:
     def __init__(self, case):
-        self.case = case
+        self._source = case
+        self.case = case = deepcopy(case)
+        self._saved = deepcopy(case)
         self.eye = [int(p[0]) for p in case["pixels"]]
         check(set(self.eye) == {0, 1} and len(case["image"]) == len(self.eye), "stereo rows")
         self.obs = list(map(grid, case["image"]))
@@ -131,6 +134,11 @@ class Scene:
         check(0 <= lo <= hi <= 1, "opacity")
         self.old = [footprint(case["cam"], row, case["pixels"]) for row in case["old"]]
         self.cache = {}
+
+    def unchanged(self):
+        # The public input contract is plain JSON numbers, lists and dictionaries.
+        check(self._saved == self.case and self.case == self._source, "scene mutated")
+        return self.case
 
     def matrices(self, index):
         if index not in self.cache:

@@ -96,6 +96,38 @@ class Checks(unittest.TestCase):
         with self.assertRaises(ValueError):
             p.verify(dict(status="feasible", a=0., x=[.4]))
 
+    def test_no_stale_or_restricted_write(self):
+        case = ray_fixture(.0001, [.15, .2])
+        scene = alg.Scene(case)
+        r = alg.classify(scene)
+        self.assertEqual(r["label"], "keep")
+        alg.field(scene, r)
+        with self.assertRaises(ValueError):
+            alg.field(scene, alg.classify(scene, "fixed"))
+        case["bg"] = .9
+        with self.assertRaises(ValueError):
+            alg.field(scene, r)
+        with self.assertRaises(ValueError):
+            alg.validate_report(scene, r)
+
+    def test_posthoc_eye_contrast(self):
+        # Designed after opening the panel. Not part of the blind predictions.
+        case = ray_fixture(1e-6, [.4, .25])
+        case["interval"] = [.25, .75]
+        old = case["old"][0]
+        old.update(xyz=[.5, 0., 2.], alpha=.8, gray=.4,
+                   scale=[math.sqrt(.25/(-2*math.log(.625))-.0025), .5, .2])
+        target = dict(xyz=[0., 0., 1.], scale=[math.sqrt(1/(2*math.log(4))-.01), .2, .1],
+                      quat=[1., 0., 0., 0.])
+        case["options"] = [target, dict(target, xyz=[.5, 0., 1.])]
+        scene = alg.Scene(case)
+        main, independent = (alg.classify(scene, m) for m in ("joint", "separate"))
+        for report in (main, independent):
+            alg.validate_report(scene, report, verify)
+        self.assertEqual((main["label"], main["index"]), ("insert", 0))
+        self.assertEqual(independent["label"], "keep")
+        verify(case, 0, [[0., 1.]]*2, False, dict(status="feasible", a=.5, x=[.4, .6]))
+
     def test_exp(self):
         with localcontext() as ctx:
             ctx.prec = 100
