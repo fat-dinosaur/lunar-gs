@@ -4,7 +4,7 @@
 
 ## 运行顺序
 
-在树根用原 py312、CPU 单线程。`$py` 指定 conda。`$img` 是 E074 的 A_30 输入包，`$zer` 是 E073 zer 原训练输出根，`$prev` 是 E074 原锁目录，`$orbit` 是 R368 五个子目录的父目录，`$run` 是 E075 整包目录。以实际授权范围为准，以下不需任何扫描、评分域、标注或历史深度参考。首次生成不得使用已有目录。常规核验只需运行后四行中的只读入口。
+在树根用原 py312、CPU 单线程。`$py` 指定 conda。`$img` 是 E074 的 A_30 输入包，`$zer` 是 E073 zer 原训练输出根，`$prev` 是 E074 原锁目录，`$orbit` 是 R368 五个子目录的父目录，`$run` 是 E075 整包目录。以实际授权范围为准，以下不需任何扫描、评分域、标注或历史深度参考。首次生成不得使用已有目录。常规核验只需运行相应的只读入口。
 
 ```powershell
 $env:PYTHONNOUSERSITE='1'
@@ -19,10 +19,11 @@ $r='06_实验与结果/reviews/R372'
 & $py run --no-capture-output -n py312 python -B -X utf8 $c verify $run
 & $py run --no-capture-output -n py312 python -B -X utf8 "$r/check_lock.py" $img $run
 & $py run --no-capture-output -n py312 python -B -X utf8 $c replay $img $zer $prev $orbit $run
+& $py run --no-capture-output -n py312 python -B -X utf8 "$r/crosscheck.py" $run
 & $py run --no-capture-output -n py312 python -B -X utf8 "$r/rows.py"
 ```
 
-- `verify` 比对仓库和本机总锁、文件清单、当前代码、三个旧臂的原始哈希，重读整图重算所有对照和预测一。`check_lock.py` 不导入预测实现，按公开锁只读全体本地密集输出与原始照片，独立按各槽实测分决定第四查、提名、收费、顺序、赢家、后备，重算 256 个无标签抽选地址的所有可用槽。`replay` 只读，从指定上游重算共同库、改形状、两眼重放和各臂完整推断，比较逐包字节及摘要，耗时和峰值不参与相等检查。`rows.py` 只用公开总锁复算轻表。这些是预测端自检，不代替另一组验收。
+- `verify` 比对仓库和本机总锁、文件清单、当前代码、三个旧臂的原始哈希，重读整图重算所有对照和预测一。`check_lock.py` 不导入预测实现，按公开锁只读全体本地密集输出与原始照片，独立按各槽实测分决定第四查、提名、收费、顺序、赢家、后备，重算 256 个无标签抽选地址的所有可用槽。`replay` 只读，从指定上游重算共同库、改形状、两眼重放和各臂完整推断，比较逐包字节及摘要，耗时和峰值不参与相等检查。`rows.py` 只用公开总锁复算轻表。`crosscheck.py` 按锁重读统计六乘六转移矩阵，−1 表示有支撑却未选中槽，另核 strict、admit 和 endpoints 的前三查及前两者的第四查相同。这些是预测端自检，不代替另一组验收。
 - `config.code` 的键相对仓库；`inputs` 依次绑定 photo、E073 训练场及相机和视图、E074 原锁及引用的文件、R368 原有逐臂工件。R368 原记录只签字段包和斜率包，actions 由已锁更新器从 E073 生成并在内存打包，散列吻合后才读取，再逐数组复核。五套上游不在本包重复保存。`median/{final,actions,lift}.npz` 是新增实体、每核动作、两种 lift。几何检查见 `geometry.json` 和公开总锁 `geometry`。
 - `files` 的 SHA-256 键相对本次密集输出目录，排除总锁本身。验收前先确认本地 `predictions.json` 与公开文件字节一致，确认没有删改。严禁将评分产物写入原包或根据评分重选方法。首批与全回放的环境身份由总锁和旧 E074 代码绑定。不要在别处打开旧评分输入。
 
