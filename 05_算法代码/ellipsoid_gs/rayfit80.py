@@ -470,3 +470,70 @@ def separate(cam, obs):
                 chi=chi, raw=raw, sd=sd, z=z, zcorr=zcorr, gate1=bool(gate1), gate2=bool(gate2),
                 chi_max=max(per_view), back=back/(len(obs.y)*len(w)), clipped=bool(clipped),
                 gate3=bool(gate3), center=bool(gate1 and clear), depth=bool(gate3 and clear))
+
+
+def pack(cam, fit, status, order=2):
+    """Serialize one consistent *candidate*. No claim that albedo is measured.
+
+    alpha=1 fixes a scale convention. gray stores a common reference peak.
+    Each eye separately retains its fitted background and peak gain, so the
+    two affine appearance estimates can be reconstructed without a truth file.
+    """
+    from io import BytesIO
+    light = np.asarray(fit["light"])
+    peak = light.sum(axis=1)
+    if not np.all(light[:, 1] > 0) or not np.all(np.isfinite(peak)) or min(peak) <= 0:
+        raise ValueError("invalid contrast")
+    gray = float(np.clip(peak.mean(), 1e-8, 1.))
+    state = one_state(fit["xyz"], fit["cov"], 1., gray)
+    stream = BytesIO()
+    np.savez(stream, **state, bg=light[:, 0], gain=peak/gray, status=np.array(status),
+             f=np.array(cam.f), baseline=np.array(cam.baseline), nodes=np.array(order))
+    return stream.getvalue()
+
+
+def unpack(payload):
+    """Read standard field keys via field.read, appearance convention separately."""
+    from io import BytesIO
+    state = field.read(BytesIO(payload))
+    if len(state["id"]) != 1:
+        raise ValueError("one ellipsoid per isolated patch")
+    with np.load(BytesIO(payload), allow_pickle=False) as raw:
+        camera = Camera(float(raw["f"]), float(raw["baseline"]))
+        bg = raw["bg"]
+        light = np.stack((bg, state["alpha"][0]*(raw["gain"]*state["gray"][0]-bg)), axis=1)
+        return camera, state, light, str(raw["status"]), int(raw["nodes"])
+
+
+def reread(payload, obs):
+    """Render using the reloaded physical peak even for a tangent fallback."""
+    cam, state, light, status, order = unpack(payload)
+    cov = field.covariance(state["quat"], state["scale"])[0]
+    offsets, weights = quadrature(order)
+    photo = np.zeros_like(obs.y, dtype=float)
+    for offset, w in zip(offsets, weights):
+        photo += w*ray_value(cam, state["xyz"][0], cov, obs.pixel+offset, obs.eye)
+    coeff = light[obs.eye.astype(int)]
+    return state, status, coeff[:, 0]+coeff[:, 1]*photo
+
+
+def choose(obs, full, fixed, tangent):
+    """Conditional whole-field choice. Keep the prior explicitly labelled."""
+    gain = ((fixed["chi"]*(len(obs.y)-12))-(full["chi"]*(len(obs.y)-13)))
+    gates = all(full[q] for q in ("center", "slope", "match", "depth"))
+    if gates and gain > 9 and fixed["converged"]:
+        return full, "MEASURED_CANDIDATE"
+    return tangent, "TANGENT_PRIOR"
+
+
+def reconstruct(cam, obs):
+    """Initialization from calibrated, isolated, equally sized patches only."""
+    full = estimate(cam, obs, "ray")
+    fixed = estimate(cam, obs, "thin")
+    tangent = estimate(cam, obs, "ewa")
+    fit, status = choose(obs, full, fixed, tangent)
+    payload = pack(cam, fit, status)
+    state, tag, photo = reread(payload, obs)
+    if tag != status or not np.isfinite(photo).all():
+        raise ArithmeticError("reload failure")
+    return payload, state, photo
