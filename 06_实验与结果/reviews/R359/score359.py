@@ -120,7 +120,17 @@ def detail_pair(candidate, control, target, bound_m):
     a, b = capped(candidate, target), capped(control, target)
     gain = mean(b-a, 1000.)
     valid = np.isfinite(candidate)
+    other_ok = np.isfinite(control)
+    shared = valid & other_ok
+    added, lost = valid & ~other_ok, ~valid & other_ok
+    # Charge zero improvement to unmatched responses in this *additional* attribution diagnostic.
+    paired = np.where(shared, b-a, 0.)
     result = dict(n=int(target.size), answered=count(valid), missing=count(~valid),
+                  both_answered=count(shared), newly_answered=count(added), lost=count(lost),
+                  both_missing=count(~valid & ~other_ok), paired_gain_mm=mean(paired, 1000.),
+                  added_gain_mm=mean(np.where(added, b-a, 0.), 1000.),
+                  lost_gain_mm=mean(np.where(lost, b-a, 0.), 1000.),
+                  paired_lower_mm=None,
                   capped_mm=mean(a, 1000.), control_mm=mean(b, 1000.), gain_mm=gain,
                   ref_abs_mm=mean(abs(target), 1000.),
                   pred_abs_answered_mm=mean(abs(candidate[valid]), 1000.),
@@ -138,7 +148,9 @@ def detail_pair(candidate, control, target, bound_m):
         rad = 2.*bound_m
         certain = abs(target) > rad
         same = np.sign(candidate) == np.sign(target)
-        result.update(lower_gain_mm=mean(lower_gain(candidate, control, target, rad), 1000.),
+        lower = lower_gain(candidate, control, target, rad)
+        result.update(lower_gain_mm=mean(lower, 1000.),
+                      paired_lower_mm=mean(np.where(shared, lower, 0.), 1000.),
                       sign_resolved=count(certain), sign_kept=count(certain & valid & same))
     return result
 
@@ -167,6 +179,7 @@ class Panel:
         s = np.isfinite(old) & (old > 0)
         require(np.array_equal(s[use], np.isfinite(base[use])), "nonrepresentable original depth")
         main = tt & s
+        self.old_z = base
         self.old_error = abs(base-self.z)
         fine = main & (self.old_error <= 1.) & (abs(old-self.d) <= 1.)
         coarse = main & (self.old_error > 1.)
@@ -215,8 +228,10 @@ class Panel:
     def detail(self, z, control=None):
         """Internal Z arrays must encode invalids as NaN. No reference-selected feature peaks."""
         rows = {}
-        totals = dict(n=0, answered=0, missing=0)
-        sums = dict(capped_mm=0., control_mm=0., gain_mm=0., lower_gain_mm=0.)
+        totals = dict(n=0, answered=0, missing=0, both_answered=0, newly_answered=0, lost=0,
+                      both_missing=0)
+        sums = dict(capped_mm=0., control_mm=0., gain_mm=0., lower_gain_mm=0.,
+                    paired_gain_mm=0., paired_lower_mm=0., added_gain_mm=0., lost_gain_mm=0.)
         touched = np.zeros(self.shape, bool)
         for name, spec in STENCILS.items():
             ix = indices(self.masks["tt"], spec)
@@ -234,7 +249,7 @@ class Panel:
         n = totals["n"]
         totals.update({k: val/n if n else None for k, val in sums.items()})
         if self.bound is None:
-            totals["lower_gain_mm"] = None
+            totals["lower_gain_mm"] = totals["paired_lower_mm"] = None
         totals["untouched_tt"] = count(self.masks["tt"] & ~touched)
         rows["pooled"] = totals
         return rows
@@ -245,6 +260,7 @@ class Panel:
             ans = {k: self._points(d, z, k) for k in self.masks}
             ans["x4"] = {k: edge4(z, self.z, self.masks[k]) for k in ("main", "fine", "tt", "outside")}
             ans["detail_vs_flat"] = self.detail(z)
+        ans["old_x4f"] = edge4(self.old_z, self.z, self.masks["fine"])
         ans.update(pooled_e073=self.pooled, bound_m=self.bound,
                    support="half" if half else "positive" if alpha is not None else "disparity")
         return ans
@@ -261,10 +277,12 @@ def replay(*, candidates_px, eligible, fallback_px, selected, outputs):
     require(type(candidates_px) is np.ndarray and candidates_px.ndim == 3
             and min(candidates_px.shape) > 0, "candidates K,H,W")
     k, h, w = candidates_px.shape
-    bank = array(candidates_px, (k, h, w), "bank")
+    bank = candidates_px
+    require(bank.dtype.kind == "f" and bank.dtype.itemsize <= 8, "floating candidate bank")
     allowed = array(eligible, bank.shape, "eligible", True)
     base = array(fallback_px, (h, w), "fallback")
-    require(not np.any(allowed & (~np.isfinite(bank) | (bank <= 0))), "invalid candidate")
+    for plane, valid in zip(bank, allowed):
+        require(not np.any(valid & (~np.isfinite(plane) | (plane <= 0))), "invalid candidate")
     require(not np.any(~np.isnan(base) & (~np.isfinite(base) | (base <= 0))), "use NaN for missing fallback")
     zer = array(outputs["zer"], base.shape, "zer")
     require(np.array_equal(zer, base, equal_nan=True), "different fallback")
@@ -286,6 +304,21 @@ def replay(*, candidates_px, eligible, fallback_px, selected, outputs):
     return result
 
 
+def point_margin(chosen, other, ref, mask, bound_m):
+    """Separate sensitivity check, not a claim about unobserved support or failure counts."""
+    out = dict(capped_lower_mm=None, complete_lower_mm=None)
+    if bound_m is None or not mask.any():
+        return out
+    a, b, t = chosen[mask], other[mask], ref[mask]
+    out["capped_lower_mm"] = mean(lower_gain(a, b, t, bound_m), 1000.)
+    if (np.isfinite(a) & np.isfinite(b)).all():
+        # The difference of two uncapped absolute losses is monotone in the reference.
+        lo, hi = t-bound_m, t+bound_m
+        out["complete_lower_mm"] = mean(np.minimum(abs(b-lo)-abs(a-lo),
+                                                   abs(b-hi)-abs(a-hi)), 1000.)
+    return out
+
+
 def compare(panel, outputs):
     """Proposed development screen on already sealed valid disparities (NaN where unanswered).
 
@@ -296,7 +329,7 @@ def compare(panel, outputs):
     field = measured["field"]
     _, chosen = panel.read(outputs["field"])
     tt = panel.masks["tt"]
-    gates = {}
+    gates, transitions, margins = {}, {}, {}
     detail = {"flat": field["detail_vs_flat"]}
     if not field["main"]["n"] or not field["fine"]["n"] or not field["x4"]["fine"]["n"]:
         gates["support"] = False
@@ -305,7 +338,16 @@ def compare(panel, outputs):
         row = measured[name]
         _, other = panel.read(outputs[name])
         detail[name] = panel.detail(chosen, other)
-        gates[name+"/new_holes"] = not np.any(tt & np.isfinite(other) & ~np.isfinite(chosen))
+        margins[name] = {k: point_margin(chosen, other, panel.z, panel.masks[k], panel.bound)
+                         for k in ("main", "tt", "fine")}
+        add = tt & ~np.isfinite(other) & np.isfinite(chosen)
+        lost = tt & np.isfinite(other) & ~np.isfinite(chosen)
+        errors = abs(chosen[add]-panel.z[add])
+        transitions[name] = dict(newly_answered=count(add), lost=count(lost),
+                                 new_gt1m=count(errors > 1.), new_mae_mm=mean(errors, 1000.),
+                                 max_new_mm=float(errors.max()*1000) if errors.size else None)
+        gates[name+"/new_holes"] = not np.any(lost)
+        gates[name+"/unsafe_fill"] = not np.any(errors > 1.)
         for group in ("tt", "main", "fine", "x4f"):
             a, b = ((field["x4"]["fine"], row["x4"]["fine"]) if group == "x4f"
                     else (field[group], row[group]))
@@ -315,12 +357,33 @@ def compare(panel, outputs):
         gates[name+"/kept"] = field["fine"]["fine_hits"] >= row["fine"]["fine_hits"]
         ma, mb = (v["main"]["complete_mae_mm"] for v in (field, row))
         gates[name+"/full"] = ma is not None and (mb is None or ma <= mb + EPS_MM)
+        ta, tb = (v["tt"]["complete_mae_mm"] for v in (field, row))
+        gates[name+"/full_tt"] = tb is None or (ta is not None and ta <= tb + EPS_MM)
     for name, report in detail.items():
         r = report["pooled"]
         gates[name+"/contrast"] = r["gain_mm"] is not None and r["gain_mm"] > EPS_MM
+        gates[name+"/paired"] = r["paired_gain_mm"] is not None and r["paired_gain_mm"] > EPS_MM
     failed = [k for k, passed in gates.items() if not passed]
-    weak = None if panel.bound is None else [name for name, items in detail.items()
-            if items["pooled"]["lower_gain_mm"] is None or items["pooled"]["lower_gain_mm"] <= EPS_MM]
+    weak = None if panel.bound is None else [
+        name for name, items in detail.items() if any(
+            items["pooled"][k] is None or items["pooled"][k] <= EPS_MM
+            for k in ("lower_gain_mm", "paired_lower_mm"))]
     state = ("fail" if failed else "nominal_only" if weak is None else
              "noise_unresolved" if weak else "conditional_gain")
-    return dict(screen=state, failed=failed, unresolved=weak, scores=measured, paired_detail=detail)
+    # Legacy SGBM selects the historical fine subset. It is not the frozen zer arm.
+    old = field["old_x4f"]["complete_mae_mm"]
+    now = field["x4"]["fine"]["complete_mae_mm"]
+    preserve = dict(old_fine_mean=field["fine"]["mean_protected"],
+                    old_x4f=bool(old is not None and now is not None and now <= old + EPS_MM),
+                    old_fine_all=bool(field["fine"]["n"] and not field["fine"]["fine_lost_or_missed"]))
+    risks = [k+"/"+sub+"/"+metric for k, checks in margins.items() for sub, pair in checks.items()
+             for metric, delta in pair.items() if delta is not None and delta < -EPS_MM]
+    joint = state
+    if state == "conditional_gain":
+        if not all(preserve.values()):
+            joint = "legacy_not_preserved"
+        elif risks:
+            joint = "point_risk"
+    return dict(screen=joint, selection_screen=state, preservation=preserve,
+                failed=failed, unresolved=weak, scores=measured, paired_detail=detail,
+                transitions_tt=transitions, point_margins=margins, point_risks=risks)
