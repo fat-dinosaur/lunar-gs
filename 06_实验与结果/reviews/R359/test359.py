@@ -1,4 +1,5 @@
 """Synthetic tests only. Run with -I -B. Never import a loader or scorer from the project."""
+from fractions import Fraction
 import json
 from pathlib import Path
 import sys
@@ -65,6 +66,11 @@ class Protocol(unittest.TestCase):
         self.assertEqual(row["capped_mm"], 1000.)
         self.assertEqual(row["fine_hits"], 1)
         self.assertAlmostEqual(row["bias_mm"], 1000.*(-1.+1.-1.5+12/9-3+3)/5)
+        # Historical binary64 comparison and exact ratio disagree at this machine boundary.
+        almost = 69.47970399336606
+        self.assertGreater(Fraction(s.FB_T11)/Fraction(almost), 9)
+        row = s.score(np.array([[almost]]), **args([[8.]], fb=s.FB_T11))
+        self.assertEqual(row["main"]["gt1_answered"], 0)
 
     def test_alpha_and_half(self):
         a = np.array([[.01, .50, 1., 1.01, np.nan, 0., -.1]])
