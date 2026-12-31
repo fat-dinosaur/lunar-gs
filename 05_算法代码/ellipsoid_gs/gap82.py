@@ -298,15 +298,18 @@ def _opacity(score):
     return np.clip(.55+.825*(score-.60), .55, .88)
 
 
-def _resolve(pair, data, peaks, reverse, hide=True, shadow=None):
+def _resolve(pair, data, peaks, reverse, hide=True, shadow=None, strict=False):
     _, y, x, _, v, u, dx, dy, weights = data
     d, m, k, value = peaks
     g = SLOPES[k]
     hh, ww = pair.left.shape
     back = np.rint(x-d[:, 0]).astype(int)
-    lr = ((back >= 0) & (abs(reverse[y, np.clip(back, 0, ww-1)]-d[:, 0]) <= 1.))
+    lr = ((back >= 0) & (reverse[y, np.clip(back, 0, ww-1)] > 0)
+          & (abs(reverse[y, np.clip(back, 0, ww-1)]-d[:, 0]) <= 1.))
     old_ok = lr & (abs(pair.old[y, x]-d[:, 0]) <= 1.2) & (value[:, 0] >= .68)
     secure = lr & (((value[:, 0] >= .72) & (value[:, 0]-value[:, 1] >= .12)) | old_ok)
+    if strict or shadow is not None:
+        secure = lr & (value[:, 0] >= .72) & (value[:, 0]-value[:, 1] >= .12)
     fg = np.full((hh, ww), -np.inf)
     power = np.zeros((hh, ww))
     quality = np.full_like(value, -2.)
@@ -464,17 +467,23 @@ class Shadow:
     A bin lists all ellipses which could cover any subpixel in its interval.
     No sample interpolation or previously generated scene data are needed.
     """
-    def __init__(self, shape, x, y, d, g, a, alpha, band):
+    def __init__(self, shape, x, y, d, g, a, alpha, band, screen=False):
         self.h, self.w = shape
         self.d = d
         self.opacity = -np.log1p(-alpha)
-        warp = np.broadcast_to(np.eye(2), (len(d), 2, 2)).copy()
-        warp[:, 0, :] -= g
-        cov = warp @ a @ warp.transpose(0, 2, 1)
-        cov[:, 0, 0] += band**2
-        sy2 = cov[:, 1, 1]
-        k = cov[:, 0, 1]/sy2
-        cond = np.linalg.det(cov)/sy2
+        if screen:
+            sy2 = a[:, 1, 1]
+            k = (1.-g[:, 0])*a[:, 0, 1]/sy2-g[:, 1]
+            var = a[:, 0, 0]-a[:, 0, 1]**2/sy2
+            cond = var*((1.-g[:, 0])/.995)**2
+        else:
+            warp = np.broadcast_to(np.eye(2), (len(d), 2, 2)).copy()
+            warp[:, 0, :] -= g
+            cov = warp @ a @ warp.transpose(0, 2, 1)
+            cov[:, 0, 0] += band**2
+            sy2 = cov[:, 1, 1]
+            k = cov[:, 0, 1]/sy2
+            cond = np.linalg.det(cov)/sy2
         self.layers = []
         for dy in range(-4, 5):
             ids = np.flatnonzero((dy*dy <= 9*sy2) & (y+dy >= 0) & (y+dy < self.h))
@@ -525,7 +534,7 @@ class Shadow:
         return value.reshape(u.shape)
 
 
-def _new_shadow(pair, data, peaks, rev, plane=False):
+def _new_shadow(pair, data, peaks, rev, plane=False, screen=False):
     _, y, x, *_ = data
     d, _, k, values = peaks
     first = d[:, 0]
@@ -539,7 +548,7 @@ def _new_shadow(pair, data, peaks, rev, plane=False):
     free = ~pair.known[y[take], x[take]]
     a[free] = _shrink(pair, y[ids], x[ids], first[ids], a[free], alpha[free])
     return Shadow(pair.left.shape, x[take], y[take], first[take], g, a, alpha,
-                  _band(a, g)*float(not plane))
+                  _band(a, g)*float(not plane), screen=screen)
 
 
 def _compact(pair, xmap, cut=True, wide=False):
@@ -577,6 +586,11 @@ def _second(pair, data, peaks, rev):
             output["v2small"] = _compact(pair, selected, cut=False)
             output["v2wide"] = _compact(pair, selected, cut=False, wide=True)
         worlds.append((selected, shade))
+    worlds.append((_vote(pair, data, peaks, _resolve(pair, data, peaks, rev,
+                                                     hide=False, strict=True)), None))
+    simpler = _new_shadow(pair, data, peaks, rev, screen=True)
+    simple_score = _resolve(pair, data, peaks, rev, shadow=simpler)
+    worlds.append((_vote(pair, data, peaks, simple_score), simpler))
     return output, worlds
 
 
@@ -751,14 +765,15 @@ def candidates(pair, matcher):
         out[name] = _pack(pair, d)
     out["classic"] = _pack(pair, first)
     out["classic"]["quality"] = quality
-    out["classic_free"] = _pack(pair, np.where(pair.known, pair.old, raw))
+    out["classic_free"] = _pack(pair, np.where(pair.known, pair.old, raw), _flat_gradient(raw))
     out["classic_cut"] = _pack(pair, np.where(accept, first, np.nan))
     original, choices = vab(pair, True)
     out.update(original)
     surf, shade = choices[0]
     main = group(pair, first, raw, score, surf, shade)
     out["group"] = main
-    out["group_open"] = group(pair, first, raw, score, surf, None)
+    out["group_open"] = group(pair, first, raw, score, *choices[2])
+    out["group_screen"] = group(pair, first, raw, score, *choices[3])
     out["group_plane"] = group(pair, first, raw, score, *choices[1])
     out["group_local"] = group(pair, first, raw, score, surf, shade, use_group=False)
     out["pin"] = _pack(pair, main["d"], main["slope"], main["widths"])
