@@ -75,6 +75,8 @@ def cases():
         pair = make([[94, 28], [u, 28]], [2., 2.01], .16)
         jump = np.array([.08, 0.])
         yield name, (pair, jump, np.ones(2), jump.copy(), {})
+    high = make([[94, 28], [128, 28]], [2., 2.01], .7)
+    yield "disjoint_visible", (high, jump, np.ones(2), jump.copy(), {})
     hidden = make([[90, 28], [90, 28], [120, 28], [144, 16], [-20, 10]],
                   [2., 2.04, 2., 2., 2.], [.99, .6, .65, .65, .65],
                   [5., 1., 2., 2., 2.])

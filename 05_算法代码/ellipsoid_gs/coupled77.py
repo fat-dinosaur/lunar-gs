@@ -14,7 +14,7 @@ else:
     from coupled77_linear import system
     from coupled77_solver import solve
 
-MODES = ("hold", "independent", "smooth", "global", "order", "envelope", "sheet")
+MODES = ("hold", "independent", "smooth", "global", "order", "envelope", "sheet", "replay")
 GUARDED = ("global", "order", "envelope", "sheet")
 EPS = 1.e-8
 
@@ -66,6 +66,10 @@ def _visible(pair):
     return np.minimum(pair[0]["visibility"], pair[1]["visibility"]) >= .5
 
 
+def _finite(frames):
+    return all(np.isfinite(a).all() for view in frames for a in view.values())
+
+
 def _maxabs(x):
     return float(np.max(np.abs(x), initial=0.))
 
@@ -88,6 +92,8 @@ def _hessian_max(domain, vector):
 def _evaluate(rig, original, model, before, moved, planned, mode, tau, cap):
     """以重载态独立渲染，坏情形交上层缩步，不从旧权合成新结果。"""
     after = r76.views(rig, moved)
+    if not _finite(after):
+        return {}, ["nonfinite_render"], after
     now = system(rig, moved)
     init, G = r76.project(rig, original)
     final, G1 = r76.project(rig, moved)
@@ -112,6 +118,9 @@ def _evaluate(rig, original, model, before, moved, planned, mode, tau, cap):
     drift_rows = now.A-current
     tv = .5*np.asarray(abs(drift_rows).sum(axis=1)).ravel()
     error = tv*np.ptp(now.z)
+    midpoint = .5*(now.z.max()+now.z.min())
+    error += abs(midpoint)*abs(np.asarray(drift_rows.sum(axis=1)).ravel())
+    error = np.maximum(error, abs(drift_rows @ now.z))
     # 补上两次实际光栅与稀疏矩阵累加的数值差。
     error += abs(new_z-now.A @ now.z)+abs(old_z-model.A @ model.z)
     margin = error[p]+error[q]
@@ -122,7 +131,7 @@ def _evaluate(rig, original, model, before, moved, planned, mode, tau, cap):
     reversed_order = ((now.z[i] > now.z[j]) |
                       ((now.z[i] == now.z[j]) & (now.ids[i] > now.ids[j])))
     perm = lambda f: np.lexsort((f.ids, f.z))
-    lost = pix & ~now.domain.ravel()
+    lost = pix & (~now.domain.ravel() | (after[0]["alpha"].ravel() < .2))
     old_vis, new_vis = _visible(before), _visible(after)
     vis_failed = (abs(planned) > 0) & ~new_vis
     report = dict(
@@ -144,7 +153,7 @@ def _evaluate(rig, original, model, before, moved, planned, mode, tau, cap):
     if vis_failed.any():
         failure.append("visibility")
     if (xy > EPS or drift > EPS or _maxabs(x-planned) > EPS or _maxabs(x) > cap+EPS
-            or not np.isfinite([drift, xy, observed, certified]).all()):
+            or not np.isfinite(list(report.values())).all()):
         failure.append("geometry")
     if np.any((moved["scale"] < np.float32(np.exp(-11))) |
               (moved["scale"] > np.float32(np.exp(-1.5)))):
@@ -152,10 +161,13 @@ def _evaluate(rig, original, model, before, moved, planned, mode, tau, cap):
     if mode in ("global", "order") and (reversed_order.any() or
             (mode == "global" and report["global_order_changed"])):
         failure.append("order")
+    if mode == "replay" and (observed > tau+EPS or second > 2*tau+EPS):
+        failure.append("measured_budget")
     if mode in GUARDED:
         if max(observed, certified) > tau+EPS or second > 2*tau+EPS:
             failure.append("budget")
-        if (report["identity_error_m"] > EPS or report["resort_error_m"] > EPS
+        if (observed > certified+EPS or report["identity_error_m"] > EPS
+                or report["resort_error_m"] > EPS
                 or (not reversed_order.any() and report["frozen_linear_error_m"] > EPS)):
             failure.append("readout")
     return report, failure, after
@@ -178,9 +190,12 @@ def update(rig, state, proposal_m, confidence, *, mode="envelope", cap=.12,
         raise ValueError("floating-point field required")
     model = system(rig, state, mode == "sheet")
     before = r76.views(rig, state)
+    if not _finite(before) or not np.array_equal(before[0]["alpha"] >= .2, model.domain):
+        raise ValueError("nonfinite frame or inconsistent source coverage")
     valid = (np.isfinite(h) & np.isfinite(w) & (w > 0) & (h > -model.z)
              & _visible(before))
-    step, cost = solve(model, h, np.where(valid, w, 0.), mode, cap, tau)
+    step, cost = solve(model, h, np.where(valid, w, 0.),
+                       "independent" if mode == "replay" else mode, cap, tau)
     fb = rig.fx*rig.base
     trials = []
     for fraction in [2.**(-i) for i in range(9)]+[0.]:
@@ -195,8 +210,8 @@ def update(rig, state, proposal_m, confidence, *, mode="envelope", cap=.12,
             trials.append({"fraction": fraction, "failure": [str(exc)]})
             continue
         report, failure, after = _evaluate(rig, state, model, before, moved, x, mode, tau, cap)
-        trials.append(dict(fraction=fraction, failure=failure, max_edge_m=report["max_edge_m"],
-                           certified_m=report["certified_m"]))
+        trials.append(dict(fraction=fraction, failure=failure, max_edge_m=report.get("max_edge_m"),
+                           certified_m=report.get("certified_m")))
         if failure:
             continue
         if output is not None:
