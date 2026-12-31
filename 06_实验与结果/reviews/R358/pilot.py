@@ -39,7 +39,9 @@ def peak_mib():
         info.size = ct.sizeof(info)
         get = ct.windll.kernel32.GetCurrentProcess
         get.restype = wt.HANDLE
-        if ct.windll.psapi.GetProcessMemoryInfo(get(),ct.byref(info),info.size):
+        measure = ct.windll.psapi.GetProcessMemoryInfo
+        measure.argtypes = (wt.HANDLE,ct.POINTER(Info),wt.DWORD)
+        if measure(get(),ct.byref(info),info.size):
             return round(info.peak/2**20,2)
         return None
     return None
