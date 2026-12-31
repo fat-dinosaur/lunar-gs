@@ -1,6 +1,6 @@
 # 斜面精修和错峰的在先工作
 
-**判断。** 以斜平面变形窗口、先在小区间内重评分再选赢家、线性插值下解析最大化 ZNCC、让两眼同时移动，都已有直接先例。R358 的特殊失效是未整形获得的峰被整形后的严格中心峰门重新筛掉。即使候选还在，允许它参赛的条件也变了。现有证据足以支持先修比较规则，不能将修复计作三维椭球独有增益。
+**判断。** 以斜平面变形窗口、先在小区间内重评分再选赢家、线性插值下解析最大化 ZNCC、让两眼同时移动，都已有直接先例。R358 的具体失效是未整形获得的峰被整形后的严格中心峰门重新筛掉。即使候选还在，允许它参赛的条件也变了。现有证据足以支持先修比较规则，不能将修复计作三维椭球独有增益。
 
 以下 A 表示核读原论文所列部分，K 表示核读公开代码，B 表示只核到发行或使用说明，D 表示本次推论。未执行上游代码。
 
@@ -21,6 +21,12 @@
 |A　Stein、Huertas、Matthies，[ICRA 2006](https://doi.org/10.1109/ROBOT.2006.1641826)，[§II-A 至 II-C，§IV 图3–7](https://publications.ri.cmu.edu/storage/publications/pub_files/pub4/stein_andrew_2006_1/stein_andrew_2006_1.pdf#page=2)|直接讨论 7×7 立体窗口、整数最优和三点抛物线。缩短形变可能使初始代价最小值本身有误，限半格偏移无法救回。其右窗迭代仿射 LK 同时改位置与形状，主要用平方差。图7 RMS 排除了初始误差大于 3 px 的位置。|保留所有初始大错，分报整域和初误差不超过 3 px 的统计。此文不能证明真斜率使固定候选 ZNCC 变差，但否定了仅靠三点拟合即可纠偏的假设。|
 |A　Nehab、Rusinkiewicz、Davis，[ICCV 2005](https://doi.org/10.1109/ICCV.2005.119)，[§2 式1–6、图3–4，§3](https://gfx.cs.princeton.edu/pubs/Nehab_2005_ISS/subpixel.pdf#page=2)|二维匹配代价脊的对称线一般不垂直于脊。固定左坐标切片可有系统偏差。作者在两图坐标代价面上插值精修，实验涉及时序立体，不是在本例的单次重采样上证明优势。|若局部映射导数为 $a=1-g_u$，脊方向 $(1,a)$，对称方向 $(1,-a)$。将两眼位移还原到同一个左中心，用[双向对照](FOLLOWUP.md)检查。两图机械地各平移同等距离只在 $a=1$ 时满足这一对称方向。|
 |A　Schreier、Braasch、Sutton，[Optical Engineering 39，2000，pp.2915–2921，§2 式3–4、图1–2、4–5](https://ncorr.com/download/publications/schreierbspline.pdf#page=2)|DIC 通过插值频响把相位、幅值误差和亚像素位置联系起来。单频振幅误差可能被归一化抵消，不能把混频或局部形变的误差归零。|用连续函数独立取左右值，单独扫分数相位。先报远错和未答，再对正确盆地内的有符号误差、整数聚集和核类型作图。大错数本身不能识别峰锁。|
+
+## 强的非高斯斜面基线
+
+A+K　Schönberger 等，ECCV 2016 [Pixelwise View Selection for Unstructured Multi-View Stereo，§4.1、§4.4 式9及随后联合目标](https://demuc.de/papers/schoenberger2016mvs.pdf#page=9)，已经以深度与法线诱导单应，配合按空间与强度加权的 NCC 和几何一致性。COLMAP 快照 [670179e 中的单应与双边加权 NCC](https://github.com/colmap/colmap/blob/670179e812c5a76a20d44aa4ab9388e219e2972d/src/colmap/mvs/patch_match_cuda.cu#L435-L596) 与 [第1064–1170行的候选](https://github.com/colmap/colmap/blob/670179e812c5a76a20d44aa4ab9388e219e2972d/src/colmap/mvs/patch_match_cuda.cu#L1064-L1170) 值得优先对照。五组包括当前、传播、随机深度配随机法向、当前深度配随机法向、随机深度配当前法向。双边加权在这里指空间和灰度权，不是两眼都重采样。
+
+D　若只允许两图，固定右眼为唯一源，不加入多视点云或预训练输入。令普通斜面与高斯条件平面共用同样的中心精修、五类提案数及每槽可用性。先锁权重只替换几何预测，再开双边权和几何一致性。保留遮挡邻域及无解，单列窗跨边时的误差。这是局部移植建议，未执行上游 CUDA。
 
 ## 可用实现与复现界线
 
