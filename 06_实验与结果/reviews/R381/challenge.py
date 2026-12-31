@@ -48,7 +48,7 @@ def geometry(name, target):
     return data
 
 
-def measurements(name):
+def measurements(name, make_geometry=geometry):
     if name in base["CASES"]:
         return base["observations"](name)
     ranges = ((0, 26), (-2, 24))
@@ -58,7 +58,7 @@ def measurements(name):
         ranges = ((4, 20), (0, 16))
     xs, eyes, samples = [], [], []
     noise = .005 if name == "B1n" else 0.
-    target = geometry(name, True)
+    target = make_geometry(name, True)
     rng = np.random.default_rng(901)
     for eye, (lo, hi) in enumerate(ranges):
         for u in range(lo, hi+1):
@@ -93,10 +93,10 @@ def run(name, obs, noise, mode):
                 sse=log["sse"], x=x), elapsed
 
 
-def metrics(row, obs):
+def metrics(row, obs, make_geometry=geometry):
     name = row["case"]
     x = row["x"]
-    target, initial = geometry(name, True), geometry(name, False)
+    target, initial = make_geometry(name, True), make_geometry(name, False)
     err = x[:, 1]-target[:, 1]
     ez = 100/x[:, 1]-100/target[:, 1]
     widths = np.max(abs(np.exp(x[:, 2:])-target[:, 2:4]))

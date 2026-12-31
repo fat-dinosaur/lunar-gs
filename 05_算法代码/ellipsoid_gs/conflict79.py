@@ -204,14 +204,14 @@ def render(scr, x, rays, diff=()):
     return Frame(image, weights, solo, np.stack(visible, axis=1), rates, jac)
 
 
-def exclusion(scr, rays, frame, i):
+def exclusion(scr, rays, frame, i, mask=slice(None)):
     """Necessary lower bound, *one* possible insertion, known material and black sky."""
     others = np.arange(len(scr.v)) != i
-    y = rays.values
+    y = rays.values[mask]
     if not others.any():
         return float(np.sum((y-np.clip(y, 0., scr.alpha[i]*scr.gray[i]))**2))
     _, _, _, total, color, trans, gain = _layers(
-        frame.rates[others], scr.x[others, 1], scr.gray[others])
+        frame.rates[others][:, mask], scr.x[others, 1], scr.gray[others])
     segments = trans[:-1]*total*gain*color
     tail = np.cumsum(np.vstack([segments, np.zeros_like(y)])[::-1], axis=0)[::-1]
     effect = trans*scr.gray[i]-tail
@@ -220,7 +220,7 @@ def exclusion(scr, rays, frame, i):
     return float(np.sum((y-np.clip(y, lo, hi))**2))
 
 
-def component(rays, frame, seed, rows, *, x=None, dmax=0):
+def component(rays, frame, seed, rows, *, x=None, dmax=0, overlap=0.05):
     """Overlap at the initial pose. This graph alone cannot certify new contacts."""
     take = set()
     todo = [int(seed)]
@@ -239,18 +239,176 @@ def component(rays, frame, seed, rows, *, x=None, dmax=0):
                     mid = x[[i, j], 0]-x[[i, j], 1]
                     edge = abs(mid[0]-mid[1]) <= 2*dmax+3*np.exp(x[[i, j], 3]).sum()
                 else:
-                    edge = a @ b > 0.05*min(a.sum(), b.sum())
+                    edge = a @ b > overlap*min(a.sum(), b.sum())
                 if edge:
                     todo.append(int(j))
                     break
     return sorted(take)
 
 
+def _contest(scr, rays, ids, original, log, dmax, budget, noise, score, legal, optimize, finish):
+    """Local motion hypotheses, full-window subset contest. No reference inputs."""
+    initial, frame, _ = original
+    sig2 = max(noise**2, 1e-8)
+    eye = rays.eye.astype(int)
+    dy = rays.xy[1] - scr.v[:, None]
+    dx = (rays.xy[0] - initial[:, 0, None] + initial[:, 1, None]*eye - scr.shear[:, eye]*dy)
+    support = ((dx*np.exp(-initial[:, 2+eye]))**2 + (dy/scr.vertical[:, None])**2 <= 9.)
+    log.update(groups=[], prescreen=[], coarse=[], subsets=[], interaction=[], swaps=[])
+    if original[2] <= log["tau"]:
+        return finish(original, "ALREADY_FIT")
+    pending = set(ids)
+    while pending:
+        group = component(rays, frame, min(pending), ids, overlap=0.02)
+        pending.difference_update(group)
+        log["groups"].append(group)
+
+    def window(group):
+        mask = support[group].any(axis=0)
+        error = frame.image[mask] - rays.values[mask]
+        return mask, (initial, frame, float(error @ error)), max(1e-5, 2.5*sig2*mask.sum())
+
+    def reserve(count):
+        # At most three proposals. Reserve every non-empty subset and a swap.
+        return (1 << min(count, 3))
+
+    props = []
+    unresolved = []
+    end_solo = budget-reserve(len(log["groups"]))
+    for group in log["groups"]:
+        mask, base, tau = window(group)
+        log["prescreen"].append([group, int(mask.sum()), float(tau), base[2]])
+        if base[2] <= tau:
+            continue
+        feasible = []
+        for i in group:
+            if log["eval"] >= end_solo:
+                return finish(original, "LIMIT")
+            b = exclusion(scr, rays, frame, i, mask)
+            log["eval"] += 1
+            log["screened"] += 1
+            log["bounds"].append([i, b])
+            if b <= tau:
+                feasible.append((b, i))
+        if feasible:
+            _, i = min(feasible)
+            single = optimize(base, [i], min(14, end_solo-log["eval"]), scope=mask)
+            log["trials"].append(["single", [i], single[2], float(tau)])
+            if single[2] <= tau:
+                props.append(("ONE", [i], single[0], 4))
+                continue
+        unresolved.append(group)
+    if len(unresolved) >= 3:
+        unresolved = [sorted(i for group in unresolved for i in group)]
+    slots = len(props)+len(unresolved)
+    if slots > 3:
+        return finish(original, "LIMIT")
+    for ix, group in enumerate(unresolved):
+        mask, base, tau = window(group)
+        left = budget-reserve(slots)-log["eval"]
+        stop = log["eval"] + left//(len(unresolved)-ix)
+        shifts = []
+        for k in range(-dmax, dmax+1):
+            trial = initial.copy()
+            trial[group, 1] += k
+            if k == 0:
+                shifts.append((0, base))
+            elif legal(trial, group):
+                if log["eval"] >= stop:
+                    return finish(original, "LIMIT")
+                shifts.append((k, score(trial, scope=mask)))
+        log["scan"].append([group, [[k, f[2]] for k, f in shifts]])
+        valleys = [(k, data) for j, (k, data) in enumerate(shifts)
+                   if (j == 0 or data[2] <= shifts[j-1][1][2])
+                   and (j+1 == len(shifts) or data[2] <= shifts[j+1][1][2])]
+        valleys.sort(key=lambda row: (row[1][2], abs(row[0]), row[0]))
+        offset, best = valleys[0]
+        if any(abs(k-offset) >= 2 and f[2] <= 1.05*best[2]+1e-4 for k, f in valleys[1:]):
+            return finish(original, "PERIODIC")
+        rigid = optimize(best, group, min(6, stop-log["eval"]), rigid=True, scope=mask)
+        log["trials"].append(["rigid", group, rigid[2], float(tau)])
+        if rigid[2] <= tau:
+            props.append(("COMMON", group, rigid[0], 1))
+            continue
+
+        current = base
+        order = sorted(group, key=lambda i: (-initial[i, 1], i))
+        for sweep in range(2):
+            if log["eval"]+2*len(group) > stop:
+                if not sweep:
+                    return finish(original, "LIMIT")
+                break
+            start, old = log["eval"], current[2]
+            for i in order:
+                x = current[0]
+                for k in (-1, 1):
+                    trial = x.copy()
+                    trial[i, 1] += k
+                    if legal(trial, [i]):
+                        candidate = score(trial, scope=mask)
+                        if candidate[2] < current[2]-1e-14:
+                            current = candidate
+            log["coarse"].append([group, sweep+1, log["eval"]-start,
+                                  current[0][group, 1].tolist(), current[2]])
+            if current[2] == old:
+                break
+        fit = optimize(current, group, stop-log["eval"], scope=mask)
+        log["trials"].append(["joint", group, fit[2], 4*float(tau)])
+        if fit[2] <= 4*tau:
+            props.append(("REFINE", group, fit[0], 4*len(group)))
+
+    if not props:
+        return finish(original, "UNRESOLVED")
+    log["group"] = [p[1] for p in props]
+    actual = {0: original}
+    costs = [(original[2], 0)]
+    for bits in range(1, 1 << len(props)):
+        trial, params = initial.copy(), 0
+        for j, (_, group, x, count) in enumerate(props):
+            if bits & (1 << j):
+                trial[group] = x[group]
+                params += count
+        actual[bits] = score(trial)
+        costs.append((actual[bits][2]+2*sig2*params, bits))
+        log["subsets"].append([bits, params, actual[bits][2]])
+        if bits.bit_count() == 2:
+            first = bits & -bits
+            log["interaction"].append([bits, actual[bits][2]+original[2] -
+                                       actual[first][2]-actual[bits-first][2]])
+    _, pick = min(costs)
+    result = actual[pick]
+    log["best_sse"] = result[2]
+    if not pick or result[2] > 4*log["tau"]:
+        return finish(original, "UNRESOLVED")
+    for j, i in enumerate(ids):
+        for k in ids[j+1:]:
+            x = result[0]
+            du = (x[k, 0]-x[k, 1])-(x[i, 0]-x[i, 1])
+            if (abs(du) < 1e-7 or abs(scr.gray[i]-scr.gray[k]) >= 0.02 or
+                    abs(scr.alpha[i]-scr.alpha[k]) >= 0.02 or
+                    np.max(abs(x[i, 2:]-x[k, 2:])) >= 0.02 or
+                    abs(scr.v[i]-scr.v[k]) > 1e-7):
+                continue
+            trial = x.copy()
+            trial[i, 1] -= du
+            trial[k, 1] += du
+            if legal(trial, [i, k]):
+                if log["eval"] >= budget:
+                    return finish(original, "LIMIT")
+                delta = score(trial)[2]-result[2]
+                log["swaps"].append([i, k, delta])
+                if abs(delta) <= 1e-5 + 2*noise**2*len(rays.eye):
+                    return finish(original, "SWAP")
+    log["pick"] = pick
+    tag = "+".join(p[0] for i, p in enumerate(props) if pick & (1 << i))
+    return finish(result, tag)
+
+
 def solve(scr, rays, mode="staged", *, noise=0., dmax=4, budget=60, rows=None):
     """Optimize a small connected patch. No access to the generating scene.
 
     The reported cost counts full renders, including analytic derivatives and
-    line search, and one prescreen call with its own K exclusion calculations.
+    line search. local charges each exclusion, staged/staged2 charge one batch.
     """
     scr.validate()
     rays.validate()
@@ -262,9 +420,10 @@ def solve(scr, rays, mode="staged", *, noise=0., dmax=4, budget=60, rows=None):
     if (not np.isfinite(noise) or noise < 0 or not 2 <= budget <= 60 or
             not 1 <= dmax <= 64 or int(dmax) != dmax):
         raise ValueError("invalid budget, disparity extent or noise")
-    if mode not in ("staged", "independent", "all", "keep", "staged2", "all2"):
+    if mode not in ("staged", "independent", "all", "keep", "staged2", "all2", "local"):
         raise ValueError("unknown mode")
-    adaptive = mode in ("staged2", "all2")
+    local = mode == "local"
+    adaptive = mode in ("staged2", "all2", "local")
     if adaptive and budget < 8:
         raise ValueError("budget too small for the terminal checks")
     cap = budget - (2 if mode == "staged2" else int(adaptive))
@@ -273,14 +432,14 @@ def solve(scr, rays, mode="staged", *, noise=0., dmax=4, budget=60, rows=None):
     log = dict(eval=0, jac_columns=0, render_calls=0, screened=0, tau=tau,
                trials=[], bounds=[], group=[], scan=[], declined=0)
 
-    def score(x, diff=()):
+    def score(x, diff=(), scope=slice(None)):
         if log["eval"] >= budget:
             raise RuntimeError("budget exceeded")
         log["eval"] += 1
         log["render_calls"] += 1
         log["jac_columns"] += 4*len(diff)
         frame = render(scr, x, rays, diff)
-        res = frame.image-rays.values
+        res = (frame.image-rays.values)[scope]
         return x, frame, float(res @ res)
 
     def legal(x, selected):
@@ -292,19 +451,19 @@ def solve(scr, rays, mode="staged", *, noise=0., dmax=4, budget=60, rows=None):
             log["declined"] += 1
         return ok
 
-    def optimize(current, selected, quota, *, rigid=False, protect=False):
+    def optimize(current, selected, quota, *, rigid=False, protect=False, scope=slice(None)):
         stop = min(cap, log["eval"]+quota)
         damping = 1e-3
         while log["eval"]+2 <= stop and current[2] > 1e-14:
             x, _, loss = current
-            _, tangent, _ = score(x, selected)
-            j = tangent.jac
+            _, tangent, _ = score(x, selected, scope)
+            j = tangent.jac[scope]
             if rigid:
                 j = j[:, 1::4].sum(axis=1, keepdims=True)
             scale = np.maximum(np.linalg.norm(j, axis=0), 1e-8) if adaptive else 1.
             u, s, vt = np.linalg.svd(j/scale, full_matrices=False)
             ok = s > max(1e-12, (1e-4 if adaptive else 1e-3)*s[0])
-            r = tangent.image-rays.values
+            r = (tangent.image-rays.values)[scope]
             direction = -vt[ok].T @ ((u[:, ok].T @ r)*s[ok]/(s[ok]**2 + damping))/scale
             if np.max(np.abs(direction)) < 1e-10:
                 break
@@ -315,21 +474,25 @@ def solve(scr, rays, mode="staged", *, noise=0., dmax=4, budget=60, rows=None):
                 if rigid:
                     trial[selected, 1] += eta*direction[0]
                 else:
-                    trial[selected] += eta*direction.reshape(-1, 4)
+                    step = eta*direction.reshape(-1, 4)
+                    if local:
+                        step[:, 2:] = np.clip(step[:, 2:], -0.25, 0.25)
+                    trial[selected] += step
                 if not legal(trial, selected):
                     continue
-                result = score(trial)
+                result = score(trial, scope=scope)
                 if protect and np.min(result[1].visibility[selected]) < 0.5:
                     continue
                 if result[2] < loss-1e-14:
                     current = result
                     break
             if current[0] is x:
-                if not adaptive or damping >= 100.:
+                limit = 10. if local else 100.
+                if not adaptive or damping >= limit:
                     break
-                damping = min(100., 8*damping)
+                damping = min(limit, 8*damping)
             elif adaptive:
-                damping = max(1e-9, damping/4)
+                damping = max(1e-4 if local else 1e-9, damping/4)
         return current
 
     original = score(initial.copy())
@@ -390,6 +553,9 @@ def solve(scr, rays, mode="staged", *, noise=0., dmax=4, budget=60, rows=None):
             log["low_observability"] = bool(weak)
         return finish(result, tag)
 
+    if local:
+        return _contest(scr, rays, ids, original, log, int(dmax), budget, noise,
+                        score, legal, optimize, finish)
     if mode == "keep":
         return finish(original, "KEEP")
     if mode in ("all", "all2"):
