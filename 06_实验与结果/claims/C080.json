@@ -1,0 +1,219 @@
+{
+  "id": "C080",
+  "kind": "observation",
+  "statement": "已披露 T11 A_30 上，同像改形后 trained 与 flip 在 454,755 个可试位置中有 49,945 个双胜异槽，原中心均不同。严格匹配的 trained 对 ordered 通过几何保护，六模板封顶均值由 222.414 降至 218.448 mm，推翻预登记的主负预期。但对 thin、median、照片斜率和零斜率分别未过全门。",
+  "limitations": "单一已知开发场的原匹配器内归因。两眼一阶足迹与指定 CPU 渲染近似相同，不能保证真实成像或其他相机等价。改形状可同时改变条件宽度与斜率禁用状态。模板重叠且参考硬误差界未知。无新完整场生成、泛化或独有性证明。",
+  "checks": [
+    {
+      "run": "E075",
+      "path": [
+        "prediction_one",
+        "n"
+      ],
+      "value": 454755
+    },
+    {
+      "run": "E075",
+      "path": [
+        "prediction_one",
+        "swap"
+      ],
+      "value": 49945
+    },
+    {
+      "run": "E075",
+      "path": [
+        "prediction_one",
+        "coincident"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E075",
+      "path": [
+        "prediction_one",
+        "pass_one"
+      ],
+      "value": true
+    },
+    {
+      "run": "E075",
+      "path": [
+        "primary_geometry_pass"
+      ],
+      "value": true
+    },
+    {
+      "run": "E075",
+      "path": [
+        "negative_forecast_supported"
+      ],
+      "value": false
+    },
+    {
+      "run": "E075",
+      "path": [
+        "trained_advantage_screen"
+      ],
+      "value": false
+    },
+    {
+      "run": "E075",
+      "path": [
+        "geometry",
+        "ordered",
+        "passed"
+      ],
+      "value": true
+    },
+    {
+      "run": "E075",
+      "path": [
+        "geometry",
+        "thin",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E075",
+      "path": [
+        "geometry",
+        "median",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E075",
+      "path": [
+        "geometry",
+        "photo",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E075",
+      "path": [
+        "geometry",
+        "zero",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E075",
+      "path": [
+        "cases",
+        "trained",
+        "relief",
+        "capped_mm"
+      ],
+      "value": 218.4482991669216
+    },
+    {
+      "run": "E075",
+      "path": [
+        "cases",
+        "ordered",
+        "relief",
+        "capped_mm"
+      ],
+      "value": 222.41423257507864
+    },
+    {
+      "run": "E075",
+      "path": [
+        "cases",
+        "thin",
+        "relief",
+        "capped_mm"
+      ],
+      "value": 218.39831913315822
+    },
+    {
+      "run": "E075",
+      "path": [
+        "cases",
+        "median",
+        "relief",
+        "capped_mm"
+      ],
+      "value": 218.62106286765632
+    },
+    {
+      "run": "E075",
+      "path": [
+        "cases",
+        "photo",
+        "relief",
+        "capped_mm"
+      ],
+      "value": 217.02876163172868
+    },
+    {
+      "run": "E075",
+      "path": [
+        "cases",
+        "zero",
+        "relief",
+        "capped_mm"
+      ],
+      "value": 216.30354736503594
+    },
+    {
+      "run": "E075",
+      "path": [
+        "cases",
+        "trained",
+        "main",
+        "fail"
+      ],
+      "value": 6022
+    },
+    {
+      "run": "E075",
+      "path": [
+        "cases",
+        "ordered",
+        "main",
+        "fail"
+      ],
+      "value": 6113
+    },
+    {
+      "run": "E075",
+      "path": [
+        "mechanism",
+        "flip",
+        "tt",
+        "both",
+        "swap"
+      ],
+      "value": 4911
+    },
+    {
+      "run": "E075",
+      "path": [
+        "mechanism",
+        "ordered",
+        "tt",
+        "both",
+        "share_mm"
+      ],
+      "value": 1.492161451870151
+    },
+    {
+      "run": "E075",
+      "path": [
+        "mechanism",
+        "ordered",
+        "relief",
+        "mismatch",
+        "share_mm"
+      ],
+      "value": 0.002589708475007937
+    }
+  ]
+}
