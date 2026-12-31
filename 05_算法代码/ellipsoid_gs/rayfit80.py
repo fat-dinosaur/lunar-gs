@@ -123,3 +123,343 @@ def stereo_pairs(obs, disparity):
     sv = np.sqrt(.5*(left[0][1, 1]+right[0][1, 1]))
     kl, kr = [c[0, 1]/c[1, 1] for c, _, _ in (left, right)]
     return np.array([np.sqrt(a), np.sqrt(b), sv, kl, kr, g/np.sqrt(a*b)])
+
+
+def rays3(par, pix, eye, diff=False):
+    """Exact half-line in physical space, expressed through its L,R,V factor.
+
+    On a ray the axis depth is t*Z. For the left camera the local offset is
+    (t*x, t*x+d*(t-1), t*y), where x,y are offsets from the left peak.
+    The other camera has an extra +d in its first component and +d in the
+    second component. Differentiate the objective at the minimizing t.
+    """
+    u, v, d, _, _, _, kl, kr, rho = par
+    sl, sr, sv = np.exp(par[3:6])
+    x, y = pix[:, 0]-u, pix[:, 1]-v
+    l, r = (x-kl*y)/sl, (x-kr*y+d)/sr
+    z = y/sv
+    eye = np.asarray(eye, float)
+    cl, cr = eye*d/sl, (eye-1)*d/sr
+    det = 1-rho**2
+    a, b = l-rho*r, r-rho*l
+    t = np.maximum(0., -(cl*a+cr*b)/(l*a+r*b+det*z*z))
+    left, right, vert = t*l+cl, t*r+cr, t*z
+    dl, dr = (left-rho*right)/det, (right-rho*left)/det
+    q = left*dl+right*dr+vert**2
+    g = np.exp(-.5*q)
+    if not diff:
+        return g
+    fl, fr = dl/sl, dr/sr
+    j = np.column_stack((t*(fl+fr), t*(vert/sv-kl*fl-kr*fr),
+                         -(eye*fl+(t+eye-1)*fr), dl*left, dr*right, vert**2,
+                         fl*t*y, fr*t*y, dl*dr))
+    return g, g[:, None]*j
+
+
+def screen(par, pix, eye, kind="screen"):
+    """2-D image-only competitor, using the rational profile or its truncation."""
+    u, v, d, _, _, _, kl, kr, rho = par
+    a, b, s = np.exp(2*par[3:6])
+    x, y = pix[:, 0]-u+eye*d, pix[:, 1]-v
+    l, r = x-kl*y, x-kr*y
+    p = np.where(eye == 0, l*l/a, r*r/b)+y*y/s
+    if kind == "ewa":
+        return np.exp(-.5*p)
+    h = rho*np.sqrt(a*b)
+    c = 1+np.where(eye == 0, r-h*l/a, h*r/b-l)/d
+    eta = np.where(eye == 0, b, a)*(1-rho**2)/d**2
+    if kind == "odd":
+        return np.where(c > 0., np.exp(-.5*p/np.maximum(c*c, 1e-30)), 0.)
+    if kind != "screen":
+        raise ValueError("unsupported profile")
+    return np.exp(-.5*np.where(c > 0., p/(c*c+eta*p), 1/eta))
+
+
+def ae6(offsets, values):
+    """Independent 3+2+1 construction. Coordinates are in the chosen peak frame."""
+    e, y = np.asarray(offsets), np.asarray(values)
+    if (e.shape != (6, 2) or y.shape != (6,) or not np.isfinite(e).all()
+            or not np.isfinite(y).all() or min(y) <= 0 or max(y) >= 1
+            or np.any(e[:3, 1] != 0) or np.any(e[3:5, 0] != 0)
+            or np.any(e[5] == 0) or not np.all(np.any(e != 0, axis=1))):
+        raise ValueError("invalid photometry or stencil")
+    r = -.5/np.log(y)
+    x = e[:3, 0]
+    c, slope, k = np.linalg.solve(np.vander(x, 3, increasing=True), x*x*r[:3])
+    if c <= 0:
+        raise ValueError("first axis")
+    w = k-slope**2/(4*c)
+    if w <= 0 or np.min(r-w) <= 0:
+        raise ValueError("depth variance")
+    t = e[3:5, 1]
+    f, m = np.linalg.solve(np.vander(t, 2, increasing=True), np.abs(t)*np.sqrt(r[3:5]-w))
+    if f <= 0:
+        raise ValueError("second axis")
+    h = np.array([slope/(2*c), m/f])
+    if min(1+e @ h) <= 0:
+        raise ValueError("interior branch")
+    u, v = e[5]
+    cross = ((1+e[5] @ h)**2/(r[5]-w)-u*u/c-(v/f)**2)/(2*u*v)
+    hess = np.array([[1/c, cross], [cross, 1/f**2]])
+    np.linalg.cholesky(hess)
+    return hess, h, w
+
+
+def quadrature(order):
+    if order == 1:
+        return np.zeros((1, 2)), np.ones(1)
+    if order == 2:
+        signs = np.array([[-1., -1.], [-1., 1.], [1., -1.], [1., 1.]])
+        return signs/np.sqrt(12.), np.full(4, .25)
+    raise ValueError("choose point or two Gauss nodes per axis")
+
+
+@dataclass
+class Observations:
+    # all left samples, then all right samples; fixed, equal counts
+    pixel: np.ndarray
+    eye: np.ndarray
+    y: np.ndarray
+    noise: float
+
+    def check(self):
+        n = self.y.size
+        if (self.y.shape != (n,) or self.pixel.shape != (n, 2)
+                or self.eye.shape != (n,) or n < 20 or n % 2 or self.noise <= 0
+                or not np.array_equal(self.eye, np.repeat([0, 1], n//2))
+                or not np.all(np.isfinite(self.pixel)) or not np.isfinite(self.noise)
+                or not np.all(np.isfinite(self.y))):
+            raise ValueError("invalid two-view window")
+
+
+def initial(obs):
+    estimates = []
+    for e in range(2):
+        pick = obs.eye == e
+        px, values = obs.pixel[pick], obs.y[pick]
+        low = np.percentile(values, 15)
+        weights = np.maximum(0., values-low-.08*(values.max()-low)-2*obs.noise)
+        if weights.sum() < 1e-8:
+            raise ValueError("no signal")
+        weights /= weights.sum()
+        center = weights @ px
+        diff = px-center
+        c = (diff.T*weights) @ diff + .25*np.eye(2)
+        k = c[0, 1]/c[1, 1]
+        estimates.append((*center, np.sqrt(np.linalg.det(c)/c[1, 1]),
+                          np.sqrt(c[1, 1]), k))
+    l, r = estimates
+    if l[0]-r[0] <= .1:
+        raise ValueError("unresolved baseline")
+    return np.array([l[0], .5*(l[1]+r[1]), l[0]-r[0],
+                     *np.log([l[2], r[2], .5*(l[3]+r[3])]), l[4], r[4], .5])
+
+
+class Profile:
+    """Profile out each eye's background and gain in linear intensities."""
+
+    def __init__(self, obs, kind, order):
+        self.obs, self.kind = obs, kind
+        self.offsets, self.weights = quadrature(order)
+        self.n = 8 if kind in ("ewa", "thin") else 9
+        self.renders = 0
+        self.last = None
+
+    def extend(self, p):
+        return p if self.n == 9 else np.r_[p, .995]
+
+    def profile(self, z, *, final=False):
+        analytic = self.kind in ("ray", "thin")
+        if self.last is not None and not final and np.array_equal(z, self.last[0]):
+            return self.last[1:]
+        par = self.extend(z)
+        self.renders += 1
+        image = np.zeros_like(self.obs.y, dtype=float)
+        grad = np.zeros((len(image), self.n)) if analytic else None
+        for delta, weight in zip(self.offsets, self.weights):
+            px = self.obs.pixel+delta
+            if analytic:
+                light, jac = rays3(par, px, self.obs.eye.astype(float), diff=True)
+                image += weight*light
+                grad += weight*jac[:, :self.n]
+            else:
+                image += weight*screen(par, px, self.obs.eye, self.kind)
+        residual = np.empty_like(image)
+        photometry = []
+        for eye in (0, 1):
+            part = slice(eye*len(image)//2, (eye+1)*len(image)//2)
+            y, g = self.obs.y[part], image[part]
+            f = g-g.mean()
+            norm = f @ f
+            if norm < 1e-15:
+                raise ValueError("no contrast")
+            amp = (f @ (y-y.mean()))/norm
+            photometry.append((y.mean()-amp*g.mean(), amp))
+            residual[part] = amp*f-(y-y.mean())
+            if analytic:
+                j = grad[part]
+                j -= j.mean(axis=0)
+                multiplier = -((amp*f + (0 if final else residual[part])) @ j)/norm
+                j[:] = amp*j + f[:, None]*multiplier
+        result = residual, grad, np.array(photometry)
+        if not final:
+            self.last = (z.copy(), *result)
+        return result
+
+    def loss(self, p):
+        return self.profile(p)[0]
+
+    def derivative(self, p):
+        return self.profile(p)[1]
+
+
+def geometry(cam, par):
+    return cam.lift(par[:3], cov3(*np.exp(par[3:6]), *par[6:]))
+
+
+def readouts(cam, par):
+    """Z, physical depth-on-horizontal regression, residual variance, matching slope."""
+    m, c = geometry(cam, par)
+    slope = np.linalg.solve(c[:2, :2], c[:2, 2])
+    return np.r_[m[2], slope, c[2, 2]-slope @ c[:2, 2], 1-par[8]*np.exp(par[4]-par[3])]
+
+
+def sensitivity(cam, par, jac, noise):
+    scales = np.maximum(np.linalg.norm(jac, axis=0), 1e-15)
+    _, s, vt = np.linalg.svd(jac/scales, full_matrices=False)
+    if s[-1] < 1e-9*s[0]:
+        return np.full(5, np.inf)
+    eps = 1e-6
+    diff = np.stack([(readouts(cam, par+e)-readouts(cam, par-e))/(2*eps)
+                     for e in eps*np.eye(9)[:len(s)]], axis=1)
+    influence = ((diff/scales) @ vt.T)/s
+    return np.linalg.norm(influence, axis=1)*noise
+
+
+def estimate(cam, obs, kind="ray", order=2, limit=32):
+    """One isolated patch. Candidate and three independent permission flags.
+
+    The flags are conditional linear sensitivity checks, not certificates.
+    Callers must not treat a rejected component as an observation.
+    """
+    from scipy.optimize import least_squares
+    obs.check()
+    model = Profile(obs, kind, order)
+    guess = initial(obs)
+    domain = np.r_[np.full(2, 12.), guess[2]*.6]
+    lo = np.r_[guess[:3]-domain, np.full(3, np.log(.20)), -3., -3., -.99999]
+    hi = np.r_[guess[:3]+domain, np.full(3, np.log(60.)), 3., 3., .99999]
+    z0 = np.clip(guess, lo+.00001, hi-.00001)
+    analytic = kind in ("ray", "thin")
+    fit = least_squares(model.loss, z0[:model.n], bounds=(lo[:model.n], hi[:model.n]),
+                        max_nfev=limit, jac=model.derivative if analytic else "2-point",
+                        xtol=1e-9, ftol=1e-10, gtol=1e-9, x_scale="jac")
+    par = model.extend(fit.x)
+    res, j, light = model.profile(fit.x, final=True)
+    # Compare local sensitivity at the physical model only for the primary arm.
+    se = sensitivity(cam, par, j, obs.noise) if kind == "ray" else np.full(5, np.inf)
+    xyz, cov = geometry(cam, par)
+    read = readouts(cam, par)
+    chi = (res @ res)/(obs.noise**2*(len(res)-model.n-4))
+    interior = bool(np.all(fit.x-lo[:model.n] > 1e-5) and
+                    np.all(hi[:model.n]-fit.x > 1e-5))
+    clear = bool(fit.success and interior and chi < 2. and np.all(light[:, 1] > 0))
+    return dict(par=par, xyz=xyz, cov=cov, pred=obs.y+res, light=light,
+                converged=bool(fit.success), interior=interior, chi=float(chi),
+                calls=model.renders, steps=fit.nfev, se=se, read=read,
+                center=bool(clear and se[0] < .02*read[0]),
+                slope=bool(clear and np.linalg.norm(se[1:3]) < .15),
+                depth=bool(clear and se[3] < .25*read[3]),
+                match=bool(clear and se[4] < .02))
+
+
+def separate(cam, obs):
+    """Independent odd profile in each view, then an inverse-variance crossing."""
+    from scipy.linalg import block_diag
+    from scipy.optimize import least_squares
+
+    obs.check()
+    p = initial(obs)
+    offsets, w = quadrature(2)
+    fits, uncertainties, light = [], [], []
+    calls = steps = 0
+    success = True
+    total = 0.
+    for view in (0, 1):
+        ix = obs.eye == view
+        pts, y = obs.pixel[ix], obs.y[ix]
+        z = np.array([p[0]-view*p[2], p[1], p[3+view], p[5], p[6+view], 0., 0.])
+        lo = np.r_[z[:2]-12., np.log([.2, .2]), -3., -.2, -.2]
+        hi = np.r_[z[:2]+12., np.log([60., 60.]), 3., .2, .2]
+        z = np.clip(z, lo+.00001, hi-.00001)
+
+        def loss(t, extra=False):
+            nonlocal calls
+            calls += 1
+            u, v, ls, lv, k = t[:5]
+            s2, v2 = np.exp(-2*ls), np.exp(-2*lv)
+            profile = np.zeros_like(y)
+            for xy, weight in zip(offsets, w):
+                x = pts[:, 0]+xy[0]-u
+                dy = pts[:, 1]+xy[1]-v
+                q = s2*(x-k*dy)**2+v2*dy**2
+                den = 1. if len(t) == 5 else (1.+x*t[5]+dy*t[6])**2+1e-12
+                profile += weight*np.exp(-.5*q/den)
+            gap = profile-profile.mean()
+            amp = (gap @ (y-y.mean()))/max(gap @ gap, 1e-25)
+            b = y.mean()-amp*profile.mean()
+            residual = amp*profile+b-y
+            return (residual, (b, amp)) if extra else residual
+
+        start = least_squares(loss, z[:5], bounds=(lo[:5], hi[:5]), max_nfev=8, x_scale="jac")
+        end = least_squares(loss, np.r_[start.x, 0., 0.], bounds=(lo, hi),
+                            max_nfev=15, x_scale="jac")
+        residual, coeff = loss(end.x, True)
+        light.append(coeff)
+        total += residual @ residual
+        success &= bool(end.success and min(end.x-lo) > 1e-5 and min(hi-end.x) > 1e-5)
+        steps += start.nfev+end.nfev
+        fits.append(end.x)
+        scale = np.maximum(np.linalg.norm(end.jac, axis=0), 1e-15)
+        _, sv, vt = np.linalg.svd(end.jac/scale, full_matrices=False)
+        if sv[-1] < 1e-9*sv[0] or sv[0] < 1e-15:
+            success = False
+        influence = (vt.T/np.maximum(sv, 1e-12))/scale[:, None]*obs.noise
+        uncertainties.append(influence @ influence.T)
+
+    left, right = fits
+    cov = block_diag(*uncertainties)
+    d = left[0]-right[0]
+    if d <= 0:
+        raise ValueError("nonpositive disparity")
+    a, b = np.exp(2*np.array([left[2], right[2]]))
+    gl, gr = a*(1-d*left[5]), b*(1+d*right[5])
+    dd = np.eye(14)[0]-np.eye(14)[7]
+    jl, jr = -a*left[5]*dd, b*right[5]*dd
+    jl[2], jl[5], jr[9], jr[12] = 2*gl, -a*d, 2*gr, b*d
+
+    def var(j):
+        return max(float(j @ cov @ j), 1e-30)
+
+    vl, vr = var(jl), var(jr)
+    weight = vr/(vl+vr)
+    raw = (weight*gl+(1-weight)*gr)/np.sqrt(a*b)
+    jt = (weight*jl+(1-weight)*jr)/np.sqrt(a*b)
+    jt[[2, 9]] -= raw
+    sd = np.sqrt(var(jt))
+    z = abs(gl-gr)/np.sqrt(vl+vr)
+    zcorr = abs(gl-gr)/np.sqrt(var(jl-jr))
+    chi = total/(obs.noise**2*(len(obs.y)-18))
+    rho = np.clip(raw, -.999, .999)
+    par = np.array([left[0], .5*(left[1]+right[1]), d, left[2], right[2],
+                    .5*(left[3]+right[3]), left[4], right[4], rho])
+    xyz, c = geometry(cam, par)
+    gate1 = (np.sqrt(var(dd))/d < .02 and 2*np.sqrt(max(cov[2, 2], cov[9, 9])) < .05
+             and abs(left[1]-right[1]) < .3)
+    gate2 = gate1 and sd < .1 and z < 2.5 and chi < 2.
+    gate3 = gate2 and rho+2*sd < .95 and abs(rho)*sd/(1-rho**2) < .20
+    clear = success and abs(raw) < 1 and min(coef[1] for coef in light) > 0
+    return dict(par=par, xyz=xyz, cov=c, light=np.array(light), converged=success,
+                interior=bool(abs(raw) < 1), steps=steps, calls=calls, read=readouts(cam, par),
+                chi=chi, raw=raw, sd=sd, z=z, zcorr=zcorr, gate1=bool(gate1), gate2=bool(gate2),
+                gate3=bool(gate3), center=bool(gate1 and clear), depth=bool(gate3 and clear))
