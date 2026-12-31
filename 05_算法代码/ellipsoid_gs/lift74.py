@@ -144,7 +144,7 @@ def _transmittance(alpha, starts, cutoff):
     """Front-to-back compositing in independent rays. Bound padding by length buckets."""
     counts = np.diff(np.r_[starts, alpha.size])
     weight = np.empty_like(alpha)
-    after = np.empty_like(alpha)
+    cumulative = np.empty_like(alpha)
     bound = 1
     while bound < 2*counts.max():
         use = (counts > bound//2) & (counts <= bound)
@@ -159,9 +159,9 @@ def _transmittance(alpha, starts, cutoff):
             contrib[:, 1:] *= trans[:, :-1]
             contrib[trans < cutoff] = 0
             weight[ix[valid]] = contrib[valid]
-            after[ix[valid]] = trans[valid]
+            cumulative[ix[valid]] = np.cumsum(contrib, axis=1)[valid]
         bound *= 2
-    return weight, after
+    return weight, cumulative
 
 
 def _visible(k, hit, width, params):
@@ -178,8 +178,8 @@ def _visible(k, hit, width, params):
     order = active[np.argsort(pixel[active], kind="stable")]
     pixel = pixel[order]
     starts = np.r_[0, np.flatnonzero(np.diff(pixel))+1]
-    w, after = _transmittance(alpha[order], starts, params["transmittance_min"])
-    return pixel[starts], starts, idx[order], dx[order], dy[order], w, after
+    w, cumulative = _transmittance(alpha[order], starts, params["transmittance_min"])
+    return pixel[starts], starts, idx[order], dx[order], dy[order], w, cumulative
 
 
 def _regress(values, weights, starts, params):
@@ -212,12 +212,14 @@ def _regress(values, weights, starts, params):
 
 
 def _reduce(k, vis, maps, diag, params):
-    pix, starts, idx, dx, dy, weight, after = vis
+    pix, starts, idx, dx, dy, weight, cumulative = vis
     z, d = k["z"][idx], k["d"][idx]
     total = np.add.reduceat(weight, starts)
     ray = np.repeat(np.arange(len(pix)), np.diff(np.r_[starts, len(idx)]))
-    # Near-to-far order is decreasing disparity. Select the first median crossing.
-    crossing = (1-after >= .5*total[ray]) & (weight > 0)
+    # Use actual contributions, not 1 - transmittance. In a half-mass tie
+    # (including a one-ULP rounding difference) choose the nearer centre.
+    half = np.nextafter(.5*total, 0.)
+    crossing = (cumulative >= half[ray]) & (weight > 0)
     ref = np.maximum.reduceat(np.where(crossing, d, 0.), starts)
     rel = d-ref[ray]
     layer = np.where(np.abs(rel) <= params["layer_radius_px"], weight, 0.)
@@ -235,8 +237,8 @@ def _reduce(k, vis, maps, diag, params):
     vol, vgood, vbetween = _regress(values, layer*k["factor"][idx], starts, params)
     abl, agood, abetween = _regress(values, layer, starts, params)
     ok = eligible & vgood & agood
-    if not (np.isfinite(vol[ok]).all() and np.isfinite(abl[ok]).all()):
-        raise ValueError("non-finite moment fit")
+    limit = np.finfo(np.float32).max
+    ok &= (np.abs(vol) <= limit).all(axis=1) & (np.abs(abl) <= limit).all(axis=1)
     maps["volume"][pix[ok]] = vol[ok]
     maps["ablation"][pix[ok]] = abl[ok]
     if diag is not None:
@@ -248,7 +250,8 @@ def _reduce(k, vis, maps, diag, params):
 
 
 def _lift(field_path, camera, diagnostic=False, budget=_TILE_PAIRS):
-    w, h, *_ = cam = _camera(camera)
+    cam = _camera(camera)
+    w, h = cam[:2]
     params = PARAMETERS
     k = _kernels(_project(_geometry(field_path), cam), params)
     maps = {name: np.full((h*w, 2), np.nan, np.float32)

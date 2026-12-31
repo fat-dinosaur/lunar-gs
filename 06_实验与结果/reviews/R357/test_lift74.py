@@ -159,6 +159,61 @@ class Geometry(unittest.TestCase):
             for arr in run(item).values():
                 self.assertTrue(np.isnan(arr).all())
 
+    def test_nearer_median_on_half_weight(self):
+        items = [blob(d=12, alpha=.20), blob(d=10, alpha=.0625), blob(d=8, alpha=.2)]
+        maps, diag = m.lift_with_diagnostics(pack(*items), CAM)
+        self.assertAlmostEqual(diag["alpha"][P], .4)
+        self.assertAlmostEqual(diag["share"][P], .625)
+        for x in maps.values():
+            self.assertTrue(np.isnan(x[P]).all())
+
+    def test_shared_rejection_and_float32_range(self):
+        # The thin-component preference alone pushes one eigenvalue below the floor.
+        thin = blob(alpha=1/3, C=np.diag([4e-5, 1.]))
+        thick = blob(alpha=.5, C=np.diag([2e-4, 1.]), t=3/12)
+        for x in run(thin, thick).values():
+            self.assertTrue(np.isnan(x[P]).all())
+        for x in run(thin, blob(alpha=.5, C=np.diag([2e-4, 1.]))).values():
+            self.assertTrue(np.isfinite(x[P]).all())
+        big = blob(grad=(.05, .05))
+        for x in m.lift(pack(big), dict(CAM, base=1e40)).values():
+            self.assertTrue(np.isnan(x[P]).all())
+
+    def test_general_gaussian_product_oracle(self):
+        # Multiply complete 3-D Gaussian densities by a 2-D likelihood in
+        # information form, independently of the compact moment implementation.
+        records = [
+            (np.array([1., -.7, 11.]), np.array([[5., 2.], [2., 4.]]),
+             np.array([.12, -.17]), .13, .55),
+            (np.array([-.8, 1., 10.]), np.array([[3., -1.], [-1., 2.]]),
+             np.array([-.08, .18]), .64, .61),
+        ]
+        items, means, covs, weights, precision = [], [], [], [], []
+        trans = 1.
+        for pos, screen, g, t, a in records:
+            items.append(blob(pos[0]+16, pos[1]+12, pos[2], g, t, a, screen))
+            sigma = np.empty((3, 3))
+            sigma[:2, :2] = screen
+            sigma[:2, 2] = sigma[2, :2] = screen @ g
+            sigma[2, 2] = g @ screen @ g + t
+            inv = np.linalg.inv(sigma)
+            new = np.linalg.inv(inv + np.diag([.25, .25, 0]))
+            means.append(new @ inv @ pos)
+            covs.append(new)
+            xy = pos[:2]
+            opacity = a*np.exp(-.5*xy@np.linalg.solve(screen+.3*np.eye(2), xy))
+            weights.append(trans*opacity)
+            trans *= 1-opacity
+            precision.append(1/(1+12*t))
+        maps = run(*items)
+        for key, factor in (("volume", precision), ("ablation", 1.)):
+            w = np.array(weights)*factor
+            mean = np.average(means, axis=0, weights=w)
+            scatter = [s+np.outer(x-mean, x-mean) for x, s in zip(means, covs)]
+            total = np.average(scatter, axis=0, weights=w)
+            expected = np.linalg.solve(total[:2, :2], total[:2, 2])
+            assert_allclose(maps[key][P], expected, rtol=0, atol=2e-8)
+
     def test_tiles_do_not_change_results(self):
         items = mixed()+[blob(2, 9, d=12), blob(1, 20, d=12), blob(8, 4, d=7)]
         a, diag_a = m._lift(pack(*items), CAM, True, 32)
