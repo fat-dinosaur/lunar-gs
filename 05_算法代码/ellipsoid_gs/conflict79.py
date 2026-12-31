@@ -220,7 +220,7 @@ def exclusion(scr, rays, frame, i):
     return float(np.sum((y-np.clip(y, lo, hi))**2))
 
 
-def component(rays, frame, seed, rows):
+def component(rays, frame, seed, rows, *, x=None, dmax=0):
     """Overlap at the initial pose. This graph alone cannot certify new contacts."""
     take = set()
     todo = [int(seed)]
@@ -235,7 +235,12 @@ def component(rays, frame, seed, rows):
             for eye in (0, 1):
                 pick = rays.eye == eye
                 a, b = frame.solo[i, pick], frame.solo[j, pick]
-                if a @ b > 0.05*min(a.sum(), b.sum()):
+                if x is not None and eye == 1:
+                    mid = x[[i, j], 0]-x[[i, j], 1]
+                    edge = abs(mid[0]-mid[1]) <= 2*dmax+3*np.exp(x[[i, j], 3]).sum()
+                else:
+                    edge = a @ b > 0.05*min(a.sum(), b.sum())
+                if edge:
                     todo.append(int(j))
                     break
     return sorted(take)
@@ -257,8 +262,12 @@ def solve(scr, rays, mode="staged", *, noise=0., dmax=4, budget=60, rows=None):
     if (not np.isfinite(noise) or noise < 0 or not 2 <= budget <= 60 or
             not 1 <= dmax <= 64 or int(dmax) != dmax):
         raise ValueError("invalid budget, disparity extent or noise")
-    if mode not in ("staged", "independent", "all", "keep"):
+    if mode not in ("staged", "independent", "all", "keep", "staged2", "all2"):
         raise ValueError("unknown mode")
+    adaptive = mode in ("staged2", "all2")
+    if adaptive and budget < 8:
+        raise ValueError("budget too small for the terminal checks")
+    cap = budget - (2 if mode == "staged2" else int(adaptive))
     sig2 = max(noise**2, 1e-8)
     tau = max(1e-5, 2.5*sig2*len(rays.eye))
     log = dict(eval=0, jac_columns=0, render_calls=0, screened=0, tau=tau,
@@ -284,17 +293,19 @@ def solve(scr, rays, mode="staged", *, noise=0., dmax=4, budget=60, rows=None):
         return ok
 
     def optimize(current, selected, quota, *, rigid=False, protect=False):
-        stop = min(budget, log["eval"]+quota)
+        stop = min(cap, log["eval"]+quota)
+        damping = 1e-3
         while log["eval"]+2 <= stop and current[2] > 1e-14:
             x, _, loss = current
             _, tangent, _ = score(x, selected)
             j = tangent.jac
             if rigid:
                 j = j[:, 1::4].sum(axis=1, keepdims=True)
-            u, s, vt = np.linalg.svd(j, full_matrices=False)
-            ok = s > max(1e-12, 1e-3*s[0])
+            scale = np.maximum(np.linalg.norm(j, axis=0), 1e-8) if adaptive else 1.
+            u, s, vt = np.linalg.svd(j/scale, full_matrices=False)
+            ok = s > max(1e-12, (1e-4 if adaptive else 1e-3)*s[0])
             r = tangent.image-rays.values
-            direction = -vt[ok].T @ ((u[:, ok].T @ r)*s[ok]/(s[ok]**2 + 1e-3))
+            direction = -vt[ok].T @ ((u[:, ok].T @ r)*s[ok]/(s[ok]**2 + damping))/scale
             if np.max(np.abs(direction)) < 1e-10:
                 break
             for eta in (1., 0.5, 0.25):
@@ -313,10 +324,12 @@ def solve(scr, rays, mode="staged", *, noise=0., dmax=4, budget=60, rows=None):
                 if result[2] < loss-1e-14:
                     current = result
                     break
-            else:
-                break
             if current[0] is x:
-                break
+                if not adaptive or damping >= 100.:
+                    break
+                damping = min(100., 8*damping)
+            elif adaptive:
+                damping = max(1e-9, damping/4)
         return current
 
     original = score(initial.copy())
@@ -332,10 +345,55 @@ def solve(scr, rays, mode="staged", *, noise=0., dmax=4, budget=60, rows=None):
         log["lost_stationary"] = np.flatnonzero(lost & (x == initial).all(axis=1)).tolist()
         return Decision(x.copy(), tag, original[1], after, log)
 
+    def guarded(result, tag, selected, audit_rows=None):
+        """Audit a single right-centre swap. One test is not a uniqueness proof."""
+        if mode not in ("staged2", "all2"):
+            return finish(result, tag)
+        x, frame, loss = result
+        if mode == "staged2" and tag not in ("PERIODIC", "ALREADY_FIT"):
+            for ix, i in enumerate(selected):
+                checked = False
+                for j in selected[ix+1:]:
+                    du = (x[j, 0]-x[j, 1])-(x[i, 0]-x[i, 1])
+                    if (abs(du) < 1e-7 or abs(scr.gray[i]-scr.gray[j]) >= 0.02 or
+                            abs(scr.alpha[i]-scr.alpha[j]) >= 0.02 or
+                            np.max(abs(x[i, 2:]-x[j, 2:])) >= 0.02 or
+                            abs(scr.v[i]-scr.v[j]) > 1e-7):
+                        continue
+                    swapped = x.copy()
+                    swapped[i, 1] -= du
+                    swapped[j, 1] += du
+                    if not legal(swapped, [i, j]):
+                        continue
+                    alternative = score(swapped)
+                    log["swap"] = [int(i), int(j), alternative[2]-loss]
+                    if abs(alternative[2]-loss) <= 1e-5+2*noise**2*len(rays.eye):
+                        return finish(original, "SWAP")
+                    checked = True
+                    break
+                if checked:
+                    break
+        if tag in ("ALL", "COMMON", "SOLO", "JOINT"):
+            _, end, _ = score(x, selected if audit_rows is None else audit_rows)
+            j = end.jac
+            if tag == "COMMON":
+                j = j[:, 1::4].sum(axis=1, keepdims=True)
+            norms = np.maximum(np.linalg.norm(j, axis=0), 1e-8)
+            _, s, vt = np.linalg.svd(j/norms, full_matrices=False)
+            weak = (len(s) < j.shape[1] or s[-1] < 1e-3*max(1e-12, s[0]))
+            if not weak:
+                # This is a local sensitivity signal conditional on the chosen mode.
+                err = np.linalg.norm(vt / s[:, None], axis=0)*np.sqrt(sig2)/norms
+                scalar = float(np.max(err if tag == "COMMON" else err[1::4]))
+                log["local_se_px"] = scalar
+                weak = scalar > 0.25
+            log["low_observability"] = bool(weak)
+        return finish(result, tag)
+
     if mode == "keep":
         return finish(original, "KEEP")
-    if mode == "all":
-        return finish(optimize(original, ids, budget), "ALL")
+    if mode in ("all", "all2"):
+        return guarded(optimize(original, ids, cap), "ALL", ids)
     if mode == "independent":
         current = original
         while log["eval"]+2 <= budget:
@@ -356,14 +414,24 @@ def solve(scr, rays, mode="staged", *, noise=0., dmax=4, budget=60, rows=None):
     pick = int(np.argmin(log["bounds"]))
     seed = ids[pick]
     log["seed"] = seed
-    if log["bounds"][pick] <= tau:
+    if mode == "staged2":
+        feasible = sorted((b, i) for b, i in zip(log["bounds"], ids) if b <= tau)
+        for _, i in feasible[:2]:
+            single = optimize(original, [i], 16)
+            drop = float((original[1].visibility-single[1].visibility).max())
+            log["trials"].append(["single", single[2], drop])
+            if (single[2] <= tau and single[2]+8*sig2 < original[2] and
+                    np.min(np.exp(single[0][i, 2:])) > 0.25):
+                return guarded(single, "SOLO", ids, [i])
+    elif log["bounds"][pick] <= tau:
         single = optimize(original, [seed], 20)
         drop = float((original[1].visibility-single[1].visibility).max())
         log["trials"].append(["single", single[2], drop])
         if single[2] <= tau and drop <= 0.15:
             return finish(single, "SOLO")
 
-    group = component(rays, original[1], seed, ids)
+    group = component(rays, original[1], seed, ids,
+                      x=initial if adaptive else None, dmax=dmax)
     log["group"] = group
     shifts = [(0, original)]
     for k in range(-int(dmax), int(dmax)+1):
@@ -372,7 +440,7 @@ def solve(scr, rays, mode="staged", *, noise=0., dmax=4, budget=60, rows=None):
         trial = initial.copy()
         trial[group, 1] += k
         if legal(trial, group):
-            if log["eval"] == budget:
+            if log["eval"] >= cap:
                 return finish(original, "INCOMPLETE")
             shifts.append((k, score(trial)))
     shifts.sort(key=lambda row: row[0])
@@ -388,12 +456,12 @@ def solve(scr, rays, mode="staged", *, noise=0., dmax=4, budget=60, rows=None):
     rigid = optimize(best, group, 6, rigid=True)
     log["trials"].append(["rigid", rigid[2]])
     pool = [(original[2], "KEEP", original), (rigid[2]+2*sig2, "COMMON", rigid)]
-    if rigid[2] > tau and budget-log["eval"] >= 6:
+    if rigid[2] > tau and cap-log["eval"] >= (8 if adaptive else 6):
         joint = optimize(original, group, budget)
         log["trials"].append(["joint", joint[2]])
         pool.append((joint[2]+8*sig2*len(group), "JOINT", joint))
     _, tag, result = min(pool, key=lambda row: row[0])
-    return finish(result, tag)
+    return guarded(result, tag, group)
 
 
 def update(rig, state, rays, *, mode="staged", rows=None, **options):
