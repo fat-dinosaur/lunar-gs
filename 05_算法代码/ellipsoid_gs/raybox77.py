@@ -27,9 +27,14 @@ class Bounds(NamedTuple):
 def _q(x):
     if isinstance(x, bool):
         raise TypeError("expected a real number")
+    if isinstance(x, Fraction) and type(x.numerator) is int and type(x.denominator) is int:
+        return x
     if hasattr(x, "as_integer_ratio"):
-        return Fraction(*x.as_integer_ratio())
-    return Fraction(x)
+        n, d = x.as_integer_ratio()
+    else:
+        q = Fraction(x)
+        n, d = q.numerator, q.denominator
+    return Fraction(int(n), int(d))
 
 
 def _binary(x):
@@ -59,60 +64,77 @@ def _hit(z, first, last, order, cut, partial, value, p):
 
 
 def _exact(z, first, last, minimize, window):
-    """Exact rational arithmetic. Remove the suffix head by exact division only."""
+    """One integer scale for mass and one for depth. No gcd in the main scan."""
+    from math import lcm, prod
     order = tuple(sorted(range(len(z)), key=z.__getitem__))
+    depth = lcm(*(x.denominator for x in z))
+    Z = [x.numerator*(depth//x.denominator) for x in z]
+    units = [lcm(x.denominator, y.denominator) for x, y in zip(first, last)]
+    Q = prod(units)
+    front = [x.numerator*(u//x.denominator) for x, u in zip(first, units)]
+    back = [x.numerator*(u//x.denominator) for x, u in zip(last, units)]
     a, b = window
+    limited = a != 0 or b != 1
 
-    def tail(start):
-        # Rebuilt only just after an opaque head. Each row is visited at most once.
-        trans, m = Fraction(1), Fraction(0)
+    def tail(start, trans):
+        # trans has an unconsumed factor units[j] for every j in this suffix.
+        m = 0
         for j in range(start, len(order)):
             i = order[j]
-            w = trans*last[i]
-            m += w*z[i]
-            trans -= w
+            hit = trans//units[i]*back[i]
+            m += hit*Z[i]
+            trans -= hit
             if not trans:
                 break
-        return 1-trans, m
+        return trans, m
 
     best = None
 
-    def test(y, p, k, partial=None):
+    def test(y, p, k, part=None, den=1):
         nonlocal best
-        if not p or p < a or p > b:
+        if not p:
             return
-        if best is None or (y < best[0]*p if minimize else y > best[0]*p):
-            best = (y/p, p, k, partial)
+        if limited and (a.numerator*Q*den > p*a.denominator or
+                        b.numerator*Q*den < p*b.denominator):
+            return
+        if best is None or (y*best[1] < best[0]*p if minimize else y*best[1] > best[0]*p):
+            best = (y, p, k, part, den)
 
-    p, y = tail(0)
-    test(y, p, 0)
-    t, m = Fraction(1), Fraction(0)
+    t, y = tail(0, Q)
+    test(y, Q-t, 0)
+    prefix, m = Q, 0
     for k, i in enumerate(order):
-        # p,y denote the combined quantities at cut k, not an isolated suffix.
-        if last[i] == 1:
-            r, v = tail(k+1)
-            new_p = 1-t*(1-first[i])*(1-r)
-            new_y = m+t*(first[i]*z[i]+(1-first[i])*v)
-        else:
-            # Change the current opacity; all farther weights scale by one ratio.
-            scale = (1-first[i])/(1-last[i])
-            new_p = 1-(1-p)*scale
-            new_y = m+t*first[i]*z[i]+scale*(y-m-t*last[i]*z[i])
-        if window != (0, 1):
-            for target in window:
-                if min(p, new_p) < target < max(p, new_p):
-                    u = (target-p)/(new_p-p)
-                    test(y+u*(new_y-y), target, k, last[i]+u*(first[i]-last[i]))
-        test(new_y, new_p, k+1)
-        m += t*first[i]*z[i]
-        t *= 1-first[i]
-        p, y = new_p, new_y
-        if not t:
+        u, x, r = units[i], front[i], back[i]
+        w = prefix//u
+        prefix = w*(u-x)
+        old_m = m
+        m += w*x*Z[i]
+        if r != x:
+            if r == u:
+                # Only after an opaque row must the hidden suffix be rebuilt.
+                # Stop at the next opaque back-row, so at most n visits overall.
+                new_t, far = tail(k+1, prefix)
+            else:
+                new_t = t//(u-r)*(u-x)
+                far = (y-old_m-w*r*Z[i])//(u-r)*(u-x)
+            new_y = m+far
+            if limited and new_t != t:
+                for target in window:
+                    ratio = (Q*target-(Q-t))/(t-new_t)
+                    if 0 < ratio < 1:
+                        num, den = ratio.numerator, ratio.denominator
+                        opacity = Fraction(r*den+(x-r)*num, u*den)
+                        test(y*den+num*(new_y-y), (Q-t)*den+num*(t-new_t),
+                             k, opacity, den)
+            test(new_y, Q-new_t, k+1)
+            t, y = new_t, new_y
+        if not prefix:
             break
     if best is None:
         return None
-    value, p, cut, partial = best
-    return _hit(z, first, last, order, cut, partial, value, p)
+    num, p, cut, partial, den = best
+    return _hit(z, first, last, order, cut, partial,
+                Fraction(num, depth*p), Fraction(p, Q*den))
 
 
 def _stream(z, first, last, order, ctx):
