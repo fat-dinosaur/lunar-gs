@@ -193,7 +193,8 @@ class Run:
             self.legacy(OLD[tag],**common)
             check(r.counts==self.old['counts'][OLD[tag]], 'R358 counts '+tag)
         fb = fallback(p,r)
-        slopes = np.zeros((*p.left.shape,2)) if s is None else s
+        # 保留与 match._array 相同的运算类型，R357 的 float32 斜率可精确上转。
+        slopes = np.zeros((*p.left.shape,2)) if s is None else np.asarray(s,dtype=np.float64)
         self.store(tag,**common,slopes=slopes,fallback=fb)
         slots = p.usable.sum((0,1)).tolist()
         check(slots==r.counts['slots'] and r.counts['samples']==196*sum(slots), 'trial budget')
