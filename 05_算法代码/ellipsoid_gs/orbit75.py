@@ -86,6 +86,11 @@ def marginal_family(A, left, right):
 
 def family(state, camera):
     """解码当前场，训练相关仅用于已训练与变号代表。"""
+    n = len(state["xyz"])
+    for name, size in (("xyz", 3), ("scale", 3), ("quat", 4)):
+        x = state[name]
+        if not n or x.shape != (n, size) or x.dtype not in (np.float32, np.float64):
+            raise ValueError("geometry requires float32/64 arrays of compatible shape")
     s = state["scale"].astype(float)
     q = state["quat"].astype(float)
     if (not np.isfinite(s).all() or (s < S_MIN).any() or (s > S_MAX).any() or
@@ -165,8 +170,64 @@ def update(state, camera, arm="ordered", *, requested=None):
         why[idx[~ok]] = "roundtrip_limit"
         new["scale"][idx[ok]] = scale[ok]
         new["quat"][idx[ok]] = quat[ok]
+        # Binary32 轴分解后再验目标。写回完成与物方实际改变量分开计。
+        actual = family(new, camera)["rho"]
+        bad = abs(actual-want) > 1e-4
+        if requested is None and arm in ("ordered", "thin"):
+            bad |= actual <= 0
+        if requested is None and arm == "flip":
+            bad |= abs(actual**2-m["rho"]**2) > 2e-4
+            bad |= (m["rho"] != 0) & (actual*m["rho"] >= 0)
+        revert = bad & (why == "applied")
+        why[revert] = "roundtrip_target"
+        for key in ("scale", "quat"):
+            new[key][revert] = state[key][revert]
     accepted = why == "applied"
     info = dict(source=m["rho"], requested=want, applied=accepted, reason=why,
                 expected=np.where(accepted, want, m["rho"]), lo=lo, hi=hi,
                 clipped=m["clipped"])
     return new, info
+
+
+def fit_correspondences(state, camera, left, right, weights):
+    """用同一核的若干像素对更新形状。只接受方向已定且共享中心的偏移。
+
+    left: (N,K,2) 左像素相对本核左投影中心的 (du,dv)。
+    right: (N,K) 对应右横坐标相对右投影中心的偏移。
+    weights: (N,K) 非负，0 表示缺测。只更新使同一加权残差严格下降的核。
+    这不是重新估计中心，也不把匹配当成监督真值。需要重建优化器状态。
+    """
+    m = family(state, camera)
+    left, right, weights = [np.asarray(x, float) for x in (left, right, weights)]
+    if (right.ndim != 2 or len(right) != len(m["rho"]) or
+            left.shape != right.shape+(2,) or weights.shape != right.shape or
+            not np.isfinite(weights).all() or np.any(weights < 0)):
+        raise ValueError("invalid correspondence arrays")
+    used = weights > 0
+    if not (np.isfinite(left[used]).all() and np.isfinite(right[used]).all()):
+        raise ValueError("invalid observed offset")
+    u, v = np.moveaxis(np.where(used[:, :, None], left, 0.), 2, 0)
+    a = (u-m["p"][:, None]*v)*np.sqrt(m["b"]/m["a"])[:, None]
+    b = np.where(used, right, 0.)-m["q"][:, None]*v
+    denom = (weights*a*a).sum(axis=1)
+    legal = (denom > 1.e-10) & ~m["clipped"]
+    lo, hi = np.maximum(0., m["lo"]), m["hi"]
+    legal &= (hi-lo > TINY_INTERVAL)
+    pad = (hi-lo)*1.e-6
+    fit = (weights*a*b).sum(axis=1)/np.where(legal, denom, 1.)
+    proposed = np.where(legal, np.clip(fit, lo+pad, hi-pad), np.nan)
+    changed, info = update(state, camera, requested=proposed)
+    rho = family(changed, camera)["rho"]
+
+    def loss(r):
+        return (weights*(a*r[:, None]-b)**2).sum(axis=1)
+
+    current, revised = loss(m["rho"]), loss(rho)
+    reject = info["applied"] & ((revised >= current) | (rho <= 0))
+    for key in ("scale", "quat"):
+        changed[key][reject] = state[key][reject]
+    info["applied"][reject] = False
+    info["reason"][reject] = "no_improvement"
+    info["expected"][reject] = m["rho"][reject]
+    info.update(loss_before=current, loss_after=np.where(reject, current, revised))
+    return changed, info
