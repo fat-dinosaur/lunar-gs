@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]/'05_算法代码'/'ellipsoid_gs'))
-from profile80 import lift, neglog2, regions, transform
+from profile80 import lift, neglog2, regions, transform, interior
 import numpy as np
 from scipy.spatial.transform import Rotation
 import field
@@ -55,6 +55,7 @@ def solve(rows, d, dx=0, err=0, parts=1, vertical=0):
 
     lbox, rbox, obox = divide(d/2, dx), divide(-d/2, dx), divide(0, err)
     bands = []
+    cleared = True
     for offset in obox:
         obs = transform(rows, offset)
         if vertical:
@@ -63,7 +64,10 @@ def solve(rows, d, dx=0, err=0, parts=1, vertical=0):
             obs = [(e, s, lo-b, hi+b) for e, s, lo, hi in obs
                    for b in (4*eta+eta**2,) if hi <= 4 and lo > b]
         for l, r in product(lbox, rbox):
+            cleared &= interior(obs, l, r, d*5, 1, 10)
             bands.extend(regions(obs, l, r, d*5, 1, 10))
+    if not cleared:
+        print("clip unresolved", dx, err, parts, vertical)
     if not bands:
         return None
     return min(seg.low for seg in bands), max(seg.high for seg in bands)
@@ -123,6 +127,8 @@ def main_table():
         both = []
         for obs in (small, rows):
             intervals = transform(obs)
+            if not interior(intervals, d/2, -d/2, 5*d, 1, 10):
+                print("clip unresolved", d, bits, len(obs))
             got = regions(intervals, d/2, -d/2, 5*d, 1, 10)
             lo, hi = min(x.low for x in got), max(x.high for x in got)
             assert lo <= F(1, 4) <= hi

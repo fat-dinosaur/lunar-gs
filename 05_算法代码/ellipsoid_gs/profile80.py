@@ -164,7 +164,7 @@ def regions(rows, left, right, fb, near, far):
         if eye not in (0, 1):
             raise ValueError("eye must be 0 or 1")
         lo, hi = _band((l, h))
-        s = _band(pixel)
+        s = _band(rat(pixel))  # The sensor knot itself must be fixed.
         r = [_minus(s, x) for x in centers]
         L, H = _sq(r[eye])
         if L == 0 or lo <= 0:
@@ -261,3 +261,85 @@ def lift(block, left, right, fx, fy, baseline, *, row=0, vertical=1, shears=(0, 
     S = tuple(tuple(a*x[i]*x[j]+k*(x[i]*y[j]+y[i]*x[j])+b*y[i]*y[j]+V*z[i]*z[j]
                     for j in range(3)) for i in range(3))
     return (Z*l/fx, Z*v/fy, Z), S
+
+
+def circuits(rows):
+    """Quadratic compatibility filters from all pairs at repeated s and 4-tuples.
+
+    Each emitted pair of quadratics must have nonnegative sum at (left,right).
+    Only for rows of strictly positive untruncated point measurements.
+    """
+    data = [(e, rat(s), rat(a), rat(b)) for e, s, a, b in rows]
+    if any(e not in (0, 1) or not 0 < a <= b for e, _, a, b in data):
+        raise ValueError("invalid measurement")
+    checks = []
+    for size in (2, 4):
+        for sample in combinations(data, size):
+            xs = [s for _, s, _, _ in sample]
+            if len(set(xs)) != (1 if size == 2 else 4):
+                continue
+            weights = [F(1), F(-1)] if size == 2 else [
+                1/((x-xs[(i+1)%4])*(x-xs[(i+2)%4])*(x-xs[(i+3)%4]))
+                for i, x in enumerate(xs)]
+            for sign in (1, -1):
+                terms = [[F(0)]*3 for _ in (0, 1)]
+                for (eye, s, lo, hi), w in zip(sample, weights):
+                    f = sign*w/(lo if sign*w > 0 else hi)
+                    terms[eye][0] += f*s*s
+                    terms[eye][1] -= 2*f*s
+                    terms[eye][2] += f
+                checks.append(tuple(map(tuple, terms)))
+    return tuple(checks)
+
+
+def survives(checks, left, right):
+    """False safely excludes a horizontal peak rectangle. True requires more checks."""
+    def maximum(q, z):
+        c, b, a = q
+        l, u = z
+        if a < 0 and l < -b/(2*a) < u:
+            return c-b*b/(4*a)
+        return c+max(l*(b+l*a), u*(b+u*a))
+    l, r = _band(left), _band(right)
+    return all(maximum(p, l)+maximum(q, r) >= 0 for p, q in checks)
+
+
+def interior(rows, left, right, fb, near, far):
+    """Sufficient test excluding both endpoints of every measured ray segment.
+
+    Returns True only when each possible endpoint contradicts at least one
+    measurement via a centre-to-endpoint chord. Requires same central row and
+    centre inside the axial clipping interval. Does NOT establish feasibility.
+    """
+    centers = _band(left), _band(right)
+    d = _minus(*centers)
+    fb, near, far = map(rat, (fb, near, far))
+    if not (d[0] > 0 and fb > 0 and 0 < near < far):
+        raise ValueError("invalid geometry")
+    if near*d[1] > fb or far*d[0] < fb:
+        return False
+    data = [(eye, rat(s), rat(lo), rat(hi)) for eye, s, lo, hi in rows]
+    if not data or any(e not in (0, 1) or not 0 <= a <= b for e, _, a, b in data):
+        raise ValueError("invalid measurements")
+
+    def excluded(e, s, upper, z):
+        for k, y, lower, _ in data:
+            # For the target, t=y-x_k. The fractional distance along the
+            # chord is 1/(1+d*((s-y)*z/fb+e-k)/t).
+            a, b = _minus(_band(y), centers[k])
+            c = (s-y)*z/fb+e-k
+            if (a > 0 and c > 0) or (b < 0 and c < 0):
+                ratio = d[0]*abs(c)/max(abs(a), abs(b))
+                if lower*(1+ratio)**2 > upper:
+                    return True
+        return False
+
+    return all(excluded(e, s, high, z) for e, s, _, high in data for z in (near, far))
+
+
+def certified(rows, left, right, fb, near, far):
+    """Run chord checks before conditional inversion. Inconclusive raises."""
+    rows = tuple(rows)
+    if not interior(rows, left, right, fb, near, far):
+        raise ValueError("possible endpoint: no unconditional certificate")
+    return regions(rows, left, right, fb, near, far)
