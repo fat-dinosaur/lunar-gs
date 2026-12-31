@@ -343,3 +343,95 @@ def certified(rows, left, right, fb, near, far):
     if not interior(rows, left, right, fb, near, far):
         raise ValueError("possible endpoint: no unconditional certificate")
     return regions(rows, left, right, fb, near, far)
+
+
+class Thickness(NamedTuple):
+    infimum: F                 # variance in m^2, zero is open
+    sup_lower: F
+    sup_upper: F
+    min_block: tuple | None
+    near_max_block: tuple      # witnesses at least sup_lower
+
+
+def _cells(hull, forms, largest):
+    for c in forms:
+        poly = list(hull)
+        for other in forms:
+            if c != other:
+                poly = _clip(poly, _diff(c, other) if largest else _diff(other, c))
+                if not poly:
+                    break
+        if poly:
+            yield c, poly
+
+
+def _threshold(cells, q):
+    # Maximize y-p^2-q*lambda on a piecewise affine lower scale envelope.
+    best = None
+    for c, poly in cells:
+        _, b, a = c
+        for (p, y), (r, z) in zip(poly, poly[1:]+poly[:1]):
+            dp, dy = r-p, z-y
+            t = F(0)
+            if dp:
+                t = (dy-2*p*dp-q*(b*dp+a*dy))/(2*dp*dp)
+                t = min(F(1), max(F(0), t))
+            elif dy*(1-q*a) > 0:
+                t = F(1)
+            x, v = p+t*dp, y+t*dy
+            s = _linear(c, x, v)
+            item = (v-x*x-q*s, x, v, s)
+            if best is None or item > best:
+                best = item
+    if best is None:
+        raise ArithmeticError("no scale envelope")
+    return best
+
+
+def thickness(rows, left, right, fb, near, far, *, bits=44):
+    """Variance of axial depth given L,V for fixed centres. Returns None on
+    inconsistency. Requires the chord test. bits is a bisection count.
+    """
+    if type(bits) is not int or bits < 1:
+        raise ValueError("positive bisection count required")
+    rows = tuple(rows)
+    l, r = rat(left), rat(right)
+    sectors = certified(rows, l, r, fb, near, far)
+    if not sectors:
+        return None
+    d = l-r
+    factor = (rat(fb)/d**2)**2
+    lower, upper = [], []
+    for e, s, g, h in rows:
+        s = rat(s)
+        u, v = (s-r)/d, (l-s)/d
+        for out, a in ((lower, g), (upper, h)):
+            f = rat(a)/(s-(l, r)[e])**2
+            out.append((f*u*u, 2*f*u*v, f*v*v))
+
+    inf, arg = None, None
+    cells = []
+    for sector in sectors:
+        for c, poly in _cells(sector.polygon, upper, False):
+            for p, y in poly:
+                s = _linear(c, p, y)
+                value = max(F(0), (y-p*p)/s)
+                if inf is None or value < inf:
+                    inf = value
+                    arg = (1/s, p/s, y/s) if inf else None
+        cells.extend(_cells(sector.polygon, lower, True))
+    # y/lambda is bounded above by the largest vertex ratio.
+    top = max(y/_linear(c, p, y) for c, poly in cells for p, y in poly)
+    low = F(0)
+    margin, x, v, s = _threshold(cells, low)
+    if margin <= 0 or inf is None:
+        raise ArithmeticError("no positive thickness witness")
+    for _ in range(bits):
+        mid = (low+top)/2
+        gap, xx, vv, ss = _threshold(cells, mid)
+        if gap >= 0:
+            low, x, v, s = mid, xx, vv, ss
+        else:
+            top = mid
+    low = (v-x*x)/s
+    return Thickness(factor*inf, factor*low, factor*top, arg, (1/s, x/s, v/s))

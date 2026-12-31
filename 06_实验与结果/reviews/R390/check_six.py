@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]/'05_算法代码'/'ellipsoid_gs'))
-from profile80 import certified, interior, lift, regions
+from profile80 import certified, interior, lift, regions, thickness
 
 
 def inv(A):
@@ -89,7 +89,11 @@ def check():
     assert not interior(rows, l, r, fx*B, 1, 10)
     sect, = regions(rows, l, r, fx*B, 1, 10)
     extra = ray(H, 1, -1, 0)[0]
-    assert certified(rows+[(1, r-1, extra, extra)], l, r, fx*B, 1, 10) == (sect,)
+    four = rows+[(1, r-1, extra, extra)]
+    assert certified(four, l, r, fx*B, 1, 10) == (sect,)
+    thickness_check = thickness(four, l, r, fx*B, 1, 10)
+    assert thickness_check.infimum == thickness_check.sup_lower == Z**2*w
+    assert thickness_check.min_block == thickness_check.near_max_block == block
     assert sect.low_block == block == sect.high_block == sect.block
     assert sect.low == sect.high == F(1, 2)
     S = inv(H)
