@@ -178,7 +178,18 @@ def verify_scene(root, scene, pins=None):
     return cam
 
 
-def fetch(root, *, remaining=False):
+def timed_out(records):
+    """R366 RECOVERY. One same-URL retry of a PNG with a pre-response timeout only."""
+    keys = [(v["scene"], v["name"]) for v in records]
+    require(keys == ORDER, "need exactly one full initial pass")
+    todo = [key for key, v in zip(keys, records, strict=True)
+            if key[1] != FILES[0] and v["state"] in ("ReadTimeout", "ConnectTimeout")
+            and "http" not in v and "bytes" not in v]
+    require(todo, "nothing eligible for retry")
+    return todo
+
+
+def fetch(root, *, remaining=False, retry_timeouts=False):
     """One serial, append-only acquisition into a new, explicitly supplied MB14 directory."""
     import requests
 
@@ -186,7 +197,16 @@ def fetch(root, *, remaining=False):
     require(root.name == "MB14", "expected MB14 directory")
     locked = pinned() if MANIFEST.exists() else None
     request_log = root / "access.jsonl"
-    if remaining:
+    require(not (remaining and retry_timeouts), "choose one phase")
+    todo = None
+    if retry_timeouts:
+        require(not any(p.is_symlink() or p.is_junction() for p in (root, request_log)),
+                "linked log")
+        records = [json.loads(line) for line in request_log.read_text("utf8").splitlines()]
+        todo = timed_out(records)
+        existing = {(v["scene"], v["name"]): v for v in records if v["state"] == "ok"}
+        require(all(not local(root, s, f).exists() for s, f in todo), "no overwrite")
+    elif remaining:
         require(not any(p.is_symlink() or p.is_junction() for p in (root, request_log)),
                 "linked log")
         records = [json.loads(line) for line in request_log.read_text("utf8").splitlines()]
@@ -197,13 +217,21 @@ def fetch(root, *, remaining=False):
         require(not any((root/s).exists() for s in SCENES[1:]), "no overwrite")
     else:
         root.mkdir(parents=True, exist_ok=False)
-    count = int(remaining)
+    continuing = remaining or retry_timeouts
+    count = int(continuing)
     had_error = False
-    with requests.Session() as session, request_log.open("a" if remaining else "x", encoding="utf8", newline="\n") as log:
+    with requests.Session() as session, request_log.open("a" if continuing else "x", encoding="utf8", newline="\n") as log:
         session.headers.update({"Accept-Encoding": "identity"})
-        for scene in (SCENES[1:] if remaining else SCENES[:1]):
+        scenes = SCENES if retry_timeouts else SCENES[1:] if remaining else SCENES[:1]
+        for scene in scenes:
             cam = None
             for name in FILES:
+                if todo is not None:
+                    if (scene, name) not in todo:
+                        continue
+                    geo = checked_bytes(root, scene, FILES[0], locked or existing)
+                    cam, subset = camera_only(geo)
+                    require(geo == subset, "expected sanitized geometry")
                 path = local(root, scene, name)
                 record = {"scene": scene, "name": name}
                 if locked is not None and (scene, name) not in locked:
@@ -217,7 +245,7 @@ def fetch(root, *, remaining=False):
                     endpoint = url(scene, name)
                     record["utc"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
                     try:
-                        with session.get(endpoint, stream=True, timeout=(12, 35),
+                        with session.get(endpoint, stream=True, timeout=(12, 90 if retry_timeouts else 35),
                                          allow_redirects=False, verify=True) as r:
                             record["http"] = r.status_code
                             raw = bounded(r, name)
@@ -253,13 +281,14 @@ def main():
     p.add_argument("operation", choices=("fetch", "verify"))
     p.add_argument("cache", type=Path)
     p.add_argument("--remaining", action="store_true", help="fetch second and third only after first")
+    p.add_argument("--retry-timeouts", action="store_true", help="RECOVERY.md: once, no headers yet")
     args = p.parse_args()
     if args.operation == "fetch":
-        if not fetch(args.cache, remaining=args.remaining):
+        if not fetch(args.cache, remaining=args.remaining, retry_timeouts=args.retry_timeouts):
             raise SystemExit("One or more files unavailable. See local access.jsonl.")
     else:
-        if args.remaining:
-            p.error("--remaining only for fetch")
+        if args.remaining or args.retry_timeouts:
+            p.error("phase options only for fetch")
         pins = pinned()
         for scene in SCENES:
             print(scene, asdict(verify_scene(args.cache, scene, pins)))
