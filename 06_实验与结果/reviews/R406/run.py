@@ -26,7 +26,7 @@ def document():
     frozen = lock82.require_lock()
     paths = [HERE/name for name in ('PLAN.md','run.py','synthetic.py','synthetic.json',
              'audit/check.py','audit/scenes.py','audit/SCENES.md','audit/REVIEW.md',
-             'verify.py','LOCK.md')]
+             'verify.py','full.py','full.json','LOCK.md')]
     paths += [w.CODE/name for name in ('shape86.py','shape86_read.py')]
     paths += [PRIOR/'manifest.json',PRIOR/'lock.json']
     return dict(study='R406',base='25555da0',parent=frozen,roles=list(model.ORDER),
