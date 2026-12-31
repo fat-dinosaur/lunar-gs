@@ -107,12 +107,69 @@ def analyze(records, answers):
     return tables
 
 
+def paired(data, results):
+    """Independent designer's extra conditions. No change to the solve path."""
+    output = []
+    a, b, c, d = data.values()
+    for r in data.values():
+        assert np.isfinite(r["old"]).sum() == 1920
+    for k in ("old", "d", "visible", "tag", "cx", "cy", "f", "B"):
+        assert np.array_equal(a[k], b[k], equal_nan=True)
+    distant = abs(np.indices(a["left"].shape)[0]-a["cy"]) >= 20
+    for k in ("left", "right"):
+        assert np.array_equal(a[k][distant], b[k][distant])
+    for k in lab["INPUTS"]:
+        assert np.array_equal(c[k], d[k], equal_nan=True)
+    bg = (c["tag"] & 1) == 0
+    joint = bg & c["visible"] & d["visible"]
+    assert np.max(abs((d["d"]-c["d"])[joint]-4.674)) < 1e-10
+    first, second, third, last = (r[0] for r in results.values())
+    for method in third:
+        for key in ("raw", "state", "alpha", "ra", "right", "image"):
+            assert np.array_equal(third[method][key], last[method][key], equal_nan=True)
+        estimate = c["f"]*c["B"]/third[method]["state"][joint]
+        available = np.isfinite(estimate)
+        left = abs(estimate-c["d"][joint])[available]
+        right = abs(estimate-d["d"][joint])[available]
+        assert (left <= 1.).sum()+(right <= 1.).sum() <= available.sum()
+        assert left.sum()+right.sum() >= 4.674*available.sum()-1e-8
+    print("unresolvable pair, common background", joint.sum())
+    for idx, (r, table) in enumerate(zip(data.values(), (first, second, third, last)), 1):
+        ref = r["d"]
+        old = r["old"]
+        missing = np.isnan(old)
+        wrong = abs(old-ref) > 1.
+        correct = abs(old-ref) <= 1.
+        if idx < 3:
+            coremask = ((r["tag"] & 2) > 0) & r["visible"]
+            edge = (r["tag"] & 4) > 0
+            masks1 = dict(challenge=coremask & (missing | wrong), distant=distant)
+            for tag, block in (("void", missing), ("wrong", wrong), ("correct", correct)):
+                masks1[tag] = coremask & block
+                masks1[tag+"_edge"] = coremask & block & edge
+                masks1[tag+"_inside"] = coremask & block & ~edge
+        else:
+            masks1 = dict(front=~bg, joint=joint, joint_hole=joint & missing,
+                          exclusive=r["visible"] & ~(c["visible"] & d["visible"]))
+        for name, row in table.items():
+            pred = r["f"]*r["B"]/row["state"]
+            diff = abs(pred-ref)
+            for region, mask in masks1.items():
+                ok = mask & np.isfinite(pred)
+                output.append(dict(case=f"T{idx}", arm=name, region=region, n=mask.sum(),
+                    ans=ok.sum(), px1=(ok & (diff <= 1.)).sum(),
+                    prior_lost=(correct & mask & ~(diff <= 1.)).sum(),
+                    sum_px=diff[ok].sum()))
+    return output
+
+
 def main():
     if not __debug__ or sys.argv[1:] not in ([], ["--freeze"]):
         raise SystemExit("keep assertions on, optional --freeze")
     data = runpy.run_path(str(HERE/"holdout"/"scenes.py"))["make"]()
     results = {k: solve(lab["inputs"](v)) for k, v in data.items()}
     report = analyze(data, results)
+    report['extra_pairs'] = paired(data, results)
     for k, table in report.items():
         rows = table
         if k in ("heights", "extra", "actions"):
