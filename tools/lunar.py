@@ -2,6 +2,7 @@
 import argparse
 import csv
 import importlib.util
+import math
 import os
 from pathlib import Path
 import platform
@@ -250,6 +251,52 @@ def development_protocol(study):
 EXTRA_TABLES = {"E049": ("coverage.csv", "traces.csv")}
 
 
+def check_e080_penalty(row):
+    """Necessary E080 bounds, in mm, for score and alpha-threshold rows."""
+    keys = ("n", "answered", "missing", "gt1_answered", "fail")
+    n, answered, missed, bad, fail = (int(str(row[k])) for k in keys)
+    if not (0 <= bad <= answered <= n and answered+missed == n and fail == bad+missed):
+        raise ValueError("inconsistent counts")
+
+    def mean(key, required):
+        value = row.get(key)
+        if value in ("", None):
+            if required:
+                raise ValueError(f"missing {key}")
+            return None
+        value = float(value)
+        if not required or not math.isfinite(value) or value < 0:
+            raise ValueError(f"unexpected or invalid {key}")
+        return value
+
+    loss = mean("capped_mm", n > 0)
+    raw = mean("conditional_mae_mm", answered > 0)
+    full = mean("complete_mae_mm", n > 0 and not missed)
+    if not n:
+        return
+    eps = 1e-8
+    if full is not None and abs(full-raw) > eps:
+        raise ValueError("complete and conditional means disagree")
+    # Clipping cannot increase the answered sum. It is unchanged if none exceed 1 m.
+    uncapped = (raw or 0.0) * (answered/n) + 1000 * missed/n
+    if not 1000 * fail/n - eps <= loss <= min(1000, uncapped) + eps:
+        raise ValueError("capped loss outside penalty bounds")
+    if not bad and abs(loss-uncapped) > eps:
+        raise ValueError("missing penalty mismatch")
+
+
+def verify_e080_costs():
+    base = EX/"reviews/R393"
+    for path in (base/"raw_pooled.csv", base/"raw_480.csv", base/"raw_672.csv", RECORDS/"E080/trials.csv"):
+        with path.open(encoding="utf8", newline="") as stream:
+            for number, row in enumerate(csv.DictReader(stream), 2):
+                if row["kind"] in ("score", "half"):
+                    try:
+                        check_e080_penalty(row)
+                    except (ValueError, KeyError, TypeError) as exc:
+                        raise ValueError(f"E080: {path.name} line {number}: {exc}") from exc
+
+
 def verify_development(folder):
     study = folder.name
     if study in DEVELOPMENT_LOCKS:
@@ -276,6 +323,8 @@ def verify_development(folder):
     with (folder/"trials.csv").open(encoding="utf8",newline="") as f:
         if sum(1 for _ in csv.DictReader(f))!=row["rows"] or row["rows"]<1:
             raise ValueError(f"{study}: unexpected row count")
+    if study == "E080":
+        verify_e080_costs()
     return row
 
 
