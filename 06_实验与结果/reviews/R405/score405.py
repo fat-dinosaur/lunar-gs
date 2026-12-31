@@ -12,6 +12,7 @@ LOCKED = ("PLAN.md", "lock405.py", "audit405.py", "seal.json", "audit.json",
           "score405.py", "verify405.py", "checks405.py", "independent/pre.json", "independent/verify.py")
 MAIN = ("group", "freeze", "gray", "mean", "double")
 OLD = "old"
+RELEASE = HERE/"release.json"
 Q = (("formation", ("classic", "group", "z0.classic", "z0.group")),
      ("train0", ("z0.classic", "z0.group", "b0.classic", "b0.group")),
      ("train1", ("z0.classic", "z0.group", "b1.classic", "b1.group")),
@@ -26,7 +27,7 @@ def alt(name, secondary=False):
 
 
 def permit():
-    r = read(HERE/"release.json")
+    r = read(RELEASE)
     require(r["allow"] is True and r["locked"] == {k: lf(HERE/k) for k in LOCKED}, "release")
 
 
