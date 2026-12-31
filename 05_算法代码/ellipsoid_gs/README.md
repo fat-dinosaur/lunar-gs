@@ -90,3 +90,5 @@ conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E063 --out local/c
 在仓库根的 py312 环境执行 `python tools/lunar.py reproduce E077 --out local/check77`，目标目录须全新。[archive77.py](archive77.py) 由公开分表和回执重建主表与判定，核对每块的两份 keep 和逐指标漂移，不重新训练。[E077 验收](../../06_实验与结果/audits/E077/INTEGRATION.md)
 
 [E078](../../06_实验与结果/audits/E078/INTEGRATION.md) 在选锚前触发旧核事件上限。仅用 `python tools/lunar.py report` 核查技术中止。统一入口拒绝该编号的 run 与 reproduce。
+
+[E079](../../06_实验与结果/audits/E079/INTEGRATION.md) 完成八臂选择，在第四臂 `joint` 的独立重读中止。用 `python tools/lunar.py report` 或 `python tools/lunar.py check --light` 核验原选择与失败收据。三个已重读角色不能接入训练，禁止第 0 步和评分。

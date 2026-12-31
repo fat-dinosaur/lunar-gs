@@ -60,19 +60,54 @@ DEVELOPMENT_LOCKS = {
 E078_RECEIPT = "f8dacfacb522bc7e9473ac957b7da72b4ce5c433ab031ea714092541d5350b46"
 
 
-def verify_e078_abort(project):
-    """Only the specific pre-anchor stop is admissible. No results or training."""
-    tasks = [t for t in project["tasks"] if t["id"] == "E078"]
-    if (len(tasks) != 1 or tasks[0]["state"] != "blocked" or tasks[0]["check"] != "verify_abort"
-            or tasks[0].get("evidence") != "06_实验与结果/records/E078/candidates.json"):
-        raise ValueError("E078: expected the blocked task and its failure receipt")
-    folder = RECORDS/"E078"
+# Pins outside the E079 selector's own code list. Its files[] are only
+# fingerprints of local objects, never paths to open in this public check.
+E079_RECEIPT = "56ac7b7bc014bdb67964955a22e64805c167d429fe30c6109badee478f2e6b42"
+R396_LOCKS = {
+    "selection.json": "0851be7d64e277e31f8ca04f1bc6e179005f9c98262a3a7e63a5b8ef85a5102d",
+    "failure.json": "05b0ec6a8ec423148cfe7510c2bce6dac39e29706a34546167b0933c89f8d8d2",
+    "checkpoint.py": "fa9e49e19bb91ca1b1da56c1a6f330f837ae87bdb5d595c01b29a4b68798f5ff",
+    "README.md": "c4f5573caa8bac047173db7929cce1c8988701ca5a3af1adb9f4c17fa27acbb4",
+    "RUN.md": "9f1c7dcdeaff33956c6479ffa91b2ec6da7d35cf38ce1e62b2e60f8a9bd87b7e",
+    "BRUTE.md": "2df5c27b7fcfdcd8c6cb37a19b2f08d82e7f066918c7eb46a5e0c62ec376d4d8",
+    "EQUIV.md": "48e471549eed1a1c20a6e828f163872fc763584a3ba64281c41c566bd3a4136c",
+}
+
+
+def _abort_receipt(project, study, expected):
+    tasks = [t for t in project["tasks"] if t["id"] == study]
+    if (len(tasks) != 1 or tasks[0].get("state") != "blocked" or tasks[0].get("check") != "verify_abort"
+            or tasks[0].get("owner") != "00" or tasks[0].get("scope") != "05_算法代码/ellipsoid_gs"
+            or tasks[0].get("depends") != ["E073", "E076"]
+            or tasks[0].get("evidence") != f"06_实验与结果/records/{study}/candidates.json"):
+        raise ValueError(f"{study}: expected the blocked task and its failure receipt")
+    folder = RECORDS/study
     receipt = folder/"candidates.json"
     if (folder.resolve() != folder or not folder.is_dir()
             or set(folder.iterdir()) != {receipt} or receipt.resolve() != receipt
-            or not receipt.is_file() or digest(receipt) != E078_RECEIPT):
-        raise ValueError("E078: missing or changed failure receipt, or extra output")
-    row = read_json(receipt)
+            or not receipt.is_file() or digest(receipt) != expected):
+        raise ValueError(f"{study}: missing or changed failure receipt, or extra output")
+    return read_json(receipt)
+
+
+def _abort_files(study, files):
+    for name, expected in files.items():
+        p = ROOT/name
+        if (p.resolve() != p or not p.is_relative_to(ROOT) or p.is_relative_to(ROOT/"local")
+                or not p.is_file() or digest(p) != expected):
+            raise ValueError(f"{study}: missing or changed {name}")
+
+
+def _abort_protocol(study):
+    if read_json(EX/"protocols"/(study+".json")) != {
+            "id": study, "kind": "observation", "split": "development",
+            "roles": {"development": ["POLAR-11-A_30"]}}:
+        raise ValueError(f"{study}: wrong development protocol")
+
+
+def verify_e078_abort(project):
+    """Only the specific pre-anchor stop is admissible. No results or training."""
+    row = _abort_receipt(project, "E078", E078_RECEIPT)
     error = row["error"]
     if (row["id"] != "E078" or row["schema"] != "E078.failure.v1"
             or row["status"] != "aborted_before_anchors" or error["stage"] != "count_old_events"
@@ -83,23 +118,113 @@ def verify_e078_abort(project):
             or row["roles"] != {} or row["actual_anchor_count"] is not None
             or row["actual_guard_births"] is not None or row["raw_file_count_at_stop"] != 0):
         raise ValueError("E078: not the registered pre-anchor abort")
-    for name, expected in row["code"].items():
-        p = ROOT/name
-        if (p.resolve() != p or not p.is_relative_to(ROOT) or p.is_relative_to(ROOT/"local")
-                or not p.is_file() or digest(p) != expected):
-            raise ValueError(f"E078: missing or changed {name}")
-    if read_json(EX/"protocols/E078.json") != {
-            "id": "E078", "kind": "observation", "split": "development",
-            "roles": {"development": ["POLAR-11-A_30"]}}:
-        raise ValueError("E078: wrong development protocol")
+    _abort_files("E078", row["code"])
+    _abort_protocol("E078")
     return ("E078 development aborted_before_anchors: count_old_events > 32000000; "
             "training_allowed=false; no predictions or scores.")
 
 
+def _e079_evidence(row):
+    """Check the public dependency chain before using the two inventories."""
+    base = EX/"reviews/R396"
+    prefix = base.relative_to(ROOT).as_posix() + "/"
+    _abort_files("E079", {prefix+k: v for k, v in R396_LOCKS.items()})
+    selected = read_json(base/"selection.json")
+    failed = read_json(base/"failure.json")
+    cfg = selected["config"]
+    code = cfg["code"]
+    _abort_files("E079", code)
+    _abort_protocol("E079")
+    proof = read_json(base/"accept.json")
+    _abort_files("E079", {prefix+"PRECHECK.md": proof["report_sha256"]})
+    names = set(R396_LOCKS) | {"accept.json", "PRECHECK.md", "brute.py", "equiv.py", "test79.py"}
+    if {p.name for p in base.iterdir() if p.name != "__pycache__"} != names:
+        raise ValueError("E079: missing or extra R396 evidence")
+    prior = read_json(RECORDS/"E078/candidates.json")
+    if (proof["accepted"] is not True or proof["protocol"] != row["protocol"]
+            or proof["driver"] != row["implementation"]
+            or proof["source"]["06_实验与结果/records/E078/candidates.json"] != E078_RECEIPT
+            or len(code) != 25 or code != prior["code"] | proof["source"] | {
+                prefix+"accept.json": digest(base/"accept.json")}):
+        raise ValueError("E079: inconsistent selection prerequisites")
+    # Cross-link only published hashes, not the images or scene files.
+    origin = read_json(RECORDS/"E073/predictions.json")["files"]
+    if (cfg["photo"] != read_json(RECORDS/"E073/starts.json")["source"]
+            or cfg["source"] != {"base.npz": origin["zer/adaptive/final.npz"],
+                                  "base_right.npz": origin["zer/adaptive/final_right.npz"],
+                                  "base_view.npz": origin["zer/adaptive/final_view.npz"],
+                                  "camera.json": origin["zer/settings.json"]}):
+        raise ValueError("E079: inconsistent source fingerprints")
+    return selected, failed
+
+
+def verify_e079_abort(project):
+    """The selection exists. The fourth independent view check did not pass."""
+    row = _abort_receipt(project, "E079", E079_RECEIPT)
+    selected, failed = _e079_evidence(row)
+    cfg = selected["config"]
+    arms = ["keep", "guard", "ncc", "joint", "flat", "front", "color", "ncc_raw"]
+    if (set(selected) != {"config", "files", "resource", "selection_seconds"}
+            or cfg["experiment"] != "E079" or cfg["methods"] != arms
+            or set(selected["selection_seconds"]) != set(arms)
+            or row["completed_view_files"] != arms[:3] or row["failed_arm"] != arms[3]
+            or row["not_reached"] != arms[4:] or row["status"] != "aborted_during_audit"
+            or row["roles"] != {} or row["allow_after_native_check"] is not False
+            or row["candidate_lock_created"] is not False
+            or any(r["id"] != "E079" or r["schema"] != "E079.failure.v1" or r["stage"] != "audit"
+                   or r["training_allowed"] is not False for r in (row, failed))):
+        raise ValueError("E079: invalid audit stop or training permission")
+    if (failed["frames"] != [["birth79.py", 204], ["birth79.py", 139], ["birth78.py", 24]]
+            or failed["error"] != "ValueError" or row["error"] != "ValueError: sparse insertion"
+            or row["failed_check"] != "array_equal(fast, prediction) AND max_abs_error <= 1e-7"
+            or row["sparse_equal"] is not None or row["max_abs_error"] is not None):
+        raise ValueError("E079: changed failure or invented diagnostic")
+
+    # Compare keys and values, never unique hashes. Two arms can share bytes.
+    original = selected["files"]
+    checkpoint = failed["files"]
+    expected = ({"source.npz", "anchors.json"} | {f"bank/{i:03d}.npz" for i in range(128)}
+                | {f"{m}/{n}" for m in arms for n in ("state.npz", "trace.json", "prediction.npz")})
+    extra = {"selection.json"} | {f"{m}/{n}" for m in arms[:3] for n in ("cpu.npz", "counterfactual.json")}
+    if (set(original) != expected or set(checkpoint) != expected | extra
+            or not original.items() <= checkpoint.items()
+            or any(not re.fullmatch("[0-9a-f]{64}", h) for h in checkpoint.values())
+            or row["selection"] != R396_LOCKS["selection.json"]
+            or failed["selection"] != row["selection"] or checkpoint["selection.json"] != row["selection"]
+            or row["failure_sha256"] != R396_LOCKS["failure.json"]
+            or row["selection_files"] != len(original) or row["checkpoint_files"] != len(checkpoint)+1):
+        raise ValueError("E079: inconsistent selection or failure inventory")
+    decisions = row["partial_decisions"]
+    accounting = row["accounting"]
+    if (cfg["budget"] != 128 or row["anchors"] != cfg["budget"]
+            or set(decisions) != set(arms) or decisions["keep"] != {}
+            or any(sum(decisions[m].values()) != row["anchors"] for m in arms[1:])
+            or sum(row["old_status"].values()) != row["anchors"]
+            or sum(row["events_by_eye"]) != row["events"] or row["batches"] != accounting["builds"]
+            or cfg["cap_scope"] != "resident" or cfg["cap"] != 32_000_000
+            or not 0 < accounting["max_resident"] <= accounting["batch_limit"] <= cfg["cap"]
+            or row["selection_resource"] != selected["resource"]
+            or row["charged_seconds"] != failed["elapsed_s"]
+            or row["peak_bytes"] != max(selected["resource"]["peak_bytes"], failed["peak_bytes"])):
+        raise ValueError("E079: inconsistent partial counts or resources")
+    return (f"E079 development aborted_during_audit: selection_files={len(original)}, "
+            f"checkpoint_files={len(checkpoint)+1}, completed_views=keep,guard,ncc; "
+            "joint failed, failing condition unknown; training_allowed=false; "
+            "no accepted candidate lock or scores.")
+
+
+# Only these two evidence contracts can replace a scored record.
+ABORT_CHECKS = {"E078": verify_e078_abort, "E079": verify_e079_abort}
+
+
 def scored_folders(project):
-    # Verify the stop even if its entire record directory has disappeared.
-    print(verify_e078_abort(project))
-    return sorted(p for p in RECORDS.glob("E[0-9][0-9][0-9]") if p.name != "E078")
+    # Check both stops before enumeration, even if an entire folder was removed.
+    if (ABORT_CHECKS.keys() & (DEVELOPMENT.keys() | PUBLIC.keys())
+            or any(t.get("check") == "verify_abort" and t["id"] not in ABORT_CHECKS for t in project["tasks"])):
+        raise ValueError("unexpected or conflicting abort registration")
+    for verify in ABORT_CHECKS.values():
+        print(verify(project))
+    return sorted(p for p in RECORDS.glob("E[0-9][0-9][0-9]") if p.name not in ABORT_CHECKS)
 
 
 def development_protocol(study):
@@ -284,8 +409,9 @@ def replay_development(study,target):
 def verify_record(folder):
     folder = Path(folder)
     study = folder.name
-    if study == "E078":
-        raise ValueError("E078: aborted before anchors, no scored record or claim")
+    if study in ABORT_CHECKS:
+        phase = "before anchors" if study == "E078" else "during audit"
+        raise ValueError(f"{study}: aborted {phase}, no scored record or claim")
     if study in DEVELOPMENT:
         return verify_development(folder)
     if study not in PUBLIC:
@@ -437,7 +563,7 @@ def check(light=False):
     validate_tasks(project)
     folders = scored_folders(project)
     for p in sorted((EX/"protocols").glob("E[0-9][0-9][0-9].json")):
-        if p.stem == "E078":  # Both protocols already checked by verify_e078_abort.
+        if p.stem in ABORT_CHECKS:  # Both protocol files checked by the specific verifier.
             continue
         development_protocol(p.stem) if p.stem in DEVELOPMENT else config(p.stem)
     for p in folders:
@@ -453,8 +579,8 @@ def check(light=False):
 
 
 def experiment(args):
-    if args.id == "E078":
-        raise ValueError(verify_e078_abort(read_plan()) + " Use report for the read-only check.")
+    if args.id in ABORT_CHECKS:
+        raise ValueError(ABORT_CHECKS[args.id](read_plan()) + " Use report for the read-only check.")
     if args.id in DEVELOPMENT:
         if args.command!="reproduce" or not args.out:
             raise ValueError("use reproduce with a new --out or see the study-specific training guide")
