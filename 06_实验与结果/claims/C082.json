@@ -1,0 +1,185 @@
+{
+  "id": "C082",
+  "kind": "observation",
+  "statement": "T11 A_30 的 E077 中，plane 联合保住 122 颗核，多于同步稳定，两者第 0 步五项几何均值相同。联合相对原三轮的原细点误差降低 0.067859 mm，横四高差误差却增加 0.007236 mm，未过联合保护。30 步后 plane、thin 的联合对稳定均无一个区组同时通过原保护和双 keep 波动门。两族局部三轮各自对原三轮通过第 0 步判据，未做后续训练。",
+  "limitations": "同一对已披露地面仿月开发照片，八块只刻画重复漂移。可见性只约束第 0 步的移动核。原细按旧双目质量筛选，端点和模板重叠，缺少独立参考误差硬界。不能把有限计分窗内同分外推到整场，也不能据此断言小差异能在实地分辨或局部规则可跨场推广。",
+  "checks": [
+    {
+      "run": "E077",
+      "path": [
+        "action",
+        "plane",
+        "moved"
+      ],
+      "value": 122
+    },
+    {
+      "run": "E077",
+      "path": [
+        "action",
+        "plane",
+        "additional"
+      ],
+      "value": true
+    },
+    {
+      "run": "E077",
+      "path": [
+        "action",
+        "passed"
+      ],
+      "value": true
+    },
+    {
+      "run": "E077",
+      "path": [
+        "comparisons",
+        "plane_joint_vs_plane_legacy",
+        "gains_mm",
+        "fine"
+      ],
+      "value": 0.06785877808152918
+    },
+    {
+      "run": "E077",
+      "path": [
+        "comparisons",
+        "plane_joint_vs_plane_legacy",
+        "gains_mm",
+        "edge_fine"
+      ],
+      "value": -0.007235637502295944
+    },
+    {
+      "run": "E077",
+      "path": [
+        "comparisons",
+        "plane_joint_vs_plane_legacy",
+        "passed"
+      ],
+      "value": false
+    },
+    {
+      "run": "E077",
+      "path": [
+        "comparisons",
+        "plane_local3_vs_plane_legacy",
+        "passed"
+      ],
+      "value": true
+    },
+    {
+      "run": "E077",
+      "path": [
+        "comparisons",
+        "thin_local3_vs_thin_legacy",
+        "passed"
+      ],
+      "value": true
+    },
+    {
+      "run": "E077",
+      "path": [
+        "drift_mm",
+        "fine",
+        "maximum"
+      ],
+      "value": 0.00975907281865318
+    },
+    {
+      "run": "E077",
+      "path": [
+        "drift_mm",
+        "edge_fine",
+        "maximum"
+      ],
+      "value": 0.00799740636788826
+    },
+    {
+      "run": "E077",
+      "path": [
+        "vs_stable",
+        "plane",
+        "accepted_blocks"
+      ],
+      "value": []
+    },
+    {
+      "run": "E077",
+      "path": [
+        "vs_stable",
+        "thin",
+        "accepted_blocks"
+      ],
+      "value": []
+    },
+    {
+      "run": "E077",
+      "path": [
+        "decisions",
+        "plane",
+        "trained_vs_keeps"
+      ],
+      "value": false
+    },
+    {
+      "run": "E077",
+      "path": [
+        "decisions",
+        "thin",
+        "trained_vs_keeps"
+      ],
+      "value": false
+    },
+    {
+      "run": "E077",
+      "path": [
+        "comparisons",
+        "plane_joint_vs_plane_stable",
+        "gains_mm",
+        "fine"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E077",
+      "path": [
+        "comparisons",
+        "plane_joint_vs_plane_stable",
+        "gains_mm",
+        "edge_fine"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E077",
+      "path": [
+        "comparisons",
+        "plane_joint_vs_plane_stable",
+        "gains_mm",
+        "main_raw"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E077",
+      "path": [
+        "comparisons",
+        "plane_joint_vs_plane_stable",
+        "gains_mm",
+        "tt_raw"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E077",
+      "path": [
+        "comparisons",
+        "plane_joint_vs_plane_stable",
+        "gains_mm",
+        "relief"
+      ],
+      "value": 0
+    }
+  ]
+}
