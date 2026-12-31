@@ -66,7 +66,7 @@ def kernel_evidence(sel,run,fp,panels):
             lens=area.optics(c,{k:state[k][m.N:] for k in ("xyz","scale","quat")})
             for i in range(count_new):
                 values=area.stencil(lens,i)[0]
-                pixels.append(values[values<area.SIZE])
+                pixels.append(values[values<ballot.SIZE])
         for (band,key),(ix,mask) in index.items():
             active=np.array([mask[idx].any() for idx in pixels],bool)
             report=dict(n=len(ix[0]),hits=count(any_hit(fp[a],ix)),added=count_new,touch=count(active),

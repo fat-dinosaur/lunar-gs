@@ -24,6 +24,27 @@ def local(u,v,truth,first,second,scope="fine"):
 
 
 class Cases(unittest.TestCase):
+    def test_kernel_evidence(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        cam=dict(fx=10.,fy=10.,base=.2,cx=4.,cy=4.)
+        state=dict(xyz=np.array([[0.,0.,2.]]),scale=np.full((1,3),.04),
+                   quat=np.array([[1.,0.,0.,0.]]),id=np.array([7]))
+        w=dict(direct=np.ones((1,2)),share=np.ones((1,2)),train=np.ones((1,2)),
+               near=np.array([False]))
+        def get(p,*k):
+            return state if p.name=="state.npz" else w
+        def doc(p):
+            return dict(config=dict(camera=cam),retint=[dict(explains=True)])
+        pix=4*b.W+4
+        panel=SimpleNamespace(z=np.zeros(b.SIZE))
+        with patch.object(s.m,"N",0),patch.object(s.m,"read",get),patch.object(s.m,"load",doc), \
+             patch.object(s.old,"support",lambda p:{"main":(np.array([pix]),)}):
+            masks={a:np.ones(b.SIZE,bool) for a in ar.INITIAL}
+            rows=list(s.kernel_evidence(Path("."),Path("."),masks,{"pooled":panel}))
+        self.assertEqual(b.SIZE,493185)
+        self.assertTrue(len(rows)==8 and all(row["hits"]==row["touch"]==row["retint"]==1 for row in rows))
+
     def test_boundary(self):
         z,d,zz,d2=c.roundtrip(625.3173359402946,48.)
         self.assertTrue(d2<d<48)
