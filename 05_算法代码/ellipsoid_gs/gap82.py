@@ -298,7 +298,7 @@ def _opacity(score):
     return np.clip(.55+.825*(score-.60), .55, .88)
 
 
-def _resolve(pair, data, peaks, reverse, hide=True):
+def _resolve(pair, data, peaks, reverse, hide=True, shadow=None):
     _, y, x, _, v, u, dx, dy, weights = data
     d, m, k, value = peaks
     g = SLOPES[k]
@@ -317,7 +317,7 @@ def _resolve(pair, data, peaks, reverse, hide=True):
         w = weights[idx, m[:, j]]
         sample = np.rint(ur).astype(int)
         rr = np.clip(sample, 0, ww-1)
-        if j == 0 and hide:
+        if j == 0 and hide and shadow is None:
             ok = secure[:, None] & (sample >= 0) & (sample < ww)
             z = np.broadcast_to(d[:, 0, None], v.shape)
             np.maximum.at(fg, (v[ok], rr[ok]), z[ok])
@@ -326,6 +326,8 @@ def _resolve(pair, data, peaks, reverse, hide=True):
             np.add.at(power, (v[layer], rr[layer]), optical[layer])
         r, deriv, valid = _horizontal(pair.right, ur, v)
         t = np.where(fg[v, rr] > d[:, j, None]+1.5, np.exp(-power[v, rr]), 1.)
+        if shadow is not None:
+            t = shadow(ur, v, d[:, j, None])
         corr, info, coverage = _ncc(pair.left[v, u, None], r[..., None],
                                     deriv[..., None], (valid*t)[..., None], w[:, None])
         vis[:, j] = coverage[:, 0, 0]
@@ -386,12 +388,15 @@ def _vote(pair, data, peaks, resolved, spread=True):
     if state is not None:
         state["alpha"] = _opacity(quality[idx, mode][accepted])
         state["born"][:] = 1
-    return dict(d=depth_map, state=state, audit=mask, slope=slope, support=weight,
+    alpha = np.zeros_like(depth_map)
+    alpha[y, x] = _opacity(quality[idx, mode])
+    return dict(d=depth_map, state=state, audit=mask, slope=slope, support=weight, A=scale,
+                alpha=alpha,
                 old_tried=int(np.isfinite(pair.old[y, x]).sum()), anchors=int(seed.sum()),
                 anis=int(np.sum(accepted & ~iso)), occlusion=vis[idx, mode])
 
 
-def vab(pair):
+def vab(pair, augmented=False):
     """Return all prespecified branches from the same photometric bank."""
     pair.validate()
     rev = _reciprocal(pair.left, pair.right)
@@ -403,9 +408,389 @@ def vab(pair):
     reduced = _peaks(tuple(x[:, :1] for x in bank))
     smaller = _patches(pair, True)
     patch = _peaks(_volumes(pair, smaller))
-    return dict(vab=_vote(pair, data, peaks, with_fg),
+    original = dict(vab=_vote(pair, data, peaks, with_fg),
                 clear=_vote(pair, data, peaks, without),
                 seed=_vote(pair, data, peaks, with_fg, False),
                 iso=_vote(pair, data, reduced, _resolve(pair, data, reduced, rev)),
                 patch=_vote(pair, smaller, patch, _resolve(pair, smaller, patch, rev, False),
                             False))
+    if not augmented:
+        return original
+    newer, worlds = _second(pair, data, peaks, rev)
+    return {**original, **newer}, worlds
+
+
+def _small(g):
+    scale = np.linalg.norm(g, axis=1)
+    axis = g/np.maximum(scale[:, None], 1e-8)
+    axis[scale < 1e-8, 0] = 1.
+    across = np.minimum(.90, .35/np.maximum(scale, .35))
+    return (1.21*np.eye(2)+(across**2-1.21)[:, None, None]*axis[:, :, None]*axis[:, None, :])
+
+
+def _band(A, g):
+    a = np.linalg.det(A)/A[:, 1, 1]
+    return np.sqrt(a*(1-.995**2))*(1-g[:, 0])/.995
+
+
+def _shrink(pair, y, x, d, a, alpha):
+    """Successive PSD rank-one reductions above the floor .35^2 I."""
+    a = a.copy()
+    h, w = pair.left.shape
+    for di in range(-4, 5):
+        for dj in range(-4, 5):
+            r2 = di*di+dj*dj
+            if not 0 < r2 <= 16:
+                continue
+            v, u = y+dj, x+di
+            ok = (v >= 0) & (v < h) & (u >= 0) & (u < w)
+            idx = np.flatnonzero(ok)
+            idx = idx[d[idx] > pair.old[v[idx], u[idx]]+.5]
+            if not len(idx):
+                continue
+            n = np.array([di, dj])/np.sqrt(r2)
+            basis = a[idx]-.35**2*np.eye(2)
+            b = basis @ n
+            q = b @ n
+            bound = r2/(2*np.log(alpha[idx]/.03))-.125**2-.35**2
+            t = np.clip((q-bound)/np.maximum(q, 1e-12), 0., 1.)/np.maximum(q, 1e-12)
+            a[idx] -= t[:, None, None]*b[:, :, None]*b[:, None, :]
+    return a
+
+
+class Shadow:
+    """Continuous right footprints indexed by integer bins for this pair only.
+
+    A bin lists all ellipses which could cover any subpixel in its interval.
+    No sample interpolation or previously generated scene data are needed.
+    """
+    def __init__(self, shape, x, y, d, g, a, alpha, band):
+        self.h, self.w = shape
+        self.d = d
+        self.opacity = -np.log1p(-alpha)
+        warp = np.broadcast_to(np.eye(2), (len(d), 2, 2)).copy()
+        warp[:, 0, :] -= g
+        cov = warp @ a @ warp.transpose(0, 2, 1)
+        cov[:, 0, 0] += band**2
+        sy2 = cov[:, 1, 1]
+        k = cov[:, 0, 1]/sy2
+        cond = np.linalg.det(cov)/sy2
+        self.layers = []
+        for dy in range(-4, 5):
+            ids = np.flatnonzero((dy*dy <= 9*sy2) & (y+dy >= 0) & (y+dy < self.h))
+            if not len(ids):
+                continue
+            mu = x[ids]-d[ids]+dy*k[ids]
+            q = dy*dy/sy2[ids]
+            radius = np.sqrt(np.maximum(0., (9.-q)*cond[ids]))
+            lo = np.maximum(0, np.floor(mu-radius).astype(int))
+            hi = np.minimum(self.w-1, np.floor(mu+radius).astype(int))
+            count = np.maximum(0, hi-lo+1)
+            key = np.repeat((y[ids]+dy)*self.w+lo, count)
+            key += np.arange(len(key))-np.repeat(np.cumsum(count)-count, count)
+            ii = np.repeat(np.arange(len(ids)), count)
+            if len(ii):
+                self.layers.append((key, ids[ii], mu[ii], q[ii], 1/cond[ids[ii]]))
+        if not self.layers:
+            return
+        p, src, mu, q, inv = (np.concatenate(a) for a in zip(*self.layers))
+        order = np.argsort(p, kind="stable")
+        p = p[order]
+        rank = np.arange(len(p))-np.repeat(np.flatnonzero(np.r_[True, p[1:] != p[:-1]]),
+                                          np.unique(p, return_counts=True)[1])
+        self.table = np.full((self.w*self.h, rank.max()+1), -1, int)
+        self.table[p, rank] = order
+        self.params = src, mu, q, inv
+
+    def __call__(self, u, v, depth):
+        value = np.ones(u.size)
+        if not self.layers:
+            return value.reshape(u.shape)
+        x = u.ravel()
+        p = (np.broadcast_to(v, u.shape).ravel()*self.w
+             +np.clip(np.floor(x).astype(int), 0, self.w-1))
+        test = np.broadcast_to(depth, u.shape).ravel()
+        src, mu, q, inv = self.params
+        for start in range(0, len(p), 16384):
+            sl = slice(start, start+16384)
+            rows = self.table[p[sl]]
+            take, col = np.nonzero((rows >= 0) & (self.d[src[rows]] > test[sl, None]+1.5))
+            if not len(take):
+                continue
+            ii = rows[take, col]
+            power = q[ii]+(x[sl][take]-mu[ii])**2*inv[ii]
+            keep = power <= 9.
+            atten = self.opacity[src[ii[keep]]]*np.exp(-.5*power[keep])
+            value[sl] = np.exp(-np.bincount(take[keep], weights=atten, minlength=len(rows)))
+        return value.reshape(u.shape)
+
+
+def _new_shadow(pair, data, peaks, rev, plane=False):
+    _, y, x, *_ = data
+    d, _, k, values = peaks
+    first = d[:, 0]
+    xr = np.rint(x-first).astype(int)
+    take = ((xr >= 0) & (abs(rev[y, np.maximum(0, xr)]-first) <= 1.)
+            & (values[:, 0] >= .72) & (values[:, 0]-values[:, 1] >= .12))
+    g = SLOPES[k[take, 0]]
+    a = _small(g)
+    alpha = _opacity(values[take, 0])
+    ids = take & ~pair.known[y, x]
+    free = ~pair.known[y[take], x[take]]
+    a[free] = _shrink(pair, y[ids], x[ids], first[ids], a[free], alpha[free])
+    return Shadow(pair.left.shape, x[take], y[take], first[take], g, a, alpha,
+                  _band(a, g)*float(not plane))
+
+
+def _compact(pair, xmap, cut=True, wide=False):
+    h, w = pair.left.shape
+    d = np.where(pair.known, pair.old, xmap["d"])
+    y, x = np.nonzero(~pair.known & np.isfinite(d))
+    slope = xmap["slope"].copy()
+    slope[pair.known] = 0.
+    a = np.broadcast_to(.285**2*np.eye(2), (h, w, 2, 2)).copy()
+    alpha = np.full_like(d, .96)
+    alpha[y, x] = xmap["alpha"][y, x]
+    g = slope[y, x]
+    A = xmap["A"][y, x] if wide else _small(g)
+    if cut:
+        A = _shrink(pair, y, x, d[y, x], A, alpha[y, x])
+    a[y, x] = A
+    band = np.full_like(d, .04)
+    band[y, x] = _band(A, g)
+    state = lift(pair, d, slope, a, band)
+    if state is not None:
+        state["alpha"] = alpha[np.isfinite(d)]
+    return dict(d=d, state=state, slope=slope)
+
+
+def _second(pair, data, peaks, rev):
+    output, worlds = {}, []
+    for plane in (False, True):
+        shade = _new_shadow(pair, data, peaks, rev, plane)
+        rated = _resolve(pair, data, peaks, rev, shadow=shade)
+        selected = _vote(pair, data, peaks, rated)
+        if plane:
+            output["v2plane"] = _compact(pair, selected)
+        else:
+            output["v2"] = _compact(pair, selected)
+            output["v2small"] = _compact(pair, selected, cut=False)
+            output["v2wide"] = _compact(pair, selected, cut=False, wide=True)
+        worlds.append((selected, shade))
+    return output, worlds
+
+
+def _flat_gradient(d):
+    pair = []
+    for axis in (1, 0):
+        a, b = np.roll(d, -1, axis), np.roll(d, 1, axis)
+        take = np.isfinite(a+b+d) & (abs(a-d) <= .6) & (abs(b-d) <= .6)
+        step = np.where(take, (a-b)*.5, 0.)
+        if axis == 1:
+            step[:, [0, -1]] = 0.
+        else:
+            step[[0, -1], :] = 0.
+        pair.append(step)
+    return np.stack(pair, axis=-1)
+
+
+def _pack(pair, d, slope=None, depth_width=None, wide=False):
+    if slope is None:
+        slope = _flat_gradient(d)
+    slope = slope.copy()
+    slope[pair.known] = 0.
+    if depth_width is None:
+        depth_width = np.full_like(d, .04)
+    depth_width = depth_width.copy()
+    depth_width[pair.known] = .04
+    size = np.full((*d.shape, 2), .285)
+    if wide:
+        dist = (nd.distance_transform_edt(~pair.known) if pair.known.any()
+                else np.full(d.shape, 10.))
+        # Keep the filtered left footprint strictly inside the nearest old ray.
+        limit = np.sqrt(np.maximum(.285**2, (dist/3.05)**2-.125**2))
+        size = np.minimum(limit[..., None], .52/(1+2*abs(slope)))
+        size[pair.known] = .285
+    return dict(d=d, state=lift(pair, d, slope, size, depth_width), slope=slope)
+
+
+def _normal_eq(dist, dx, dy, weight, fallback):
+    mass = weight.sum(1)
+    w = weight/np.maximum(mass[:, None], 1e-12)
+    u, v, m = [(w*z).sum(1) for z in (dx, dy, dist)]
+    du, dv, dm = dx-u[:, None], dy-v[:, None], dist-m[:, None]
+    xx = (w*du*du).sum(1)+.12
+    xy = (w*du*dv).sum(1)
+    yy = (w*dv*dv).sum(1)+.12
+    rx = (w*dm*du).sum(1)
+    ry = (w*dm*dv).sum(1)
+    det = xx*yy-xy*xy
+    sx = np.clip((yy*rx-xy*ry)/det, -.45, .45)
+    sy = np.clip((xx*ry-xy*rx)/det, -.50, .50)
+    loc = np.clip(m-u*sx-v*sy, 2., 18.)
+    good = mass >= .35
+    return np.where(good, loc, fallback), np.where(good, sx, 0.), np.where(good, sy, 0.)
+
+
+def _witness(pair, first, raw, raw_score, surface, shade, use_group):
+    """Condition a local paired-ray cloud on each proposal, then compete.
+
+    All hypotheses see identical left/right masks, illumination parameters
+    and anchor availability. No label, reference or evaluation mask is used.
+    """
+    y, x = np.nonzero(~pair.known)
+    target = pair.old.copy()
+    support = np.zeros_like(target, bool)
+    tilt = np.zeros((*target.shape, 2))
+    depth_width = np.full_like(target, .04)
+    sources = np.full_like(target, -1, dtype=int)
+    plane = interpolation(pair.old)["linear"]
+    anchor = raw if not np.isfinite(plane).any() else plane
+    filled = np.isfinite(surface["d"])
+    ext = raw
+    if use_group and filled.any():
+        iy, ix = nd.distance_transform_edt(~filled, return_distances=False, return_indices=True)
+        vy, vx = np.indices(filled.shape)
+        ext = np.clip(surface["d"][iy, ix] + np.clip(
+            (vx-ix)*surface["slope"][iy, ix, 0]+(vy-iy)*surface["slope"][iy, ix, 1],
+            -1., 1.), 2., 18.)
+    py, px = np.mgrid[-4:5, -4:5]
+    ox, oy = px.ravel(), py.ravel()
+    dx, dy = np.tile(ox, 2), np.tile(oy, 2)
+    yy, xx = pair.left.shape
+    for j in range(0, len(x), 256):
+        u, v = x[j:j+256], y[j:j+256]
+        U, V = u[:, None]+ox, v[:, None]+oy
+        valid = (U >= 0) & (U < xx) & (V >= 0) & (V < yy)
+        U = np.clip(U, 0, xx-1)
+        V = np.clip(V, 0, yy-1)
+        left = pair.left[V, U]
+        base = np.exp(-(ox*ox+oy*oy)/12.-abs(left-pair.left[v, u, None])/.18)*valid
+        seed = first[v, u]
+        a = raw[V, U]
+        b = np.nan_to_num(surface["d"][V, U], nan=0.)
+        observations = np.concatenate((a, b), axis=1)
+        reliability = np.concatenate((base*np.minimum(raw_score[V, U]*4, 1.),
+                                      base*filled[V, U]*float(use_group)), axis=1)
+        best = np.full_like(seed, np.inf)
+        chosen = seed.copy()
+        slopes = np.zeros((len(u), 2))
+        widths = np.full_like(seed, .04)
+        accepted = np.zeros(len(u), bool)
+        index = np.zeros_like(u)
+        for mode, origin in enumerate([seed, raw[v, u], ext[v, u], anchor[v, u], seed]):
+            if mode == 2 and not use_group:
+                continue
+            alpha = reliability/(1+((observations-origin[:, None])/.80)**4)
+            d, sx, sy = _normal_eq(observations, dx, dy, alpha, origin)
+            trend = d[:, None]+sx[:, None]*dx+sy[:, None]*dy
+            weight = alpha/(1+((observations-trend)/.25)**2)
+            d, sx, sy = _normal_eq(observations, dx, dy, weight, origin)
+            if mode == 4:
+                d = origin
+            mass = weight.sum(axis=1)
+            effective = mass**2/np.maximum(1e-12, (weight*weight).sum(1))
+            residual = observations-(d[:, None]+sx[:, None]*dx+sy[:, None]*dy)
+            sd = np.sqrt((weight*residual**2).sum(1)/np.maximum(mass, 1e-12))
+            local = d[:, None]+sx[:, None]*ox+sy[:, None]*oy
+            ur = u[:, None]+ox-local
+            r, deriv, inside = _horizontal(pair.right, ur, V)
+            tau = shade(ur, V, local) if shade else np.ones_like(ur)
+            corr, info, fraction = _ncc(left[..., None], r[..., None], deriv[..., None],
+                                         (tau*inside)[..., None], base[:, None, :])
+            corr, info, fraction = (q[:, 0, 0] for q in (corr, info, fraction))
+            w = tau*base*inside
+            # Unnormalized contrast is an additional cue only for the specified
+            # common linear intensity convention. Clamp residuals at 12% gray.
+            photo = (w*np.minimum(abs(r-left), .12)).sum(1)/np.maximum(w.sum(1), 1e-12)
+            evidence = ((fraction >= .45) & (info >= 1.e-4) & (corr >= .50)
+                        & (effective >= 4.) & (mass > .7) & (ur[:, 40] >= 0.)
+                        & (tau[:, 40] > .20))
+            cost = ((1-corr)*.15 + photo + .02*np.minimum(sd, .5)
+                    + .03*(1.-fraction) - .003*np.minimum(np.log1p(mass), 3.)
+                    + .002*np.minimum(abs(d-seed), 1.))
+            better = evidence & (cost < best-1e-9)
+            best[better] = cost[better]
+            chosen[better] = d[better]
+            slopes[better] = np.column_stack((sx, sy))[better]
+            widths[better] = np.clip(sd[better], .04, .42)
+            accepted |= better
+            index[better] = mode
+        target[v, u] = chosen
+        tilt[v, u] = slopes
+        sources[v, u] = np.where(accepted, index, 5)
+        depth_width[v, u] = widths
+        support[v, u] = accepted
+    return target, tilt, depth_width, support, sources
+
+
+def group(pair, first, raw, raw_score, surface, shade, use_group=True, pin=False, sparse=False):
+    d, tilt, widths, support, sources = _witness(pair, first, raw, raw_score, surface,
+                                                 shade, use_group)
+    if sparse:
+        d[~pair.known & ~support] = np.nan
+    out = _pack(pair, d, tilt, widths, not pin)
+    out.update(measured=support, source=sources, widths=widths)
+    return out
+
+
+def candidates(pair, matcher):
+    """Primary composite method plus declared ablations. matcher returns
+    (dense disparity, accept mask, confidence). All measurements are local.
+    """
+    pair.validate()
+    def stereo(old):
+        return matcher(pair.left, pair.right, old, pair.f, pair.B, pair.cx, pair.cy)
+    args = (pair.f, pair.B, pair.cx, pair.cy)
+    absent = np.full_like(pair.left, np.nan, dtype=float)
+    naked = Pair(pair.left, pair.right, absent, *args)
+    first, accept, quality = stereo(pair.old)
+    raw, _, score = stereo(absent)
+    out = {"old": _pack(pair, pair.old)}
+    for name, d in interpolation(pair.old).items():
+        out[name] = _pack(pair, d)
+    out["classic"] = _pack(pair, first)
+    out["classic"]["quality"] = quality
+    out["classic_free"] = _pack(pair, np.where(pair.known, pair.old, raw))
+    out["classic_cut"] = _pack(pair, np.where(accept, first, np.nan))
+    original, choices = vab(pair, True)
+    out.update(original)
+    surf, shade = choices[0]
+    main = group(pair, first, raw, score, surf, shade)
+    out["group"] = main
+    out["group_open"] = group(pair, first, raw, score, surf, None)
+    out["group_plane"] = group(pair, first, raw, score, *choices[1])
+    out["group_local"] = group(pair, first, raw, score, surf, shade, use_group=False)
+    out["pin"] = _pack(pair, main["d"], main["slope"], main["widths"])
+    out["group_sparse"] = _pack(pair, np.where(pair.known | main["measured"], main["d"], np.nan),
+                                main["slope"], main["widths"], True)
+    if pair.known.any():
+        _, no_old = vab(naked, True)
+        out["group_no_old"] = group(naked, raw, raw, score, *no_old[0])
+    else:
+        out["group_no_old"] = main
+    return out
+
+
+def reconstruct(left, right, old, f, B, cx, cy, matcher, *, sparse=True):
+    """Fresh initialization, not a change to a supplied 3-D scene.
+
+    Provide a calibration-compatible callable such as R398/opponent/classical.
+    Empty results are explicit. No artificial point is added to an empty field.
+    """
+    if old is None:
+        old = np.full_like(left, np.nan, dtype=float)
+    pair = Pair(np.asarray(left, float), np.asarray(right, float), np.asarray(old, float),
+                float(f), float(B), float(cx), float(cy))
+    pair.validate()
+    def solve(values):
+        return matcher(pair.left, pair.right, values, pair.f, pair.B, pair.cx, pair.cy)
+    first, _, _ = solve(pair.old)
+    raw, _, score = solve(np.full_like(pair.old, np.nan))
+    data = _patches(pair, False)
+    peaks = _peaks(_volumes(pair, data))
+    rev = _reciprocal(pair.left, pair.right)
+    shadow = _new_shadow(pair, data, peaks, rev)
+    accepted = _vote(pair, data, peaks, _resolve(pair, data, peaks, rev, shadow=shadow))
+    result = group(pair, first, raw, score, accepted, shadow, sparse=sparse)
+    return dump(result["state"]), result["source"]
