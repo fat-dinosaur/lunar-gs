@@ -77,3 +77,10 @@ conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E063 --out local/c
 ## E074 固定双目下的冻结场配对
 
 在仓库根用 py312 运行 `python tools/lunar.py reproduce E074 --out local/check74`，输出目录须全新。统一入口核验开发记录与 [C079](../../06_实验与结果/claims/C079.json) 指纹，再由 [archive74.py](archive74.py) 从公开分项表重建摘要与门槛。复算保留[联合判据失败](../../06_实验与结果/records/E074/)，不重训 E073 终场。逐像素重匹配和参考计分另需经授权的密集材料，见[验收边界](../../06_实验与结果/audits/E074/INTEGRATION.md)。
+
+## E075 与 E076 的公开回放
+
+在仓库根的 py312 环境中运行，两个输出目录都须全新。统一入口先核各自的清单与主张，再调用原归档程序。两项均为同一开发双目上的固定照片检验，回放不训练、不读原图或扫描。
+
+- `python tools/lunar.py reproduce E075 --out local/check75` 由 [archive75.py](archive75.py) 从公开表重建换槽预报、默认几何比较与端点诊断。[同像场配对判读](../../06_实验与结果/audits/E075/INTEGRATION.md)
+- `python tools/lunar.py reproduce E076 --out local/check76` 由 [archive76.py](archive76.py) 结合公开预测锁与 R378 预检回执，复核第 0、30 步和重复漂移。[完整场重定位判读](../../06_实验与结果/audits/E076/INTEGRATION.md)
