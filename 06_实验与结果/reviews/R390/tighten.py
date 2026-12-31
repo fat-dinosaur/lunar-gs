@@ -25,9 +25,7 @@ def subdivide(du, bias, depth):
                     x, k, y = a
                     for eye, s, i, j in inner:
                         # Ray re-evaluation in a frame shifted to centre midpoint.
-                        # peak() uses Z=5 only to test internality. regions() already
-                        # enforces the actual [1,10] clip on the shifted centre.
-                        g = peak(eye, s-(l+r)/2, 0, l-r, a)
+                        g = peak(eye, s-(l+r)/2, 0, l-r, a, 200/(l-r))
                         assert i <= g <= j
                     attained.append((k*abs(k)/(x*y), l, r, t, a))
 
@@ -64,13 +62,21 @@ def subdivide(du, bias, depth):
 
 def fit_audit():
     for d in map(F, (10, 40, 200)):
-        ans = []
+        ans, replay = [], []
         for b in (8, 10, 12, 16):
             raw = row_data(d, (4, 2, 4), b)
             reg = regions(transform(raw), d/2, -d/2, d*5, 1, 10)
             estimate = direct(raw, d)
             ans.append(any(rho(c.low) <= estimate <= rho(c.high) for c in reg))
-        print("fit rho inside", d, ans)
+            candidate = direct(raw, d, block=True)
+            a, k, h = candidate
+            assert a > 0 and a*h > k*k
+            def matched(obs):
+                return sum(lo <= peak(e, s, 0, d, candidate) <= hi for e, s, lo, hi in obs)
+            hits = matched(transform(raw, inner=True))
+            assert hits == matched(transform(raw))
+            replay.append(hits)
+        print("fit rho inside", d, ans, "fit replay /12", replay)
     # Duplicate absolute ray coordinate must have overlapping variance intervals.
     sample = ((0, 0, 1, 1), (1, 0, 1, 1))
     assert survives(circuits(sample), 1, -1)

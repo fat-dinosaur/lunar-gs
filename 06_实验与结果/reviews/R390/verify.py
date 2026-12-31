@@ -12,7 +12,7 @@ from scipy.spatial.transform import Rotation
 import field
 
 
-def peak(eye, s, y, d, block):
+def peak(eye, s, y, d, block, depth=5):
     # Direct quadratic restricted to the ray in (L,R,V). Var(V)=4, independent.
     a, k, b = block
     det = a*b-k*k
@@ -21,7 +21,7 @@ def peak(eye, s, y, d, block):
     c0 = t*t*(a+b-2*k)/det
     c1 = t*((b-k)*x+(a-k)*r)/det
     c2 = (b*x*x-2*k*x*r+a*r*r)/det+y*y/F(4)
-    z = 5*(1-c1/c2)
+    z = depth*(1-c1/c2)
     assert 1 < z < 10
     return c0-c1*c1/c2
 
@@ -105,7 +105,7 @@ def naive(rows, d):
     return max(-1., min(corners)), min(1., max(corners))
 
 
-def direct(rows, d):
+def direct(rows, d, *, block=False):
     A, b = [], []
     for e, s, l, u in rows:
         i = float((l+u)/2)
@@ -114,6 +114,8 @@ def direct(rows, d):
         A.append([q*q, 2*q*(1-q), (1-q)**2])
         b.append(t*t/(-2*log(i)))
     a, k, b = np.linalg.lstsq(A, b, rcond=None)[0]
+    if block:
+        return tuple(F(float(x)) for x in (a, k, b))
     return k/sqrt(a*b) if min(a, b)>0 else float("nan")
 
 
