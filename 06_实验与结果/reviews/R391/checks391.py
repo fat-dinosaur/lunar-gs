@@ -5,7 +5,7 @@ import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from audit391 import np, FB, F, BM, DELTA, copy_d, reconstruct, view_z
-from judge391 import summary, transition, decision, x4
+from judge391 import summary, transition, decision, x4, make_tables
 from single391 import parse, bounded
 
 
@@ -38,6 +38,14 @@ class Artificial(unittest.TestCase):
         self.assertGreater(abs(FB/(d+2*DELTA)-1000*z), 1000)
         self.assertGreater(abs(z-1000*z), 1000)
         self.assertLess(FB/d, 0)
+
+    def test_exact_pixel_boundary(self):
+        dp = np.array([22.1875, 24.625])
+        d = dp-[1., 2.]
+        z, truth = FB/(dp+DELTA), FB/(d+DELTA)
+        self.assertGreater(FB/z[0]-DELTA-d[0], 1.)
+        row = summary(z, truth, np.ones(2, bool), d, dp)
+        self.assertEqual((row["ok_px1"], row["ok_px2"]), (1, 2))
 
     def test_transparency(self):
         a = np.array([1e-6, np.nextafter(1e-6, 1.), .499, .5, .8])
@@ -97,6 +105,25 @@ class Artificial(unittest.TestCase):
         outcome = decision(pts, edges)
         self.assertEqual(outcome["drift_abs"], 3)
         self.assertFalse(outcome["both_nearest_runs"])
+
+    def test_all_arms_and_partitions(self):
+        d = np.arange(16.).reshape(2, 8)
+        d[0, 0] = np.nan
+        yy, xx = np.indices(d.shape)
+        old = (xx < 3) | (yy == 1)
+        layers = dict(old=old, high=~old, near=xx <= 6, same=xx < 5, contrast=~old[:, 4:])
+        orig = np.where(old, d+1., np.nan)
+        direct = dict.fromkeys(("nearest", "row", "linear"), d)
+        direct.update(sparse=orig, swap=orig)
+        z = {k: FB/(v+DELTA) for k, v in direct.items()}
+        for method in ("nearest", "repeat", "row", "sparse", "swap"):
+            z[method+"0"] = z["sparse"]
+            z[method+"60"] = z["linear"]
+        rows, decision = make_tables(d, {"half": z, "native": z}, layers, direct)
+        self.assertEqual(decision["reference"]["known"], 15)
+        self.assertEqual(len(rows["points"]), 2*15*8)
+        self.assertEqual(len(rows["edges"]), 2*15*5)
+        self.assertFalse(decision["half"]["all_three"])
 
     def test_transport_failures(self):
         class Response:

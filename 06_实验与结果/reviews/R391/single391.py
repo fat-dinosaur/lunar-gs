@@ -16,7 +16,8 @@ CAP = 23*1024*1024
 RATE = 2*1024*1024
 FILE = "disp0.pfm"
 LOG = "access.jsonl"
-PROGRAMS = ("PLAN.md", "audit391.py", "single391.py", "judge391.py", "checks391.py", "seal.json")
+PROGRAMS = ("PLAN.md", "audit391.py", "single391.py", "judge391.py", "checks391.py",
+            "seal.json", "proof.json", "proof391.py", "AUDIT.md")
 
 
 def parse(blob, *, size=(2880, 1988), crop=(1184, 802, 1696, 1186)):

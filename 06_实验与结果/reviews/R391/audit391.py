@@ -348,12 +348,12 @@ def audit(root):
                 layers={k: digest(v) for k, v in layers.items()},
                 predictions_mm={g: {k: dict(sha256=digest(a), n=int(np.isfinite(a).sum()))
                                     for k, a in zs.items()} for g, zs in zsets.items()})
-    return seal, zsets, layers
+    return seal, zsets, layers, direct
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         raise SystemExit("audit391.py ROOT NEW_SEAL")
-    seal, _, _ = audit(Path(sys.argv[1]))
+    seal, _, _, _ = audit(Path(sys.argv[1]))
     save(Path(sys.argv[2]), seal)
     print("Sealed", seal["files"], "files")

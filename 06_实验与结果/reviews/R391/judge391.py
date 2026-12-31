@@ -25,7 +25,7 @@ def mean(v):
     return float(np.mean(v)) if v.size else None
 
 
-def summary(z, truth, mask, d=None):
+def summary(z, truth, mask, d=None, direct_d=None):
     va, vr = np.isfinite(z), np.isfinite(truth)
     known, both = mask & vr, mask & va & vr
     n, p = int(known.sum()), int(both.sum())
@@ -45,10 +45,17 @@ def summary(z, truth, mask, d=None):
         row.update(relief_gt10=int(large.sum()), relief_missing=int((large & ~va).sum()),
                    flat_reverse=int((large & va & (z*truth <= 0)).sum()))
     else:
-        Dp, Dr = FB/z[both], d[both]+DELTA
-        native, corrected = Dp-DELTA-d[both], Dp-Dr
+        # A code/16 exactly on a pixel boundary must not travel through two reciprocals.
+        if direct_d is None:
+            Dp = FB/z[both]
+            dp = Dp-DELTA
+        else:
+            dp = direct_d[both]
+            Dp = dp+DELTA
+        Dr = d[both]+DELTA
+        native, corrected = dp-d[both], Dp-Dr
         row.update(d_bias=mean(native), d_mae=mean(abs(native)), D_bias=mean(corrected),
-                   D_mae=mean(abs(corrected)), d_pred=mean(Dp-DELTA), d_ref=mean(d[both]),
+                   D_mae=mean(abs(corrected)), d_pred=mean(dp), d_ref=mean(d[both]),
                    D_pred=mean(Dp), D_ref=mean(Dr))
         for px in (1, 2):
             count = int((abs(native) <= px).sum())
@@ -124,7 +131,7 @@ def decision(points, edges):
                 all_three=all(v["exceeds"] and v["protected"] for v in outcomes.values()))
 
 
-def make_tables(d, zsets, layers):
+def make_tables(d, zsets, layers, direct):
     truth = FB/(d+DELTA)
     groups = masks(layers)
     rows = {k: [] for k in ("points", "edges", "paired")}
@@ -138,7 +145,7 @@ def make_tables(d, zsets, layers):
             keys = {}
             for key, z in views.items():
                 for group, mask in strata.items():
-                    row = summary(z, target, mask, d if table == "points" else None)
+                    row = summary(z, target, mask, d if table == "points" else None, direct.get(key))
                     rows[table].append(dict(gate=gate, method=key, group=group, **row))
                     keys[key, group] = row
                 for col in ("N", "ref", "predicted", "both", "lost", "ok10"):
@@ -165,11 +172,13 @@ def make_tables(d, zsets, layers):
 def run(root, dest):
     permission()
     require(not dest.exists(), "fresh report directory")
-    seal, zsets, layers = audit(root)
+    seal, zsets, layers, direct = audit(root)
     require(seal == read(HERE/"seal.json"), "prediction or grouping changed")
+    require(read(HERE/"proof.json")["direct_native"] == {k: digest(v) for k, v in direct.items()},
+            "direct disparity lock")
     d, receipt = cached(root/"R391")
     require(receipt == read(HERE/"receipt.json"), "receipt")
-    rows, decisions = make_tables(d, zsets, layers)
+    rows, decisions = make_tables(d, zsets, layers, direct)
     dest.mkdir()
     for name, records in rows.items():
         with (dest/(name+".csv")).open("x", encoding="utf8", newline="") as f:
