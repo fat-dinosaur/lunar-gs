@@ -32,7 +32,7 @@ PUBLIC = {
 
 # A development-only dataset has no evaluation fold. Do not invent one to
 # satisfy the legacy contract used by locked population experiments.
-DEVELOPMENT = {"E041": "simulation", "E042": "observation", "E043": "simulation", "E044": "observation", "E045": "simulation", "E046": "observation", "E047": "simulation", "E049": "observation", "E050": "simulation", "E051": "observation", "E052": "observation", "E053": "observation", "E054": "observation", "E055": "observation", "E056": "observation", "E057": "observation", "E058": "observation", "E059": "observation", "E060": "observation", "E061": "observation", "E062": "observation", "E063": "observation", "E064": "observation", "E065": "observation", "E066": "observation", "E067": "observation", "E068": "observation", "E069": "observation", "E070": "observation", "E071": "observation", "E072": "observation", "E073": "observation", "E074": "observation", "E075": "observation", "E076": "observation", "E077": "observation"}
+DEVELOPMENT = {"E041": "simulation", "E042": "observation", "E043": "simulation", "E044": "observation", "E045": "simulation", "E046": "observation", "E047": "simulation", "E049": "observation", "E050": "simulation", "E051": "observation", "E052": "observation", "E053": "observation", "E054": "observation", "E055": "observation", "E056": "observation", "E057": "observation", "E058": "observation", "E059": "observation", "E060": "observation", "E061": "observation", "E062": "observation", "E063": "observation", "E064": "observation", "E065": "observation", "E066": "observation", "E067": "observation", "E068": "observation", "E069": "observation", "E070": "observation", "E071": "observation", "E072": "observation", "E073": "observation", "E074": "observation", "E075": "observation", "E076": "observation", "E077": "observation", "E080": "observation"}
 
 # The E074 replay depends on both the full source list and the reviewed claim.
 # The generic loops alone cannot detect a removed manifest entry or missing claim.
@@ -53,6 +53,10 @@ DEVELOPMENT_LOCKS = {
     "E077": {
         "records/E077/manifest.json": "74a7bed53c0f11e255a78e5525925874a48462a954c57fb9597c0e5a09a8d5f8",
         "claims/C082.json": "432f4ef0fc5d932e8bc1c6e18f988fb1dcaca7ba36c511c06fb496d7d13dc64d",
+    },
+    "E080": {
+        "records/E080/manifest.json": "9ff43928eb188315764cc498a5f968afc5af259abb5f391a2c279b9774c6ae01",
+        "claims/C083.json": "8f23ce56e96a903521d099dc81a0e398d4c3dc3572f44f2638efb57c6f899a65",
     },
 }
 
@@ -389,6 +393,9 @@ def replay_development(study,target):
         args=["replay",str(target)]
     elif study=="E077":
         script=SRC.parent/"ellipsoid_gs"/"archive77.py"
+        args=["replay",str(target)]
+    elif study=="E080":
+        script=SRC.parent/"ellipsoid_gs"/"archive80.py"
         args=["replay",str(target)]
     else:
         raise ValueError(f"{study}: see the record for replay instructions")
