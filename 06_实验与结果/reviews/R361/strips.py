@@ -122,3 +122,28 @@ def feasible(kernels, hbox, tolerance):
     status = ("positive" if answer[0][0] > 0 else
               "negative" if answer[-1][1] < 0 else "keep")
     return status, answer, outer
+
+
+def guarded(kernels, shifts, hbox, tolerance, margin=0):
+    """同时要求中心误差严格减少和统一降分。返回状态、建议横移、条件可行集。"""
+    if __package__:
+        from .matcher import bounds
+    else:
+        from matcher import bounds
+
+    d = tuple(map(_q, shifts))
+    margin, groups = _q(margin), tuple(kernels)
+    if len(hbox) != 2 or margin < 0 or not d or d[0] or len(set(d)) != len(d):
+        raise ValueError("要求闭域、非负余量、互异候选且首项为零")
+    if not all(_q(hbox[0]) <= x <= _q(hbox[1]) for x in d):
+        raise ValueError("候选必须在搜索域内")
+    region = feasible(groups, hbox, tolerance)
+    status, pieces, _ = region
+    if status not in ("positive", "negative"):
+        return status, d[0], region
+    good = [x for x in d if (0 < x < 2*pieces[0][0] or 2*pieces[-1][1] < x < 0)
+            and bounds(groups, x, 0).high < -margin]
+    if not good:
+        return "keep", d[0], region
+    best = min(good, key=lambda x: max(bounds(groups, x, y).high for y in d))
+    return "replace", best, region

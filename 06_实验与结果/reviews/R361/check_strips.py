@@ -7,7 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from matcher import Kernel, Tap, bounds, decision
-from strips import feasible
+from strips import feasible, guarded
 
 
 def brute(g, hbox, tolerance):
@@ -60,6 +60,11 @@ def checks():
     assert shared[1] == ((F(3, 4), F(5, 4)),) and shared[0] == "positive"
     assert split[1] == ((F(-1, 4), 2),) and split[0] == "keep"
     assert feasible([a], box, 0)[1] == ((1, 1),)
+    assert guarded([a], (0, -1, 1, 2), box, tol)[:2] == ("replace", 1)
+    assert guarded([a], (0, F(3, 2)), box, tol)[0] == "keep"
+    # 负方向作镜像
+    mirror = a._replace(taps=tuple(t._replace(left=t.left-F(1, 8)) for t in taps))
+    assert guarded([mirror], (0, -1, 1, 2), box, tol)[:2] == ("replace", -1)
     anchor = Kernel(1, 1, (Tap(F(3, 8), row, 8, 0),), ((0, 0),))
     assert feasible([anchor], box, 0) == ("negative", ((-2, -2),), False)
     assert feasible([a, anchor], box, tol)[0] == "inconsistent"
@@ -80,6 +85,7 @@ def checks():
     refined = feasible([strict], (-1, 1), 0)
     assert refined == ("keep", ((-1, -1), (1, 1)), False)
     assert bounds([alt], 1).high == -F(3, 8)
+    assert guarded([strict], (0, 1, -1), (-1, 1), 0)[:2] == ("keep", 0)
     print("periodic: worst change", bounds([alt], 1).high,
           "action order", positive_first[1], negative_first[1], "strict", refined)
 
