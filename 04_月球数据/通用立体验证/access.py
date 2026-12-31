@@ -53,6 +53,7 @@ def local(root, scene, name):
 
 @dataclass(frozen=True)
 class Camera:
+    """Raw K parameters as printed. principal() converts them to the integer-center axis."""
     width: int
     height: int
     f: float
@@ -61,8 +62,11 @@ class Camera:
     cy: float
     baseline_mm: float
     doffs: float
+    first_center: float = 0.  # synthetic K in index units unless explicitly tagged
 
     def __post_init__(self):
+        require(type(self.first_center) in (int, float) and self.first_center in (0., .5),
+                "unsupported first pixel origin")
         require(all(type(v) is int and 1 < v <= 8192 for v in (self.width, self.height))
                 and self.width*self.height <= 16_000_000, "unsupported image size")
         vals = (self.f, self.cx0, self.cx1, self.cy, self.baseline_mm, self.doffs)
@@ -70,6 +74,10 @@ class Camera:
         require(0 < self.f and 0 < self.baseline_mm, "f and baseline must be positive")
         # File values can be printed to three independent decimal places.
         require(abs(self.delta-self.doffs) <= .002, "doffs does not match cx1-cx0")
+
+    def principal(self, eye):
+        require(eye in (0, 1), "eye")
+        return (self.cx0 if eye == 0 else self.cx1)-self.first_center, self.cy-self.first_center
 
     @property
     def delta(self):
@@ -112,7 +120,7 @@ def camera_only(raw):
     require((f, cy) == (f1, cy1), "nonrectified or different focal lengths")
     require(all(re.fullmatch(rb"[0-9]+", values[k]) for k in KEYS[4:]), "bad raster size")
     cam = Camera(int(values["width"]), int(values["height"]), f, cx0, cx1, cy,
-                 number(values["baseline"]), number(values["doffs"]))
+                 number(values["baseline"]), number(values["doffs"]), first_center=.5)
     return cam, bytes(clean)
 
 
@@ -179,12 +187,13 @@ def verify_scene(root, scene, pins=None):
 
 
 def timed_out(records):
-    """R366 RECOVERY. One same-URL retry of a PNG with a pre-response timeout only."""
+    """R366 RECOVERY. One same-URL retry of a timed-out or interrupted PNG."""
     keys = [(v["scene"], v["name"]) for v in records]
     require(keys == ORDER, "need exactly one full initial pass")
     todo = [key for key, v in zip(keys, records, strict=True)
-            if key[1] != FILES[0] and v["state"] in ("ReadTimeout", "ConnectTimeout")
-            and "http" not in v and "bytes" not in v]
+            if key[1] != FILES[0] and "bytes" not in v and (
+                (v["state"] in ("ReadTimeout", "ConnectTimeout") and "http" not in v)
+                or (v["state"] == "ChunkedEncodingError" and v.get("http") == 200))]
     require(todo, "nothing eligible for retry")
     return todo
 
@@ -281,7 +290,7 @@ def main():
     p.add_argument("operation", choices=("fetch", "verify"))
     p.add_argument("cache", type=Path)
     p.add_argument("--remaining", action="store_true", help="fetch second and third only after first")
-    p.add_argument("--retry-timeouts", action="store_true", help="RECOVERY.md: once, no headers yet")
+    p.add_argument("--retry-timeouts", action="store_true", help="RECOVERY.md: once for approved transfer failures")
     args = p.parse_args()
     if args.operation == "fetch":
         if not fetch(args.cache, remaining=args.remaining, retry_timeouts=args.retry_timeouts):

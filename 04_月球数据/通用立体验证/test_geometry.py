@@ -96,11 +96,39 @@ class Checks(unittest.TestCase):
             np.testing.assert_allclose(layout.right_native([x0, y0], 82.25), [261.4375, 204])
             if layout is compact:
                 self.assertLess(x0-82.25, 0.)
+                self.assertEqual(layout.right_support([x0, y0], 82.25),
+                                 {"native": True, "canvas": False, "via_canvas": False})
             else:
                 self.assertGreaterEqual(x0-82.25, 0.)
+                self.assertTrue(layout.right_support([x0, y0], 82.25)["via_canvas"])
         self.assertTrue(guarded.masks().all())
         self.assertFalse(wide.masks().all())
         self.assertEqual(wide.width, c.width+88)
+
+    def test_viewer_corner_origin_and_rig(self):
+        # Compare the linked viewer's default i+.5 convention with integer centers.
+        from dataclasses import replace
+        import importlib.util
+        path = Path(__file__).resolve().parents[2]/"05_算法代码/ellipsoid_gs/field.py"
+        spec = importlib.util.spec_from_file_location("r366_public_field", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        cam = replace(synthetic(), first_center=.5)
+        x, y, d = 394, 244, 52
+        z = 1130*.165/(d+87.6875)
+        ref = np.array([(x+.5-480.125)*z/1130, (y+.5-359.25)*z/1130, z])
+        for scale in (.5, 1., 2.):
+            grid = mb.center(cam, scale=scale, dmax=200, radius=3)
+            q = grid.left.forward([x, y])
+            dd = grid.to_output_d(d)
+            got = grid.unproject_m(q, dd)
+            np.testing.assert_allclose(got, ref, rtol=0, atol=1e-12)
+            rig = mod.Rig(**grid.rig())
+            np.testing.assert_allclose(rig.inverse(q[None], np.array([dd]))[0], ref, atol=1e-12, rtol=0)
+            np.testing.assert_allclose(rig.project(ref[None])[0], q, atol=1e-10, rtol=0)
+            alt = mb.center(synthetic(), scale=scale, dmax=200, radius=3)
+            np.testing.assert_allclose(alt.unproject_m(q, dd)-got,
+                                       [-.5*z/1130, -.5*z/1130, 0.], atol=1e-12, rtol=0)
 
     def test_strict_positive_weights(self):
         image = np.arange(3*4*3, dtype=np.uint8).reshape(3, 4, 3)
@@ -121,6 +149,11 @@ class Checks(unittest.TestCase):
         pair = mb.resample(g, [im, im])
         self.assertTrue(np.array_equal(pair.valid, g.masks()))
         self.assertFalse(pair.valid[1, 1, 4])
+        self.assertEqual(g.right_support([4, 1], .5),
+                         {"native": True, "canvas": True, "via_canvas": False})
+        support = g.right_support([[4, 1], [4, 1], [4, 1]], [.125, .5, 1.])
+        self.assertEqual(support["native"].tolist(), [False, True, True])
+        self.assertEqual(support["via_canvas"].tolist(), [False, False, True])
         direct, valid = mb.bilinear(im, *g.right_native([4, 1], .5))
         self.assertTrue(valid)
         np.testing.assert_allclose(direct, 6.75)

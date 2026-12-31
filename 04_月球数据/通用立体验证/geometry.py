@@ -45,7 +45,7 @@ class Warp:
 
     def intrinsics(self, cam: Camera, eye: int):
         require(eye in (0, 1), "eye must be 0 or 1")
-        cx, cy = self.forward([(cam.cx0, cam.cx1)[eye], cam.cy])
+        cx, cy = self.forward(cam.principal(eye))
         return np.array([[self.sx*cam.f, 0., cx], [0., self.sy*cam.f, cy], [0., 0., 1.]])
 
 
@@ -69,26 +69,27 @@ class PairGrid:
         return self.left.sy*(self.right.y-self.left.y)
 
     def to_native_d(self, output_d):
-        return np.asarray(output_d, float)/self.left.sx + self.left.x-self.right.x
+        return np.asarray(output_d, float)/self.left.sx + (self.left.x-self.right.x)
 
     def to_output_d(self, native_d):
-        return self.left.sx*(np.asarray(native_d, float)+self.right.x-self.left.x)
+        return self.left.sx*(np.asarray(native_d, float)+(self.right.x-self.left.x))
 
     def project_m(self, xyz):
         """Analytic projection into transformed eyes, no claim of in-frame visibility."""
         p = _points(xyz, 3)
         z = _positive(p[..., 2:])
         c = self.cam
-        a = p[..., :2]*c.f/z+[c.cx0, c.cy]
-        b = (p[..., :2]-[c.baseline_mm/1000., 0.])*c.f/z+[c.cx1, c.cy]
+        a = p[..., :2]*c.f/z+c.principal(0)
+        b = (p[..., :2]-[c.baseline_mm/1000., 0.])*c.f/z+c.principal(1)
         return self.left.forward(a), self.right.forward(b)
 
     def unproject_m(self, uv_left, output_d):
         uv = self.left.inverse(uv_left)
         c = self.cam
         z = self.left.sx*c.f*(c.baseline_mm/1000.)/_positive(np.asarray(output_d, float)+self.offset)
-        x, y, z = np.broadcast_arrays((uv[..., 0]-c.cx0)*z/c.f,
-                                      (uv[..., 1]-c.cy)*z/c.f, z)
+        cx, cy = c.principal(0)
+        x, y, z = np.broadcast_arrays((uv[..., 0]-cx)*z/c.f,
+                                      (uv[..., 1]-cy)*z/c.f, z)
         return np.stack((x, y, z), axis=-1)
 
 
@@ -130,6 +131,24 @@ class Layout(PairGrid):
         uv = _points(uv_left, 2)
         x, y = np.broadcast_arrays(uv[..., 0]-_positive(D), uv[..., 1])
         return self.right.inverse(np.stack((x, y), axis=-1))
+
+    def right_support(self, uv_left, D):
+        """Separate raw sensor limits from virtual clipping and interpolation.
+
+        Queries are left output positions and positive output disparities. Does not
+        test the left position, visibility, texture, saturation or descriptor halo.
+        """
+        uv = _points(uv_left, 2)
+        x, y = np.broadcast_arrays(uv[..., 0]-_positive(D), uv[..., 1])
+        q = self.right_native(uv, D)
+        source = inside(q[..., 0], q[..., 1], self.cam.width, self.cam.height)
+        canvas = inside(x, y, self.width, self.height)
+        # The warp is increasing per axis; the extreme active taps suffice.
+        ok = canvas & source
+        for edge in (np.floor, np.ceil):
+            t = self.right.inverse(np.stack((edge(x), edge(y)), axis=-1))
+            ok = ok & inside(t[..., 0], t[..., 1], self.cam.width, self.cam.height)
+        return {"native": source, "canvas": canvas, "via_canvas": ok}
 
 
 def center(cam: Camera, *, size=(512, 384), scale=1., dmax=None, radius=0):

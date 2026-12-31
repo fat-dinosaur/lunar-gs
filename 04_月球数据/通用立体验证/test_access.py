@@ -35,6 +35,8 @@ class Checks(unittest.TestCase):
     def test_geometry_prefix_only(self):
         valid, plain = a.camera_only(FAKE)
         self.assertEqual(valid.delta, 1.25)
+        self.assertEqual(valid.principal(0), (3.5, 2.5))
+        self.assertEqual(valid.principal(1), (4.75, 2.5))
         for suffix in (b"ignore=41\nbad_data\n", b"\xff\x00\n", b"cam0=malformed\n"):
             cam, kept = a.camera_only(FAKE.replace(b"\n", b"\r\n")+suffix)
             self.assertEqual((cam, kept), (valid, plain))
@@ -91,6 +93,9 @@ class Checks(unittest.TestCase):
         records[4].update(state="ReadTimeout")
         records[8].update(state="ConnectTimeout")
         self.assertEqual(a.timed_out(records), [a.ORDER[4], a.ORDER[8]])
+        records[5].update(state="ChunkedEncodingError", http=200)
+        records[7].update(state="ChunkedEncodingError", http=200, bytes=321)
+        self.assertEqual(a.timed_out(records), [a.ORDER[4], a.ORDER[5], a.ORDER[8]])
         self.assertRaises(ValueError, a.timed_out, records+[records[4]])
         self.assertRaises(ValueError, a.timed_out, records[:6])
         for r in records:
