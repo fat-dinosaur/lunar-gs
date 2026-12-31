@@ -19,6 +19,8 @@ def ordered(z, low, high):
 
     Each column is a ray. Preconditions: finite sorted z, positive minimum
     coverage, 0 <= low <= high <= 1. Does not include numeric guard bands.
+    Use binary64 inputs. Nonrepresentable intermediate arithmetic can raise
+    FloatingPointError, including underflow outside the safe depth regime.
     """
     z, low, high = [np.asarray(x, dtype=np.float64) for x in (z, low, high)]
     if (z.ndim != 2 or z.shape != low.shape or z.shape != high.shape or not z.size
@@ -27,6 +29,11 @@ def ordered(z, low, high):
             or (high > 1).any() or not (low.max(axis=0) > 0).all()):
         raise ValueError("invalid depth order, opacity or coverage")
 
+    # A single strong layer bounds coverage away from zero for every switch.
+    peak = low.max(axis=0)
+    small = peak < .125
+    accumulate = bool(small.any())
+
     def extreme(front, back, opt):
         # Prefix sums for all switch points and stable reverse suffix recursion.
         survive = np.empty((len(z)+1, z.shape[1]))
@@ -34,18 +41,40 @@ def ordered(z, low, high):
         np.cumprod(1-front, axis=0, out=survive[1:])
         prefix = np.empty_like(survive)
         prefix[0] = 0.
-        np.cumsum((survive[:-1]*front)*z, axis=0, out=prefix[1:])
-        best = prefix[-1]/(1-survive[-1])
+        weights = survive[:-1]*front
+        np.cumsum(weights*z, axis=0, out=prefix[1:])
+        denom = 1-survive[-1]
+        if accumulate:
+            # Direct hit mass avoids subtracting nearly equal numbers.
+            mass = np.empty_like(survive)
+            mass[0] = 0.
+            np.cumsum(weights, axis=0, out=mass[1:])
+            tail = 0.
+            denom = np.where(small, mass[-1], denom)
+        del weights
+        best = prefix[-1]/denom
         value, trans = 0., 1.
         for i in range(len(z)-1, -1, -1):
             a = back[i]
             value = a*z[i]+(1-a)*value
             trans = (1-a)*trans
-            result = (prefix[i]+survive[i]*value)/(1-survive[i]*trans)
+            denom = 1-survive[i]*trans
+            if accumulate:
+                tail = a+(1-a)*tail
+                denom = np.where(small, mass[i]+survive[i]*tail, denom)
+            result = (prefix[i]+survive[i]*value)/denom
             opt(best, result, out=best)
         return best
 
-    return extreme(high, low, np.minimum), extreme(low, high, np.maximum)
+    # Vanishing transmission tails are harmless for positive, bounded
+    # physical depths and non-tiny coverage. Else fail on loss of range.
+    safe_tail = peak.min() >= 1e-100 and z.min() >= 1e-50 and z.max() <= 1e50
+    try:
+        with np.errstate(divide="raise", invalid="raise", over="raise",
+                         under="ignore" if safe_tail else "raise"):
+            return extreme(high, low, np.minimum), extreme(low, high, np.maximum)
+    except FloatingPointError as exc:
+        raise FloatingPointError("ordered: float64 range exceeded in ray blend") from exc
 
 
 @lru_cache(maxsize=128)
