@@ -197,3 +197,166 @@ def raybox(z_lo, z_hi, a_lo, a_hi, *, mode="exact", coverage=(0, 1)):
     low, lower = _approx(z0, hi, lo, True)
     high, upper = _approx(z1, lo, hi, False)
     return Bounds(low, high, missing, (lower, upper))
+
+
+class Edge(NamedTuple):
+    """Signed change of (second depth - first depth), in the depth unit."""
+    before: Fraction
+    outer: tuple
+    separate: tuple
+    shared: tuple
+    fixed_order: bool
+
+
+def _profile(x, peak, cap, cutoff, upper):
+    # x is half the squared Mahalanobis distance. Bound exp(+x) with a
+    # positive Taylor sum, then invert. For x >= 6 the R370 cutoff already wins.
+    if x >= 6:
+        return Fraction(0)
+    q = 1 << 56
+    a = x*q
+    w = Fraction(a.__floor__() if upper else a.__ceil__(), q)
+    if not w:
+        return min(cap, peak) if peak >= cutoff else Fraction(0)
+    # Partial sum through degree 44. For the upper bound on exp, bound
+    # the remainder starting at degree 45 by a geometric series.
+    p = Fraction(1) if upper else 1+w/45/(1-w/46)
+    for j in range(44, 0, -1):
+        p = 1+w*p/j
+    value = min(cap, peak/p)
+    if value < cutoff:
+        return Fraction(0)
+    r = value*q
+    return min(cap, Fraction(r.__ceil__() if upper else r.__floor__(), q))
+
+
+def footprint(dx, dy, screen, peak, disparity=(0, 0), *, may_drop=False):
+    """Enclose effective alpha of an ideal R370 pixel over a disparity interval.
+
+    dx,dy = pixel minus original projected centre (px).
+    screen = (xx,xy,yy) including the fixed image-plane filter (px²).
+    Pass the disparity increment for the right view, (0,0) for the left.
+    The interval assumes a fixed positive definite footprint and real arithmetic.
+    """
+    x, y, a = map(_q, (dx, dy, peak))
+    xx, xy, yy = map(_q, screen)
+    l, u = map(_q, disparity)
+    det = xx*yy-xy*xy
+    if l > u or xx <= 0 or det <= 0 or not 0 <= a <= 1:
+        raise ValueError("invalid disparity, covariance or opacity")
+    v, w = x+l, x+u
+    near = min(w, max(v, xy*y/yy))
+
+    def power(t):
+        return (yy*t*t-2*xy*y*t+xx*y*y)/(2*det)
+    cap, cutoff = Fraction(99, 100), Fraction(1, 255)
+    low = Fraction(0) if may_drop else _profile(max(power(v), power(w)), a, cap, cutoff, False)
+    return low, _profile(power(near), a, cap, cutoff, True)
+
+
+def prefix_outer(outer, depth_span, tau, *, before, cap=1):
+    """Enclose a positive-mass early-stopped prefix of a *sorted* full ray.
+
+    before=True: test the next transmittance and discard the triggering hit.
+    before=False: include that hit. cap bounds every accepted or tested alpha.
+    Assumes stopping only at transmittance < tau (or no stopping).
+    """
+    if outer is None:
+        return None
+    lo, hi = map(_q, outer)
+    near, far = map(_q, depth_span)
+    t, a = map(_q, (tau, cap))
+    if not (0 < near <= lo <= hi <= far and 0 <= a <= 1 and 0 <= t < 1):
+        raise ValueError("invalid enclosure, depth span, cap or threshold")
+    if before and t and t >= 1-a:
+        return None  # the first hit itself could already be discarded
+    r = t/(1-a) if before and t else t
+    return max(near, (lo-r*far)/(1-r)), hi
+
+
+def _weights(z, a):
+    trans = Fraction(1)
+    w = [Fraction(0)]*len(z)
+    for j in sorted(range(len(z)), key=z.__getitem__):
+        w[j] = a[j]*trans
+        trans -= w[j]
+    if trans == 1:
+        return None
+    return tuple(x/(1-trans) for x in w)
+
+
+def _tv(old, low, high):
+    # Guaranteed common mass on identical nonempty subsets after conditioning.
+    x = y = z = Fraction(1)
+    for a, b, c in zip(old, low, high, strict=True):
+        miss = 1-max(a, c)
+        x *= miss+min(a, b)
+        y *= miss
+        z *= 1-c
+    u = Fraction(1)
+    for a in old:
+        u *= 1-a
+    return 1-(x-y)/(1-min(u, z))
+
+
+def edge_change(z, z_lo, z_hi, first, second, *, coverage_floor=0):
+    """Shared-kernel signed edge drift, full composition, exact rational bounds.
+
+    Each pixel is (old_alpha, new_alpha_lo, new_alpha_hi). Use a common ID list.
+    Returns None if old or new coverage cannot be guaranteed above the floor.
+    """
+    z = tuple(map(_q, z))
+    lower, upper = tuple(map(_q, z_lo)), tuple(map(_q, z_hi))
+    floor = _q(coverage_floor)
+    if not 0 <= floor < 1 or len(z) != len(lower) or any(x <= 0 for x in z):
+        raise ValueError("invalid reference depth or coverage floor")
+    if not z:
+        if upper or any(len(a) for p in (first, second) for a in p):
+            raise ValueError("length mismatch")
+        return None
+
+    def pixel(bundle):
+        old, l, u = bundle
+        _, _, a, _ = _check(z, z, old, old, _q)
+        _, _, l, u = _check(lower, upper, l, u, _q)
+        for v in (a, l):
+            trans = Fraction(1)
+            for t in v:
+                trans *= 1-t
+            if 1-trans <= floor:
+                return None
+        w = _weights(z, a)
+        ref = sum(x*y for x, y in zip(z, w))
+        box = raybox(lower, upper, l, u)
+        return a, ref, box.outer, _tv(a, l, u)
+
+    left, right = pixel(first), pixel(second)
+    if left is None or right is None:
+        return None
+    p, oldp, (p0, p1), rp = left
+    q, oldq, (q0, q1), rq = right
+    base = oldq-oldp
+    separate = q0-p1-base, q1-p0-base
+    spread = max(upper)-min(lower)
+    extra = (rp+rq)*spread
+    order = sorted(range(len(z)), key=lambda i: (lower[i], upper[i]))
+    fixed = all(upper[i] <= lower[j] for i, j in zip(order, order[1:]))
+    if fixed:
+        # Use a single order valid throughout the new box, including ties.
+        dummy = [0]*len(z)
+        for k, j in enumerate(order):
+            dummy[j] = k
+        wp, wq = _weights(dummy, p), _weights(dummy, q)
+        inc = [(b-a)*l for a, b, l in zip(wp, wq, lower)]
+        end = [(b-a)*u for a, b, u in zip(wp, wq, upper)]
+        lo = sum(map(min, inc, end))-base
+        hi = sum(map(max, inc, end))-base
+    else:
+        moves = max(b-a for a, b in zip(z, upper))-min(b-a for a, b in zip(z, lower))
+        hi = moves*_tv(p, q, q)
+        lo = -hi
+    shared = lo-extra, hi+extra
+    result = max(shared[0], separate[0]), min(shared[1], separate[1])
+    if result[0] > result[1]:
+        raise ArithmeticError("inconsistent joint enclosures")
+    return Edge(base, result, separate, shared, fixed)
