@@ -173,13 +173,18 @@ def summary(rows, audit):
     stable={b:drift_rule([comparisons[a+"_final_vs_"+b+"_final"] for a in TEST],drift) for b in VS}
     need(audit["lock"]==digest(HOME/"predictions.json"),"receipt lock")
     act=audit["action"]
+    signal=doc(HOME/"predictions.json")["action"]
+    need(signal["moved"]==act["moved"] and signal["n"]==audit["n"] and
+         (signal["keep"]["above_0_1_mm"]>0)==act["changed_left"], "action closure")
     need(act["moved"]==audit["arms"]["volume"]["moved"] and
          act["at_least_one_percent"]==(100*act["moved"]>=audit["n"]), "action")
     need(["volume","image"] in audit["same_init"] and ["volume","repeat"] in audit["same_init"],
          "intervention identity")
     return dict(id="E076", split="development", variant=audit["variant"], cases=cases,
                 comparisons=comparisons, drift_mm=drift, stability=stable,
-                action={**act,"n":audit["n"],"passed":act["at_least_one_percent"] and act["changed_left"]},
+                action={**act,"n":audit["n"],"passed":act["at_least_one_percent"] and act["changed_left"],
+                        "left_vs_keep":select(signal["keep"],"both above_0_1_mm"),
+                        "left_vs_base":select(signal["original"],"both above_0_1_mm")},
                 volume_specific=False if audit["image_equivalent"] else None, same_init=audit["same_init"],
                 flat=metrics(get("flat","relief")), bound_m=None)
 

@@ -127,7 +127,7 @@ def verify(run, polar):
     checked=prior.audit(run,PIN)
     need(dict(ok=True,**checked)==doc(R374/"audit.json"), "R374 cross-check")
     def load(key, keys=None):
-        return checked_arrays(run/key+".npz", h[key+".npz"], keys)
+        return checked_arrays(run/(key+".npz"), h[key+".npz"], keys)
     base=load("base")
     parent=load("probe/parent")
     original=prior.covariance(base)
