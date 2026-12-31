@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -33,9 +34,7 @@ def line(kind, **fields):
 
 class Offline(unittest.TestCase):
     def setUp(self):
-        here = Path(__file__).resolve().parents[1]/'local'
-        here.mkdir(exist_ok=True)
-        temp = tempfile.TemporaryDirectory(dir=here)
+        temp = tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent,suffix='.tmp')
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
         self.local = self.root/'local'
@@ -243,6 +242,70 @@ class Offline(unittest.TestCase):
         self.assertEqual(self.store.review(self.task)['state'],'running')
         data = self.session.read_bytes().replace('第二'.encode(),'别的'.encode())
         self.session.write_bytes(data+self.end())
+        self.assertEqual(self.store.review(self.task)['state'],'unknown')
+
+    def rewrite_equal(self, data):
+        stat = self.session.stat()
+        self.assertEqual(len(data),stat.st_size)
+        self.session.write_bytes(data)
+        os.utime(self.session,ns=(stat.st_atime_ns,stat.st_mtime_ns))
+        self.assertEqual(self.session.stat().st_mtime_ns,stat.st_mtime_ns)
+
+    def test_back_65537(self):
+        original = self.session.read_bytes().replace('旧回复'.encode(),b'a'*70000)
+        self.session.write_bytes(original)
+        self.proof = self.store.submit(self.path)['preflight_sha256']
+        self.assertEqual(original[-65537],ord('a'))
+        self.rewrite_equal(original[:-65537]+b'b'+original[-65536:])
+        self.assertEqual(self.send(),'refused')
+        self.assertFalse(self.calls)
+
+    def test_full_prefix_and_legacy(self):
+        class Bounded(io.BytesIO):
+            def read(self, size=-1):
+                if not 0 < size <= 256*1024:
+                    raise AssertionError('unbounded read')
+                return super().read(size)
+        head,rest = self.session.read_bytes().split(b'\n',1)
+        data = head+b'\n'+line('token_count',pad='x'*(td.TAIL+100))+rest
+        self.session.write_bytes(data)
+        expected = td.digest(data)
+        self.assertEqual(td.prefix_hash(Bounded(data+b'extra'),len(data)).hexdigest(),expected)
+        self.proof = self.store.submit(self.path)['preflight_sha256']
+        self.assertEqual(self.send(),'queued')
+        with self.store.lock() as db:
+            ticket = self.store.get(db,self.task)
+        self.assertEqual(ticket['point'].pop('prefix_sha256'),expected)
+        ticket['point']['anchor'] = td.digest(data[-65536:])
+        self.assertEqual(self.store.refresh(ticket)['reason'],'legacy_anchor_needs_review')
+        self.rewrite_equal(data.replace(b'xxxxx',b'yxxxx',1))
+        self.assertEqual(self.store.recover()[0]['state'],'unknown')
+
+    def test_long_answer_rechecked(self):
+        self.assertEqual(self.send(),'queued')
+        answer = 'first'+'x'*300000
+        self.append(self.start(),self.match(),line('assistant',phase='final_answer',text=answer),
+                    self.end(answer))
+        reply = self.store.review(self.task,'collect')
+        data = self.session.read_bytes()
+        self.assertEqual(data.count(b'first'),2)
+        changed = data.replace(b'first',b'other')
+        self.assertEqual(changed[-65536:],data[-65536:])
+        self.rewrite_equal(changed)
+        self.assertEqual(self.cli_call('verify',self.task,'--sha256',reply['sha256'])[0],1)
+        self.assertEqual(self.store.review(self.task)['state'],'unknown')
+
+    def test_delayed_usage(self):
+        old = self.session.read_bytes()
+        usage = lambda turn: line('token_usage_record',turn_id=turn)
+        for tid,code in [(self.turn,1),(None,1),(self.q['turn'],0)]:
+            self.session.write_bytes(old+usage(tid))
+            self.assertEqual(self.cli_call('preflight',self.path)[0],code)
+        self.proof = self.store.submit(self.path)['preflight_sha256']
+        self.assertEqual(self.send(),'queued')
+        self.append(usage(self.q['turn']),self.start(),self.match(),self.final(),self.end(),usage(self.turn))
+        self.assertEqual(self.store.review(self.task)['state'],'replied')
+        self.append(usage(self.q['turn']))
         self.assertEqual(self.store.review(self.task)['state'],'unknown')
 
     def test_foreign_and_aborted(self):
