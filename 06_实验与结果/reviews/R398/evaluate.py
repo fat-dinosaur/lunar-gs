@@ -235,16 +235,80 @@ def compare(path, records, freeze):
             for key, text in a.items():
                 if text == b[key]:
                     continue
-                if key not in ("capped_mm", "sum_mm", "sum_px", "big_cost", "min_eig",
+                if key not in ("capped_mm", "sum_mm", "sum_px", "big_cost", "min_eig", "mae_px", "p90_px",
                                "reload") and not key.endswith(("_sum", "_mae")):
                     raise AssertionError((path.name, key, text, b[key]))
                 assert np.isclose(float(text), float(b[key]), rtol=1e-7, atol=1e-9), (key, a, b)
 
 
+def designed(name, data, table, tallies, serial):
+    """Additional tests previously specified by the generator author."""
+    pair = prediction["inputs"](data)
+    y, x = np.indices(pair.left.shape)
+    d = np.asarray(data["d"])
+    valid = np.asarray(data["visible"]) & ~pair.known
+    tag = data["tag"]
+    Q = (x >= 48) & (x < 96) & (y >= 12) & (y < 52)
+    K = (x >= 60) & (x < 84) & (y >= 22) & (y < 42)
+    region = dict(U=valid, Q=Q & valid, K=K & valid)
+    if name == "fins":
+        for k in (3, 4, 5):
+            region[f"fin{k}"] = valid & (tag == k)
+            region[f"inner{k}"] = region[f"fin{k}"] & (y >= 18) & (y < 46)
+    if name in ("tilt", "tilt_shift"):
+        region["patch"] = valid & (x >= 27) & (x < 33) & (y >= 27) & (y < 33)
+    if name == "tilt_shift":
+        region["isolated"] = pair.known & (pair.old < d-2.)
+        region["cluster"] = pair.known & (pair.old > d+2.)
+    fields = {k: pair.k/r["state"] for k, r in table.items()}
+    for width in (9, 1):
+        costs = []
+        for j in range(2, 19):
+            error = (pair.left-np.roll(pair.right, j, axis=1))**2
+            value = nd.uniform_filter(error, (5, width), mode="constant")
+            value[(x < j+width//2) | (x >= x.shape[1]-width//2)
+                  | (y < 2) | (y >= y.shape[0]-2)] = np.inf
+            costs.append(value)
+        score = np.stack(costs)
+        fields[f"ssd{width}"] = np.where(np.isfinite(np.min(score, axis=0)),
+                                          np.argmin(score, axis=0)+2., np.nan)
+    for branch, pred in fields.items():
+        for label, mask in region.items():
+            err = abs(pred[mask]-d[mask])
+            available = err[np.isfinite(err)]
+            tallies.append(dict(case=f"S{serial}", arm=branch, region=label,
+                                n=len(err), ans=len(available), px1=(available <= 1.).sum(),
+                                mae_px=available.mean() if len(available) else "",
+                                p90_px=np.percentile(available, 90) if len(available) else ""))
+
+
+def indistinguishable(scenes, sealed):
+    for first, second in (("matte", "matte_rise"), ("weave", "weave_lip")):
+        a, b = scenes[first], scenes[second]
+        for key in prediction["INPUTS"]:
+            assert np.array_equal(a[key], b[key], equal_nan=True)
+        core = a["tag"] == 2
+        assert core.sum() == 480 and np.all(a["visible"][core] & b["visible"][core])
+        assert np.all(np.isnan(a["old"][core])) and np.all(b["d"][core]-a["d"][core] == 6)
+        for method, result in sealed[first].items():
+            for key in ("raw", "state", "right", "image", "alpha", "ra"):
+                assert np.array_equal(result[key], sealed[second][method][key], equal_nan=True)
+            d = a["f"]*a["B"]/result["state"][core]
+            ans = np.isfinite(d)
+            errors = [abs(d[ans]-obj["d"][core][ans]) for obj in (a, b)]
+            assert sum(np.sum(e <= 1) for e in errors) <= ans.sum()
+            assert sum(e.sum() for e in errors) >= 6.*ans.sum()-1e-8
+        print(first, second, "paired inputs, deterministic outputs and ambiguity verified")
+
+
 def score(records, sealed, freeze):
+    indistinguishable(records, sealed)
+    controls = []
     result = {k: [] for k in ("points", "edges", "photo", "labels", "paired", "impact", "admission")}
     for serial, (name, obs) in enumerate(sealed.items(), 1):
         rows_for_case(f"S{serial}", records[name], obs, result)
+        designed(name, records[name], obs, controls, serial)
+    compare(HERE/"controls.csv", controls, freeze)
     for key, table in result.items():
         rows = table
         if key not in ("photo", "labels"):
