@@ -229,6 +229,9 @@ def verify(run, polar):
         out["same_init"].append([anchor,other])
     need(checked["image_vs_volume"]["decisions_equal"] and
          checked["image_vs_volume"]["state_equal"],"equivalence")
+    out["image_equivalent"]=bool(checked["image_vs_volume"]["decisions_equal"]
+                                 and checked["image_vs_volume"]["state_equal"]
+                                 and ["volume","image"] in out["same_init"])
     need(verify_inventory(run)==lock, "changed during checks")
     return out
 
