@@ -129,6 +129,7 @@ def read(run, zer, photo):
                 ok = (w['alpha']>0)&(v['alpha']>0)&(w['z']>0)&(v['z']>0)
                 dz = np.abs(v['z'].astype(float)-w['z'])*1000
                 views[suffix+'_'+t+'_'+a] = [int(ok.sum()), int((dz[ok]>.1).sum())]
+    require(views['view_0_keep']==[458836,44120], 'R374 left effective readout')
     pair = arrays(photo, cfg['photo'], ('K', 'baseline_m', 'left', 'right', 'valid_left','valid_right'))
     require(float(pair['baseline_m'])==cam['base'] and np.allclose(pair['K'],
             [[cam['fx'],0,cam['cx']+326],[0,cam['fy'],cam['cy']+408],[0,0,1]], atol=1e-9,rtol=0), 'K')
@@ -147,7 +148,14 @@ def read(run, zer, photo):
                             distance_from_anchor_mm=round(float(distances[j]*1000),6),
                             centre_gap_mm={t:{a:round(float(v[j]),7) for a,v in vs.items()}
                                            for t,vs in diff.items()}))
-    audit = dict(lock=SEAL, full=len(ids), no_photo_pass=int((~passed).sum()), returned=int(returned.sum()),
+    anchor = dict(rank=1+int((step[moved]<step[i]).sum()),
+                  right_shift_px=float(uv['volume0'][1,i,0]-uv['keep0'][1,i,0]),
+                  left_shift_px=float(uv['volume0'][0,i,0]-uv['keep0'][0,i,0]),
+                  depth_shift_mm=float(1000*(x['volume0'][i,2]-x['keep0'][i,2])),
+                  original_disp_px=float(disp[i]))
+    require(anchor['rank']==53 and anchor['right_shift_px']>0 and anchor['depth_shift_mm']>0,
+            'label direction')
+    audit = dict(lock=SEAL, anchor=anchor, full=len(ids), no_photo_pass=int((~passed).sum()), returned=int(returned.sum()),
                  moved=int(moved.sum()), near_ids=list(map(int,ids[near])), examples=details,
                  pre_to_keep_max_mm=float(gap('base','keep0').max()),
                  max_screen_residual_px=float(np.abs(err).max()), max_cov_relative=float(max(cov_err)),

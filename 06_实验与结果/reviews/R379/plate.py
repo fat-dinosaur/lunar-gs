@@ -7,7 +7,7 @@ import numpy as np
 from matplotlib import font_manager, pyplot as plt
 from matplotlib.patches import Ellipse, Rectangle
 from matplotlib.colors import LinearSegmentedColormap
-from scipy.ndimage import binary_erosion, distance_transform_edt
+from scipy.ndimage import distance_transform_edt
 
 from surface import basis, layout, paint, LOW, HIGH, ORI, RAMP
 from evidence import require
@@ -75,7 +75,7 @@ def figure(scene, uv, windows, a, marks):
         txt(x+2,y+3.2,('左眼','右眼')[k],7.3,'white',True)
         rule(x+2,y+35.5,x+2+20*w/96,y+35.5,'white',1.4)
         txt(x+14.4,y+35.5,'20 px',6.8,'white',True)
-        txt(x,72.2,f'原中心  ({point[0]:.2f}, {point[1]:.2f}) px',7.0)
+        txt(x,72.2,f'#{first} 原投影 ({point[0]:.2f}, {point[1]:.2f}) px',6.95)
     txt(5,77.4,f'圆圈 #{first}    方框 #{undo}    标记为更新前三维中心的投影，不代表照片中的实物边界。',6.85,NOTE)
     txt(119,24.5,'一次重定位如何筛选 13,580 个核',8.45,INK,True)
     for k,(n,label,extra) in enumerate([(a['no_photo_pass'],'保留原位','未进入比较，或未通过照片判据'),
@@ -88,7 +88,7 @@ def figure(scene, uv, windows, a, marks):
         txt(139,t+5.4,extra,6.95,NOTE)
         if k<2:
             rule(119,t+9,193,t+9)
-    txt(119,74.5,f"全场改写 {100*a['moved']/a['full']:.3f}%   ·   低于预期的 1%",7.35,FIRE,True)
+    txt(119,74.5,f"实际改写 {100*a['moved']/a['full']:.3f}%   ·   预案预计至少改写 1%",7.3,FIRE,True)
     rule(5,82,193,82)
 
     head(87.5,'b','同一邻域的 27 个核')
@@ -103,7 +103,7 @@ def figure(scene, uv, windows, a, marks):
     unit = 60/span
     stages = ['base','volume0','volume30']
     vis = []
-    for k,(name,label) in enumerate(zip(stages,['更新前  ·  E073 终场','第 0 步  ·  volume 写回','第 30 步  ·  双目训练后'])):
+    for k,(name,label) in enumerate(zip(stages,['更新前  ·  E073 终场','第 0 步  ·  主臂 volume 写回','第 30 步  ·  双目训练后'])):
         x,y = COL[k],99
         txt(x,94.4,label,7.9,INK,True)
         rgb,owner = paint(scene[name],B,center,span)
@@ -118,12 +118,13 @@ def figure(scene, uv, windows, a, marks):
             triangle(B,x+6,y+6.7)
         bar(x+37,y+39.3,20,unit,INK)
     require(min(vis)>0,'anchor occluded; revise label, not sample')
-    txt(5,146.3,f'固定原位置最近的 27 个核。只有 #{first} 与 #{second} 在第 0 步改写。左相机 X 向右、Y 向下、Z 向前，三轴同比例。',7.25,NOTE)
-    txt(5,151.2,'斜视正交，显示 1σ 等值面，按组内最近交点遮挡。明暗用于表现曲面，未模拟材料和不透明度合成。',7.25,NOTE)
+    txt(5,146.3,f'固定距 #{first} 原中心最近的 27 核，只有 #{first} 与 #{second} 在第 0 步改写。左相机 X 向右、Y 向下、Z 向前，三轴同比例。',7.25,NOTE)
+    txt(5,151.2,'斜视正交，按组内 1σ 等值面最近交点遮挡，明暗仅作立体显示。'
+        f"第 0 步 #{first} 右眼投影右移 {a['anchor']['right_shift_px']:.2f} px，轴深增加 {a['anchor']['depth_shift_mm']:.2f} mm。",7.25,NOTE)
 
     rule(5,155.4,193,155.4)
     head(161,'c',f'单独看 #{first} 的三根半轴')
-    txt(70,161,'与 b 同视角，版面放大 2 倍',7,NOTE)
+    txt(66,161,'与 b 同视角，版面放大 2 倍',7,NOTE)
     rule(129,161,136,161,INK,.9,'--')
     txt(137.5,161,'同期 keep 轮廓',7,NOTE)
     rule(164,161,171,161,FIRE,1.2)
@@ -154,12 +155,12 @@ def figure(scene, uv, windows, a, marks):
             bar(x,167,10,scale,INK)
         else:
             value=e[0]['centre_gap_mm'][('0','30')[k-1]]['keep']
-            txt(x,167,f'中心相距 {value:.3f} mm',7.25,FIRE,True)
-    txt(5,197.4,'各列与 b 对齐。下方为存档轴序 1 / 2 / 3 的标准差。轴长和不透明度都不是误差。keep 跳过重定位，也继续训练。',7,NOTE)
+            txt(x,167,f'三维中心距 {value:.3f} mm',7.25,FIRE,True)
+    txt(5,197.4,'三根半轴按存档顺序列出。图上标尺量斜视投影长度，三维中心距按空间坐标计算。轴长和不透明度都不表示误差。',7.2,NOTE)
     rule(5,202,193,202)
 
     head(207.3,'d','同址对照')
-    txt(31,207.3,'中心距均相对同期 keep',7.15,NOTE)
+    txt(29,207.3,'三维中心距相对同期 keep（跳过重定位）',7.15,NOTE)
     txt(115,207.3,'图像对手能复现这次改写吗？',8.5,INK,True)
     for x,s in zip([5,24,62,87],['核编号','重定位决定','0 步 / mm','30 步 / mm']):
         txt(x,214,s,7.0,NOTE)
@@ -171,14 +172,14 @@ def figure(scene, uv, windows, a, marks):
         for j,t in enumerate(('0','30')):
             txt((74.5,102)[j],y,f"{r['centre_gap_mm'][t]['keep']:.3f}",7.35,INK,True,'right')
     v=e[0]['centre_gap_mm']['30']
-    for k,t in enumerate(['第 0 步，image 与 volume 全场参数、双眼',
+    for k,t in enumerate(['第 0 步，图像对手 image 与主臂全场参数、双眼',
                           '输出逐值相同。不能归因于体积独有信息。',
                           f'第 30 步，#{first} 与 image 中心相距',
                           f"{v['image']*1000:.3f} µm，与重复训练 repeat 相距",
                           f"{v['repeat']*1000:.3f} µm。两次同起点训练也有漂移。"]):
         txt(115,215+k*5.5,t,7.2,INK if k<2 else NOTE,k==1)
     rule(5,241,193,241)
-    txt(5,245.6,'阶次从重定位后重新计数。第 30 步的中心差包含后续训练作用，不能据此判定哪种几何更接近实物。',7.15,NOTE)
+    txt(5,245.6,'第 30 步的中心差包含后续训练作用，keep 也继续训练。微米数值只表示模型参数差异，不代表实物测量精度。',7.15,NOTE)
 
     fig.canvas.draw()
     boxes = [(t.get_text(),t.get_window_extent()) for t in ax.texts]

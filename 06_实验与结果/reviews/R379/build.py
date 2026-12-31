@@ -14,6 +14,23 @@ os.environ['MPLBACKEND']='Agg'
 os.environ['CUDA_VISIBLE_DEVICES']=''
 
 
+def observer(scene, center, audit):
+    import numpy as np
+    from surface import ORI, LOW, HIGH, RAMP, basis, layout
+    B = basis(*ORI)
+    shift, span = layout(scene, B, 1.4)
+    package = dict(anchor=center.tolist(), low=LOW, high=HIGH, colors=RAMP.tolist(),
+                   offset=(B.T@np.r_[shift, 0.]).tolist(), angles=ORI, span=span,
+                   changes=[e['id'] for e in audit['examples'] if e['reason']=='move'], scene={})
+    for key, group in scene.items():
+        package['scene'][key] = [
+            dict(id=o['id'], p=o['p'].tolist(), LT=o['L'].T.tolist(),
+                 Q=np.linalg.inv(o['L']@o['L'].T).tolist(), z=o['z'], a=o['a'], gray=o['gray'])
+            for o in group]
+    shell=(HERE/'near.html.in').read_text(encoding='utf8')
+    return shell.replace('__DATA__',json.dumps(package,allow_nan=False,separators=(',',':'))).encode()
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for k in ('run','zer','photo','output'):
@@ -42,6 +59,7 @@ def main():
         print(name, len(data), sha256(data).hexdigest())
     for name, data in products(fig):
         save(name,data)
+    save('observer.html',observer(scene,states['base']['xyz'][marks[0]],audit))
     summary=(json.dumps(audit,ensure_ascii=False,indent=2,allow_nan=False)+'\n').encode()
     save('audit.json',summary)
     if args.check:
