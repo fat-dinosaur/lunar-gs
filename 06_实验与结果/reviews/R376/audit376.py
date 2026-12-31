@@ -90,7 +90,16 @@ def verify_one(run, doc, name, bank, usable, backup, mask, image):
     eq(d[updated], est[ids], "chosen estimate")
     need(np.all(usable[ids]) and np.all(peak[ids]), "winner support")
     cap = .5 if policy == "strict" else 1.
-    need(np.all(abs(est[usable]-bank[usable]) <= cap), "movement")
+    # 初版的反减不总能还原存储前的浮点步长。仍记录失败位置，只接受精确端点。
+    drift = usable & (abs(est-bank) > cap)
+    need(not np.any(usable & ((est < bank-cap) | (est > bank+cap))), "endpoint bounds")
+    need(np.all(est[drift] == bank[drift]+np.copysign(cap, est[drift]-bank[drift])),
+         "non-endpoint movement")
+    r, col, k = np.nonzero(drift)
+    rounding = dict(subtraction_over=count(drift), qualified=count(drift & peak),
+                    won=count(w[r, col] == k), positive=count(est[drift] > bank[drift]),
+                    slot_hist=np.bincount(k, minlength=5).tolist(),
+                    max_excess_px=float((abs(est[drift]-bank[drift])-cap).max(initial=0)))
     ct = dict(total=d.size, raw=count(start), answered=count(done), missing=count(~done),
               changed=count(start & (raw != d)), filled=count(done & ~start), lost=count(start & ~done),
               bad_slopes=count(~finite), wide_slopes=count(z & finite), zeroed=count(z),
@@ -102,7 +111,7 @@ def verify_one(run, doc, name, bank, usable, backup, mask, image):
               tap_slots=count(usable[mask]), refined=count(d[updated] != bank[ids]))
     for k, v in ct.items():
         need(c[k] == v, "count "+name+" "+k)
-    return dict(natural_zero=count((slope == 0).all(2)), slots=ct["slots"],
+    return dict(rounding=rounding, natural_zero=count((slope == 0).all(2)), slots=ct["slots"],
                 queries=ct["samples"]//49, samples=ct["samples"], reset=count(z), filled=ct["filled"])
 
 
@@ -142,7 +151,6 @@ def slot_checks(run, prev, photo, doc, prior):
 def count_pairs(run, doc):
     bank, legal = read(run, doc, "common_bank", "bank usable")
     mask = legal.any(2)
-    index = np.arange(5)
     result = []
     init = None
     for key, locked in doc["contrasts"].items():
