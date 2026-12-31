@@ -20,7 +20,7 @@ def inspect_world(name, scene, sealed, index):
     assert obs == sealed["observations"]
     for k, pick in raw.items():
         if k not in sealed["choices"]:
-            assert k in ("swap", "no_cover")
+            assert k in ("swap", "no_cover", "no_cover_gap")
             continue
         state = t.ak.materialize(p, pick)
         expected = np.where(pick.take, pick.proposal, p.old)[p.known]
@@ -47,7 +47,7 @@ def inspect_world(name, scene, sealed, index):
     control = t.render(p, raw["arc2"], None)[0]
     correct = abs(control-exact) <= 10.
     result = []
-    for arm in ("arc", "arc2", "arc2_raw", "swap", "no_cover", "main", "continuous", "no_rival"):
+    for arm in ("arc", "arc2", "arc2_raw", "swap", "no_cover", "no_cover_gap", "main", "continuous", "no_rival"):
         pick = raw[arm]
         z = t.render(p, pick, None)[0]
         ok = abs(z-exact) <= 10.

@@ -91,7 +91,7 @@ def propagate(image, d, seed):
     return value
 
 
-def arc(p, *, probes=False):
+def arc(p, *, probes=False, evidence_at=None):
     p.validate()
     old, mask = p.old, p.known
     y, x = np.indices(old.shape)
@@ -169,6 +169,13 @@ def arc(p, *, probes=False):
                                                   ((delta0 > .25) & (delta <= .15)))
         choices["swap"] = Choice(refined, accept)
         choices["no_cover"] = Choice(refined, strict & (uncovered | (second & neighbor)))
+        choices["no_cover_gap"] = Choice(refined, strict & ((uncovered & (gap >= .08))
+                                                           | (second & neighbor)))
+    if evidence_at is not None:
+        index = tuple(evidence_at)
+        return choices, dict(peak=labels[best[index]], refined=dc[index], original=old[index],
+                             gap=gap[index], corr=corr[index], old_corr=before[index],
+                             reciprocal=close[index], owner=owner[index])
     return choices
 
 
