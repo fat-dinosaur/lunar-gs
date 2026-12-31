@@ -14,15 +14,19 @@ class Frame:
     Z: np.ndarray
 
 
-def compose(k, scene):
+def compose(k, scene, visibility=None):
     """Complete front-to-back re-read. No early stop, no photometric masks."""
     box = safe.layout(k, scene)
     s = (2, k.height, k.width)
     I, W, M = np.zeros((3, 2*k.width*k.height))
     T = np.ones_like(I)
+    if visibility is not None:
+        visibility.fill(0.)
     for _, i, p, g in safe.events(k, box):
         h = scene['alpha'][i]*g
         x = T[p]*h
+        if visibility is not None and p.size:
+            visibility[i,int(p[0]//(k.width*k.height))] = float(x.sum()/g.sum())
         I[p] += x*scene['gray'][i]
         W[p] += x
         M[p] += x*scene['xyz'][i, 2]
