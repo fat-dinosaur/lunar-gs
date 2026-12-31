@@ -537,3 +537,48 @@ def reconstruct(cam, obs):
     if tag != status or not np.isfinite(photo).all():
         raise ArithmeticError("reload failure")
     return payload, state, photo
+
+
+def limited(cam, obs, tangent, symmetric=False):
+    """Six free parameters conditional on two specified screen relations."""
+    from scipy.optimize import least_squares
+    model = Profile(obs, "thin", 2)
+    start = initial(obs)
+    base = tangent["par"]
+    fixed = np.zeros(8)
+    if not symmetric:
+        fixed[[4, 7]] = base[[4, 7]]-base[[3, 6]]
+    matrix = np.eye(6)[[0, 1, 2, 3, 3, 4, 5, 5]]
+    spread = np.r_[12., 12., start[2]*.6]
+    low = np.r_[start[:3]-spread, np.log(.2)-min(fixed[4], 0.),
+                np.log(.2), -3.-min(fixed[7], 0.)]
+    high = np.r_[start[:3]+spread, np.log(60.)-max(fixed[4], 0.),
+                 np.log(60.), 3.-max(fixed[7], 0.)]
+    z = np.clip(base[[0, 1, 2, 3, 5, 6]], low, high)
+    if np.any(high <= low):
+        raise ValueError("empty conditional domain")
+    fit = least_squares(lambda t: model.loss(fixed+matrix @ t), z,
+                        jac=lambda t: model.derivative(fixed+matrix @ t) @ matrix,
+                        bounds=(low, high), max_nfev=32,
+                        xtol=1e-9, ftol=1e-10, gtol=1e-9, x_scale="jac")
+    x = fixed+matrix @ fit.x
+    par = model.extend(x)
+    res, _, light = model.profile(x, final=True)
+    center, cov = geometry(cam, par)
+    return dict(par=par, xyz=center, cov=cov, light=light, converged=bool(fit.success),
+                chi=res @ res/(obs.noise**2*(len(res)-10)), pred=obs.y+res, calls=model.renders)
+
+
+def tier(obs, base, thin, full, split):
+    """Select one complete covariance, retaining both stage statistics."""
+    n = len(obs.y)
+    tests = np.array([base["chi"]*(n-10), thin["chi"]*(n-12), full["chi"]*(n-13)])
+    a, b = -np.diff(tests)
+    def ok(fit):
+        return fit["converged"] and np.all(fit["light"][:, 1] > 0)
+    wide = min(np.exp(base["par"][3:5])) >= 1.5
+    one = (wide and a > 18 and split["z"] < 2.5 and thin["chi"] < 1.5
+           and ok(base) and ok(thin) and ok(split))
+    free = b > 16 and full["chi"] < 1.5 and ok(full)
+    label = 2 if one and free else int(one)
+    return (base, thin, full)[label], label, float(a), float(b), bool(free)
