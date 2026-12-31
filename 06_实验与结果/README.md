@@ -7,6 +7,7 @@
 | [E075 同像场配对](records/E075/) | `python tools/lunar.py reproduce E075 --out local/check75` | 训练形状通过保序中点比较，推翻主负预报，未胜过所有简单对手。[C080](claims/C080.json) · [验收](audits/E075/INTEGRATION.md) |
 | [E076 完整场重定位](records/E076/) | `python tools/lunar.py reproduce E076 --out local/check76` | 初期细节改善未兼顾主域，后续未稳定通过。[C081](claims/C081.json) · [验收](audits/E076/INTEGRATION.md) |
 | [E077 遮挡冲突](records/E077/) | `python tools/lunar.py reproduce E077 --out local/check77` | 联合多留动作，未通过重复保护。[C082](claims/C082.json) · [验收](audits/E077/INTEGRATION.md) |
+| [E080 完整新增复核](records/E080/) | `python tools/lunar.py reproduce E080 --out local/check80` | 独立封存，回放只复算公开汇总。guard 末态胜过无保护 joint，未通过双 keep 与 ncc 的联合保护和波动门。[C083](claims/C083.json) · [验收](audits/E080/INTEGRATION.md) |
 
 **[E078 选锚前技术中止](audits/E078/INTEGRATION.md)**　旧核事件超过预设上限，未产生选择锁、训练或评分。仅用 `python tools/lunar.py report` 或 `check --light` 验回执，禁止将缺失结果解读为零新增。
 

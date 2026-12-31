@@ -92,3 +92,7 @@ conda run -n py312 python -B -X utf8 tools/lunar.py reproduce E063 --out local/c
 [E078](../../06_实验与结果/audits/E078/INTEGRATION.md) 在选锚前触发旧核事件上限。仅用 `python tools/lunar.py report` 核查技术中止。统一入口拒绝该编号的 run 与 reproduce。
 
 [E079](../../06_实验与结果/audits/E079/INTEGRATION.md) 完成八臂选择，在第四臂 `joint` 的独立重读中止。用 `python tools/lunar.py report` 或 `python tools/lunar.py check --light` 核验原选择与失败收据。三个已重读角色不能接入训练，禁止第 0 步和评分。
+
+## E080 从照片提出新椭球、重载与独立计分
+
+在仓库根的 py312 环境执行 `python tools/lunar.py reproduce E080 --out local/check80`，只写全新目录。[archive80.py](archive80.py) 从 E080 自己的候选锁、预测锁和公开分表复算开发汇总，无需照片或重训。新增核已参与双眼合成，主臂未通过双 keep、同保护 ncc 和重复波动的共同要求。E078、E079 继续阻断。[回放边界和反例](../../06_实验与结果/audits/E080/INTEGRATION.md)
