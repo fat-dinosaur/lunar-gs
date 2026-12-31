@@ -57,8 +57,8 @@ def arrays(p):
         return dict(data)
 
 
-def pack(p, **values):
-    with p.open('xb') as f:
+def pack(path, **values):
+    with path.open('xb') as f:
         np.savez(f,**values)
 
 

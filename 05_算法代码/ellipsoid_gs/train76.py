@@ -314,12 +314,31 @@ def control_diff(out,other):
     return result
 
 
+def visibility_check(k,folder,initial,final,step,stored):
+    """Diagnostic only. Never revise a proposal or DGR answer after the restart seal."""
+    a,b = (visibility(c.rc.views(k,v)) for v in (initial,final))
+    values = dict(init=a,final=b)
+    output = {}
+    for tag,x,y in (('after_encoding',stored,a),('after_training',a,b)):
+        lost = c.visible(x)&~c.visible(y)
+        output[tag] = dict(lost=int(lost.sum()),gained=int((~c.visible(x)&c.visible(y)).sum()),
+                           moved_lost=int(((step!=0)&lost).sum()),diff=diff(x,y))
+    if not folder.exists():
+        pack(folder,**values)
+    else:
+        saved = arrays(folder)
+        need(all(np.array_equal(saved[name],v) for name,v in values.items()),'visibility replay')
+    return output
+
+
 def seal(out):
     r = checked(out,'ready')
     cfg = load(out/'cpu.json')['config']
     root = out/('protected' if r['variant']=='protected' else 'cpu')
     cfg.update(variant=r['variant'],backend=r['env'],method=list(ARMS),reuse=False)
     expected = set(r['files'])|{'ready.json'}
+    camera = c.Rig(**cfg['camera'])
+    (out/'visibility').mkdir(exist_ok=True)
     stats = {}
     for arm in ARMS:
         folder = out/arm
@@ -334,9 +353,15 @@ def seal(out):
         a,b = read(folder/'init.npz'),read(folder/'final.npz')
         same_ids(a,b)
         need(len(b['id'])==N,'count')
-        step = arrays(root/('volume' if arm=='repeat' else arm)/'decision.npz')['delta']
+        source = root/('volume' if arm=='repeat' else arm)
+        step = arrays(source/'decision.npz')['delta']
+        key = 'visibility/'+arm+'.npz'
+        v = visibility_check(camera,out/key,a,b,step,arrays(source/'visibility.npz')['after'])
+        expected.add(key)
         stats[arm] = dict(moved=int((step!=0).sum()),training_seconds=s['training_and_io_seconds'],
-                          peak_reserved=s['max_reserved'],peak_allocated=s['max_allocated'])
+                          peak_reserved=s['max_reserved'],peak_allocated=s['max_allocated'],
+                          cpu_diagnostic=v)
+        print(arm,'CPU visibility checked',flush=True)
     vf = arrays(out/'volume/init_view.npz')
     action = {label:frame_diff(arrays(out/name),vf)
               for label,name in [('keep','keep/init_view.npz'),('original','base_view.npz')]}

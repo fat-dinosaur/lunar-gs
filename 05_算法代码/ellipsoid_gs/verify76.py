@@ -91,6 +91,8 @@ def artificial():
                     np.testing.assert_array_equal(trace[key][0],native[key])
                     assert not np.array_equal(trace[key][0],trace[key][-1])
                 c.same_ids(read(ready/'init.npz'),read(ready/'final.npz'))
+                tr.visibility_check(k,root/'post.npz',read(ready/'init.npz'),
+                                    read(ready/'final.npz'),d['delta'],v)
         c.controls(root/'cpu')
     # One bound rejection followed by two rounds of newly invisible kernels.
     assert np.all(a['delta']!=0)
