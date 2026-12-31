@@ -1,0 +1,254 @@
+{
+  "id": "C083",
+  "kind": "observation",
+  "statement": "T11 A_30 的 E080 中，guard 新增 23 颗，仅 4 颗足迹触及两带。相对 keep，第 0 步改变 266 个原细点的轴深，7 点改善、259 点恶化。完整原细 MAE 增加 0.000329 mm，横四 MAE 降低 0.000013 mm。第 30 步 guard 在八块均胜同提名无保护的 joint，却没有一块同时通过两份 keep 和同保护 ncc 的几何保护及波动门。",
+  "limitations": "仅为一对已披露地面仿月照片和旧扫描。ncc 起点新增足迹与两带不相交。同一场八块重启不能推断跨场规律，局部收益不能推翻全域判决。旧双目筛过原细点，参考无独立硬误差界。终态 joint 一颗核的重读编码不合新训练起点界，仅用于原定测量。未证明体核或提名有独立几何优势。",
+  "checks": [
+    {
+      "run": "E080",
+      "path": [
+        "action",
+        "starts",
+        "guard",
+        "added"
+      ],
+      "value": 23
+    },
+    {
+      "run": "E080",
+      "path": [
+        "action",
+        "starts",
+        "guard",
+        "touch"
+      ],
+      "value": 4
+    },
+    {
+      "run": "E080",
+      "path": [
+        "action",
+        "starts",
+        "guard",
+        "stronger_retint"
+      ],
+      "value": 2
+    },
+    {
+      "run": "E080",
+      "path": [
+        "action",
+        "starts",
+        "ncc",
+        "touch"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E080",
+      "path": [
+        "start_reach",
+        "keep",
+        "fine",
+        "changed"
+      ],
+      "value": 266
+    },
+    {
+      "run": "E080",
+      "path": [
+        "start_reach",
+        "keep",
+        "fine",
+        "better"
+      ],
+      "value": 7
+    },
+    {
+      "run": "E080",
+      "path": [
+        "start_reach",
+        "keep",
+        "fine",
+        "worse"
+      ],
+      "value": 259
+    },
+    {
+      "run": "E080",
+      "path": [
+        "start_reach",
+        "keep",
+        "tt",
+        "changed"
+      ],
+      "value": 642
+    },
+    {
+      "run": "E080",
+      "path": [
+        "comparisons",
+        "guard_vs_keep",
+        "gains_mm",
+        "fine"
+      ],
+      "value": -0.0003294166727414449
+    },
+    {
+      "run": "E080",
+      "path": [
+        "comparisons",
+        "guard_vs_keep",
+        "gains_mm",
+        "edge_fine"
+      ],
+      "value": 0.000012542572568108312
+    },
+    {
+      "run": "E080",
+      "path": [
+        "starts_against",
+        "keep"
+      ],
+      "value": false
+    },
+    {
+      "run": "E080",
+      "path": [
+        "starts_against",
+        "ncc"
+      ],
+      "value": false
+    },
+    {
+      "run": "E080",
+      "path": [
+        "initial_both"
+      ],
+      "value": false
+    },
+    {
+      "run": "E080",
+      "path": [
+        "terminal_all"
+      ],
+      "value": false
+    },
+    {
+      "run": "E080",
+      "path": [
+        "vs_opponents",
+        "joint",
+        "accepted_blocks"
+      ],
+      "value": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "run": "E080",
+      "path": [
+        "vs_opponents",
+        "ncc",
+        "accepted_blocks"
+      ],
+      "value": []
+    },
+    {
+      "run": "E080",
+      "path": [
+        "vs_keeps",
+        "guard",
+        "accepted_blocks"
+      ],
+      "value": []
+    },
+    {
+      "run": "E080",
+      "path": [
+        "required",
+        "accepted_blocks"
+      ],
+      "value": []
+    },
+    {
+      "run": "E080",
+      "path": [
+        "drift_mm",
+        "fine",
+        "maximum"
+      ],
+      "value": 0.0037699101917212374
+    },
+    {
+      "run": "E080",
+      "path": [
+        "drift_mm",
+        "edge_fine",
+        "maximum"
+      ],
+      "value": 0.007900283088027038
+    },
+    {
+      "run": "E080",
+      "path": [
+        "vs_keeps",
+        "guard",
+        "gain_mm",
+        "fine",
+        "range",
+        "median"
+      ],
+      "value": -0.09380707264931942
+    },
+    {
+      "run": "E080",
+      "path": [
+        "vs_keeps",
+        "guard",
+        "gain_mm",
+        "edge_fine",
+        "range",
+        "median"
+      ],
+      "value": -0.16145445875210207
+    },
+    {
+      "run": "E080",
+      "path": [
+        "cases",
+        "joint",
+        "tt",
+        "gt1_answered"
+      ],
+      "value": 218
+    },
+    {
+      "run": "E080",
+      "path": [
+        "cases",
+        "guard",
+        "tt",
+        "missing"
+      ],
+      "value": 0
+    },
+    {
+      "run": "E080",
+      "path": [
+        "cases",
+        "guard",
+        "tt",
+        "gt1_answered"
+      ],
+      "value": 0
+    }
+  ]
+}
