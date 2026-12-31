@@ -43,6 +43,12 @@ class Review(unittest.TestCase):
         self.assertIsNone(row["complete_mae_mm"])
         self.assertEqual((row["conditional_mae_mm"],row["capped_mm"]),(125.,562.5))
 
+    def test_old_tail(self):
+        row=s.single(np.array([.1,.3,np.nan]),np.zeros(3))
+        self.assertAlmostEqual(row["conditional_p95_mm"],290.)
+        self.assertAlmostEqual(row["p99_mm"],298.)
+        self.assertNotIn("conditional_p95_mm",s.single(np.array([np.nan]),np.zeros(1)))
+
     def test_epsilon(self):
         p={k:dict(introduced_gt1m=0,new_gt1m=0) for k in ("main","tt")}
         x={k:dict(n=1,answered=1,gt1_answered=0,fine_hits=1,capped_mm=0.,

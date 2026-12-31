@@ -76,8 +76,9 @@ def single(y,ref,dp=None):
     good=np.isfinite(e)
     if good.any():
         a=e[good]
+        p95,p99=np.quantile(a,[.95,.99])
         row.update(bias_mm=r.mean(err[good],1000.),max_mm=float(a.max()*1000),
-                   p99_mm=float(np.quantile(a,.99)*1000))
+                   conditional_p95_mm=float(p95*1000),p99_mm=float(p99*1000))
     if dp is not None:
         row.update(near_gt1m=n(err < -1.),far_gt1m=n(err > 1.),
                    fine_hits=n((e<=1.)&(abs(dp)<=1.)),gt4px=n(good&(abs(dp)>4.)))
