@@ -29,6 +29,7 @@ milestones:
   - {id: v0.22, goal: 从照片生成可检查的完整三维高斯场}
   - {id: v0.23, goal: 完整场与简单对照的几何增量}
   - {id: v0.24, goal: 监督视差干预和独立重锁}
+  - {id: v0.25, goal: 固定照片下三维场的对应判断与局部起伏可信度}
   - {id: v1.0, goal: 经核验的论文和公开研究归档}
 tasks:
   - {id: T07, owner: '00', state: verified, scope: tools, depends: [], check: check, evidence: tools/lunar.py}
@@ -118,3 +119,4 @@ tasks:
   - {id: E071, owner: '00', state: verified, scope: 05_算法代码/ellipsoid_gs, depends: [E066], check: reproduce, evidence: 06_实验与结果/records/E071/manifest.json}
   - {id: E072, owner: '00', state: verified, scope: 05_算法代码/ellipsoid_gs, depends: [E069, E070], check: reproduce, evidence: 06_实验与结果/records/E072/manifest.json}
   - {id: E073, owner: '00', state: verified, scope: 05_算法代码/ellipsoid_gs, depends: [E071], check: reproduce, evidence: 06_实验与结果/records/E073/manifest.json}
+  - {id: E074, owner: '00', state: verified, scope: 05_算法代码/ellipsoid_gs, depends: [E073], check: reproduce, evidence: 06_实验与结果/records/E074/manifest.json}
