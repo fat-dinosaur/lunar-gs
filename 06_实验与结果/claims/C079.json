@@ -1,0 +1,179 @@
+{
+  "id": "C079",
+  "kind": "observation",
+  "statement": "T11 A_30 冻结场配对未通过 R359 联合判据。field 在全地形 570,604 个起伏模板上的封顶均误差为 218.448 mm，高于同预算零斜率的 216.304 mm 和照片简单斜率的 217.029 mm。相对取消条件厚度重权，起伏封顶仅降 0.113 mm，原细横四封顶及主域未截断误差上升。",
+  "limitations": "一对已披露的开发照片和同一冻结场。模板重叠，未知参考误差硬界。斜率改变右图采样和后续选峰，不能据此认定真实精度、其他匹配器或重新训练完整场的增益。",
+  "checks": [
+    {
+      "run": "E074",
+      "path": [
+        "selection_screen"
+      ],
+      "value": "fail"
+    },
+    {
+      "run": "E074",
+      "path": [
+        "gates",
+        "flat/contrast"
+      ],
+      "value": false
+    },
+    {
+      "run": "E074",
+      "path": [
+        "gates",
+        "zero/contrast"
+      ],
+      "value": false
+    },
+    {
+      "run": "E074",
+      "path": [
+        "preservation",
+        "old_x4f"
+      ],
+      "value": false
+    },
+    {
+      "run": "E074",
+      "path": [
+        "cases",
+        "field",
+        "main",
+        "n"
+      ],
+      "value": 75660
+    },
+    {
+      "run": "E074",
+      "path": [
+        "cases",
+        "field",
+        "main",
+        "gt1_answered"
+      ],
+      "value": 6022
+    },
+    {
+      "run": "E074",
+      "path": [
+        "cases",
+        "field",
+        "tt",
+        "n"
+      ],
+      "value": 99156
+    },
+    {
+      "run": "E074",
+      "path": [
+        "cases",
+        "field",
+        "tt",
+        "gt1_answered"
+      ],
+      "value": 17235
+    },
+    {
+      "run": "E074",
+      "path": [
+        "cases",
+        "field",
+        "relief",
+        "n"
+      ],
+      "value": 570604
+    },
+    {
+      "run": "E074",
+      "path": [
+        "cases",
+        "field",
+        "relief",
+        "capped_mm"
+      ],
+      "value": 218.4482991669216
+    },
+    {
+      "run": "E074",
+      "path": [
+        "cases",
+        "zero",
+        "relief",
+        "capped_mm"
+      ],
+      "value": 216.30354736503594
+    },
+    {
+      "run": "E074",
+      "path": [
+        "cases",
+        "photo",
+        "relief",
+        "capped_mm"
+      ],
+      "value": 217.02876163172868
+    },
+    {
+      "run": "E074",
+      "path": [
+        "field_vs",
+        "ablation",
+        "relief",
+        "gain_mm"
+      ],
+      "value": 0.11331211571644058
+    },
+    {
+      "run": "E074",
+      "path": [
+        "field_vs",
+        "ablation",
+        "edge_fine",
+        "gain_mm"
+      ],
+      "value": -0.02745384706488079
+    },
+    {
+      "run": "E074",
+      "path": [
+        "field_vs",
+        "original",
+        "relief",
+        "paired_gain_mm"
+      ],
+      "value": -57.85983641854957
+    },
+    {
+      "run": "E074",
+      "path": [
+        "field_vs",
+        "original",
+        "relief",
+        "added_gain_mm"
+      ],
+      "value": 115.24925130673617
+    },
+    {
+      "run": "E074",
+      "path": [
+        "cases",
+        "field",
+        "main",
+        "complete_mae_mm"
+      ],
+      "value": 236.65124506287074
+    },
+    {
+      "run": "E074",
+      "path": [
+        "cases",
+        "ablation",
+        "main",
+        "complete_mae_mm"
+      ],
+      "value": 236.6007039198565
+    }
+  ]
+}
