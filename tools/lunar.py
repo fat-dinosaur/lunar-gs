@@ -32,7 +32,15 @@ PUBLIC = {
 
 # A development-only dataset has no evaluation fold. Do not invent one to
 # satisfy the legacy contract used by locked population experiments.
-DEVELOPMENT = {"E041": "simulation", "E042": "observation", "E043": "simulation", "E044": "observation", "E045": "simulation", "E046": "observation", "E047": "simulation", "E049": "observation", "E050": "simulation", "E051": "observation", "E052": "observation", "E053": "observation", "E054": "observation", "E055": "observation", "E056": "observation", "E057": "observation", "E058": "observation", "E059": "observation", "E060": "observation", "E061": "observation", "E062": "observation", "E063": "observation", "E064": "observation", "E065": "observation", "E066": "observation", "E067": "observation", "E068": "observation", "E069": "observation", "E070": "observation", "E071": "observation", "E072": "observation", "E073": "observation"}
+DEVELOPMENT = {"E041": "simulation", "E042": "observation", "E043": "simulation", "E044": "observation", "E045": "simulation", "E046": "observation", "E047": "simulation", "E049": "observation", "E050": "simulation", "E051": "observation", "E052": "observation", "E053": "observation", "E054": "observation", "E055": "observation", "E056": "observation", "E057": "observation", "E058": "observation", "E059": "observation", "E060": "observation", "E061": "observation", "E062": "observation", "E063": "observation", "E064": "observation", "E065": "observation", "E066": "observation", "E067": "observation", "E068": "observation", "E069": "observation", "E070": "observation", "E071": "observation", "E072": "observation", "E073": "observation", "E074": "observation"}
+
+# The E074 replay depends on both the full source list and the reviewed claim.
+# The generic loops alone cannot detect a removed manifest entry or missing claim.
+E074_LOCK = {
+    "records/E074/manifest.json": "cf80efd6cff30006cad81e81c5bce6cb3b7109dba2237cfc8b434cf8e69c95e8",
+    "claims/C079.json": "c6c9392211c8c3e491d363066cfcbf74509f3f03f973fa54d11139d8df53a072",
+}
+
 
 def development_protocol(study):
     p = EX/"protocols"/(study+".json")
@@ -55,6 +63,11 @@ EXTRA_TABLES = {"E049": ("coverage.csv", "traces.csv")}
 
 def verify_development(folder):
     study = folder.name
+    if study == "E074":
+        for name, expected in E074_LOCK.items():
+            path = EX/name
+            if path.resolve() != path or not path.is_file() or digest(path) != expected:
+                raise ValueError(f"E074: missing or changed {name}")
     p = development_protocol(study)
     row = read_json(folder/"manifest.json")
     inputs, outputs = row["inputs"], row["outputs"]
@@ -78,7 +91,7 @@ def verify_development(folder):
 
 
 def replay_development(study,target):
-    verify_development(RECORDS/study)
+    record = verify_development(RECORDS/study)
     local=ROOT/"local"
     if (not target.is_relative_to(local) or target==local or target.exists() or
             any(target.is_relative_to(local/d) for d in
@@ -180,9 +193,16 @@ def replay_development(study,target):
     elif study=="E073":
         script=SRC.parent/"ellipsoid_gs"/"archive73.py"
         args=["replay",str(target)]
+    elif study=="E074":
+        script=SRC.parent/"ellipsoid_gs"/"archive74.py"
+        args=["replay",str(target)]
     else:
         raise ValueError(f"{study}: see the record for replay instructions")
     subprocess.run([sys.executable,"-B",str(script),*args],cwd=ROOT,check=True)
+    if study == "E074":
+        for name, expected in record["outputs"].items():
+            if digest(target/name) != expected:
+                raise ValueError(f"E074: replay mismatch in {name}")
     close_tree(read_json(RECORDS/study/"summary.json"),read_json(target/"summary.json"),atol=0,rtol=0)
     compare_trials(RECORDS/study/"trials.csv",target/"trials.csv",atol=0,rtol=0)
     for table in EXTRA_TABLES.get(study,()):
